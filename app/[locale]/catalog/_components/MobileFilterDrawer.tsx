@@ -46,11 +46,16 @@ export default function MobileFilterDrawer({
         <div
           className="fixed inset-0 bg-black/50 z-40 md:hidden"
           onClick={onClose}
+          aria-hidden="true"
         />
       )}
 
       {/* Drawer */}
       <div
+        inert={!isOpen}
+        role="dialog"
+        aria-modal={isOpen || undefined}
+        aria-label={isRTL ? 'الفلاتر' : 'Filters'}
         className={`fixed inset-x-0 bg-white z-50 md:hidden transform transition-transform duration-300 ease-in-out rounded-t-3xl shadow-2xl ${
           isOpen ? 'translate-y-0' : 'translate-y-full'
         }`}
@@ -67,10 +72,12 @@ export default function MobileFilterDrawer({
               {isRTL ? 'الفلاتر' : 'Filters'}
             </h3>
             <button
+              type="button"
               onClick={onClose}
+              aria-label={isRTL ? 'إغلاق الفلاتر' : 'Close filters'}
               className="p-2 hover:bg-neutral-100 rounded-xl transition-colors"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <line x1="18" y1="6" x2="6" y2="18" />
                 <line x1="6" y1="6" x2="18" y2="18" />
               </svg>
@@ -92,6 +99,7 @@ export default function MobileFilterDrawer({
           {/* Footer — Apply button */}
           <div className="p-4 border-t border-neutral-200 bg-white flex-shrink-0">
             <button
+              type="button"
               onClick={() => {
                 onClose();
                 onApply();

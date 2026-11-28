@@ -141,11 +141,16 @@ export default function CartDrawer({
         <div
           className="fixed inset-0 bg-black/50 z-[102] transition-opacity duration-300"
           onClick={onClose}
+          aria-hidden="true"
         />
       )}
 
       {/* Drawer Panel — always slides from the right */}
       <div
+        inert={!isOpen}
+        role="dialog"
+        aria-modal={isOpen || undefined}
+        aria-label={t('header.cart')}
         className={`fixed top-0 right-0 h-full w-80 md:w-96 bg-white shadow-2xl z-[103] flex flex-col transform transition-transform duration-300 ease-in-out ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
@@ -153,15 +158,16 @@ export default function CartDrawer({
         {/* Drawer Header */}
         <div className="flex items-center justify-between p-4 border-b border-neutral-200 shrink-0">
           <div className="flex items-center gap-2">
-            <ShoppingBag className="w-5 h-5" style={{ color: brandPrimary }} />
+            <ShoppingBag className="w-5 h-5" style={{ color: brandPrimary }} aria-hidden="true" />
             <h2 className="font-bold text-lg text-neutral-800">{t('header.cart')}</h2>
           </div>
           <button
+            type="button"
             onClick={onClose}
             className="p-2 hover:bg-neutral-100 rounded-xl transition-colors"
-            aria-label="Close cart"
+            aria-label={t('header.closeCart')}
           >
-            <X className="w-5 h-5 text-neutral-600" />
+            <X className="w-5 h-5 text-neutral-600" aria-hidden="true" />
           </button>
         </div>
 

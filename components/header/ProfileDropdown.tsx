@@ -3,6 +3,7 @@
 import { User2, LogOut } from 'lucide-react';
 import Link from 'next/link';
 import { getLocalizedPath, Locale } from '@/lib/locale-navigation';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface ProfileDropdownProps {
   isRTL: boolean;
@@ -23,13 +24,19 @@ export default function ProfileDropdown({
   onClose,
   onLogout,
 }: ProfileDropdownProps) {
+  const t = getFixedT(lang, 'home');
+
   return (
     <div className="relative profile-dropdown-container">
       <button
+        type="button"
         onClick={onToggle}
+        aria-label={t('header.accountMenu')}
+        aria-expanded={isOpen}
+        aria-haspopup="menu"
         className="px-2 py-2 rounded-xl hover:bg-neutral-100"
       >
-        <User2 className="w-6 h-6 text-neutral-800" />
+        <User2 className="w-6 h-6 text-neutral-800" aria-hidden="true" />
       </button>
 
       {isOpen && (
@@ -42,15 +49,16 @@ export default function ProfileDropdown({
               className="flex items-center gap-3 px-4 py-2.5 hover:bg-neutral-50 transition-colors text-neutral-700"
               onClick={onClose}
             >
-              <User2 className="w-5 h-5" />
-              <span className="font-medium">{isRTL ? 'حسابي' : 'My Account'}</span>
+              <User2 className="w-5 h-5" aria-hidden="true" />
+              <span className="font-medium">{t('header.myAccount')}</span>
             </Link>
             <button
+              type="button"
               onClick={onLogout}
               className="flex items-center gap-3 px-4 py-2.5 hover:bg-red-50 transition-colors text-red-600 w-full text-left"
             >
-              <LogOut className="w-5 h-5" />
-              <span className="font-medium">{isRTL ? 'تسجيل الخروج' : 'Logout'}</span>
+              <LogOut className="w-5 h-5" aria-hidden="true" />
+              <span className="font-medium">{t('header.logout')}</span>
             </button>
           </div>
         </div>

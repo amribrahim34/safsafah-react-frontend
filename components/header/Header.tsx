@@ -136,11 +136,13 @@ function HeaderContent({ brand }: HeaderProps) {
         <div className="md:hidden relative h-[60px] flex items-center px-4">
           {/* Hamburger — always physically left */}
           <button
+            type="button"
             onClick={() => setIsMobileMenuOpen(true)}
             className="mobile-menu-button absolute left-4 p-2 hover:bg-neutral-100 rounded-xl transition-colors"
-            aria-label="Open menu"
+            aria-label={t('header.openMenu')}
+            aria-expanded={isMobileMenuOpen}
           >
-            <Menu className="w-6 h-6 text-neutral-800" />
+            <Menu className="w-6 h-6 text-neutral-800" aria-hidden="true" />
           </button>
 
           {/* Logo — always physically centered */}
@@ -154,11 +156,13 @@ function HeaderContent({ brand }: HeaderProps) {
           {/* Right group: Login/Profile + Cart — always physically right */}
           <div className="absolute right-4 flex items-center gap-1">
             <button
+              type="button"
               onClick={() => setIsCartOpen(!isCartOpen)}
               className="relative p-2 hover:bg-neutral-100 rounded-xl transition-colors"
               aria-label={t('header.cart')}
+              aria-expanded={isCartOpen}
             >
-              <ShoppingBag className="w-6 h-6 text-neutral-800" />
+              <ShoppingBag className="w-6 h-6 text-neutral-800" aria-hidden="true" />
               {cartBadge}
             </button>
           </div>
@@ -215,12 +219,14 @@ function HeaderContent({ brand }: HeaderProps) {
 
             {/* Cart button */}
             <button
+              type="button"
               onClick={() => setIsCartOpen(!isCartOpen)}
               className="hidden md:flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-xl text-white hover:opacity-90 transition-opacity whitespace-nowrap"
               style={{ background: brand.primary }}
               aria-label={t('header.cart')}
+              aria-expanded={isCartOpen}
             >
-              <ShoppingBag className="w-4 h-4" />
+              <ShoppingBag className="w-4 h-4" aria-hidden="true" />
               {t('header.cart')}
               {mounted && totalItems > 0 && (
                 <span className="bg-white/30 text-white text-[11px] font-bold px-1.5 py-0.5 rounded-full tabular-nums">

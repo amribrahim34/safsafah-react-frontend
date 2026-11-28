@@ -45,11 +45,16 @@ export default function MobileMenuDrawer({
         <div
           className="fixed inset-0 bg-black/50 z-[100] md:hidden transition-opacity duration-300"
           onClick={onClose}
+          aria-hidden="true"
         />
       )}
 
       {/* Drawer Panel */}
       <div
+        inert={!isOpen}
+        role="dialog"
+        aria-modal={isOpen || undefined}
+        aria-label={t('header.menu')}
         className={`mobile-menu-container fixed top-0 ${isRTL ? 'left-0' : 'right-0'} h-full w-80 max-w-[85vw] bg-white shadow-2xl z-[101] md:hidden transform transition-transform duration-300 ease-in-out ${
           isOpen ? 'translate-x-0' : isRTL ? '-translate-x-full' : 'translate-x-full'
         }`}
@@ -62,10 +67,12 @@ export default function MobileMenuDrawer({
               <div className="font-extrabold text-xl tracking-tight">SAFSAFAH</div>
             </div>
             <button
+              type="button"
               onClick={onClose}
+              aria-label={t('header.closeMenu')}
               className="p-2 hover:bg-neutral-100 rounded-xl transition-colors"
             >
-              <X className="w-6 h-6" />
+              <X className="w-6 h-6" aria-hidden="true" />
             </button>
           </div>
 
@@ -103,10 +110,11 @@ export default function MobileMenuDrawer({
                   <span className="font-medium">{t('header.myAccount')}</span>
                 </Link>
                 <button
+                  type="button"
                   onClick={() => { onClose(); onLogout(); }}
                   className="flex items-center gap-3 px-4 py-3 rounded-xl text-red-600 hover:bg-red-50 transition-colors w-full text-start"
                 >
-                  <LogOut className="w-5 h-5" />
+                  <LogOut className="w-5 h-5" aria-hidden="true" />
                   <span className="font-medium">{t('header.logout')}</span>
                 </button>
               </div>
