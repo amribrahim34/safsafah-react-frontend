@@ -9,7 +9,7 @@ import { logout } from '@/store/slices/authSlice';
 import { getLocalizedPath } from '@/lib/locale-navigation';
 import { getFixedT } from '@/lib/i18n-helpers';
 import logo from '../../assets/safsafah-logo1.png';
-import { useState, useEffect, Suspense } from 'react';
+import { useState, useEffect, useCallback, Suspense } from 'react';
 import LanguageSwitcher from './LanguageSwitcher';
 import DesktopNav from './DesktopNav';
 import SearchBar from './SearchBar';
@@ -25,9 +25,23 @@ interface HeaderProps {
   };
 }
 
-function HeaderContent({ brand }: HeaderProps) {
-  const router = useRouter();
+/**
+ * Isolates useSearchParams() inside its own Suspense boundary so the rest of
+ * the header renders synchronously during SSR without streaming fallback gaps.
+ */
+function SearchParamsSync({ onSync }: { onSync: (query: string) => void }) {
   const searchParams = useSearchParams();
+  const query = searchParams.get('searchQuery') ?? '';
+
+  useEffect(() => {
+    onSync(query);
+  }, [query, onSync]);
+
+  return null;
+}
+
+export default function Header({ brand }: HeaderProps) {
+  const router = useRouter();
   const dispatch = useAppDispatch();
   const params = useParams();
   const locale = params?.locale as string | undefined;
@@ -41,7 +55,11 @@ function HeaderContent({ brand }: HeaderProps) {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState(searchParams.get('searchQuery') ?? '');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const handleSyncSearchQuery = useCallback((query: string) => {
+    setSearchQuery(query);
+  }, []);
 
   const isRTL = lang === 'ar';
   const t = getFixedT(lang, 'home');
@@ -50,10 +68,6 @@ function HeaderContent({ brand }: HeaderProps) {
   const totalItems = isAuthenticated
     ? (cart?.totalItems ?? 0)
     : localItems.reduce((sum, li) => sum + li.quantity, 0);
-
-  useEffect(() => {
-    setSearchQuery(searchParams.get('searchQuery') ?? '');
-  }, [searchParams]);
 
   useEffect(() => { setMounted(true); }, []);
 
@@ -111,6 +125,10 @@ function HeaderContent({ brand }: HeaderProps) {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <SearchParamsSync onSync={handleSyncSearchQuery} />
+      </Suspense>
+
       <MobileMenuDrawer
         isOpen={isMobileMenuOpen}
         onClose={() => setIsMobileMenuOpen(false)}
@@ -150,7 +168,7 @@ function HeaderContent({ brand }: HeaderProps) {
             href={getLocalizedPath('/', lang)}
             className="absolute left-1/2 -translate-x-1/2 flex items-center"
           >
-            <Image src={logo} alt="SAFSAFAH" width={80} height={10} className="rounded-2xl object-contain" />
+            <Image src={logo} alt="SAFSAFAH" width={80} height={29} className="h-auto rounded-2xl object-contain" />
           </Link>
 
           {/* Right group: Login/Profile + Cart — always physically right */}
@@ -172,7 +190,7 @@ function HeaderContent({ brand }: HeaderProps) {
         <div className="hidden md:flex max-w-7xl mx-auto px-4 py-3 items-center gap-3">
           {/* Logo */}
           <Link href={getLocalizedPath('/', lang)} className="flex items-center gap-3 shrink-0">
-            <Image src={logo} alt="SAFSAFAH" width={100} height={10} className="rounded-2xl object-contain" />
+            <Image src={logo} alt="SAFSAFAH" width={100} height={36} className="h-auto rounded-2xl object-contain" />
           </Link>
 
           {/* Desktop Nav */}
@@ -249,13 +267,5 @@ function HeaderContent({ brand }: HeaderProps) {
         />
       </header>
     </>
-  );
-}
-
-export default function Header(props: HeaderProps) {
-  return (
-    <Suspense fallback={null}>
-      <HeaderContent {...props} />
-    </Suspense>
   );
 }

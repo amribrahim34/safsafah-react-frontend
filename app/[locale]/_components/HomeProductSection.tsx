@@ -53,7 +53,7 @@ export default function HomeProductSection({ titleKey, viewAllKey, filters, view
           <SectionHeader title={t(titleKey)} titleSize="base" />
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="bg-white rounded-lg border border-neutral-200 h-80 animate-pulse" />
+              <div key={i} className="bg-white rounded-2xl border border-neutral-200 h-[264px] sm:h-[344px] animate-pulse" />
             ))}
           </div>
         </div>

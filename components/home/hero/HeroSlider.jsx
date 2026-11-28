@@ -21,13 +21,13 @@ export default function HeroSlider({ brand }) {
 
   // Prepare slider data with translations and images
   const slides = [
-    { ...t('slider.0', { returnObjects: true }), img: "/hero/hero2.jpeg" },
-    { ...t('slider.1', { returnObjects: true }), img: "/hero/hero1.jpeg" },
-    { ...t('slider.2', { returnObjects: true }), img: "/hero/hero3.jpeg" },
+    { ...t('slider.0', { returnObjects: true }), img: "/hero/hero2.jpeg", width: 1344, height: 768 },
+    { ...t('slider.1', { returnObjects: true }), img: "/hero/hero1.jpeg", width: 1600, height: 893 },
+    { ...t('slider.2', { returnObjects: true }), img: "/hero/hero3.jpeg", width: 1408, height: 768 },
   ];
 
   return (
-    <div className="relative  ">
+    <div className="relative w-full aspect-[7/4] overflow-hidden">
       <Swiper
         key={lang} // Force re-render when language changes
         modules={[Autoplay, Pagination, Navigation]}
@@ -48,9 +48,17 @@ export default function HeroSlider({ brand }) {
         className="w-full h-full"
       >
         {slides.map((s, idx) => (
-          <SwiperSlide key={idx}>
+          <SwiperSlide key={idx} className="h-full">
             <div className="relative w-full h-full">
-              <img src={s.img} alt={`${s.title}`} className="w-full h-full object-cover" />
+              <img
+                src={s.img}
+                alt={`${s.title}`}
+                width={s.width}
+                height={s.height}
+                fetchPriority={idx === 0 ? "high" : undefined}
+                loading={idx === 0 ? "eager" : "lazy"}
+                className="w-full h-full object-cover"
+              />
               <div className="absolute inset-0 bg-black/40" />
               <div className="absolute inset-0 flex items-end md:items-center">
                 <div className="px-4 md:px-8 lg:px-12 pb-10 md:pb-0 w-full max-w-7xl mx-auto">

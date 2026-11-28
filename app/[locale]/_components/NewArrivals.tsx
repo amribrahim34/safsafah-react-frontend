@@ -66,7 +66,7 @@ export default function NewArrivals({ brand }: NewArrivalsProps) {
             {[1, 2, 3, 4].map((i) => (
               <div
                 key={i}
-                className="bg-white rounded-lg border border-neutral-200 h-80 animate-pulse"
+                className="bg-white rounded-2xl border border-neutral-200 h-[264px] sm:h-[344px] animate-pulse"
               />
             ))}
           </div>
