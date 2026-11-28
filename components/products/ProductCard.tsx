@@ -115,7 +115,7 @@ export default function ProductCard({
         )}
 
         {!isRecommended && hasDiscount && (
-          <div className="absolute top-2 end-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full shadow">
+          <div className="absolute top-2 end-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-full shadow">
             -{discountPercentage}%
           </div>
         )}
@@ -167,7 +167,7 @@ export default function ProductCard({
               <div className="text-sm lg:text-base font-bold">{priceFmt}</div>
               {hasDiscount && (
                 <div className="flex items-center gap-1">
-                  <span className="text-xs text-neutral-400 line-through">{originalPriceFmt}</span>
+                  <span className="text-xs text-neutral-500 line-through">{originalPriceFmt}</span>
                 </div>
               )}
             </div>

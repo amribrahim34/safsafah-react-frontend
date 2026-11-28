@@ -19,7 +19,7 @@ const config: Config = {
           sage: '#8DA78A',
           cream: '#FAF7F2',
           charcoal: '#2C2C2C',
-          terracotta:"#D65A47",
+          terracotta: '#BD412E',
         },
       },
       fontFamily: {

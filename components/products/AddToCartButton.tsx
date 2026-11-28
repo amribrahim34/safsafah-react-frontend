@@ -86,7 +86,7 @@ export default function AddToCartButton({
         <Link
           href={getLocalizedPath("/cart", langKey)}
           className="flex items-center gap-1 rounded text-white md:px-3 md:py-2 px-2 py-1 text-xs font-semibold hover:opacity-90 transition-opacity"
-          style={{ background: "#8DA78A" }}
+          style={{ background: "#4E6B4B" }}
         >
           <Check className="w-4 h-4" />
           <span className="hidden sm:inline">

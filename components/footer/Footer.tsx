@@ -288,7 +288,7 @@ export default function Footer({ brand, settings }: FooterProps) {
       </div>
 
       {/* Copyright - with extra bottom padding for mobile bottom tabs */}
-      <div className="border-t border-neutral-200 text-center text-sm text-neutral-500 pt-5 pb-24 md:pb-8">
+      <div className="border-t border-neutral-200 text-center text-sm text-neutral-600 pt-5 pb-24 md:pb-8">
         © {new Date().getFullYear()} <span className="font-semibold text-neutral-700">SAFSAFAH</span> — {t.rights}
       </div>
     </footer>
