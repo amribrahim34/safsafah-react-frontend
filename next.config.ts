@@ -1,3 +1,4 @@
+import path from "path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -49,6 +50,18 @@ const nextConfig: NextConfig = {
   },
   // This is required to support PostHog trailing slash API requests
   skipTrailingSlashRedirect: true,
+  webpack(config, { dev, isServer, webpack }) {
+    // Strip Next.js legacy polyfill-module for modern browsers (Chrome 111+, Safari 16.4+).
+    if (!isServer && !dev) {
+      config.plugins.push(
+        new webpack.NormalModuleReplacementPlugin(
+          /build[/\\]polyfills[/\\]polyfill-module/,
+          path.resolve(process.cwd(), "config/empty-polyfill.ts")
+        )
+      );
+    }
+    return config;
+  },
 };
 
 export default nextConfig;

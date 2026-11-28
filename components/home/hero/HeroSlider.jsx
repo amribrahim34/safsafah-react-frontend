@@ -56,6 +56,7 @@ export default function HeroSlider({ brand }) {
                 fill
                 sizes="100vw"
                 preload={idx === 0}
+                fetchPriority={idx === 0 ? "high" : undefined}
                 loading={idx === 0 ? undefined : "lazy"}
                 className="object-cover"
               />
