@@ -114,7 +114,7 @@ function Tag({ active, onToggle, brand, children }){
 
 function Choice({ selected, onSelect, children }){
   return (
-    <button onClick={onSelect} type="button" className={`px-3 py-2 rounded-2xl border text-sm ${selected? 'text-white' : 'text-neutral-800'}`} style={{ background: selected? '#288880':'white', borderColor: selected? '#288880':'#e5e7eb' }}>
+    <button onClick={onSelect} type="button" className={`px-3 py-2 rounded-2xl border text-sm ${selected? 'text-white' : 'text-neutral-800'}`} style={{ background: selected? '#237971':'white', borderColor: selected? '#237971':'#e5e7eb' }}>
       {children}
     </button>
   );

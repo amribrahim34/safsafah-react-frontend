@@ -49,7 +49,7 @@ export default function CartItem({ lang, brand, item, onQty, onRemove }: CartIte
   const [busy, setBusy] = useState(false);
   const t = getFixedT(lang, 'cart');
 
-  const primary = brand?.primary ?? "#288880";
+  const primary = brand?.primary ?? "#237971";
   const isAr = lang === "ar";
   const isAtMin = item.qty <= 1;
   const slug = isAr ? item.slugAr : item.slugEn;

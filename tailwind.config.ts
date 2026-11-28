@@ -10,7 +10,7 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          DEFAULT: '#288880',
+          DEFAULT: '#237971',
           dark: '#1c5f59',
           light: '#34b0a6',
           accent: '#28a69e',

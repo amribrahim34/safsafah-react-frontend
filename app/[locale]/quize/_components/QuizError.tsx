@@ -34,7 +34,7 @@ export default function QuizError({ error, onRetry }: QuizErrorProps) {
       {onRetry && (
         <button
           onClick={onRetry}
-          className="px-6 py-2.5 bg-[#288880] text-white rounded-xl font-semibold hover:bg-[#237870] transition-colors"
+          className="px-6 py-2.5 bg-[#237971] text-white rounded-xl font-semibold hover:bg-[#1c5f59] transition-colors"
         >
           {t.error.retry}
         </button>

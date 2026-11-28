@@ -19,11 +19,11 @@ export default function PromoBar() {
     <div className="w-full h-9 overflow-hidden text-white text-sm bg-brand">
       {mounted ? (
         <Marquee speed={40} gradient={false} loop={0} className="py-2 h-9">
-          <span className="opacity-95 mx-2">{promoText}</span>
+          <span className="mx-2">{promoText}</span>
         </Marquee>
       ) : (
         <div className="py-2 h-9 text-center overflow-hidden whitespace-nowrap">
-          <span className="opacity-95 mx-2">{promoText}</span>
+          <span className="mx-2">{promoText}</span>
         </div>
       )}
     </div>

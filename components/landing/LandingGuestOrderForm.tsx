@@ -218,7 +218,7 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
           </div>
         `,
         confirmButtonText: isAr ? 'تم، شكراً' : 'Great, Thank you',
-        confirmButtonColor: '#288880',
+        confirmButtonColor: '#237971',
       });
 
       // Reset form
@@ -245,7 +245,7 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
         icon: 'error',
         title: isAr ? 'حدث خطأ' : 'Something went wrong',
         html: `<div style="white-space: pre-line; line-height: 1.6; text-align: ${isAr ? 'right' : 'left'}; font-size: 14px;">${message}</div>`,
-        confirmButtonColor: '#288880',
+        confirmButtonColor: '#237971',
       });
     } finally {
       setIsSubmitting(false);
