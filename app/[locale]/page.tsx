@@ -71,7 +71,14 @@ export default async function Home({ params }: PageProps) {
         />
         <section id="banner_1" className="py-4">
           <div className=" ">
-            <Image src="/banners/discover_cleanser.jpeg" alt="Discover Cleanser" width={1920} height={600} className="w-full h-auto" />
+            <Image
+              src="/banners/discover_cleanser.jpeg"
+              alt="Discover Cleanser"
+              width={2400}
+              height={1792}
+              sizes="(max-width: 1024px) 100vw, 95vw"
+              className="w-full h-auto"
+            />
           </div>
         </section> 
         <HomeProductSection

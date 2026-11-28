@@ -95,6 +95,7 @@ export default function BrandsSection() {
                   alt={brandName}
                   width={120}
                   height={64}
+                  sizes="120px"
                   className="object-contain max-h-16 max-w-full"
                 />
               ) : (

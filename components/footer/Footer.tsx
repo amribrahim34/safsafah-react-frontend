@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react';
 import { Leaf, ShieldCheck, ChevronDown } from "lucide-react";
 import { FaFacebook, FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa6";
 import Link from "next/link";
+import Image from "next/image";
+import logo from "../../assets/safsafah-logo1.png";
 import { useLocale, getLocalizedPath } from "@/lib/locale-navigation";
 import type { SiteSettings } from "@/lib/api/services/settings.service";
 import { useAppSelector } from '@/store/hooks';
@@ -133,7 +135,7 @@ export default function Footer({ brand, settings }: FooterProps) {
         {/* Brand block */}
         <div>
           <div className="flex items-center gap-3">
-            <img src="/safsafah-logo1.png" alt="SAFSAFAH" className="w-11 h-11 rounded-2xl object-contain" />
+            <Image src={logo} alt="SAFSAFAH" width={44} height={16} sizes="44px" className="w-11 h-11 rounded-2xl object-contain" />
             <div className="font-extrabold text-xl tracking-tight pb-0.5 border-b-2" style={{ borderColor: brand.primary }}>SAFSAFAH</div>
           </div>
           <p className="mt-4 text-neutral-600 text-sm leading-relaxed">{t.about}</p>

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from "next/link";
+import Image from "next/image";
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination, Navigation } from 'swiper/modules';
 import { buildUrlWithParams, getCtaFilters } from "../../../lib/navigation";
@@ -50,14 +51,14 @@ export default function HeroSlider({ brand }) {
         {slides.map((s, idx) => (
           <SwiperSlide key={idx} className="h-full">
             <div className="relative w-full h-full">
-              <img
+              <Image
                 src={s.img}
                 alt={`${s.title}`}
-                width={s.width}
-                height={s.height}
-                fetchPriority={idx === 0 ? "high" : undefined}
-                loading={idx === 0 ? "eager" : "lazy"}
-                className="w-full h-full object-cover"
+                fill
+                sizes="100vw"
+                preload={idx === 0}
+                loading={idx === 0 ? undefined : "lazy"}
+                className="object-cover"
               />
               <div className="absolute inset-0 bg-black/40" />
               <div className="absolute inset-0 flex items-end md:items-center">

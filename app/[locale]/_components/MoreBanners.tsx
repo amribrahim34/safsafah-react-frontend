@@ -27,7 +27,7 @@ export default function MoreBanners() {
       <div className="grid md:grid-cols-3 gap-3">
         {cards.map((c, i) => (
           <Link key={i} href={c.href} className="group relative h-48 md:h-64 overflow-hidden">
-            <Image src={c.img} alt={c.title} fill
+            <Image src={c.img} alt={c.title} fill sizes="(max-width: 768px) 100vw, 33vw"
                  className="object-contain transition-transform duration-300 group-hover:scale-[1.03]" />
             {/* <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" /> */}
             <div className="absolute bottom-3 left-4 right-4 text-white">

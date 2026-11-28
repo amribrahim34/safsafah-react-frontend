@@ -98,6 +98,7 @@ export default function ProductCard({
               src={image}
               alt={lang === "ar" ? nameAr : nameEn}
               fill
+              sizes="(max-width: 768px) 50vw, 25vw"
               className="object-contain"
               loading="lazy"
             />

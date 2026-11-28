@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   // (instead of streaming metadata into <body>) for all crawlers and audit tools.
   htmlLimitedBots: /.*/,
   images: {
+    formats: ['image/avif', 'image/webp'],
     remotePatterns: [{ hostname: '**' }],
     // The Next image optimizer (/_next/image) is uncached in dev, so a page full
     // of ProductCards fires dozens of on-demand fetch+resize jobs at once and the

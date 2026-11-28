@@ -2,6 +2,7 @@
 
 import { X, User2, LogOut } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { getLocalizedPath, Locale } from '@/lib/locale-navigation';
 import { getFixedT } from '@/lib/i18n-helpers';
@@ -63,7 +64,7 @@ export default function MobileMenuDrawer({
           {/* Header */}
           <div className="flex items-center justify-between p-4 border-b border-neutral-200">
             <div className="flex items-center gap-3">
-              <img src={logo.src} alt="SAFSAFAH" className="w-10 h-10 rounded-2xl object-contain" />
+              <Image src={logo} alt="SAFSAFAH" width={40} height={40} sizes="40px" className="w-10 h-10 rounded-2xl object-contain" />
               <div className="font-extrabold text-xl tracking-tight">SAFSAFAH</div>
             </div>
             <button
