@@ -43,7 +43,6 @@ export default function ProductCard({
   slugEn,
   nameAr,
   nameEn,
-  brandId,
   brandNameAr,
   brandNameEn,
   price,
@@ -135,19 +134,12 @@ export default function ProductCard({
       <div className="p-2 sm:p-3 flex flex-col flex-1">
         {/* Brand name */}
         {(brandNameAr || brandNameEn) && (
-          brandId ? (
-            <Link
-              href={getLocalizedPath(`/catalog?brandIds=${brandId}`, lang)}
-              className="text-xs lg:text-base font-semibold lg:font-bold mb-0.5"
-              style={{ color: brand.primary }}
-            >
-              {lang === "ar" ? brandNameAr : brandNameEn}
-            </Link>
-          ) : (
-            <div className="text-xs mb-0.5" style={{ color: brand.primary }}>
-              {lang === "ar" ? brandNameAr : brandNameEn}
-            </div>
-          )
+          <div
+            className="text-xs lg:text-base font-bold mb-0.5"
+            style={{ color: brand.primary }}
+          >
+            {lang === "ar" ? brandNameAr : brandNameEn}
+          </div>
         )}
 
         {/* Name */}

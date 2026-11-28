@@ -265,7 +265,7 @@ export default function CheckoutQuickPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-neutral-900">
+    <main className="min-h-screen bg-white text-neutral-900">
       {showSuccess && (
         <SuccessToast
           message={successMessage}
@@ -355,6 +355,6 @@ export default function CheckoutQuickPage() {
       />
 
       <FloatingCart brand={BRAND} />
-    </div>
+    </main>
   );
 }

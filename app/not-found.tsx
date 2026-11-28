@@ -27,7 +27,7 @@ export default function GlobalNotFound() {
   }[locale];
 
   return (
-    <div
+    <main
       dir={isRTL ? 'rtl' : 'ltr'}
       className="min-h-screen bg-[#FAF7F2] flex flex-col items-center justify-center px-4 text-center"
     >
@@ -89,6 +89,6 @@ export default function GlobalNotFound() {
           {copy.blog}
         </Link>
       </div>
-    </div>
+    </main>
   );
 }

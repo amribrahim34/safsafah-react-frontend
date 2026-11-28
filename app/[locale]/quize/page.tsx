@@ -136,7 +136,7 @@ export default function SkinCareQuize() {
   }, [step, formData]);
 
   return (
-    <div className="min-h-screen bg-white text-neutral-900">
+    <main className="min-h-screen bg-white text-neutral-900">
       <section className="max-w-5xl mx-auto px-4 pt-8 pb-6">
         <h1 className="text-2xl md:text-3xl font-extrabold mb-2 text-neutral-900">
           {t.pageTitle}
@@ -206,6 +206,6 @@ export default function SkinCareQuize() {
         </div>
       </section>
       <FloatingCart brand={BRAND} />
-    </div>
+    </main>
   );
 }

@@ -114,14 +114,14 @@ function ErrorState({
   error?: string | null;
 }) {
   return (
-    <div className="min-h-screen bg-white text-neutral-900">
+    <main className="min-h-screen bg-white text-neutral-900">
        <div className="max-w-7xl mx-auto px-4 py-12 text-center">
         <div className="text-xl text-red-600">
           {lang === "ar" ? "فشل تحميل المنتج" : "Failed to load product"}
         </div>
         {error && <div className="text-sm text-neutral-600 mt-2">{error}</div>}
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -178,7 +178,7 @@ export default async function ProductPage({
   ];
 
   return (
-    <div className="min-h-screen bg-white text-neutral-900">
+    <main className="min-h-screen bg-white text-neutral-900">
       {/* Structured data for Google rich results (price, stock, rating) */}
       <ProductJsonLd product={product} locale={locale} slug={canonicalSlug} reviews={reviews} />
 
@@ -196,6 +196,6 @@ export default async function ProductPage({
       {/* Client chrome — analytics, reviews toggle, sticky bar, modals */}
       <ProductPageClient product={product} reviews={reviews} brand={BRAND} lang={lang} />
 
-    </div>
+    </main>
   );
 }
