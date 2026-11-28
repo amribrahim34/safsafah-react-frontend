@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { buildAlternates } from '@/lib/seo';
+import { NOINDEX_ROBOTS } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: isAr
       ? 'تعرفي على قصة صفصافه وكيف نختار أفضل منتجات العناية والجمال في مصر.'
       : 'Learn about Safsafah and how we curate the best beauty and skincare products in Egypt.',
-    alternates: buildAlternates(locale, '/about'),
+    robots: NOINDEX_ROBOTS,
   };
 }
 

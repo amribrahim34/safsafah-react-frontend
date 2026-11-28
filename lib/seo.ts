@@ -18,20 +18,24 @@ export const NOINDEX_PATHS = new Set([
   '/wallet-payment',
   '/quize',
   '/tetra-glow',
+  '/catalog',
+  '/contact',
+  '/about',
+  '/refund-policy',
+  '/blog',
 ]);
 
 /**
  * Returns `true` when the given pathname (without locale prefix) should carry
  * `noindex, follow` robots directives.
  *
- * Also matches any `/catalog` or `/blog` URL that carries query parameters
- * (filter / sort / search URLs like `?categoryIds=`, `?brandIds=`, `?sale=`).
+ * Matches any route whose first path segment is listed in `NOINDEX_PATHS`
+ * (including nested routes like `/blog/[slug]` and any query-string variants).
  */
-export function shouldNoIndex(pathnameWithoutLocale: string, hasSearchParams: boolean): boolean {
+export function shouldNoIndex(pathnameWithoutLocale: string, _hasSearchParams = false): boolean {
   const clean = pathnameWithoutLocale.replace(/\/+$/, '') || '/';
-  if (NOINDEX_PATHS.has(clean)) return true;
-  if ((clean === '/catalog' || clean === '/blog') && hasSearchParams) return true;
-  return false;
+  const firstSegment = clean.split('/')[1] || '';
+  return firstSegment !== '' && NOINDEX_PATHS.has(`/${firstSegment}`);
 }
 
 /** Shared noindex robots metadata object */

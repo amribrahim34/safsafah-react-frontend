@@ -4,6 +4,7 @@ import enBlog from '@/locales/en/blog.json';
 import arBlog from '@/locales/ar/blog.json';
 import { blogService } from '@/lib/api/services/blog.service';
 import { productsService } from '@/lib/api/services/products.service';
+import { NOINDEX_ROBOTS } from '@/lib/seo';
 import type { BlogPost } from '@/types/models/blog';
 import type { Product } from '@/types/models/product';
 import { parseToc } from './_lib/parseToc';
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: { params: PageParams }): Prom
   const { slug, locale } = await params;
   try {
     const post = await blogService.getBlogPostBySlug(slug);
-    if (!post) return {};
+    if (!post) return { robots: NOINDEX_ROBOTS };
 
     const title = (locale === 'ar' ? post.titleAr : post.titleEn)?.slice(0, 60);
     const rawDesc = (locale === 'ar' ? post.excerptAr : post.excerptEn) ?? '';
@@ -40,28 +41,11 @@ export async function generateMetadata({ params }: { params: PageParams }): Prom
     const articleUrl = `${siteUrl}/${locale}/blog/${slug}`;
     const categoryName = locale === 'ar' ? post.category.nameAr : post.category.nameEn;
 
+    // Blog indexing will be enabled later when ready.
     return {
       title: title ?? undefined,
       description,
-      alternates: {
-        canonical: articleUrl,
-        languages: {
-          'ar-EG': `${siteUrl}/ar/blog/${slug}`,
-          'en-EG': `${siteUrl}/en/blog/${slug}`,
-          'x-default': `${siteUrl}/ar/blog/${slug}`,
-        },
-      },
-      robots: {
-        index: true,
-        follow: true,
-        googleBot: {
-          index: true,
-          follow: true,
-          'max-snippet': -1,
-          'max-image-preview': 'large',
-          'max-video-preview': -1,
-        },
-      },
+      robots: NOINDEX_ROBOTS,
       openGraph: {
         type: 'article',
         title: title ?? undefined,
@@ -85,7 +69,7 @@ export async function generateMetadata({ params }: { params: PageParams }): Prom
       },
     };
   } catch {
-    return {};
+    return { robots: NOINDEX_ROBOTS };
   }
 }
 

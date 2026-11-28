@@ -1,19 +1,13 @@
 import type { Metadata } from 'next';
-import { buildAlternates, NOINDEX_ROBOTS } from '@/lib/seo';
+import { NOINDEX_ROBOTS } from '@/lib/seo';
 import BlogClient from './_components/BlogClient';
 
 type PageProps = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-export async function generateMetadata({
-  params,
-  searchParams,
-}: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const resolvedSearchParams = await searchParams;
-  const hasFilters = Object.keys(resolvedSearchParams).length > 0;
   const isAr = locale === 'ar';
 
   const title = isAr ? 'مدونة صفصافه' : 'Safsafah Journal';
@@ -21,22 +15,11 @@ export async function generateMetadata({
     ? 'اكتشفي أحدث مقالات العناية بالبشرة والجمال من مدونة صفصافه. نصائح خبراء وروتينات مختارة بعناية.'
     : 'Discover the latest skincare and beauty articles from Safsafah Journal. Expert tips and curated routines.';
 
-  if (hasFilters) {
-    return {
-      title,
-      description,
-      robots: NOINDEX_ROBOTS,
-    };
-  }
-
+  // Blog indexing will be enabled later when ready.
   return {
     title,
     description,
-    alternates: buildAlternates(locale, '/blog'),
-    robots: {
-      index: true,
-      follow: true,
-    },
+    robots: NOINDEX_ROBOTS,
   };
 }
 

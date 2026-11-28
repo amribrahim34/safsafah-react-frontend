@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { settingsService, type SiteSettings } from '@/lib/api/services/settings.service';
-import { buildAlternates } from '@/lib/seo';
+import { NOINDEX_ROBOTS } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: isAr
       ? 'تعرفي على سياسة الاسترجاع والاستبدال في صفصافه.'
       : "Learn about Safsafah's return and refund policy.",
-    alternates: buildAlternates(locale, '/refund-policy'),
+    robots: NOINDEX_ROBOTS,
   };
 }
 

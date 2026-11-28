@@ -21,17 +21,13 @@ const staticRoutes: {
   changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']
   priority: number
 }[] = [
-  { path: '',               lastModified: '2025-01-01', changeFrequency: 'weekly',  priority: 1.0 },
-  { path: '/catalog',       lastModified: '2025-01-01', changeFrequency: 'daily',   priority: 0.9 },
-  { path: '/about',         lastModified: '2025-01-01', changeFrequency: 'monthly', priority: 0.7 },
-  { path: '/contact',       lastModified: '2025-01-01', changeFrequency: 'monthly', priority: 0.7 },
-  { path: '/refund-policy', lastModified: '2025-01-01', changeFrequency: 'yearly',  priority: 0.4 },
-  { path: '/blog',          lastModified: '2025-01-01', changeFrequency: 'weekly',  priority: 0.7 },
+  { path: '', lastModified: '2025-01-01', changeFrequency: 'weekly', priority: 1.0 },
   { path: '/landing/beauty-of-joseon-relief-sun-aqua-fresh', lastModified: '2026-11-25', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/landing/dr-althea-345-relief-cream', lastModified: '2026-11-25', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/landing/cicaplast-baume-b5', lastModified: '2026-11-25', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/landing/vichy-normaderm', lastModified: '2026-11-25', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/landing/tetra-glow', lastModified: '2026-11-25', changeFrequency: 'weekly', priority: 0.9 },
+  // Blog routes will be added here later when the blog is ready for indexing.
 ]
 
 // ─── Types ────────────────────────────────────────────────────────────────────

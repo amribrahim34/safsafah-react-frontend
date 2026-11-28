@@ -1,22 +1,9 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { shouldNoIndex } from '@/lib/seo';
 
 const locales = ['ar', 'en'];
 const defaultLocale = 'ar';
-
-// ─── Paths that must carry "noindex, follow" ────────────────────────────────
-// Keep in sync with lib/seo.ts NOINDEX_PATHS
-const NOINDEX_SEGMENTS = new Set([
-  'cart',
-  'checkout',
-  'login',
-  'signup',
-  'account',
-  'orders',
-  'wallet-payment',
-  'quize',
-  'tetra-glow',
-]);
 
 export function middleware(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
@@ -58,16 +45,9 @@ export function middleware(request: NextRequest) {
       },
     });
 
-    // ── Add X-Robots-Tag header for utility / filtered noindex pages ──
+    // ── Add X-Robots-Tag header for non-SEO / utility noindex pages ──
     const pathAfterLocale = pathname.slice(`/${locale}`.length) || '/';
-    const firstSegment = pathAfterLocale.split('/')[1] || '';
-
-    const shouldNoIndex =
-      NOINDEX_SEGMENTS.has(firstSegment) ||
-      ((firstSegment === 'catalog' || firstSegment === 'blog') &&
-        searchParams.toString().length > 0);
-
-    if (shouldNoIndex) {
+    if (shouldNoIndex(pathAfterLocale, searchParams.toString().length > 0)) {
       response.headers.set('X-Robots-Tag', 'noindex, follow');
     }
 
