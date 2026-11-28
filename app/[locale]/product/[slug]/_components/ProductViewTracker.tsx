@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from "react";
-import posthog from "posthog-js";
+import posthog from "@/lib/posthog-client";
 import type { Product } from "@/types/models/product";
 import { viewContent } from "@/lib/fbpixel";
 

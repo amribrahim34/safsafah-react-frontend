@@ -17,7 +17,7 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { addToCart, addLocalCartItem } from '@/store/slices/cartsSlice';
 import { localStorageManager } from '@/lib/localStorageManager';
 import { showProductToast } from '@/lib/swal';
-import posthog from 'posthog-js';
+import posthog from '@/lib/posthog-client';
 import { addToCart as fbAddToCart, initiateCheckout as fbInitiateCheckout } from '@/lib/fbpixel';
 
 interface VichyNormadermHeroProps {

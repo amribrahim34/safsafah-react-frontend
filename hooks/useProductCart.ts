@@ -1,7 +1,7 @@
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { addToCart as addToCartAction, updateCartItem, removeFromCart } from "../store/slices/cartsSlice";
 import type { Product } from "@/types/models/product";
-import posthog from "posthog-js";
+import posthog from "@/lib/posthog-client";
 import { addToCart as fbAddToCart } from "@/lib/fbpixel";
 
 export function useProductCart(product: Product | null | undefined) {

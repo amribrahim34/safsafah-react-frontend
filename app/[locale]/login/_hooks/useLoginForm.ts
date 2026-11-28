@@ -5,7 +5,7 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { login, clearError } from '@/store/slices/authSlice';
 import { fetchCart } from '@/store/slices/cartsSlice';
 import { useLocaleRouter, type Locale } from '@/lib/locale-navigation';
-import posthog from 'posthog-js';
+import posthog from '@/lib/posthog-client';
 
 type LoginMode = 'email' | 'mobile';
 

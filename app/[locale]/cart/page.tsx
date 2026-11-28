@@ -3,7 +3,7 @@
 import { useMemo, useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import type { Language, Product } from "@/types";
-import posthog from "posthog-js";
+import posthog from "@/lib/posthog-client";
 import { initiateCheckout as fbInitiateCheckout } from "@/lib/fbpixel";
 import { BRAND } from "@/content/brand";
 import { useDir } from "@/hooks/useDir";

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from "react";
-import posthog from "posthog-js";
+import posthog from "@/lib/posthog-client";
 import { purchase as fbPurchase } from "@/lib/fbpixel";
 import { BRAND } from "@/content/brand";
 import { useDir } from "@/hooks/useDir";

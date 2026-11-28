@@ -6,7 +6,7 @@ import { addToWishlist, removeFromWishlist, toggleLocalItem } from '@/store/slic
 import { localStorageManager } from '@/lib/localStorageManager';
 import { showProductToast } from '@/lib/swal';
 import { useTranslation } from 'react-i18next';
-import posthog from 'posthog-js';
+import posthog from '@/lib/posthog-client';
 import { addToWishlist as fbAddToWishlist } from '@/lib/fbpixel';
 
 export function useCardWishlist(

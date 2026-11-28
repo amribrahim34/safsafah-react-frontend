@@ -176,7 +176,7 @@ function renderActions({ order, isRTL, brand, settings, onCancel, isCanceling, s
             disabled={isCanceling}
             onClick={async () => {
               if (!onCancel) return;
-              const swal = createThemedSwal(isRTL);
+              const swal = await createThemedSwal(isRTL);
               const result = await swal.fire({
                 title: isRTL ? 'إلغاء الطلب' : 'Cancel Order',
                 text: isRTL
@@ -202,7 +202,8 @@ function renderActions({ order, isRTL, brand, settings, onCancel, isCanceling, s
                     : isRTL
                     ? 'تعذّر إلغاء الطلب'
                     : 'Failed to cancel order';
-                createThemedSwal(isRTL).fire({ icon: 'error', title: msg });
+                const errorSwal = await createThemedSwal(isRTL);
+                errorSwal.fire({ icon: 'error', title: msg });
               } finally {
                 setIsCanceling(false);
               }
@@ -272,7 +273,7 @@ function renderActions({ order, isRTL, brand, settings, onCancel, isCanceling, s
           <button
             className={primary}
             style={{ background: brand.primary }}
-            onClick={() => {
+            onClick={async () => {
               const itemsHtml = order.items
                 .map(
                   (item) => `
@@ -304,7 +305,8 @@ function renderActions({ order, isRTL, brand, settings, onCancel, isCanceling, s
                   </div>
                 </div>`;
 
-              createThemedSwal(isRTL).fire({
+              const detailsSwal = await createThemedSwal(isRTL);
+              detailsSwal.fire({
                 title: `${isRTL ? 'طلب رقم' : 'Order'} #${order.id}`,
                 html: `
                   <div style="direction:${isRTL ? 'rtl' : 'ltr'};text-align:${isRTL ? 'right' : 'left'};">

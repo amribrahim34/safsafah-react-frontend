@@ -1,45 +1,49 @@
 /**
  * Environment Configuration
  *
- * Type-safe environment variable validation using Zod and @t3-oss/env-core.
- * All environment variables are validated at startup to catch configuration errors early.
- *
- * @see https://env.t3.gg/docs/core
+ * Lightweight typed environment variable validation without bundling Zod into client chunks.
  */
 
-import { createEnv } from '@t3-oss/env-core';
-import { z } from 'zod';
+type AppEnv = 'development' | 'production' | 'staging';
 
-export const env = createEnv({
-  /**
-   * Client-side environment variables (must be prefixed with NEXT_PUBLIC_)
-   * These are exposed to the browser.
-   */
-  clientPrefix: 'NEXT_PUBLIC_',
+const VALID_APP_ENVS: readonly AppEnv[] = ['development', 'production', 'staging'];
 
-  client: {
-    NEXT_PUBLIC_API_BASE_URL: z.string().min(1).url(),
-    NEXT_PUBLIC_API_TIMEOUT: z.coerce.number().positive().default(30000),
-    NEXT_PUBLIC_APP_NAME: z.string().default('Safsafah'),
-    NEXT_PUBLIC_APP_ENV: z.enum(['development', 'production', 'staging']).default('development'),
-  },
+function parseApiBaseUrl(raw: string | undefined): string {
+  const value = raw?.trim();
+  if (!value) {
+    throw new Error('Missing required environment variable: NEXT_PUBLIC_API_BASE_URL');
+  }
+  try {
+    new URL(value);
+  } catch {
+    throw new Error(`Invalid URL in NEXT_PUBLIC_API_BASE_URL: "${value}"`);
+  }
+  return value;
+}
 
-  /**
-   * Runtime environment accessor for Next.js
-   * Must explicitly reference each NEXT_PUBLIC_ variable
-   */
-  runtimeEnv: {
-    NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL,
-    NEXT_PUBLIC_API_TIMEOUT: process.env.NEXT_PUBLIC_API_TIMEOUT,
-    NEXT_PUBLIC_APP_NAME: process.env.NEXT_PUBLIC_APP_NAME,
-    NEXT_PUBLIC_APP_ENV: process.env.NEXT_PUBLIC_APP_ENV,
-  },
+function parsePositiveNumber(raw: string | undefined, fallback: number): number {
+  if (raw === undefined || raw.trim() === '') return fallback;
+  const parsed = Number(raw);
+  if (!Number.isFinite(parsed) || parsed <= 0) {
+    throw new Error(`Invalid positive number in NEXT_PUBLIC_API_TIMEOUT: "${raw}"`);
+  }
+  return parsed;
+}
 
-  /**
-   * Skip validation during build if needed
-   */
-  skipValidation: false,
-});
+function parseAppEnv(raw: string | undefined): AppEnv {
+  if (!raw || raw.trim() === '') return 'development';
+  if ((VALID_APP_ENVS as readonly string[]).includes(raw)) {
+    return raw as AppEnv;
+  }
+  throw new Error(`Invalid NEXT_PUBLIC_APP_ENV "${raw}". Expected development | production | staging`);
+}
+
+export const env = {
+  NEXT_PUBLIC_API_BASE_URL: parseApiBaseUrl(process.env.NEXT_PUBLIC_API_BASE_URL),
+  NEXT_PUBLIC_API_TIMEOUT: parsePositiveNumber(process.env.NEXT_PUBLIC_API_TIMEOUT, 30000),
+  NEXT_PUBLIC_APP_NAME: process.env.NEXT_PUBLIC_APP_NAME?.trim() || 'Safsafah',
+  NEXT_PUBLIC_APP_ENV: parseAppEnv(process.env.NEXT_PUBLIC_APP_ENV),
+} as const;
 
 /**
  * Utility to check if app is in development mode

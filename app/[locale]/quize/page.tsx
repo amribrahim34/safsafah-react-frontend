@@ -63,7 +63,7 @@ export default function SkinCareQuize() {
   }, [step]);
 
   const handleSubmit = useCallback(async () => {
-    const swal = createThemedSwal(lang === 'ar');
+    const swal = await createThemedSwal(lang === 'ar');
 
     if (!formData.skinTypeId) {
       await swal.fire({ icon: 'warning', title: t.alerts.validationTitle, text: t.alerts.noSkinType });

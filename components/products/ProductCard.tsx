@@ -4,13 +4,17 @@ import { useState } from "react";
 import { Star, Sparkles } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { useParams } from "next/navigation";
 import { useSelector } from "react-redux";
 import { getLocalizedPath } from "@/lib/locale-navigation";
 import AddToCartButton from "./AddToCartButton";
 import WishlistButton from "./WishlistButton";
-import GuestOrderModal from "./GuestOrderModal";
 import type { RootState } from "@/store";
+
+const GuestOrderModal = dynamic(() => import("./GuestOrderModal"), {
+  ssr: false,
+});
 
 interface ProductCardProps {
   id: number;

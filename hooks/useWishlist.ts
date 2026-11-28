@@ -6,7 +6,7 @@ import {
   silentFetchProductById,
 } from "../store/slices/productsSlice";
 import type { Product } from "@/types/models/product";
-import posthog from "posthog-js";
+import posthog from "@/lib/posthog-client";
 
 /**
  * Manages wishlist state for a single product.

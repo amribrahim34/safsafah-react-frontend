@@ -8,7 +8,7 @@ import { setAuthData, fetchUserProfile } from '@/store/slices/authSlice';
 import { fetchCart } from '@/store/slices/cartsSlice';
 import { ordersService, ApiException } from '@/lib/api';
 import type { User } from '@/types';
-import posthog from 'posthog-js';
+import posthog from '@/lib/posthog-client';
 import { addToCart as fbAddToCart, initiateCheckout as fbInitiateCheckout } from '@/lib/fbpixel';
 import { BundleSelector, FieldError, inputCls } from './BundleSelector';
 import {
