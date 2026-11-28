@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, Pagination, Navigation } from 'swiper/modules';
+import { Autoplay, Pagination } from 'swiper/modules';
 import { buildUrlWithParams, getCtaFilters } from "../../../lib/navigation";
 import { useLocale, getLocalizedPath } from "@/lib/locale-navigation";
 import { getFixedT } from "@/lib/i18n-helpers";
@@ -11,7 +11,6 @@ import { getFixedT } from "@/lib/i18n-helpers";
 // Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/pagination';
-import 'swiper/css/navigation';
 
 export default function HeroSlider({ brand }) {
   const lang = useLocale();
@@ -31,7 +30,7 @@ export default function HeroSlider({ brand }) {
     <div className="relative w-full aspect-[7/4] overflow-hidden">
       <Swiper
         key={lang} // Force re-render when language changes
-        modules={[Autoplay, Pagination, Navigation]}
+        modules={[Autoplay, Pagination]}
         spaceBetween={0}
         slidesPerView={1}
         dir={isRTL ? 'rtl' : 'ltr'} // Set direction based on language

@@ -1,4 +1,3 @@
-import { Inter } from 'next/font/google';
 import type { Metadata } from 'next';
 import BottomTabs from '@/components/appchrome/BottomTabs';
 import Footer from '@/components/footer/Footer';
@@ -7,7 +6,6 @@ import PromoBar from '@/components/header/PromoBar';
 import Header from '@/components/header/Header';
 import { getSettingsServer } from '@/lib/api/server';
 import { buildOrganizationJsonLd } from '@/lib/seo';
-const inter = Inter({ subsets: ['latin'] });
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
 

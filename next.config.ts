@@ -19,7 +19,7 @@ const nextConfig: NextConfig = {
   //   ignoreBuildErrors: true,
   // },
   experimental: {
-    optimizeCss: true,
+    inlineCss: true,
   },
   async headers() {
     return [
