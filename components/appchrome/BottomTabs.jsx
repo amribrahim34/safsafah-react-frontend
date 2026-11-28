@@ -15,7 +15,10 @@ export default function BottomTabs() {
   const authState = mounted ? isAuthenticated : false;
 
   // Dedicated landing pages provide their own conversion CTA bar at bottom-0 on mobile.
-  if (pathname?.includes('/landing/vichy-normaderm')) {
+  if (
+    pathname?.includes('/landing/vichy-normaderm') ||
+    pathname?.includes('/landing/dr-althea-345-relief-cream')
+  ) {
     return null;
   }
 

@@ -56,22 +56,26 @@ export const DrAltheaGallery: React.FC<DrAltheaGalleryProps> = ({ images, lang }
   }));
 
   return (
-    <div className="w-full select-none">
+    <div className="w-full select-none flex flex-row items-start gap-2 sm:flex-col sm:items-stretch sm:gap-0">
       {/* Main Image Container */}
       <div
-        className="relative group bg-gradient-to-b from-stone-50 via-white to-neutral-50 rounded-3xl overflow-hidden border border-neutral-100 shadow-sm transition-all duration-300 hover:shadow-md"
+        className="flex-1 min-w-0 relative group bg-gradient-to-b from-stone-50 via-white to-neutral-50 rounded-2xl sm:rounded-3xl overflow-hidden border border-neutral-100 shadow-sm transition-all duration-300 hover:shadow-md"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
         {/* Badges on main image */}
-        <div className="absolute top-3.5 start-3.5 z-10 flex flex-col gap-1.5 pointer-events-none">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold tracking-wide uppercase bg-teal-700 text-white shadow-xs">
-            <Sparkles className="w-3.5 h-3.5" />
-            {isAr ? 'تركيبة 3-4-5 المهدئة' : '3-4-5 Relief Formula'}
+        <div className="absolute top-2.5 start-2.5 sm:top-3.5 sm:start-3.5 z-10 flex flex-col gap-1 sm:gap-1.5 max-w-[calc(100%-3.25rem)] pointer-events-none">
+          <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-bold tracking-wide uppercase bg-teal-700 text-white shadow-xs w-fit">
+            <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+            <span className="truncate">
+              {isAr ? 'تركيبة 3-4-5 المهدئة' : '3-4-5 Relief Formula'}
+            </span>
           </span>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-white/95 backdrop-blur-md text-neutral-800 border border-neutral-200/60 shadow-2xs">
-            <ShieldCheck className="w-3.5 h-3.5 text-teal-700" />
-            {isAr ? 'نباتي وخالٍ من العطور · 50 مل' : 'Vegan & Fragrance-Free · 50ml'}
+          <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-0.5 rounded-full text-[9px] sm:text-[11px] font-semibold bg-white/95 backdrop-blur-md text-neutral-800 border border-neutral-200/60 shadow-2xs w-fit">
+            <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-teal-700 shrink-0" />
+            <span className="truncate">
+              {isAr ? 'خالٍ من الزيوت العطرية · 50 مل' : 'Essential-Oil-Free · 50ml'}
+            </span>
           </span>
         </div>
 
@@ -79,21 +83,21 @@ export const DrAltheaGallery: React.FC<DrAltheaGalleryProps> = ({ images, lang }
         <button
           type="button"
           onClick={() => setLightboxOpen(true)}
-          className="absolute top-3.5 end-3.5 z-10 p-2 sm:p-2.5 rounded-full bg-white/90 backdrop-blur-md text-neutral-700 hover:text-teal-700 hover:bg-white shadow-sm transition-transform duration-200 hover:scale-105 active:scale-95"
+          className="absolute top-2.5 end-2.5 sm:top-3.5 sm:end-3.5 z-10 p-1.5 sm:p-2.5 rounded-full bg-white/90 backdrop-blur-md text-neutral-700 hover:text-teal-700 hover:bg-white shadow-sm transition-transform duration-200 hover:scale-105 active:scale-95"
           aria-label={isAr ? 'تكبير الصورة' : 'Zoom Image'}
         >
-          <Maximize2 className="w-4 h-4" />
+          <Maximize2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
         </button>
 
         {/* Responsive Main Image View */}
         <div
-          className="relative w-full aspect-square max-h-[460px] sm:max-h-[520px] flex items-center justify-center p-3 sm:p-6 cursor-zoom-in"
+          className="relative w-full aspect-square max-h-[460px] sm:max-h-[520px] flex items-center justify-center p-2 sm:p-6 cursor-zoom-in"
           onClick={() => setLightboxOpen(true)}
         >
           {images.map((img, idx) => (
             <div
               key={img.id}
-              className={`absolute inset-0 p-4 sm:p-6 transition-opacity duration-300 flex items-center justify-center ${
+              className={`absolute inset-0 p-3 sm:p-6 transition-opacity duration-300 flex items-center justify-center ${
                 idx === activeIndex ? 'opacity-100 z-1 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
               }`}
             >
@@ -101,9 +105,9 @@ export const DrAltheaGallery: React.FC<DrAltheaGalleryProps> = ({ images, lang }
                 src={img.src}
                 alt={isAr ? img.altAr : img.altEn}
                 fill
-                priority={idx === 0}
+                preload={idx === 0}
                 className="object-contain p-2 sm:p-4"
-                sizes="(max-width: 768px) 100vw, 50vw"
+                sizes="(max-width: 639px) 75vw, (max-width: 768px) 100vw, 50vw"
               />
             </div>
           ))}
@@ -118,10 +122,10 @@ export const DrAltheaGallery: React.FC<DrAltheaGalleryProps> = ({ images, lang }
                 e.stopPropagation();
                 handlePrev();
               }}
-              className="absolute start-3 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-white/85 backdrop-blur-sm text-neutral-700 hover:text-teal-700 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity"
+              className="absolute start-1.5 sm:start-3 top-1/2 -translate-y-1/2 z-10 p-1.5 sm:p-2 rounded-full bg-white/85 backdrop-blur-md text-neutral-700 hover:bg-white hover:text-teal-700 shadow-md transition-all active:scale-90 sm:opacity-0 sm:group-hover:opacity-100"
               aria-label={isAr ? 'الصورة السابقة' : 'Previous Image'}
             >
-              {isAr ? <ChevronRight className="w-5 h-5" /> : <ChevronLeft className="w-5 h-5" />}
+              {isAr ? <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" /> : <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />}
             </button>
             <button
               type="button"
@@ -129,20 +133,22 @@ export const DrAltheaGallery: React.FC<DrAltheaGalleryProps> = ({ images, lang }
                 e.stopPropagation();
                 handleNext();
               }}
-              className="absolute end-3 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-white/85 backdrop-blur-sm text-neutral-700 hover:text-teal-700 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity"
+              className="absolute end-1.5 sm:end-3 top-1/2 -translate-y-1/2 z-10 p-1.5 sm:p-2 rounded-full bg-white/85 backdrop-blur-md text-neutral-700 hover:bg-white hover:text-teal-700 shadow-md transition-all active:scale-90 sm:opacity-0 sm:group-hover:opacity-100"
               aria-label={isAr ? 'الصورة التالية' : 'Next Image'}
             >
-              {isAr ? <ChevronLeft className="w-5 h-5" /> : <ChevronRight className="w-5 h-5" />}
+              {isAr ? <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" /> : <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />}
             </button>
           </>
         )}
 
         {/* Caption bar */}
         {(currentImage?.captionAr || currentImage?.captionEn) && (
-          <div className="px-4 py-2.5 bg-white/90 border-t border-neutral-100 flex items-center justify-between text-xs text-neutral-600">
-            <span>{isAr ? currentImage.captionAr : currentImage.captionEn}</span>
+          <div className="px-3 py-2 sm:px-4 sm:py-2.5 bg-white/90 border-t border-neutral-100 flex items-center justify-between gap-2 text-xs text-neutral-600">
+            <span className="truncate text-[11px] sm:text-xs">
+              {isAr ? currentImage.captionAr : currentImage.captionEn}
+            </span>
             {currentImage.badgeAr && (
-              <span className="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 font-semibold text-[11px]">
+              <span className="hidden sm:inline-block px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 font-semibold text-[11px] shrink-0">
                 {isAr ? currentImage.badgeAr : currentImage.badgeEn}
               </span>
             )}
@@ -150,15 +156,15 @@ export const DrAltheaGallery: React.FC<DrAltheaGalleryProps> = ({ images, lang }
         )}
       </div>
 
-      {/* Thumbnails */}
+      {/* Thumbnails Strip: Vertical side rail on mobile, horizontal strip underneath on sm+ */}
       {images.length > 1 && (
-        <div className="mt-3 flex items-center gap-2.5 overflow-x-auto pb-1">
+        <div className="flex flex-col gap-2 w-16 min-[420px]:w-[72px] shrink-0 sm:mt-3 sm:w-full sm:flex-row sm:items-center sm:gap-2.5">
           {images.map((img, idx) => (
             <button
               key={img.id}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border-2 transition-all flex-shrink-0 bg-white ${
+              className={`relative w-full aspect-square sm:w-20 sm:h-20 rounded-xl overflow-hidden border-2 transition-all flex-shrink-0 bg-white ${
                 idx === activeIndex
                   ? 'border-teal-700 ring-2 ring-teal-700/20'
                   : 'border-neutral-200 hover:border-teal-300 opacity-75 hover:opacity-100'
@@ -169,7 +175,7 @@ export const DrAltheaGallery: React.FC<DrAltheaGalleryProps> = ({ images, lang }
                 alt={isAr ? img.altAr : img.altEn}
                 fill
                 className="object-contain p-1.5"
-                sizes="80px"
+                sizes="(max-width: 639px) 72px, 80px"
               />
             </button>
           ))}

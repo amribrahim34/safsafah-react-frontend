@@ -7,7 +7,9 @@ import { DR_ALTHEA_345_DATA } from './_data/drAlthea345Data';
 import DrAltheaHero from './_components/DrAltheaHero';
 import DrAltheaHighlights from './_components/DrAltheaHighlights';
 import DrAltheaDescription from './_components/DrAltheaDescription';
+import DrAltheaUsageAndPurity from './_components/DrAltheaUsageAndPurity';
 import DrAltheaComparison from './_components/DrAltheaComparison';
+import DrAltheaTestimonials from './_components/DrAltheaTestimonials';
 import DrAltheaFAQ from './_components/DrAltheaFAQ';
 import DrAltheaOrderSection from './_components/DrAltheaOrderSection';
 import DrAltheaSimilarProducts from './_components/DrAltheaSimilarProducts';
@@ -32,8 +34,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     : 'Dr. Althea 345 Relief Cream 50ml — Barrier & Post-Acne Care | Safsafah Egypt';
 
   const description = isAr
-    ? `تسوقي الآن ${product.nameAr} الأصلي من صفصافة بسعر ${product.price} جنيه فقط (بدلاً من ${product.originalPrice} جنيه بخصم ${product.discountPercentage}٪). تركيبة 3-4-5 الكورية بالنياسيناميد والسنتيلا والسيراميد NP لعلاج آثار الحبوب وتهدئة الاحمرار وترميم حاجز البشرة. توصيل خلال 72 ساعة والدفع عند الاستلام.`
-    : `Shop 100% authentic ${product.nameEn} at Safsafah Egypt — only ${product.price} EGP (was ${product.originalPrice} EGP, save ${product.discountPercentage}%). Vegan fragrance-free 3-4-5 gel-cream with Niacinamide, Resveratrol, Centella & Ceramide NP for post-acne marks and barrier repair. Fast 72h delivery & Cash on Delivery.`;
+    ? `تسوقي الآن ${product.nameAr} الأصلي من صفصافة بسعر ${product.price} جنيه فقط (بدلاً من ${product.originalPrice} جنيه بخصم ${product.discountPercentage}٪). مرطب كوري خفيف لا يسد المسام بتركيبة 3-4-5 الرسمية بالريسفيراترول والنياسيناميد والسيراميد NP ومياه شجرة الشاي والسنتيلا والـ PDRN. توصيل خلال 72 ساعة والدفع عند الاستلام.`
+    : `Shop 100% authentic ${product.nameEn} at Safsafah Egypt — only ${product.price} EGP (was ${product.originalPrice} EGP, save ${product.discountPercentage}%). Clinically tested non-comedogenic 3-4-5 moisturizer with Resveratrol, Niacinamide, Ceramide NP, PDRN & Tea Tree/Centella waters. Fast 72h delivery & Cash on Delivery.`;
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://safsafah.com';
   const canonicalUrl = `${siteUrl}/${locale}${LANDING_PATH}`;
@@ -182,6 +184,25 @@ export default async function DrAlthea345LandingPage({ params }: PageProps) {
         },
       },
     },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: product.rating,
+      reviewCount: product.ratingCount,
+      bestRating: 5,
+      worstRating: 1,
+    },
+    review: product.reviews.map((r) => ({
+      '@type': 'Review',
+      author: { '@type': 'Person', name: isAr ? r.authorAr || r.author : r.author },
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: r.rating,
+        bestRating: 5,
+        worstRating: 1,
+      },
+      reviewBody: isAr ? r.commentAr : r.commentEn,
+      name: isAr ? r.titleAr : r.titleEn,
+    })),
   };
 
   // ── 2. BreadcrumbList Schema ──
@@ -258,25 +279,36 @@ export default async function DrAlthea345LandingPage({ params }: PageProps) {
         {/* 1. Hero Section (Image Gallery + Conversion Panel) */}
         <DrAltheaHero product={product} lang={lang} />
 
-        {/* 2. Key Science Pillars & Proof Highlights */}
+        {/* 2. Official Korea Clinical Tests & Highlights */}
         <DrAltheaHighlights lang={lang} />
 
-        {/* 3. In-Depth Description, 3-4-5 Actives & Skin Profile Selector */}
+        {/* 3. Product Overview, Visual 3-4-5 Skin-Action Map & Skin Profile Selector */}
         <DrAltheaDescription product={product} lang={lang} />
 
-        {/* 4. Comparison Table */}
+        {/* 4. Official Retinoid Sandwich Method, Purity Standards & Full INCI List */}
+        <DrAltheaUsageAndPurity lang={lang} />
+
+        {/* 5. Comparison Table */}
         <DrAltheaComparison lang={lang} />
 
-        {/* 5. Frequently Asked Questions */}
+        {/* 6. Verified Customer Reviews */}
+        <DrAltheaTestimonials
+          reviews={product.reviews}
+          lang={lang}
+          rating={product.rating}
+          ratingCount={product.ratingCount}
+        />
+
+        {/* 7. Frequently Asked Questions */}
         <DrAltheaFAQ faqs={product.faqs} lang={lang} />
 
-        {/* 6. Express Cash on Delivery Order Form */}
+        {/* 8. Express Cash on Delivery Order Form */}
         <DrAltheaOrderSection product={product} lang={lang} />
 
-        {/* 7. Similar Products Grid */}
+        {/* 9. Similar Products Grid */}
         <DrAltheaSimilarProducts lang={lang} currentProductId={product.id} />
 
-        {/* 8. Mobile Floating Bottom Bar */}
+        {/* 10. Mobile Fixed Bottom Order Bar */}
         <DrAltheaStickyBar product={product} lang={lang} />
       </main>
 

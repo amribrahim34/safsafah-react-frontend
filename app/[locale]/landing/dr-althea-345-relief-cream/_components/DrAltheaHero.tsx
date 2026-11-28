@@ -6,13 +6,14 @@ import {
   Truck,
   RotateCcw,
   Lock,
-  CheckCircle2,
   ShoppingCart,
   Zap,
   Heart,
 } from 'lucide-react';
 import DrAltheaGallery from './DrAltheaGallery';
 import DrAltheaCountdown from './DrAltheaCountdown';
+import Stars from '@/components/ui/Stars';
+import DrAltheaAnimatedCtaRing from './DrAltheaAnimatedCtaRing';
 import type { DrAlthea345ProductData } from '../_types';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { addToCart, addLocalCartItem } from '@/store/slices/cartsSlice';
@@ -113,6 +114,16 @@ export const DrAltheaHero: React.FC<DrAltheaHeroProps> = ({
     }
   };
 
+  const scrollToReviews = () => {
+    const target = document.getElementById('customer-reviews-section');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const formattedRating = product.rating.toFixed(1);
+  const formattedReviewCount = product.ratingCount.toLocaleString('en-US');
+
   const handleBuyNow = () => {
     posthog.capture('checkout_started', {
       product_id: product.id,
@@ -153,12 +164,37 @@ export const DrAltheaHero: React.FC<DrAltheaHeroProps> = ({
               </div>
             </div>
 
-            {/* Product Title & Tagline */}
+            {/* Product Title, Top Rating Summary & Tagline */}
             <div>
               <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-neutral-900 leading-tight">
                 {isAr ? product.nameAr : product.nameEn}
               </h1>
-              <p className="mt-2 text-xs sm:text-sm text-neutral-600 leading-relaxed">
+
+              <button
+                type="button"
+                onClick={scrollToReviews}
+                className="mt-2.5 inline-flex items-center gap-2 text-xs sm:text-sm text-neutral-600 hover:text-neutral-900 transition-colors cursor-pointer group w-fit"
+                aria-label={
+                  isAr
+                    ? `التقييم ${formattedRating} من 5 بناءً على ${formattedReviewCount} تقييم`
+                    : `Rated ${formattedRating} out of 5 from ${formattedReviewCount} reviews`
+                }
+              >
+                <Stars rating={product.rating} size="sm" />
+                <span className="font-bold text-neutral-900 tabular-nums" dir="ltr">
+                  {formattedRating}
+                </span>
+                <span className="text-neutral-300" aria-hidden="true">
+                  ·
+                </span>
+                <span className="font-medium text-neutral-600 group-hover:text-teal-800 underline decoration-neutral-300 group-hover:decoration-teal-600 underline-offset-2 transition-colors">
+                  {isAr
+                    ? `${formattedReviewCount} تقييم`
+                    : `${formattedReviewCount} reviews`}
+                </span>
+              </button>
+
+              <p className="mt-2.5 text-xs sm:text-sm text-neutral-600 leading-relaxed">
                 {isAr ? product.taglineAr : product.taglineEn}
               </p>
             </div>
@@ -202,31 +238,25 @@ export const DrAltheaHero: React.FC<DrAltheaHeroProps> = ({
               <DrAltheaCountdown lang={lang} />
             </div>
 
-            {/* Quick Benefits Bullet Points */}
-            <div className="space-y-2 py-1">
-              {(isAr ? product.highlightsAr.slice(0, 4) : product.highlightsEn.slice(0, 4)).map(
-                (item, idx) => (
-                  <div key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-neutral-700">
-                    <CheckCircle2 className="w-4 h-4 text-teal-700 flex-shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </div>
-                )
-              )}
-            </div>
-
             {/* Action CTAs: Order Now (COD) & Add to Cart */}
             <div className="space-y-3 pt-2">
-              <button
-                type="button"
-                onClick={handleBuyNow}
-                disabled={isAdding}
-                className="w-full py-3.5 px-6 rounded-xl font-extrabold text-sm sm:text-base text-white bg-teal-700 hover:bg-teal-800 active:scale-[0.98] shadow-md shadow-teal-700/20 transition-all text-center flex items-center justify-center gap-2 disabled:opacity-60"
-              >
-                <Zap className="w-4 h-4 sm:w-5 sm:h-5 fill-white text-white" />
-                <span>
-                  {isAr ? 'اطلبي الآن (دفع عند الاستلام)' : 'Order Now (Cash on Delivery)'}
-                </span>
-              </button>
+              <DrAltheaAnimatedCtaRing variant="hero">
+                <button
+                  type="button"
+                  onClick={handleBuyNow}
+                  disabled={isAdding}
+                  className="relative z-10 w-full py-3.5 px-6 rounded-[13px] font-extrabold text-sm sm:text-base text-white bg-gradient-to-r from-teal-700 via-teal-600 to-teal-700 hover:from-teal-800 hover:via-teal-700 hover:to-teal-800 active:scale-[0.98] transition-all text-center flex items-center justify-center gap-2 disabled:opacity-60 overflow-hidden cursor-pointer"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                  />
+                  <Zap className="w-4 h-4 sm:w-5 sm:h-5 fill-amber-300 text-amber-300 animate-pulse motion-reduce:animate-none" />
+                  <span>
+                    {isAr ? 'اطلبي الآن (دفع عند الاستلام)' : 'Order Now (Cash on Delivery)'}
+                  </span>
+                </button>
+              </DrAltheaAnimatedCtaRing>
 
               <button
                 type="button"

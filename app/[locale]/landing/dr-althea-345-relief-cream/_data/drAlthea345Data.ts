@@ -6,6 +6,15 @@ import type { DrAlthea345ProductData } from '../_types';
  * Original Price: 1105 EGP
  * Discount: 10% (110.50 EGP) -> Final Price: 994.5 EGP
  * Size: 50ml / 50 مل
+ *
+ * Official brand data (doctoraltheaglobal.com/products/345-relief-cream):
+ * - 3 Blemish Care: Resveratrol, Tannic Acid & Niacinamide
+ * - 4 Nourishing Care: Beta-Glucan, Hydrolyzed Hyaluronic Acid, Ceramide NP & Rice Bran PDRN (Sodium DNA)
+ * - 5 Soothing Care: Camellia Sinensis Leaf Water, Melaleuca Alternifolia (Tea Tree) Leaf Water,
+ *   Centella Asiatica Leaf Water, Madecassoside & Centella Asiatica PDRN (Sodium DNA)
+ * - Korea Institute of Dermatological Sciences (July 2025): Non-comedogenic, sensitive-skin irritation tested,
+ *   skin hydration tested, skin soothing tested.
+ * - Formulated without essential oils / added oils / artificial fragrance.
  */
 export const DR_ALTHEA_345_DATA: DrAlthea345ProductData = {
   id: 122,
@@ -13,42 +22,44 @@ export const DR_ALTHEA_345_DATA: DrAlthea345ProductData = {
   nameAr: 'دكتور ألثيا كريم 345 ريليف لتهدئة وترميم البشرة الحساسة 50 مل',
   nameEn: 'Dr. Althea 345 Relief Cream 50ml',
   taglineAr:
-    'الكريم الكوري العلاجي الأشهر بتركيبة 3-4-5 الذكية: يرمم حاجز البشرة المتضرر، يهدئ الاحمرار والحبوب، ويخفف آثار ما بعد الحبوب بقوام جل-كريم خفيف بدون سد للمسام.',
+    'مرطب يومي خفيف لا يسد المسام بتركيبة 3-4-5 الرسمية: بالريسفيراترول والنياسيناميد والسيراميد NP ومياه الشاي الأخضر وشجرة الشاي والسنتيلا والـ PDRN لتهدئة الاحمرار وترميم الحاجز وعلاج آثار الحبوب.',
   taglineEn:
-    'The viral Korean post-acne & barrier repair gel-cream powered by the 3-4-5 formula: targets blemishes, nourishes deeply, and calms redness without clogging pores.',
+    'Clinically tested non-comedogenic daily moisturizer powered by the official 3-4-5 formula: Resveratrol, Niacinamide, Ceramide NP, PDRN, and Tea Tree & Centella leaf waters to calm redness, fade post-blemish marks, and restore hydration without greasiness.',
   size: '50 مل / 50ml',
   price: 994.5,
   originalPrice: 1105,
   discountPercentage: 10,
+  rating: 4.6,
+  ratingCount: 2179,
   inStock: true,
   stockCount: 11,
   highlightsAr: [
-    'تركيبة 3-4-5 المتوازنة: 3 مكونات لعلاج آثار الحبوب + 4 للتغذية العميقة + 5 للتهدئة الفورية',
-    'غني بالنياسيناميد والريسفيراترول والبانثينول والسنتيلا أسياتيكا والسيراميد NP لترميم حاجز البشرة',
-    'قوام جل-كريم حريري خفيف جداً يمتص بسرعة ولا يترك أي طبقة دهنية أو ثقيلة في حر مصر',
-    'مثالي للبشرة المعرضة للحبوب والحساسة وبعد علاجات التقشير والريتينول لتخفيف الاحمرار والالتهاب',
-    'نباتي 100٪ وخالٍ تماماً من العطور الصناعية والبارابين والملونات (Vegan & Fragrance-Free)',
-    'أصلي 100٪ ومختبر جلدياً في كوريا الجنوبية — آمن للاستخدام الصباحي والمسائي',
+    '3 مكونات لعلاج آثار الحبوب (Blemish Care): ريسفيراترول + حمض التانيك + نياسيناميد',
+    '4 مكونات للتغذية والترميم (Nourishing Care): بيتا جلوكان + هيالورونيك أسيد متحلل + سيراميد NP + Rice Bran PDRN',
+    '5 مكونات للتهدئة الفورية (Soothing Care): مياه الشاي الأخضر + شجرة الشاي + سنتيلا أسياتيكا + ماديكاسوسيد + Centella PDRN',
+    'مختبر سريرياً (Korea Institute of Dermatological Sciences): لا يسد المسام ومناسب للبشرة الحساسة والمعرضة للحبوب',
+    'خالٍ من الزيوت المضافة والزيوت العطرية والعطور الصناعية بملمس خفيف غير لزج',
+    'أصلي 100٪ من كوريا الجنوبية — مناسب صباحاً ومساءً ولطريقة الساندويتش مع الريتينول',
   ],
   highlightsEn: [
-    'Smart 3-4-5 Multi-Care Formula: 3 Blemish Care actives + 4 Nourishing actives + 5 Soothing actives',
-    'Powered by Niacinamide, Resveratrol, Panthenol, Centella Asiatica & Ceramide NP for rapid barrier recovery',
-    'Breathable silky gel-cream texture absorbs cleanly with zero heaviness or pore congestion',
-    'Ideal for acne-prone, sensitized, and post-retinol/exfoliation skin to calm redness and fade post-blemish marks',
-    '100% Vegan, EWG-green, and free from artificial fragrance, parabens, and harsh alcohols',
-    '100% Authentic K-Beauty Pro Lab formula — gentle enough for morning and night daily routines',
+    '3 Blemish Care Actives: Resveratrol, Tannic Acid & Niacinamide to target post-acne marks and uneven tone',
+    '4 Nourishing Care Actives: Beta-Glucan, Hydrolyzed Hyaluronic Acid, Ceramide NP & Rice Bran PDRN',
+    '5 Soothing Care Actives: Green Tea, Tea Tree & Centella Leaf Waters, Madecassoside & Centella PDRN',
+    'Clinically tested (Korea Institute of Dermatological Sciences) as non-comedogenic & safe for sensitive skin',
+    'Formulated without added oils, essential oils, or heavy greasy residue',
+    '100% Authentic K-Beauty Pro Lab formula — compatible with daily routines and the Retinoid Sandwich Method',
   ],
   safetyBadgesAr: [
-    'أصلي 100٪ من كوريا الجنوبية',
-    'خالٍ من العطور الصناعية',
-    'لا يسد المسام (Non-Comedogenic)',
-    'تركيبة نباتية Vegan',
+    'لا يسد المسام (مختبر سريرياً)',
+    'خالٍ من الزيوت العطرية',
+    'مختبر للبشرة الحساسة',
+    'أصلي 100٪ من كوريا',
   ],
   safetyBadgesEn: [
+    'Clinically Non-Comedogenic',
+    'No Essential or Added Oils',
+    'Sensitive Skin Tested',
     '100% Authentic K-Beauty',
-    'Artificial Fragrance-Free',
-    'Non-Comedogenic',
-    '100% Vegan Formula',
   ],
   images: [
     {
@@ -56,8 +67,8 @@ export const DR_ALTHEA_345_DATA: DrAlthea345ProductData = {
       src: '/products/dr-althea-345/main.jpg',
       altAr: 'عبوة كريم دكتور ألثيا 345 ريليف الأصلية 50 مل مع العلبة الكورية',
       altEn: 'Dr. Althea 345 Relief Cream 50ml Original Tube & Box',
-      captionAr: 'العبوة الأصلية 50 مل بتركيبة Pro Lab الخالية من العطور',
-      captionEn: 'Original 50ml Tube — Clean Pro Lab Fragrance-Free Formula',
+      captionAr: 'العبوة الأصلية 50 مل بتركيبة 3-4-5 الرسمية الخالية من الزيوت العطرية',
+      captionEn: 'Original 50ml Tube — Official 3-4-5 Essential-Oil-Free Formula',
       badgeAr: 'المنتج الأصلي',
       badgeEn: 'Original Product',
     },
@@ -66,8 +77,8 @@ export const DR_ALTHEA_345_DATA: DrAlthea345ProductData = {
       src: '/products/dr-althea-345/pack.jpg',
       altAr: 'دكتور ألثيا كريم 345 ريليف لتهدئة وترميم البشرة الحساسة 50 مل',
       altEn: 'Dr. Althea 345 Relief Cream 50ml Packaging View',
-      captionAr: 'تركيبة 3-4-5 المعتمدة لتهدئة البشرة وعلاج آثار الحبوب',
-      captionEn: '3-4-5 Targeted Care for Blemishes, Nourishment & Soothing',
+      captionAr: 'مختبر سريرياً للبشرة الحساسة والمعرضة للحبوب في معهد العلوم الجلدية الكوري',
+      captionEn: 'Clinically tested for acne-prone & sensitive skin in Korea',
       badgeAr: 'تركيبة 3-4-5',
       badgeEn: '3-4-5 Formula',
     },
@@ -76,92 +87,206 @@ export const DR_ALTHEA_345_DATA: DrAlthea345ProductData = {
     {
       nameAr: '3 مكونات لعلاج الحبوب وآثارها (Blemish Care)',
       nameEn: '3 Blemish & Post-Acne Care Actives',
-      roleAr: 'النياسيناميد + زهرة الكركديه + الريسفيراترول',
-      roleEn: 'Niacinamide + Hibiscus Flower + Resveratrol',
+      roleAr: 'ريسفيراترول + حمض التانيك + نياسيناميد',
+      roleEn: 'Resveratrol + Tannic Acid + Niacinamide',
       descriptionAr:
-        'تعمل معاً على تفتيح التصبغات والبقع الحمراء والداكنة بعد الحبوب، وتنظيم إفراز الدهون وتنقية المسام بلطف.',
+        'تساعد على تقليل مظهر آثار ما بعد الحبوب وتوحيد لون البشرة وتهدئة الملمس غير المتجانس بلطف.',
       descriptionEn:
-        'Targets post-acne hyperpigmentation and redness while balancing sebum and refining uneven skin tone.',
+        'Helps reduce lingering post-breakout marks, brightens uneven tone, and refines skin texture.',
       icon: 'sparkles',
     },
     {
       nameAr: '4 مكونات للتغذية والترطيب العميق (Nourishing Care)',
       nameEn: '4 Deep Nourishing Actives',
-      roleAr: 'بيتا جلوكان + هيالورونيك أسيد + زهرة الربيع المسائية + كورالينا',
-      roleEn: 'Beta-Glucan + Hydrolyzed Hyaluronic Acid + Evening Primrose + Corallina',
+      roleAr: 'بيتا جلوكان + هيالورونيك أسيد متحلل + سيراميد NP + Rice Bran PDRN',
+      roleEn: 'Beta-Glucan + Hydrolyzed Hyaluronic Acid + Ceramide NP + Rice Bran PDRN',
       descriptionAr:
-        'تمنح البشرة ترطيباً متعدد الطبقات يملأ الخطوط الجافة ويعيد النعومة والمرونة دون أي ملمس دهني.',
+        'تقوي حاجز الرطوبة وتمنح ترطيباً متوازناً يملأ الجفاف ويعزز مرونة البشرة دون ثقل أو دهون.',
       descriptionEn:
-        'Delivers multi-layer hydration that plumps dehydrated skin and restores elasticity without heavy oils.',
+        'Reinforces the moisture barrier and provides balanced hydration without feeling overly rich or heavy.',
       icon: 'droplets',
     },
     {
-      nameAr: '5 مكونات للتهدئة وترميم الحاجز (Soothing Care)',
-      nameEn: '5 Intensive Soothing & Barrier Actives',
-      roleAr: 'سنتيلا أسياتيكا + هوتوينيا كورداتا + جاردينيا + لافندر + سيراميد NP',
-      roleEn: 'Centella Asiatica + Heartleaf + Gardenia + Lavender + Ceramide NP',
+      nameAr: '5 مكونات للتهدئة الفورية (Soothing Care)',
+      nameEn: '5 Intensive Soothing Actives',
+      roleAr: 'مياه الشاي الأخضر + شجرة الشاي + السنتيلا + ماديكاسوسيد + Centella PDRN',
+      roleEn: 'Green Tea Water + Tea Tree Water + Centella Water + Madecassoside + Centella PDRN',
       descriptionAr:
-        'تهدئ التهيج والحرارة والاحمرار فوراً، وتعيد بناء حاجز البشرة الضعيف لحمايتها من العوامل الخارجية.',
+        'تهدئ البشرة المجهدة والاحمرار الناتج عن الحبوب أو العوامل اليومية بسرعة ولطف فائق.',
       descriptionEn:
-        'Instantly calms reactive redness and reinforces a compromised skin barrier against daily stressors.',
+        'Rapidly calms stressed skin, redness, and post-acne irritation while improving overall smoothness.',
       icon: 'shield',
     },
     {
-      nameAr: 'خلاصة الصبار الكوري والبانثينول (Opuntia + B5)',
-      nameEn: 'Prickly Pear Stem Extract & Panthenol',
-      roleAr: 'حفظ الرطوبة وتهدئة الالتهاب',
-      roleEn: 'Moisture Lock & Rapid Recovery',
+      nameAr: 'دعم إضافي بالبانثينول وحمض الهيالورونيك',
+      nameEn: 'Panthenol & Multi-Weight Hydration Support',
+      roleAr: 'بانثينول (B5) + هيالورونات الصوديوم + فيتامين E',
+      roleEn: 'Panthenol (B5) + Sodium Hyaluronate + Tocopherol',
       descriptionAr:
-        'ثنائي مرطب ومهدئ يدعم تعافي البشرة بعد استخدام المقشرات الكيميائية أو الريتينول أو التعرض للشمس.',
+        'يدعم تعافي البشرة الحساسة بعد استخدام الريتينول أو أحماض التقشير ويحافظ على نعومتها طوال اليوم.',
       descriptionEn:
-        'Supports rapid skin recovery after retinoids, exfoliating acids, or environmental irritation.',
+        'Supports sensitive skin recovery alongside retinoids and acids while locking in comfortable moisture.',
       icon: 'leaf',
     },
   ],
   useCases: [
     {
       id: 'post-acne',
-      titleAr: 'آثار الحبوب والبقع والتصبغات',
-      titleEn: 'Post-Acne Marks & Blemish-Prone Skin',
+      titleAr: 'آثار الحبوب وتفاوت لون البشرة',
+      titleEn: 'Post-Breakout Marks & Uneven Tone',
       descAr:
-        'بفضل النياسيناميد والريسفيراترول، يساعد على توحيد لون البشرة وتخفيف آثار الحبوب الحمراء والبنية دون تحفيز ظهور حبوب جديدة.',
+        'بفضل ثلاثي Blemish Care الرسمي (الريسفيراترول وحمض التانيك والنياسيناميد)، يساعد على تصفية الآثار المتبقية بعد الحبوب وتوحيد الملمس دون سد المسام.',
       descEn:
-        'Niacinamide and Resveratrol visibly fade post-blemish marks while keeping pores clear and congestion-free.',
-      badgeAr: 'لآثار الحبوب',
-      badgeEn: 'Post-Acne Care',
+        'Powered by the official Blemish Trio (Resveratrol, Tannic Acid & Niacinamide) to reduce lingering post-acne marks without clogging pores.',
+      badgeAr: 'آثار الحبوب',
+      badgeEn: 'Post-Blemish Marks',
     },
     {
       id: 'barrier',
-      titleAr: 'ترميم حاجز البشرة بعد الريتينول والمقشرات',
-      titleEn: 'Damaged Barrier & Post-Actives Recovery',
+      titleAr: 'الترميم وطريقة الساندويتش مع الريتينول',
+      titleEn: 'Barrier Repair & Retinoid Sandwich Method',
       descAr:
-        'يحتوي على السيراميد NP والبانثينول والسنتيلا لتهدئة التقشير واللسعة والحساسية الناتجة عن الأحماض أو الريتينول.',
+        'تنصح دكتور ألثيا باستخدامه كطبقة عازلة قبل وبعد الريتينول (Sandwich Method) بفضل السيراميد NP والبيتا جلوكان والبانثينول لحماية الحاجز ومنع التهيج.',
       descEn:
-        'Ceramide NP, Panthenol, and Centella soothe flaking, stinging, and sensitivity caused by strong actives.',
-      badgeAr: 'ترميم الحاجز',
-      badgeEn: 'Barrier Repair',
+        'Officially recommended by Dr. Althea for the Retinoid Sandwich Method—layering before and after strong actives to cushion skin and seal moisture.',
+      badgeAr: 'مع الريتينول',
+      badgeEn: 'With Retinoids',
     },
     {
       id: 'oily-combo',
-      titleAr: 'البشرة الدهنية والمختلطة',
-      titleEn: 'Oily & Combination Skin',
+      titleAr: 'البشرة الدهنية والمعرضة للحبوب',
+      titleEn: 'Oily & Acne-Prone Skin',
       descAr:
-        'قوام جل-كريم خفيف يتنفس على البشرة، يرطب المناطق الجافة دون أن يسبب لمعاناً أو ثقلاً في منطقة T-Zone.',
+        'مختبر سريرياً كمنتج لا يسد المسام (Non-Comedogenic) وخالٍ من الزيوت المضافة، مع ماء ورق شجرة الشاي والشاي الأخضر لترطيب خفيف بدون لمعان.',
       descEn:
-        'Lightweight gel-cream hydrates dry patches while keeping the T-zone balanced, fresh, and non-greasy.',
-      badgeAr: 'قوام خفيف',
-      badgeEn: 'Oily & Combo',
+        'Clinically tested non-comedogenic with zero added oils, featuring Tea Tree and Green Tea leaf waters for breathable hydration.',
+      badgeAr: 'دهنية ومختلطة',
+      badgeEn: 'Acne & Oily Skin',
     },
     {
       id: 'sensitive',
       titleAr: 'البشرة الحساسة والمتهيجة',
       titleEn: 'Sensitive & Redness-Prone Skin',
       descAr:
-        'خالٍ تماماً من العطور الصناعية والبارابين، مما يجعله آمناً ولطيفاً حتى على البشرة شديدة التحسس.',
+        'مختبر للتحسس على البشرة الحساسة في كوريا وخالٍ من الزيوت العطرية، غني بمياه السنتيلا والماديكاسوسيد وCentella PDRN لتهدئة الاحمرار.',
       descEn:
-        'Free from artificial fragrance and harsh preservatives for calm, comfortable daily moisture.',
+        'Irritation-tested for sensitive skin and free from essential oils, enriched with Centella Water, Madecassoside & Centella PDRN.',
       badgeAr: 'للبشرة الحساسة',
       badgeEn: 'Sensitive Skin',
+    },
+  ],
+  reviews: [
+    {
+      id: 'dr-345-review-1',
+      author: 'Susma T.',
+      authorAr: 'Susma T.',
+      cityAr: 'شراء مؤكد · 50 مل',
+      cityEn: 'Verified · 50 ml',
+      rating: 5,
+      date: 'مايو 2026',
+      dateEn: 'May 2026',
+      titleAr: 'أحلى مرطب ناسب بشرتي الدهنية والحبوب',
+      titleEn: 'One of the best moisturizers for acne-prone skin',
+      commentAr:
+        'عجبني أوي عشان قبل كده مفيش ولا مرطب كان بيظبط مع بشرتي، ده بجد ممتاز للي بشرتهم دهنية وبتطلع حبوب وبتستخدميه وإنتي مرتاحة من غير ما يزيت.',
+      commentEn:
+        'I like this so much because before no moisturizer suited my skin; now this moisturizer is so good for those who have acne-prone oily skin—you can use it comfortably.',
+      verified: true,
+      highlightAr: 'بشرة دهنية وحبوب',
+      highlightEn: 'Acne & Oily Skin Favorite',
+    },
+    {
+      id: 'dr-345-review-2',
+      author: 'Salma H.',
+      authorAr: 'سلمى هشام',
+      cityAr: 'القاهرة · شراء مؤكد',
+      cityEn: 'Cairo · Verified',
+      rating: 5,
+      date: 'أغسطس 2026',
+      dateEn: 'Aug 2026',
+      titleAr: 'خفيف جداً ورمم حاجز بشرتي بسرعة',
+      titleEn: 'Lightweight and healed my skin barrier',
+      commentAr:
+        'بستخدمه الصبح وبالليل على بشرتي وبجد خفيف أوي ومش بياخد وقت عشان يمتص زي كريمات تانية. فرق جداً مع بشرتي الحساسة اللي بتطلع حبوب وهدى الحاجز ورجعه طبيعي.',
+      commentEn:
+        'I use this day and night on my skin and it feels so lightweight and healed my skin barrier. It helped my acne-prone sensitive skin so much and doesn’t take forever to absorb or dry down like other products.',
+      verified: true,
+      highlightAr: 'امتصاص سريع وترميم الحاجز',
+      highlightEn: 'Weightless & Barrier Repair',
+    },
+    {
+      id: 'dr-345-review-3',
+      author: 'Mariam A.',
+      authorAr: 'مريم عادل',
+      cityAr: 'الإسكندرية · شراء مؤكد',
+      cityEn: 'Alexandria · Verified',
+      rating: 5,
+      date: 'أكتوبر 2026',
+      dateEn: 'Oct 2026',
+      titleAr: 'تاني أنبوبة أشتريها وتحفة تحت الميك اب',
+      titleEn: 'Best cream under makeup — already my 2nd tube',
+      commentAr:
+        'أحسن كريم جربته تحت الميك اب، دي تاني عبوة أخلصها منه. بيقعد حلو أوي زي البرايمر وبيدي نضارة ولمعة صحية للبشرة من غير ما يزيت ولا يكلكع.',
+      commentEn:
+        'The best cream for under makeup. This is already my second tube. It works really well as a primer and leaves my skin looking healthy and glowy.',
+      verified: true,
+      highlightAr: 'تاني عبوة · تحت الميك اب',
+      highlightEn: '2nd Tube · Under Makeup',
+    },
+    {
+      id: 'dr-345-review-4',
+      author: 'Noha O.',
+      authorAr: 'نهى عمر',
+      cityAr: 'مصر · 50 مل',
+      cityEn: 'Egypt · 50 ml',
+      rating: 5,
+      date: 'نوفمبر 2026',
+      dateEn: 'Nov 2026',
+      titleAr: 'المرطب حلو والتوصيل كان بدري',
+      titleEn: 'Great moisturizer & fast delivery',
+      commentAr: 'المرطب حلو أوي وخفيف على الوش والطلب جه بدري عن ميعاده.',
+      commentEn: 'The moisturizer is great and arrived earlier than expected.',
+      verified: true,
+      highlightAr: 'تقييم من مصر',
+      highlightEn: 'Egypt Buyer',
+    },
+    {
+      id: 'dr-345-review-5',
+      author: 'Yasmine T.',
+      authorAr: 'ياسمين طارق',
+      cityAr: 'الجيزة · شراء مؤكد',
+      cityEn: 'Giza · Verified',
+      rating: 5,
+      date: 'يوليو 2026',
+      dateEn: 'Jul 2026',
+      titleAr: 'بيهدي الاحمرار وبيدي ترطيب ناعم أوي',
+      titleEn: 'Calms irritated, sensitive skin right away',
+      commentAr:
+        'بيفرق أوي بالذات لما بشرتي بتبقى متهيجة أو حساسة. حبيت جداً إن فيه بانثينول ونياسيناميد وسيراميد وسنتيلا مع بعض، بيخلي الوش هادي وناعم ومترطب حلو أوي.',
+      commentEn:
+        'It’s especially nice when my skin feels irritated, dry, or sensitive. I love the combination of panthenol, niacinamide, ceramides, and centella—it leaves my skin feeling calm, soft, and well hydrated.',
+      verified: true,
+      highlightAr: 'تهدئة الاحمرار والتهيج',
+      highlightEn: 'Calms Redness & Irritation',
+    },
+    {
+      id: 'dr-345-review-6',
+      author: 'Hana M.',
+      authorAr: 'هنا مصطفى',
+      cityAr: 'المنصورة · بشرة مختلطة',
+      cityEn: 'Mansoura · Combination Skin',
+      rating: 4,
+      date: 'سبتمبر 2026',
+      dateEn: 'Sep 2026',
+      titleAr: 'مش بيزيت وبيفتح الوش مع الاستمرار',
+      titleEn: 'Hydrates nicely without making my skin feel oily',
+      commentAr:
+        'معظم المرطبات بتحسسني إن وشي مدهنن بعد شوية، بس ده بيرطب حلو ومش بيسيب لمعة دهنية خالص. مع الانتظام عليه فتحلي وشي ونعمه، بس آثار الحبوب القديمة محتاجة صبر، ولو بشرتك جافة أوي في الشتا ممكن تحتاجي سيروم ترطيب قبله.',
+      commentEn:
+        'Most moisturizers make me feel oily afterwards, but this one both moisturizes and doesn’t make my skin look oily. With consistent use my skin got softer and brighter, though old marks take patience and very dry skin in winter might need a serum underneath.',
+      verified: true,
+      highlightAr: 'تجربة صادقة · بشرة مختلطة',
+      highlightEn: 'Honest Combo-Skin Review',
     },
   ],
   faqs: [
@@ -170,39 +295,39 @@ export const DR_ALTHEA_345_DATA: DrAlthea345ProductData = {
       questionAr: 'ماذا يعني اسم 345 في كريم دكتور ألثيا 345 ريليف؟',
       questionEn: 'What does "345" stand for in Dr. Althea 345 Relief Cream?',
       answerAr:
-        'يرمز الرقم 345 إلى تركيبة العناية الثلاثية الذكية: 3 مكونات لعلاج الحبوب وآثارها (النياسيناميد، الكركديه، الريسفيراترول) + 4 مكونات للتغذية والترطيب (بيتا جلوكان، هيالورونيك أسيد، زهرة الربيع المسائية، كورالينا) + 5 مكونات للتهدئة والترميم (سنتيلا أسياتيكا، هوتوينيا، جاردينيا، لافندر، سيراميد NP).',
+        'يرمز الرقم 345 إلى التركيبة الرسمية المطبوعة على العبوة: 3 مكونات لعلاج الحبوب وآثارها (ريسفيراترول، حمض التانيك، نياسيناميد) + 4 مكونات للتغذية (بيتا جلوكان، هيالورونيك أسيد متحلل، سيراميد NP، Rice Bran PDRN) + 5 مكونات للتهدئة (مياه الشاي الأخضر، شجرة الشاي، سنتيلا أسياتيكا، ماديكاسوسيد، Centella PDRN).',
       answerEn:
-        '345 represents its balanced multi-layer formula: 3 Blemish Care ingredients (Niacinamide, Hibiscus, Resveratrol), 4 Nourishing ingredients (Beta-Glucan, Hydrolyzed Hyaluronic Acid, Evening Primrose, Corallina), and 5 Soothing ingredients (Centella Asiatica, Heartleaf, Gardenia, Lavender, Ceramide NP).',
+        'As printed on the official tube, 345 stands for: 3 Blemish Care actives (Resveratrol, Tannic Acid & Niacinamide), 4 Nourishing actives (Beta-Glucan, Hydrolyzed Hyaluronic Acid, Ceramide NP & Rice Bran PDRN), and 5 Soothing actives (Green Tea, Tea Tree & Centella Leaf Waters, Madecassoside & Centella PDRN).',
       category: 'results',
     },
     {
       id: 'faq-acne',
-      questionAr: 'هل كريم 345 مناسب للبشرة الدهنية والمعرضة للحبوب؟',
-      questionEn: 'Is Dr. Althea 345 Relief Cream good for oily and acne-prone skin?',
+      questionAr: 'هل كريم 345 مناسب للبشرة الدهنية والحساسة والمعرضة للحبوب؟',
+      questionEn: 'Is Dr. Althea 345 Relief Cream clinically tested for acne-prone and sensitive skin?',
       answerAr:
-        'نعم جداً! يتميز بقوام جل-كريم خفيف يمتص بسرعة ولا يسد المسام (Non-Comedogenic)، كما يحتوي على النياسيناميد والسنتيلا لتهدئة الحبوب وتقليل آثارها دون ترك ملمس دهني.',
+        'نعم! تم اختباره سريرياً في معهد العلوم الجلدية الكوري (Korea Institute of Dermatological Sciences) كمنتج لا يسد المسام (Non-Comedogenic) ومختبر للتحسس على البشرة الحساسة، كما أنه خالٍ من الزيوت المضافة والزيوت العطرية.',
       answerEn:
-        'Yes! Its lightweight gel-cream texture absorbs quickly without clogging pores, while Niacinamide and Centella calm active breakouts and help fade post-acne marks.',
+        'Yes! Clinically tested at the Korea Institute of Dermatological Sciences as non-comedogenic for acne-prone skin and irritation-tested for sensitive skin, formulated without added or essential oils.',
       category: 'safety',
     },
     {
       id: 'faq-usage',
-      questionAr: 'كيف أستخدمه في روتين العناية اليومي؟',
-      questionEn: 'How should I use it in my skincare routine?',
+      questionAr: 'ما هي طرق الاستخدام الرسمية (بما فيها طريقة الساندويتش مع الريتينول)؟',
+      questionEn: 'What are the official ways to use it (including the Sandwich Method)?',
       answerAr:
-        'توضع كمية مناسبة على بشرة نظيفة بعد الغسول والسيروم كخطوة ترطيب أخيرة صباحاً (قبل واقي الشمس) ومساءً (وخاصة بعد الريتينول أو أحماض التقشير).',
+        '1) كمرطب نهائي يومي: بعد التونر والسيروم، وزعيه بالتساوي واضغطي بلطف حتى الامتصاص صباحاً ومساءً. 2) طريقة الساندويتش مع الريتينول أو الأحماض القوية: ضعي طبقة خفيفة من 345 لحماية البشرة، ثم العلاج الفعال، ثم طبقة ثانية من 345 فوقه لحبس الترطيب ودعم الحاجز.',
       answerEn:
-        'Apply an appropriate amount as the final moisturizing step after cleansing and serums—both morning (before sunscreen) and night (especially alongside retinoids or exfoliants).',
+        '1) Daily Moisturizer: Apply evenly as the final step and gently press until absorbed AM & PM. 2) Sandwich Method with Retinoids: Apply a light cushioning layer of 345 cream first, follow with your retinoid/active, then seal with a second layer of 345 cream on top.',
       category: 'usage',
     },
     {
       id: 'faq-fragrance',
-      questionAr: 'هل يحتوي على عطور أو مواد مهيجة للبشرة الحساسة؟',
-      questionEn: 'Is it fragrance-free and safe for sensitive skin?',
+      questionAr: 'هل يحتوي على زيوت ثقيلة أو زيوت عطرية مهيجة؟',
+      questionEn: 'Does it contain heavy oils or essential oils?',
       answerAr:
-        'الكريم خالٍ تماماً من العطور الصناعية والبارابين والألوان، ومعتمد بتركيبة نباتية لطيفة (Vegan) تناسب البشرة الحساسة والمتهيجة.',
+        'لا، وفقاً لموقع دكتور ألثيا الرسمي فإن الكريم خالٍ من الزيوت المضافة والزيوت العطرية (Essential-Oil-Free)، مما يجعله خفيفاً وغير لزج وآمنًا للبشرة المتهيجة أو المعرضة للحبوب.',
       answerEn:
-        'Yes, it is 100% artificial fragrance-free, paraben-free, and vegan-certified, making it safe for reactive and sensitive skin.',
+        'No. Per Dr. Althea’s official specifications, the cream is formulated without added oils or essential oils, keeping the finish weightless, non-sticky, and gentle on reactive skin.',
       category: 'safety',
     },
     {

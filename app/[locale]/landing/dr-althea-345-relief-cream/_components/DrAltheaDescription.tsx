@@ -1,20 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Sparkles, ShieldCheck, Leaf, Droplets, CheckCircle } from 'lucide-react';
 import type { DrAlthea345ProductData } from '../_types';
+import DrAltheaVisualFormula from './DrAltheaVisualFormula';
 
 interface DrAltheaDescriptionProps {
   product: DrAlthea345ProductData;
   lang: string;
 }
-
-const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  sparkles: Sparkles,
-  shield: ShieldCheck,
-  leaf: Leaf,
-  droplets: Droplets,
-};
 
 export const DrAltheaDescription: React.FC<DrAltheaDescriptionProps> = ({ product, lang }) => {
   const isAr = lang === 'ar';
@@ -26,41 +19,22 @@ export const DrAltheaDescription: React.FC<DrAltheaDescriptionProps> = ({ produc
   return (
     <section className="py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        {/* Part 1: Product Overview & Specifications */}
+        {/* Part 1: Product Overview & Technical Specifications */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
             <span className="text-xs font-bold tracking-widest text-teal-700 uppercase">
-              {isAr ? 'عناية طبية كورية متطورة' : 'Korean Pro Lab Barrier Care'}
+              {isAr ? 'عناية طبية كورية معتمدة' : 'Official Korean Pro Lab Care'}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 leading-snug">
               {isAr
-                ? 'مرمم حاجز البشرة وعلاج آثار الحبوب بقوام جل-كريم خفيف'
-                : 'Post-Blemish & Skin Barrier Recovery in a Weightless Gel-Cream'}
+                ? 'مرمم حاجز البشرة وتهدئة ما بعد الحبوب بملمس خفيف'
+                : 'Non-Comedogenic Barrier & Post-Blemish Relief Moisturizer'}
             </h2>
             <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
               {isAr
-                ? 'يجمع كريم دكتور ألثيا 345 ريليف بين قوة العلاجات المهدئة والترطيب الخفيف الذي لا يثقل البشرة. صُمم بتركيبة 3-4-5 الفريدة ليمنح البشرة المعرضة للحبوب والحساسة كل ما تحتاجه للتعافي السريع: تقليل الاحمرار، تفتيح آثار الحبوب بالنياسيناميد والريسفيراترول، وإعادة بناء الحاجز الواقي بالسيراميد NP والبانثينول والسنتيلا.'
-                : 'Dr. Althea 345 Relief Cream bridges targeted blemish recovery with gentle daily hydration. Engineered with the signature 3-4-5 system, it delivers Niacinamide and Resveratrol to fade post-acne marks alongside Ceramide NP, Panthenol, and Centella Asiatica to rapidly calm redness and rebuild a compromised moisture barrier without clogging pores.'}
+                ? 'صُمم كريم دكتور ألثيا 345 ريليف كمرطب يومي خفيف لا يسد المسام للبشرة الحساسة والمعرضة للحبوب التي تعاني من احمرار ما بعد الحبوب أو تفاوت الملمس أو الآثار المتبقية. يهدئ البشرة المجهدة ويعيد ترطيبها بدون أي زيوت مضافة أو ملمس دهني أو لزج.'
+                : 'Dr. Althea 345 Relief Cream is a clinically tested, non-comedogenic daily moisturizer tailored for acne-prone and sensitive skin experiencing post-breakout redness, uneven texture, or lingering marks. Formulated without added or essential oils, it calms stressed skin and restores comfortable hydration without a heavy or greasy residue.'}
             </p>
-
-            <div className="grid grid-cols-2 gap-3 pt-2">
-              <div className="flex items-center gap-2 text-xs text-neutral-700">
-                <CheckCircle className="w-4 h-4 text-teal-600 flex-shrink-0" />
-                <span>{isAr ? 'خالٍ من العطور الصناعية' : 'Artificial Fragrance-Free'}</span>
-              </div>
-              <div className="flex items-center gap-2 text-xs text-neutral-700">
-                <CheckCircle className="w-4 h-4 text-teal-600 flex-shrink-0" />
-                <span>{isAr ? 'لا يسد المسام (Non-Comedogenic)' : 'Non-Comedogenic & Clean'}</span>
-              </div>
-              <div className="flex items-center gap-2 text-xs text-neutral-700">
-                <CheckCircle className="w-4 h-4 text-teal-600 flex-shrink-0" />
-                <span>{isAr ? 'نباتي 100٪ (Vegan)' : '100% Vegan Certified'}</span>
-              </div>
-              <div className="flex items-center gap-2 text-xs text-neutral-700">
-                <CheckCircle className="w-4 h-4 text-teal-600 flex-shrink-0" />
-                <span>{isAr ? 'مثالي بعد الريتينول والأحماض' : 'Post-Retinol & Acid Safe'}</span>
-              </div>
-            </div>
           </div>
 
           <div className="lg:col-span-5 bg-stone-50/80 rounded-3xl border border-neutral-200/80 p-6 sm:p-7 shadow-xs">
@@ -79,19 +53,19 @@ export const DrAltheaDescription: React.FC<DrAltheaDescriptionProps> = ({ produc
               <div className="flex justify-between py-1.5">
                 <span className="text-neutral-500">{isAr ? 'نوع البشرة' : 'Skin Type'}</span>
                 <span className="font-semibold text-neutral-800">
-                  {isAr ? 'جميع أنواع البشرة (الحساسة والمعرضة للحبوب)' : 'All Skin Types (Sensitive & Acne-Prone)'}
+                  {isAr ? 'جميع الأنواع (الحساسة والمعرضة للحبوب)' : 'All Types (Acne-Prone & Sensitive)'}
                 </span>
               </div>
               <div className="flex justify-between py-1.5">
                 <span className="text-neutral-500">{isAr ? 'الملمس والقوام' : 'Texture'}</span>
                 <span className="font-semibold text-neutral-800">
-                  {isAr ? 'جل-كريم حريري خفيف سريع الامتصاص' : 'Silky Lightweight Gel-Cream'}
+                  {isAr ? 'كريم خفيف غير لزج وغير دهني' : 'Lightweight Non-Sticky Cream'}
                 </span>
               </div>
               <div className="flex justify-between py-1.5">
                 <span className="text-neutral-500">{isAr ? 'التركيبة' : 'Formula'}</span>
                 <span className="font-bold text-teal-800">
-                  {isAr ? '3-4-5 نباتي وخالٍ من العطور' : '3-4-5 Vegan & Fragrance-Free'}
+                  {isAr ? '3-4-5 خالٍ من الزيوت العطرية' : '3-4-5 Essential-Oil-Free'}
                 </span>
               </div>
               <div className="flex justify-between py-1.5">
@@ -104,46 +78,8 @@ export const DrAltheaDescription: React.FC<DrAltheaDescriptionProps> = ({ produc
           </div>
         </div>
 
-        {/* Part 2: Active Ingredients Grid */}
-        <div>
-          <div className="text-center max-w-2xl mx-auto mb-8">
-            <span className="text-xs font-bold tracking-widest text-teal-700 uppercase">
-              {isAr ? 'تفاصيل تركيبة 3-4-5 الذكية' : '3-4-5 Bio-Active Breakdown'}
-            </span>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-bold text-neutral-900">
-              {isAr
-                ? 'مكونات نشطة تعالج الحبوب وتغذي وتهدئ في خطوة واحدة'
-                : 'Clinically Balanced Actives for Calm, Clear Skin'}
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {product.ingredients.map((ing, idx) => {
-              const Icon = iconMap[ing.icon] || Sparkles;
-              return (
-                <div
-                  key={idx}
-                  className="p-6 rounded-2xl bg-stone-50/70 border border-neutral-200/70 flex gap-4 items-start"
-                >
-                  <div className="w-11 h-11 rounded-xl bg-teal-100/80 text-teal-800 flex items-center justify-center flex-shrink-0">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-[11px] font-bold text-teal-700 uppercase tracking-wide">
-                      {isAr ? ing.roleAr : ing.roleEn}
-                    </div>
-                    <h3 className="text-base font-bold text-neutral-900 mt-0.5">
-                      {isAr ? ing.nameAr : ing.nameEn}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-neutral-600 mt-1.5 leading-relaxed">
-                      {isAr ? ing.descriptionAr : ing.descriptionEn}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        {/* Part 2: Visual 3-4-5 Skin-Action Diagram (replaces text-heavy 4-card breakdown) */}
+        <DrAltheaVisualFormula lang={lang} />
 
         {/* Part 3: Interactive Skin Profile Selector */}
         <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-teal-50/60 via-white to-stone-50 border border-teal-100">
