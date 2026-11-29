@@ -27,7 +27,8 @@ function escapeHtmlAttr(value: string): string {
  * 2. Injects `id` attributes into h2/h3 tags that lack them (for TOC anchors).
  * 3. Ensures every <img> in article content has non-empty alt text, width/height, and loading="lazy".
  * 4. Keeps internal <a> links clean (strips accidental rel="nofollow" on internal Safsafah URLs).
- * 5. Inserts a product-block sentinel after the 3rd </p> when no CMS markers exist.
+ * 5. Wraps <table> blocks in a responsive horizontal-scroll container for mobile viewports.
+ * 6. Inserts a product-block sentinel after the 3rd top-level </p> when no CMS markers exist.
  */
 export function preprocessHtml(html: string, options: PreprocessHtmlOptions = {}): string {
   const fallbackAlt = (options.articleTitle ?? '').trim() || 'Safsafah article image';
@@ -37,6 +38,7 @@ export function preprocessHtml(html: string, options: PreprocessHtmlOptions = {}
   processed = injectHeadingIds(processed);
   processed = normalizeArticleImages(processed, fallbackAlt);
   processed = normalizeInternalLinks(processed, siteUrl);
+  processed = wrapResponsiveTables(processed);
   processed = injectProductSentinel(processed);
   return processed;
 }
@@ -83,8 +85,14 @@ function normalizeArticleImages(html: string, fallbackAlt: string): string {
     if (!/(?:^|\s)height\s*=/i.test(attrs)) {
       attrs = `${attrs} height="450"`;
     }
-    if (!/(?:^|\s)loading\s*=/i.test(attrs)) {
+    const loadingMatch = attrs.match(/(?:^|\s)loading\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+    if (!loadingMatch) {
       attrs = `${attrs} loading="lazy"`;
+    } else if (!(loadingMatch[1] ?? loadingMatch[2] ?? loadingMatch[3] ?? '').trim()) {
+      attrs = attrs.replace(
+        /((?:^|\s))loading\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/i,
+        '$1loading="lazy"',
+      );
     }
     if (!/(?:^|\s)decoding\s*=/i.test(attrs)) {
       attrs = `${attrs} decoding="async"`;
@@ -139,22 +147,46 @@ function normalizeInternalLinks(html: string, siteUrl: string): string {
   });
 }
 
+function wrapResponsiveTables(html: string): string {
+  if (!/<table\b/i.test(html)) return html;
+
+  return html.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, (tableHtml) => {
+    return `<div class="blog-table-wrapper overflow-x-auto w-full max-w-full my-6 rounded-xl border border-neutral-200 bg-white">${tableHtml}</div>`;
+  });
+}
+
 function injectProductSentinel(html: string): string {
   // Tier 1: CMS explicit markers
   if (/<!--\s*PRODUCT_BLOCK/.test(html)) {
     return html.replace(/<!--\s*PRODUCT_BLOCK(?::[^-]*)?\s*-->/gi, `<div ${PRODUCT_SENTINEL}></div>`);
   }
 
-  // Tier 2: Auto — insert after 3rd </p> if >= 5 paragraphs exist
-  const paragraphCount = (html.match(/<\/p>/gi) ?? []).length;
-  if (paragraphCount < 5) return html;
+  // Tier 2: Auto — insert after 3rd top-level </p> (never inside tables/lists/blockquotes) if >= 5 exist
+  const tagPattern = /<(\/?)(table|ul|ol|blockquote|p)\b[^>]*>/gi;
+  let containerDepth = 0;
+  const topLevelParagraphEnds: number[] = [];
 
-  let count = 0;
-  return html.replace(/<\/p>/gi, (match) => {
-    count++;
-    if (count === 3) {
-      return `</p><div ${PRODUCT_SENTINEL}></div>`;
+  let match: RegExpExecArray | null;
+  while ((match = tagPattern.exec(html)) !== null) {
+    const isClosing = match[1] === '/';
+    const tagName = match[2].toLowerCase();
+
+    if (tagName === 'p') {
+      if (isClosing && containerDepth === 0) {
+        topLevelParagraphEnds.push(match.index + match[0].length);
+      }
+      continue;
     }
-    return match;
-  });
+
+    if (isClosing) {
+      containerDepth = Math.max(0, containerDepth - 1);
+    } else if (!match[0].endsWith('/>')) {
+      containerDepth++;
+    }
+  }
+
+  if (topLevelParagraphEnds.length < 5) return html;
+
+  const insertAt = topLevelParagraphEnds[2];
+  return `${html.slice(0, insertAt)}<div ${PRODUCT_SENTINEL}></div>${html.slice(insertAt)}`;
 }
