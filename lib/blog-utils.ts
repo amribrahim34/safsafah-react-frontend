@@ -74,11 +74,24 @@ export function normalizeBlogPost(raw: any): BlogPost {
   const publishedAt = String(raw?.publishedAt ?? raw?.published_at ?? createdAt ?? '');
   const updatedAt = String(raw?.updatedAt ?? raw?.updated_at ?? publishedAt ?? createdAt ?? '');
 
+  const estimatedReadTime = estimateReadTime(contentAr || contentEn);
   const rawReadTime = Number(raw?.readTime ?? raw?.read_time);
   const readTime =
-    Number.isFinite(rawReadTime) && rawReadTime > 0
+    Number.isFinite(rawReadTime) &&
+    (rawReadTime > 1 || (rawReadTime === 1 && estimatedReadTime <= 1))
       ? rawReadTime
-      : estimateReadTime(contentAr || contentEn);
+      : estimatedReadTime;
+
+  const rawTags = Array.isArray(raw?.tags) ? raw.tags : [];
+  const tags: string[] = rawTags
+    .map((tag: any) => {
+      if (typeof tag === 'string') return tag.trim();
+      if (tag && typeof tag === 'object') {
+        return String(tag.name ?? tag.nameEn ?? tag.nameAr ?? tag.slug ?? '').trim();
+      }
+      return '';
+    })
+    .filter(Boolean);
 
   const authorRaw = raw?.authorName ?? raw?.author_name;
   const authorName =
@@ -115,6 +128,7 @@ export function normalizeBlogPost(raw: any): BlogPost {
     createdAt,
     updatedAt,
     categories: rawCategories.map(normalizeBlogCategory).filter((c: BlogCategory) => c.id > 0 || c.slug),
+    ...(tags.length > 0 ? { tags } : {}),
     excerptAr: raw?.excerptAr ?? raw?.excerpt_ar ?? null,
     excerptEn: raw?.excerptEn ?? raw?.excerpt_en ?? null,
     featured: Boolean(raw?.featured),

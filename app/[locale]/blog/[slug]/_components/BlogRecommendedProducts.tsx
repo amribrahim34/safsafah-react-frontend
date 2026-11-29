@@ -11,9 +11,19 @@ interface Props {
 export default function BlogRecommendedProducts({ products, locale, t }: Props) {
   if (products.length === 0) return null;
 
+  const visibleProducts = products.slice(0, 4);
+  const gridColsClass =
+    visibleProducts.length === 1
+      ? 'grid-cols-1 max-w-xs mx-auto'
+      : visibleProducts.length === 2
+        ? 'grid-cols-2'
+        : visibleProducts.length === 3
+          ? 'grid-cols-2 lg:grid-cols-3'
+          : 'grid-cols-2 lg:grid-cols-4';
+
   return (
     <aside
-      className="my-10 rounded-3xl bg-[#FAF7F2] border border-neutral-100 px-5 py-8 sm:px-8"
+      className="my-10 rounded-3xl bg-[#FAF7F2] border border-neutral-100 px-3.5 py-6 sm:px-8 sm:py-8"
       aria-label={t('recommendedProducts')}
     >
       {/* Heading */}
@@ -30,29 +40,39 @@ export default function BlogRecommendedProducts({ products, locale, t }: Props) 
       </div>
 
       {/* Product grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-        {products.slice(0, 3).map((product) => (
-          <ProductCard
-            key={product.id}
-            id={product.id}
-            slugAr={product.slugAr}
-            slugEn={product.slugEn}
-            nameAr={product.nameAr}
-            nameEn={product.nameEn}
-            brandId={product.brand?.id}
-            brandNameAr={product.brand?.nameAr}
-            brandNameEn={product.brand?.nameEn}
-            price={product.price}
-            originalPrice={product.originalPrice}
-            discount={product.discount}
-            discountPercentage={product.discountPercentage}
-            finalPrice={product.finalPrice}
-            rating={product.averageRating}
-            image={product.image}
-            isInWishlist={product.isInWishlist}
-            brand={BRAND}
-          />
-        ))}
+      <div className={`grid ${gridColsClass} gap-3 sm:gap-4`}>
+        {visibleProducts.map((product, index) => {
+          const rating =
+            product.averageRating ?? (product as Product & { rating?: number }).rating;
+          // Hide an odd 3rd card on <lg 2-column grids so mobile never renders an orphan card
+          const hideOrphanOnMobile =
+            visibleProducts.length === 3 && index === 2 ? 'hidden lg:flex' : '';
+
+          return (
+            <ProductCard
+              key={product.id}
+              id={product.id}
+              slugAr={product.slugAr}
+              slugEn={product.slugEn}
+              nameAr={product.nameAr}
+              nameEn={product.nameEn}
+              brandId={product.brand?.id}
+              brandSlug={product.brand?.slug}
+              brandNameAr={product.brand?.nameAr}
+              brandNameEn={product.brand?.nameEn}
+              price={product.price}
+              originalPrice={product.originalPrice}
+              discount={product.discount}
+              discountPercentage={product.discountPercentage}
+              finalPrice={product.finalPrice}
+              rating={rating}
+              image={product.image}
+              isInWishlist={product.isInWishlist}
+              brand={BRAND}
+              className={hideOrphanOnMobile}
+            />
+          );
+        })}
       </div>
     </aside>
   );

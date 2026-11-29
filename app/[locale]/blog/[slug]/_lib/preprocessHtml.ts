@@ -147,10 +147,24 @@ function normalizeInternalLinks(html: string, siteUrl: string): string {
   });
 }
 
+function isImageOnlyTable(tableHtml: string): boolean {
+  if (!/<img\b/i.test(tableHtml)) return false;
+  if (/<th\b/i.test(tableHtml)) return false;
+  const textOnly = tableHtml
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return textOnly.length === 0;
+}
+
 function wrapResponsiveTables(html: string): string {
   if (!/<table\b/i.test(html)) return html;
 
   return html.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, (tableHtml) => {
+    if (isImageOnlyTable(tableHtml)) {
+      return `<div class="blog-image-table w-full max-w-full my-6">${tableHtml}</div>`;
+    }
     return `<div class="blog-table-wrapper overflow-x-auto w-full max-w-full my-6 rounded-xl border border-neutral-200 bg-white">${tableHtml}</div>`;
   });
 }

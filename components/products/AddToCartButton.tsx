@@ -85,10 +85,10 @@ export default function AddToCartButton({
       return (
         <Link
           href={getLocalizedPath("/cart", langKey)}
-          className="flex items-center gap-1 rounded text-white md:px-3 md:py-2 px-2 py-1 text-xs font-semibold hover:opacity-90 transition-opacity"
+          className="flex items-center gap-1 rounded text-white px-2 py-1 md:px-2.5 md:py-1.5 text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
           style={{ background: "#4E6B4B" }}
         >
-          <Check className="w-4 h-4" />
+          <Check className="w-4 h-4 shrink-0" />
           <span className="hidden sm:inline">
             {langKey === "ar" ? "في السلة" : "In Cart"}
           </span>
@@ -101,7 +101,7 @@ export default function AddToCartButton({
         onClick={handleAdd}
         disabled={addLoading}
         aria-label={langKey === "ar" ? "أضِف إلى السلة" : "Add to cart"}
-        className="rounded text-white md:px-3 md:py-2 px-2 py-1 hover:opacity-90 transition-opacity disabled:opacity-50 flex"
+        className="rounded text-white px-2 py-1 md:px-2.5 md:py-1.5 hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center shrink-0"
         style={{ background: brand.primary }}
       >
         {addLoading ? "..." : <ShoppingCart className="w-4 h-4" />}

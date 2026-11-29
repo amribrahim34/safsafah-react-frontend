@@ -36,6 +36,7 @@ interface ProductCardProps {
   priority?: boolean;
   isRecommended?: boolean;
   isInWishlist?: boolean;
+  className?: string;
   brand: {
     primary: string;
     dark: string;
@@ -62,6 +63,7 @@ export default function ProductCard({
   priority = false,
   isRecommended = false,
   isInWishlist = false,
+  className = "",
   brand,
 }: ProductCardProps) {
   const params = useParams();
@@ -95,7 +97,7 @@ export default function ProductCard({
 
   return (
     <div
-      className="product-card flex flex-col rounded-2xl bg-white overflow-hidden shadow-lg"
+      className={`product-card flex flex-col min-w-0 rounded-2xl bg-white overflow-hidden shadow-lg ${className}`.trim()}
       style={borderStyle}
     >
       {/* Product image */}
@@ -142,20 +144,20 @@ export default function ProductCard({
         />
       </div>
 
-      <div className="p-2 sm:p-3 flex flex-col flex-1">
+      <div className="p-2 sm:p-3 flex flex-col flex-1 min-w-0">
         {/* Brand name */}
         {(brandNameAr || brandNameEn) && (
           brandSlug ? (
             <Link
               href={getLocalizedPath(`/brand/${brandSlug}`, lang)}
-              className="inline-block text-xs lg:text-base font-bold mb-0.5 hover:underline"
+              className="block truncate max-w-full text-xs lg:text-base font-bold mb-0.5 hover:underline"
               style={{ color: brand.primary }}
             >
               {lang === "ar" ? brandNameAr : brandNameEn}
             </Link>
           ) : (
             <div
-              className="text-xs lg:text-base font-bold mb-0.5"
+              className="truncate max-w-full text-xs lg:text-base font-bold mb-0.5"
               style={{ color: brand.primary }}
             >
               {lang === "ar" ? brandNameAr : brandNameEn}
@@ -165,13 +167,13 @@ export default function ProductCard({
 
         {/* Name */}
         <div className="flex-1 min-w-0">
-          <Link href={productUrl} className="text-xs lg:text-base font-bold line-clamp-2">
+          <Link href={productUrl} className="text-xs lg:text-base font-bold line-clamp-2 break-words">
             {lang === "ar" ? nameAr : nameEn}
           </Link>
         </div>
 
         {/* Stars + price + cart */}
-        <div className="mt-auto pt-2">
+        <div className="mt-auto pt-2 min-w-0">
           {/* Stars */}
           <div className="flex items-center gap-1 text-amber-500 mb-1">
             {rating ? (
@@ -182,24 +184,23 @@ export default function ProductCard({
             ) : null}
           </div>
 
-          <div className="flex justify-between items-center gap-1">
+          <div className="flex flex-wrap justify-between items-center gap-1 min-w-0">
             {/* Price */}
-            <div className="flex flex-col">
-              <div className="text-sm lg:text-base font-bold">{priceFmt}</div>
+            <div className="flex flex-col min-w-0">
+              <div className="text-sm lg:text-base font-bold leading-tight">{priceFmt}</div>
               {hasDiscount && (
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-1 min-w-0">
                   <span className="text-xs text-neutral-500 line-through">{originalPriceFmt}</span>
                 </div>
               )}
             </div>
 
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1 min-w-0 ms-auto shrink-0">
               {!isAuthenticated && (
                 <button
                   onClick={() => setGuestModalOpen(true)}
                   aria-label={lang === "ar" ? "اطلب كضيف" : "Order as guest"}
-                  className="rounded text-white md:px-3 md:py-2 px-2 py-1 hover:opacity-90 transition-opacity bg-brand-terracotta text-xs font-semibold"
-                  
+                  className="rounded text-white px-2 py-1 md:px-2.5 md:py-1.5 hover:opacity-90 transition-opacity bg-brand-terracotta text-xs font-semibold whitespace-nowrap shrink-0"
                 >
                   {/* <CreditCard className="w-4 h-4" /> */}
                   {/* <ShoppingBag className="w-4 h-4" /> */}

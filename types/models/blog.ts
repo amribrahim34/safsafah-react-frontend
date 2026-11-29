@@ -25,6 +25,7 @@ export interface BlogPost {
   createdAt: string;
   updatedAt: string;
   categories: BlogCategory[];
+  tags?: string[];
   /** Optional legacy fields if returned by older endpoints. */
   excerptAr?: string | null;
   excerptEn?: string | null;

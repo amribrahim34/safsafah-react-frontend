@@ -175,7 +175,7 @@ export default async function BlogPostPage({ params }: { params: PageParams }) {
 
   const [relatedPosts, recommendedProducts] = await Promise.all([
     getRelatedBlogPostsServer(post, locale, 3),
-    getRecommendedBlogProductsServer(3),
+    getRecommendedBlogProductsServer(post, locale, 4),
   ]);
 
   const rawHtml = resolveBlogHtml(post, locale);
