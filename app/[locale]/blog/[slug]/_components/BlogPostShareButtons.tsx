@@ -68,9 +68,9 @@ export default function BlogPostShareButtons({ url, title, locale }: Props) {
 
   return (
     <div dir={isRTL ? 'rtl' : 'ltr'}>
-      <h3 className="text-xs font-semibold uppercase tracking-widest text-neutral-400 mb-4">
+      <h2 className="text-xs font-semibold uppercase tracking-widest text-neutral-400 mb-4">
         {t('shareArticle')}
-      </h3>
+      </h2>
       <div className="flex flex-wrap gap-2">
         <button
           onClick={handleCopy}

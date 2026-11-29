@@ -70,9 +70,9 @@ export default function BlogPostTocClient({ tocItems, locale }: Props) {
     <>
       {/* Desktop TOC */}
       <div className="hidden lg:block">
-        <h3 className="text-xs font-semibold uppercase tracking-widest text-neutral-400 mb-4">
+        <h2 className="text-xs font-semibold uppercase tracking-widest text-neutral-400 mb-4">
           {t('tableOfContents')}
-        </h3>
+        </h2>
         <TocList />
       </div>
 

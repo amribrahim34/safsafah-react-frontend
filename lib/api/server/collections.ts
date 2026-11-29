@@ -135,7 +135,7 @@ export const getCategoryDetailServer = cache(
     const safeSlug = encodeURIComponent(slug);
     return fetchApiJson<CategoryDetailApiData>(
       `/categories/${safeSlug}?page=${page}&limit=${limit}`,
-      { revalidate: 3600, tags: ['categories', `category:${slug}`] },
+      { cache: 'no-store' },
     );
   },
 );

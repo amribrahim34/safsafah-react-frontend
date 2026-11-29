@@ -7,7 +7,7 @@ const BASE_URL = 'https://safsafah.com'
 // route is the reliable way to serve it alongside app/sitemap.ts.
 //
 // NOTE: Do NOT Disallow /catalog, /login, /signup, /contact, /about, /refund-policy,
-// /blog, /cart, /checkout, /account, etc. here!
+// /cart, /checkout, /account, etc. here!
 // Googlebot must be allowed to crawl those URLs so it can see the
 // `noindex, follow` meta tag / X-Robots-Tag header (and 404 on invalid URLs)
 // and drop any previously indexed URLs cleanly from Google's index.

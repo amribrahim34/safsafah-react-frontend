@@ -32,7 +32,7 @@ export default function BlogPostContent({ html, locale, recommendedProducts, t }
               'prose-p:text-neutral-700 prose-p:leading-relaxed prose-p:mb-5',
               'prose-a:text-brand prose-a:no-underline hover:prose-a:underline',
               'prose-strong:text-neutral-900',
-              'prose-img:rounded-2xl prose-img:shadow-md',
+              'prose-img:rounded-2xl prose-img:shadow-md prose-img:w-full prose-img:h-auto',
               'prose-blockquote:border-s-4 prose-blockquote:border-brand prose-blockquote:bg-[#FAF7F2] prose-blockquote:py-3 prose-blockquote:px-5 prose-blockquote:rounded-e-xl prose-blockquote:text-neutral-700 prose-blockquote:not-italic',
               'prose-ul:list-disc prose-ol:list-decimal',
               'prose-li:text-neutral-700',

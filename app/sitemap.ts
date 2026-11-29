@@ -28,7 +28,6 @@ const staticRoutes: {
   { path: '/landing/cicaplast-baume-b5', lastModified: '2026-11-25', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/landing/vichy-normaderm', lastModified: '2026-11-25', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/landing/tetra-glow', lastModified: '2026-11-25', changeFrequency: 'weekly', priority: 0.9 },
-  // Blog routes will be added here later when the blog is ready for indexing.
 ]
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -43,6 +42,13 @@ interface CollectionSlugEntry {
   slug: string
   productsCount: number
   isIndexable: boolean
+  updatedAt?: string
+}
+
+interface BlogSlugEntry {
+  slug: string
+  hasAr: boolean
+  hasEn: boolean
   updatedAt?: string
 }
 
@@ -205,6 +211,87 @@ const getCachedBrandSlugs = unstable_cache(
   { revalidate: 3600 },
 )
 
+function mapBlogEntry(raw: any): BlogSlugEntry | null {
+  const slug = typeof raw?.slug === 'string' && raw.slug.trim() ? raw.slug.trim() : null
+  if (!slug) return null
+
+  const titleAr = typeof (raw?.titleAr ?? raw?.title_ar) === 'string' ? (raw.titleAr ?? raw.title_ar).trim() : ''
+  const titleEn = typeof (raw?.titleEn ?? raw?.title_en) === 'string' ? (raw.titleEn ?? raw.title_en).trim() : ''
+  const contentAr = typeof (raw?.contentAr ?? raw?.content_ar) === 'string' ? (raw.contentAr ?? raw.content_ar).trim() : ''
+  const contentEn = typeof (raw?.contentEn ?? raw?.content_en) === 'string' ? (raw.contentEn ?? raw.content_en).trim() : ''
+
+  return {
+    slug,
+    hasAr: Boolean(titleAr && contentAr),
+    hasEn: Boolean(titleEn && contentEn),
+    updatedAt: raw?.updatedAt || raw?.updated_at || raw?.publishedAt || raw?.published_at || undefined,
+  }
+}
+
+async function fetchBlogsFromApi(baseUrl: string): Promise<BlogSlugEntry[]> {
+  const firstRes = await fetch(`${baseUrl}/blogs?limit=100&page=1`, {
+    headers: { Accept: 'application/json' },
+  })
+  if (!firstRes.ok) {
+    throw new Error(`Blogs API responded with ${firstRes.status} (${baseUrl})`)
+  }
+
+  const firstData = await firstRes.json()
+  const rawFirstList: any[] = firstData.data ?? []
+  const blogs: BlogSlugEntry[] = rawFirstList
+    .map(mapBlogEntry)
+    .filter((b): b is BlogSlugEntry => b !== null)
+  const lastPage: number = Number(firstData.meta?.last_page) || 1
+
+  if (lastPage > 1) {
+    const remainingPages = Array.from({ length: lastPage - 1 }, (_, i) => i + 2)
+    const BATCH_SIZE = 3
+
+    for (let i = 0; i < remainingPages.length; i += BATCH_SIZE) {
+      const batch = remainingPages.slice(i, i + BATCH_SIZE)
+      const batchResults = await Promise.allSettled(
+        batch.map(async (page) => {
+          const res = await fetch(`${baseUrl}/blogs?limit=100&page=${page}`, {
+            headers: { Accept: 'application/json' },
+          })
+          if (!res.ok) throw new Error(`Blog page ${page} failed with ${res.status}`)
+          const json = await res.json()
+          return (json.data ?? [])
+            .map(mapBlogEntry)
+            .filter((b: BlogSlugEntry | null): b is BlogSlugEntry => b !== null)
+        }),
+      )
+
+      for (const res of batchResults) {
+        if (res.status === 'fulfilled') {
+          blogs.push(...res.value)
+        } else {
+          console.warn('[sitemap] Failed fetching blog page:', res.reason)
+        }
+      }
+    }
+  }
+
+  return blogs
+}
+
+const getCachedBlogSlugs = unstable_cache(
+  async (): Promise<BlogSlugEntry[]> => {
+    const primaryApi = normalizeApiUrl(process.env.NEXT_PUBLIC_API_BASE_URL)
+    try {
+      return await fetchBlogsFromApi(primaryApi)
+    } catch (primaryErr) {
+      if (primaryApi !== FALLBACK_PROD_API) {
+        console.warn(`[sitemap] Primary API (${primaryApi}) failed for /blogs. Retrying production API...`, primaryErr)
+        return await fetchBlogsFromApi(FALLBACK_PROD_API)
+      }
+      throw primaryErr
+    }
+  },
+  ['sitemap-blog-slugs-v1'],
+  { revalidate: 3600 },
+)
+
 // ─── Sitemap ──────────────────────────────────────────────────────────────────
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -333,6 +420,81 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   pushCollectionEntries(categories, 'category')
   pushCollectionEntries(brands, 'brand')
+
+  // 4. Blog index & published blog article pages
+  let blogs: BlogSlugEntry[] = []
+  try {
+    blogs = await getCachedBlogSlugs()
+  } catch (err) {
+    console.error('[sitemap] Failed to fetch blog slugs:', err)
+  }
+
+  const parseValidDate = (value?: string): Date => {
+    if (!value) return new Date('2026-11-29')
+    const parsed = new Date(value)
+    return Number.isNaN(parsed.getTime()) ? new Date('2026-11-29') : parsed
+  }
+
+  const latestBlogModified = parseValidDate(blogs[0]?.updatedAt)
+
+  const blogIndexAlternates = {
+    languages: {
+      en: `${BASE_URL}/en/blog`,
+      ar: `${BASE_URL}/ar/blog`,
+    },
+  }
+
+  entries.push(
+    {
+      url: `${BASE_URL}/en/blog`,
+      lastModified: latestBlogModified,
+      changeFrequency: 'daily',
+      priority: 0.8,
+      alternates: blogIndexAlternates,
+    },
+    {
+      url: `${BASE_URL}/ar/blog`,
+      lastModified: latestBlogModified,
+      changeFrequency: 'daily',
+      priority: 0.8,
+      alternates: blogIndexAlternates,
+    },
+  )
+
+  for (const blog of blogs) {
+    if (!blog.hasAr && !blog.hasEn) continue
+
+    const modified = parseValidDate(blog.updatedAt)
+    const bothExist = blog.hasAr && blog.hasEn
+    const alternates = bothExist
+      ? {
+          languages: {
+            ar: `${BASE_URL}/ar/blog/${blog.slug}`,
+            en: `${BASE_URL}/en/blog/${blog.slug}`,
+          },
+        }
+      : undefined
+
+    if (blog.hasAr) {
+      entries.push({
+        url: `${BASE_URL}/ar/blog/${blog.slug}`,
+        lastModified: modified,
+        changeFrequency: 'weekly',
+        priority: 0.7,
+        ...(alternates ? { alternates } : {}),
+      })
+    }
+
+    if (blog.hasEn) {
+      entries.push({
+        url: `${BASE_URL}/en/blog/${blog.slug}`,
+        lastModified: modified,
+        changeFrequency: 'weekly',
+        priority: 0.7,
+        ...(alternates ? { alternates } : {}),
+      })
+    }
+  }
 
   return entries
 }

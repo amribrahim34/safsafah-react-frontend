@@ -22,15 +22,13 @@ export const NOINDEX_PATHS = new Set([
   '/contact',
   '/about',
   '/refund-policy',
-  '/blog',
 ]);
 
 /**
  * Returns `true` when the given pathname (without locale prefix) should carry
  * `noindex, follow` robots directives.
  *
- * Matches any route whose first path segment is listed in `NOINDEX_PATHS`
- * (including nested routes like `/blog/[slug]` and any query-string variants).
+ * Matches any route whose first path segment is listed in `NOINDEX_PATHS`.
  */
 export function shouldNoIndex(pathnameWithoutLocale: string, _hasSearchParams = false): boolean {
   const clean = pathnameWithoutLocale.replace(/\/+$/, '') || '/';

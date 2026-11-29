@@ -93,6 +93,7 @@ export default function Header({ brand }: HeaderProps) {
   const navItems = [
     { label: isRTL ? 'الرئيسية' : 'Home', path: '/' },
     { label: isRTL ? 'المتجر' : 'Shop', path: '/catalog' },
+    { label: isRTL ? 'المدونة' : 'Blog', path: '/blog' },
     { label: isRTL ? 'اختبار البشرة' : 'Skin Quiz', path: '/quize' },
     { label: isRTL ? 'من نحن' : 'About', path: '/about' },
     { label: isRTL ? 'تواصل معنا' : 'Contact', path: '/contact' },

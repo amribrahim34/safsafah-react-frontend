@@ -3,7 +3,7 @@ export interface BlogCategory {
   nameAr: string;
   nameEn: string;
   slug: string;
-  postCount: number;
+  postCount?: number;
 }
 
 export interface BlogPost {
@@ -11,21 +11,30 @@ export interface BlogPost {
   slug: string;
   titleAr: string;
   titleEn: string;
-  excerptAr: string;
-  excerptEn: string;
   contentAr: string;
   contentEn: string;
-  category: BlogCategory;
-  image: string;
+  seoTitle?: string | null;
+  metaDescription?: string | null;
+  authorName: string;
+  featuredImageUrl?: string | null;
+  ogImageUrl?: string | null;
+  /** Backwards-compatible alias resolved to featuredImageUrl. */
+  image?: string | null;
   readTime: number;
-  featured?: boolean;
+  publishedAt: string;
   createdAt: string;
   updatedAt: string;
+  categories: BlogCategory[];
+  /** Optional legacy fields if returned by older endpoints. */
+  excerptAr?: string | null;
+  excerptEn?: string | null;
+  featured?: boolean;
 }
 
 export interface BlogFilters {
   search?: string;
   categoryId?: number;
+  categorySlug?: string;
   page?: number;
   limit?: number;
 }
@@ -33,5 +42,8 @@ export interface BlogFilters {
 export interface BlogListResult {
   posts: BlogPost[];
   total: number;
+  currentPage: number;
+  lastPage: number;
+  perPage: number;
   hasMore: boolean;
 }
