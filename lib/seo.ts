@@ -66,10 +66,117 @@ export function buildAlternates(
   };
 }
 
+export const EGYPT_SHIPPING_SERVICE_ID = `${BASE_URL}#egypt_standard_shipping`;
+
+const EGYPT_COUNTRY_CODE = 'EG';
+const EGYPT_CURRENCY = 'EGP';
+const EGYPT_STANDARD_SHIPPING_FEE = 50;
+const EGYPT_FREE_SHIPPING_THRESHOLD = 2000;
+
+const EGYPT_HANDLING_DAYS = [
+  'https://schema.org/Sunday',
+  'https://schema.org/Monday',
+  'https://schema.org/Tuesday',
+  'https://schema.org/Wednesday',
+  'https://schema.org/Thursday',
+];
+
+const EGYPT_TRANSIT_DAYS = [
+  'https://schema.org/Saturday',
+  ...EGYPT_HANDLING_DAYS,
+];
+
+function buildEgyptShippingCondition({
+  minOrderValue,
+  maxOrderValue,
+  rate,
+}: {
+  minOrderValue: number;
+  maxOrderValue?: number;
+  rate: number;
+}) {
+  return {
+    '@type': 'ShippingConditions',
+    shippingOrigin: {
+      '@type': 'DefinedRegion',
+      addressCountry: EGYPT_COUNTRY_CODE,
+    },
+    shippingDestination: {
+      '@type': 'DefinedRegion',
+      addressCountry: EGYPT_COUNTRY_CODE,
+    },
+    orderValue: {
+      '@type': 'MonetaryAmount',
+      minValue: minOrderValue,
+      ...(maxOrderValue !== undefined ? { maxValue: maxOrderValue } : {}),
+      currency: EGYPT_CURRENCY,
+    },
+    shippingRate: {
+      '@type': 'MonetaryAmount',
+      value: rate,
+      currency: EGYPT_CURRENCY,
+    },
+    transitTime: {
+      '@type': 'ServicePeriod',
+      businessDays: EGYPT_TRANSIT_DAYS,
+      duration: {
+        '@type': 'QuantitativeValue',
+        minValue: 1,
+        maxValue: 5,
+        unitCode: 'DAY',
+      },
+    },
+  };
+}
+
+function buildEgyptShippingService() {
+  return {
+    '@type': 'ShippingService',
+    '@id': EGYPT_SHIPPING_SERVICE_ID,
+    name: 'Standard Shipping (Egypt Only)',
+    description:
+      'Standard courier delivery within Egypt only: 50 EGP for orders under 2,000 EGP, free shipping for orders of 2,000 EGP or more. Handling in 0–1 business days (Sun–Thu); transit in 1–5 business days (Sat–Thu).',
+    fulfillmentType: 'https://schema.org/FulfillmentTypeDelivery',
+    handlingTime: {
+      '@type': 'ServicePeriod',
+      businessDays: EGYPT_HANDLING_DAYS,
+      duration: {
+        '@type': 'QuantitativeValue',
+        minValue: 0,
+        maxValue: 1,
+        unitCode: 'DAY',
+      },
+    },
+    shippingConditions: [
+      buildEgyptShippingCondition({
+        minOrderValue: 0,
+        maxOrderValue: EGYPT_FREE_SHIPPING_THRESHOLD - 0.01,
+        rate: EGYPT_STANDARD_SHIPPING_FEE,
+      }),
+      buildEgyptShippingCondition({
+        minOrderValue: EGYPT_FREE_SHIPPING_THRESHOLD,
+        rate: 0,
+      }),
+    ],
+  };
+}
+
 /**
- * Builds the site-wide schema.org/Organization JSON-LD object with social `sameAs`
- * links and contact metadata so search engines and AI crawlers can connect the brand
- * to its official profiles.
+ * Builds an OfferShippingDetails reference pointing to the organization-wide
+ * Egypt-only ShippingService via `@id` per Google Merchant Listing guidelines.
+ */
+export function buildOfferShippingDetails() {
+  return {
+    '@type': 'OfferShippingDetails',
+    hasShippingService: {
+      '@id': EGYPT_SHIPPING_SERVICE_ID,
+    },
+  };
+}
+
+/**
+ * Builds the site-wide schema.org/Organization JSON-LD object with social `sameAs`,
+ * contact metadata, and the standard Egypt-only `ShippingService` policy.
  */
 export function buildOrganizationJsonLd(settings: SiteSettings) {
   const sameAs = [settings.facebook, settings.instagram, settings.tiktok].filter(
@@ -99,12 +206,13 @@ export function buildOrganizationJsonLd(settings: SiteSettings) {
       contactType: 'customer service',
       ...(settings.email ? { email: settings.email } : {}),
       ...(telephone ? { telephone } : {}),
-      areaServed: 'EG',
+      areaServed: EGYPT_COUNTRY_CODE,
       availableLanguage: ['Arabic', 'English'],
     },
     areaServed: {
       '@type': 'Country',
       name: 'Egypt',
     },
+    hasShippingService: buildEgyptShippingService(),
   };
 }

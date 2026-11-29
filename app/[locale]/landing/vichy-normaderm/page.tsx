@@ -3,6 +3,7 @@ import React from 'react';
 import FloatingCart from '@/components/appchrome/FloatingCart';
 import { BRAND } from '@/content/brand';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
+import { buildOfferShippingDetails } from '@/lib/seo';
 import { VICHY_NORMADERM_DATA } from './_data/vichyNormadermData';
 import VichyNormadermHero from './_components/VichyNormadermHero';
 import VichyNormadermHighlights from './_components/VichyNormadermHighlights';
@@ -166,27 +167,7 @@ export default async function VichyNormadermLandingPage({ params }: PageProps) {
         returnMethod: 'https://schema.org/ReturnByMail',
         returnFees: 'https://schema.org/FreeReturn',
       },
-      shippingDetails: {
-        '@type': 'OfferShippingDetails',
-        shippingRate: {
-          '@type': 'MonetaryAmount',
-          value: '0',
-          currency: 'EGP',
-        },
-        shippingDestination: {
-          '@type': 'DefinedRegion',
-          addressCountry: 'EG',
-        },
-        deliveryTime: {
-          '@type': 'ShippingDeliveryTime',
-          transitTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 1,
-            maxValue: 3,
-            unitCode: 'DAY',
-          },
-        },
-      },
+      shippingDetails: buildOfferShippingDetails(),
     },
     aggregateRating: {
       '@type': 'AggregateRating',

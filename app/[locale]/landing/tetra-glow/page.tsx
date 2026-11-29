@@ -3,6 +3,7 @@ import React from 'react';
 import FloatingCart from '@/components/appchrome/FloatingCart';
 import { BRAND } from '@/content/brand';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
+import { buildOfferShippingDetails } from '@/lib/seo';
 import { TETRA_GLOW_DATA } from './_data/tetraGlowData';
 import TetraGlowHero from './_components/TetraGlowHero';
 import TetraGlowHighlights from './_components/TetraGlowHighlights';
@@ -166,33 +167,7 @@ export default async function TetraGlowLandingPage({ params }: PageProps) {
         returnMethod: 'https://schema.org/ReturnByMail',
         returnFees: 'https://schema.org/FreeReturn',
       },
-      shippingDetails: {
-        '@type': 'OfferShippingDetails',
-        shippingRate: {
-          '@type': 'MonetaryAmount',
-          value: 50,
-          currency: 'EGP',
-        },
-        shippingDestination: {
-          '@type': 'DefinedRegion',
-          addressCountry: 'EG',
-        },
-        deliveryTime: {
-          '@type': 'ShippingDeliveryTime',
-          handlingTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 0,
-            maxValue: 1,
-            unitCode: 'DAY',
-          },
-          transitTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 1,
-            maxValue: 3,
-            unitCode: 'DAY',
-          },
-        },
-      },
+      shippingDetails: buildOfferShippingDetails(),
       seller: {
         '@type': 'Organization',
         name: 'Safsafah',

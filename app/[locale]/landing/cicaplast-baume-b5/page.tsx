@@ -3,6 +3,7 @@ import React from 'react';
 import FloatingCart from '@/components/appchrome/FloatingCart';
 import { BRAND } from '@/content/brand';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
+import { buildOfferShippingDetails } from '@/lib/seo';
 import { CICAPLAST_DATA } from './_data/cicaplastData';
 import CicaplastHero from './_components/CicaplastHero';
 import CicaplastHighlights from './_components/CicaplastHighlights';
@@ -164,27 +165,7 @@ export default async function CicaplastLandingPage({ params }: PageProps) {
         returnMethod: 'https://schema.org/ReturnByMail',
         returnFees: 'https://schema.org/FreeReturn',
       },
-      shippingDetails: {
-        '@type': 'OfferShippingDetails',
-        shippingRate: {
-          '@type': 'MonetaryAmount',
-          value: '0',
-          currency: 'EGP',
-        },
-        shippingDestination: {
-          '@type': 'DefinedRegion',
-          addressCountry: 'EG',
-        },
-        deliveryTime: {
-          '@type': 'ShippingDeliveryTime',
-          transitTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 1,
-            maxValue: 3,
-            unitCode: 'DAY',
-          },
-        },
-      },
+      shippingDetails: buildOfferShippingDetails(),
     },
     aggregateRating: {
       '@type': 'AggregateRating',

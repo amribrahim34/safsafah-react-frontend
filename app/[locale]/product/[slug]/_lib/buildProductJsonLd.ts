@@ -1,3 +1,4 @@
+import { buildOfferShippingDetails } from "@/lib/seo";
 import type { Product } from "@/types/models/product";
 import type { LocalReview } from "../types";
 
@@ -139,36 +140,9 @@ export function buildProductJsonLd({
             returnMethod: "https://schema.org/ReturnByMail",
             returnFees: "https://schema.org/FreeReturn",
           },
-          // Ship to Egypt only — pinning the country stops Google from
-          // expanding the offer to multiple regions. Flat 50 EGP courier rate
-          // (free over 2000 EGP), 1–5 business days across Egypt.
-          shippingDetails: {
-            "@type": "OfferShippingDetails",
-            shippingRate: {
-              "@type": "MonetaryAmount",
-              value: 50,
-              currency: "EGP",
-            },
-            shippingDestination: {
-              "@type": "DefinedRegion",
-              addressCountry: "EG",
-            },
-            deliveryTime: {
-              "@type": "ShippingDeliveryTime",
-              handlingTime: {
-                "@type": "QuantitativeValue",
-                minValue: 0,
-                maxValue: 1,
-                unitCode: "DAY",
-              },
-              transitTime: {
-                "@type": "QuantitativeValue",
-                minValue: 1,
-                maxValue: 5,
-                unitCode: "DAY",
-              },
-            },
-          },
+          // Reference the organization-level Egypt-only ShippingService via @id
+          // (50 EGP under 2,000 EGP, free 2,000+ EGP, 0–1 day handling, 1–5 day transit).
+          shippingDetails: buildOfferShippingDetails(),
         },
         ...(hasRating
           ? {
