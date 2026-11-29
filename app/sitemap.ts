@@ -1,7 +1,7 @@
 import { unstable_cache } from 'next/cache'
 import type { MetadataRoute } from 'next'
 
-export const revalidate = 3600
+export const revalidate = 300
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com'
 const FALLBACK_PROD_API = 'https://api.safsafah.com/api'
@@ -229,7 +229,7 @@ function mapBlogEntry(raw: any): BlogSlugEntry | null {
 }
 
 async function fetchBlogsFromApi(baseUrl: string): Promise<BlogSlugEntry[]> {
-  const firstRes = await fetch(`${baseUrl}/blogs?limit=100&page=1`, {
+  const firstRes = await fetch(`${baseUrl}/blogs?limit=100&per_page=100&page=1`, {
     headers: { Accept: 'application/json' },
   })
   if (!firstRes.ok) {
@@ -251,7 +251,7 @@ async function fetchBlogsFromApi(baseUrl: string): Promise<BlogSlugEntry[]> {
       const batch = remainingPages.slice(i, i + BATCH_SIZE)
       const batchResults = await Promise.allSettled(
         batch.map(async (page) => {
-          const res = await fetch(`${baseUrl}/blogs?limit=100&page=${page}`, {
+          const res = await fetch(`${baseUrl}/blogs?limit=100&per_page=100&page=${page}`, {
             headers: { Accept: 'application/json' },
           })
           if (!res.ok) throw new Error(`Blog page ${page} failed with ${res.status}`)
@@ -288,8 +288,8 @@ const getCachedBlogSlugs = unstable_cache(
       throw primaryErr
     }
   },
-  ['sitemap-blog-slugs-v1'],
-  { revalidate: 3600 },
+  ['sitemap-blog-slugs-v2'],
+  { revalidate: 300 },
 )
 
 // ─── Sitemap ──────────────────────────────────────────────────────────────────
@@ -435,7 +435,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return Number.isNaN(parsed.getTime()) ? new Date('2026-11-29') : parsed
   }
 
-  const latestBlogModified = parseValidDate(blogs[0]?.updatedAt)
+  const latestBlogModified = blogs.reduce<Date>(
+    (latest, b) => {
+      const candidate = parseValidDate(b.updatedAt)
+      return candidate.getTime() > latest.getTime() ? candidate : latest
+    },
+    parseValidDate(blogs[0]?.updatedAt),
+  )
 
   const blogIndexAlternates = {
     languages: {
