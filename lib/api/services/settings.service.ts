@@ -7,6 +7,10 @@ export interface SiteSettings {
   whatsapp: string | null;
   email: string | null;
   mobile: string | null;
+  codAvailable?: boolean | null;
+  deliveryWindowAr?: string | null;
+  deliveryWindowEn?: string | null;
+  returnWindowDays?: number | null;
 }
 
 export const settingsService = {

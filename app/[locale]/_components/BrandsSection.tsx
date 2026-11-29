@@ -77,16 +77,19 @@ export default function BrandsSection() {
 
   return (
     <section className=" mx-auto px-4 py-6">
-      <SectionHeader title={lang === "ar" ? "تسوق حسب العلامة التجارية" : "Shop by brand"} viewAllHref={getLocalizedPath('/catalog', lang)} viewAllText={lang === "ar" ? "الكل" : "View all"} titleSize="base" />
+      <SectionHeader title={lang === "ar" ? "تسوق حسب العلامة التجارية" : "Shop by brand"} viewAllHref={getLocalizedPath('/brands', lang)} viewAllText={lang === "ar" ? "الكل" : "View all"} titleSize="base" />
       <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
         {brands.map((brand) => {
           const brandName = lang === "ar" ? brand.nameAr : brand.nameEn;
           const logoUrl = getImageUrl(brand.logo);
+          const brandHref = brand.slug
+            ? `/brand/${brand.slug}`
+            : `/catalog?brandIds=${brand.id}`;
 
           return (
             <Link
               key={brand.id}
-              href={getLocalizedPath(`/catalog?brandIds=${brand.id}`, lang)}
+              href={getLocalizedPath(brandHref, lang)}
               className="bg-white rounded-lg border border-neutral-200 p-4 hover:shadow-md transition-shadow flex items-center justify-center"
             >
               {logoUrl ? (

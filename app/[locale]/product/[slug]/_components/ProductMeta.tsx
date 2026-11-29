@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Stars from "@/components/ui/Stars";
 import ProductBadges from "./ProductBadges";
 import ShowReviewsButton from "./ShowReviewsButton";
@@ -29,9 +30,19 @@ export default function ProductMeta({ product, brand, lang }: ProductMetaProps) 
   return (
     <div>
       {brandName && (
-        <div className="text-sm font-bold mb-1" style={{ color: brand?.primary }}>
-          {brandName}
-        </div>
+        product.brand?.slug ? (
+          <Link
+            href={`/${lang === "en" ? "en" : "ar"}/brand/${product.brand.slug}`}
+            className="inline-block text-sm font-bold mb-1 hover:underline"
+            style={{ color: brand?.primary }}
+          >
+            {brandName}
+          </Link>
+        ) : (
+          <div className="text-sm font-bold mb-1" style={{ color: brand?.primary }}>
+            {brandName}
+          </div>
+        )
       )}
 
       <h1 className="text-2xl md:text-3xl font-extrabold leading-snug md:leading-snug">{title}</h1>

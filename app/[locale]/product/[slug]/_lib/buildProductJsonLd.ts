@@ -24,8 +24,9 @@ export function buildProductJsonLd({
 
   const name = locale === "ar" ? product.nameAr : product.nameEn;
   const description = locale === "ar" ? product.descriptionAr : product.descriptionEn;
+  const primaryCategory = product.categories?.[0] ?? product.category;
   const categoryName =
-    locale === "ar" ? product.category?.nameAr : product.category?.nameEn;
+    locale === "ar" ? primaryCategory?.nameAr : primaryCategory?.nameEn;
 
   // ─── Reviews + rating ────────────────────────────────────────────────────
   // Google requires a POSITIVE ratingValue/reviewCount for AggregateRating —
@@ -64,6 +65,12 @@ export function buildProductJsonLd({
       ? [product.image]
       : undefined;
 
+  const categoryUrl = primaryCategory
+    ? primaryCategory.slug
+      ? `${siteUrl}/${locale}/category/${primaryCategory.slug}`
+      : `${siteUrl}/${locale}/catalog?categoryIds=${primaryCategory.id}`
+    : undefined;
+
   const breadcrumb = {
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -73,25 +80,19 @@ export function buildProductJsonLd({
         name: locale === "ar" ? "الرئيسية" : "Home",
         item: `${siteUrl}/${locale}`,
       },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: locale === "ar" ? "المتجر" : "Shop",
-        item: `${siteUrl}/${locale}/catalog`,
-      },
-      ...(product.category
+      ...(primaryCategory
         ? [
             {
               "@type": "ListItem",
-              position: 3,
+              position: 2,
               name: categoryName,
-              item: `${siteUrl}/${locale}/catalog?categoryIds=${product.category.id}`,
+              item: categoryUrl,
             },
           ]
         : []),
       {
         "@type": "ListItem",
-        position: product.category ? 4 : 3,
+        position: primaryCategory ? 3 : 2,
         name,
         item: productUrl,
       },

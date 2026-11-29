@@ -50,6 +50,8 @@ const nextConfig: NextConfig = {
   },
   // This is required to support PostHog trailing slash API requests
   skipTrailingSlashRedirect: true,
+  // Allow `next dev` (Turbopack) to run alongside the production-only `webpack` hook below.
+  turbopack: {},
   webpack(config, { dev, isServer, webpack }) {
     // Strip Next.js legacy polyfill-module for modern browsers (Chrome 111+, Safari 16.4+).
     if (!isServer && !dev) {

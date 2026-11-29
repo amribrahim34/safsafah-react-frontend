@@ -177,6 +177,15 @@ export default function Footer({ brand, settings }: FooterProps) {
                 {isRTL ? "المنتجات" : "Products"}
               </Link>
             </li>
+            <li>
+              <Link 
+                href={getLocalizedPath('/brands', locale)} 
+                className="hover:underline transition-colors"
+                style={{ color: brand.primary }}
+              >
+                {isRTL ? "العلامات التجارية" : "Brands"}
+              </Link>
+            </li>
             {/* <li>
               <Link 
                 href={getLocalizedPath('/catalog?sort=bestsellers', locale)} 

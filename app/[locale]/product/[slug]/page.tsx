@@ -162,15 +162,20 @@ export default async function ProductPage({
   }
 
   const productName = lang === "ar" ? product.nameAr : product.nameEn;
-  const categoryName = lang === "ar" ? product.category?.nameAr : product.category?.nameEn;
+  const primaryCategory = product.categories?.[0] ?? product.category;
+  const categoryName = lang === "ar" ? primaryCategory?.nameAr : primaryCategory?.nameEn;
+  const categoryHref = primaryCategory
+    ? primaryCategory.slug
+      ? `/${locale}/category/${primaryCategory.slug}`
+      : `/${locale}/catalog?categoryIds=${primaryCategory.id}`
+    : undefined;
   const breadcrumbItems = [
     { label: lang === "ar" ? "الرئيسية" : "Home", href: `/${locale}` },
-    { label: lang === "ar" ? "المتجر" : "Shop", href: `/${locale}/catalog` },
-    ...(product.category
+    ...(primaryCategory
       ? [
           {
             label: categoryName ?? "",
-            href: `/${locale}/catalog?categoryIds=${product.category.id}`,
+            href: categoryHref,
           },
         ]
       : []),
@@ -182,7 +187,11 @@ export default async function ProductPage({
       {/* Structured data for Google rich results (price, stock, rating) */}
       <ProductJsonLd product={product} locale={locale} slug={canonicalSlug} reviews={reviews} />
 
-      <Breadcrumbs items={breadcrumbItems} locale={locale} />
+      <Breadcrumbs
+        items={breadcrumbItems}
+        locale={locale}
+        ariaLabel={lang === "ar" ? "مسار التنقل" : "Breadcrumb"}
+      />
 
       {/* Server-rendered hero — h1, price, badges in initial HTML for SEO */}
       <ProductHero product={product} brand={BRAND} lang={lang} reviews={reviews} />

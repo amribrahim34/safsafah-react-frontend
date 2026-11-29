@@ -5,6 +5,7 @@ export interface ProductBrand {
   id: number;
   nameAr: string;
   nameEn: string;
+  slug?: string | null;
   logo: string | null;
   createdAt?: string;
   updatedAt?: string;
@@ -14,8 +15,9 @@ export interface ProductCategory {
   id: number;
   nameAr: string;
   nameEn: string;
+  slug?: string | null;
   image: string | null;
-  parentId: number | null;
+  parentId?: number | null;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -28,7 +30,8 @@ export interface Product {
   nameEn: string;
   descriptionAr?: string;
   descriptionEn?: string;
-  category: ProductCategory;
+  category?: ProductCategory;
+  categories?: ProductCategory[];
   brand: ProductBrand;
   price: number;
   originalPrice?: number;
@@ -45,7 +48,7 @@ export interface Product {
   images?: string[];
   activeIngredients?: { id: number; nameAr: string; nameEn: string }[];
   skinTypes?: { id: number; nameAr: string; nameEn: string }[];
-  skinConcerns?: string[];
+  skinConcerns?: Array<{ id: number; nameAr: string; nameEn: string } | string>;
   onSale?: boolean;
   inStock?: boolean;
   stock?: number;

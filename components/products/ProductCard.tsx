@@ -23,6 +23,7 @@ interface ProductCardProps {
   nameAr: string;
   nameEn: string;
   brandId?: number;
+  brandSlug?: string | null;
   brandNameAr?: string;
   brandNameEn?: string;
   price: number;
@@ -32,6 +33,7 @@ interface ProductCardProps {
   finalPrice?: number;
   rating?: number;
   image: string;
+  priority?: boolean;
   isRecommended?: boolean;
   isInWishlist?: boolean;
   brand: {
@@ -47,6 +49,7 @@ export default function ProductCard({
   slugEn,
   nameAr,
   nameEn,
+  brandSlug,
   brandNameAr,
   brandNameEn,
   price,
@@ -56,6 +59,7 @@ export default function ProductCard({
   finalPrice,
   rating = 0,
   image,
+  priority = false,
   isRecommended = false,
   isInWishlist = false,
   brand,
@@ -91,7 +95,7 @@ export default function ProductCard({
 
   return (
     <div
-      className="flex flex-col rounded-2xl bg-white overflow-hidden shadow-lg"
+      className="product-card flex flex-col rounded-2xl bg-white overflow-hidden shadow-lg"
       style={borderStyle}
     >
       {/* Product image */}
@@ -104,7 +108,9 @@ export default function ProductCard({
               fill
               sizes="(max-width: 768px) 50vw, 25vw"
               className="object-contain"
-              loading="lazy"
+              priority={priority}
+              fetchPriority={priority ? "high" : undefined}
+              loading={priority ? undefined : "lazy"}
             />
           ) : null}
         </Link>
@@ -139,12 +145,22 @@ export default function ProductCard({
       <div className="p-2 sm:p-3 flex flex-col flex-1">
         {/* Brand name */}
         {(brandNameAr || brandNameEn) && (
-          <div
-            className="text-xs lg:text-base font-bold mb-0.5"
-            style={{ color: brand.primary }}
-          >
-            {lang === "ar" ? brandNameAr : brandNameEn}
-          </div>
+          brandSlug ? (
+            <Link
+              href={getLocalizedPath(`/brand/${brandSlug}`, lang)}
+              className="inline-block text-xs lg:text-base font-bold mb-0.5 hover:underline"
+              style={{ color: brand.primary }}
+            >
+              {lang === "ar" ? brandNameAr : brandNameEn}
+            </Link>
+          ) : (
+            <div
+              className="text-xs lg:text-base font-bold mb-0.5"
+              style={{ color: brand.primary }}
+            >
+              {lang === "ar" ? brandNameAr : brandNameEn}
+            </div>
+          )
         )}
 
         {/* Name */}

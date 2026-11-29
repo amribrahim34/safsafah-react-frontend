@@ -9,3 +9,4 @@ export * from './auth.types';
 export * from './beauty-profile.types';
 export * from './home.types';
 export * from './catalog-filters.types';
+export * from './collection.types';

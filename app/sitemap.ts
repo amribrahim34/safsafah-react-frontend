@@ -22,6 +22,7 @@ const staticRoutes: {
   priority: number
 }[] = [
   { path: '', lastModified: '2025-01-01', changeFrequency: 'weekly', priority: 1.0 },
+  { path: '/brands', lastModified: '2026-11-29', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/landing/beauty-of-joseon-relief-sun-aqua-fresh', lastModified: '2026-11-25', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/landing/dr-althea-345-relief-cream', lastModified: '2026-11-25', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/landing/cicaplast-baume-b5', lastModified: '2026-11-25', changeFrequency: 'weekly', priority: 0.9 },
@@ -35,6 +36,13 @@ const staticRoutes: {
 interface ProductSlug {
   slugEn?: string
   slugAr?: string
+  updatedAt?: string
+}
+
+interface CollectionSlugEntry {
+  slug: string
+  productsCount: number
+  isIndexable: boolean
   updatedAt?: string
 }
 
@@ -123,6 +131,80 @@ const getCachedProductSlugs = unstable_cache(
   { revalidate: 3600 }           // refresh every hour; stale value kept on error
 )
 
+function mapCollectionEntry(item: any): CollectionSlugEntry | null {
+  const slug = typeof item?.slug === 'string' && item.slug.trim() ? item.slug.trim() : null
+  if (!slug) return null
+  const isIndexable = (item?.isIndexable ?? item?.is_indexable) !== false
+  return {
+    slug,
+    productsCount: Number(item?.productsCount ?? item?.products_count ?? 0),
+    isIndexable,
+    updatedAt: item?.updatedAt || item?.updated_at || undefined,
+  }
+}
+
+function flattenCategoryEntries(nodes: any[]): CollectionSlugEntry[] {
+  const result: CollectionSlugEntry[] = []
+  const seen = new Set<string>()
+  const walk = (list: any[]) => {
+    for (const node of list) {
+      const mapped = mapCollectionEntry(node)
+      if (mapped && !seen.has(mapped.slug)) {
+        seen.add(mapped.slug)
+        result.push(mapped)
+      }
+      if (Array.isArray(node?.children) && node.children.length > 0) {
+        walk(node.children)
+      }
+    }
+  }
+  walk(nodes)
+  return result
+}
+
+async function fetchCollectionWithFallback<T>(
+  endpoint: string,
+  transform: (items: any[]) => T[],
+): Promise<T[]> {
+  const primaryApi = normalizeApiUrl(process.env.NEXT_PUBLIC_API_BASE_URL)
+  const attempt = async (baseUrl: string): Promise<T[]> => {
+    const res = await fetch(`${baseUrl}${endpoint}`, {
+      headers: { Accept: 'application/json' },
+    })
+    if (!res.ok) {
+      throw new Error(`${endpoint} API responded with ${res.status} (${baseUrl})`)
+    }
+    const json = await res.json()
+    const items = Array.isArray(json) ? json : (json?.data ?? [])
+    return transform(Array.isArray(items) ? items : [])
+  }
+
+  try {
+    return await attempt(primaryApi)
+  } catch (primaryErr) {
+    if (primaryApi !== FALLBACK_PROD_API) {
+      console.warn(`[sitemap] Primary API (${primaryApi}) failed for ${endpoint}. Retrying production API...`, primaryErr)
+      return await attempt(FALLBACK_PROD_API)
+    }
+    throw primaryErr
+  }
+}
+
+const getCachedCategorySlugs = unstable_cache(
+  () => fetchCollectionWithFallback('/categories', flattenCategoryEntries),
+  ['sitemap-category-slugs-v1'],
+  { revalidate: 3600 },
+)
+
+const getCachedBrandSlugs = unstable_cache(
+  () =>
+    fetchCollectionWithFallback('/brands', (items) =>
+      items.map(mapCollectionEntry).filter((b): b is CollectionSlugEntry => b !== null),
+    ),
+  ['sitemap-brand-slugs-v1'],
+  { revalidate: 3600 },
+)
+
 // ─── Sitemap ──────────────────────────────────────────────────────────────────
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -203,6 +285,54 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })
     }
   }
+
+  // 3. Category & Brand pages — skip empty (0 products) or non-indexable entries
+  let categories: CollectionSlugEntry[] = []
+  let brands: CollectionSlugEntry[] = []
+  try {
+    ;[categories, brands] = await Promise.all([
+      getCachedCategorySlugs(),
+      getCachedBrandSlugs(),
+    ])
+  } catch (err) {
+    console.error('[sitemap] Failed to fetch category/brand slugs:', err)
+  }
+
+  const pushCollectionEntries = (
+    items: CollectionSlugEntry[],
+    segment: 'category' | 'brand',
+  ) => {
+    for (const item of items) {
+      if (!item.isIndexable || item.productsCount <= 0) continue
+
+      const modified = item.updatedAt ? new Date(item.updatedAt) : new Date('2025-01-01')
+      const alternates = {
+        languages: {
+          en: `${BASE_URL}/en/${segment}/${item.slug}`,
+          ar: `${BASE_URL}/ar/${segment}/${item.slug}`,
+        },
+      }
+
+      entries.push({
+        url: `${BASE_URL}/en/${segment}/${item.slug}`,
+        lastModified: modified,
+        changeFrequency: 'weekly',
+        priority: 0.8,
+        alternates,
+      })
+
+      entries.push({
+        url: `${BASE_URL}/ar/${segment}/${item.slug}`,
+        lastModified: modified,
+        changeFrequency: 'weekly',
+        priority: 0.8,
+        alternates,
+      })
+    }
+  }
+
+  pushCollectionEntries(categories, 'category')
+  pushCollectionEntries(brands, 'brand')
 
   return entries
 }

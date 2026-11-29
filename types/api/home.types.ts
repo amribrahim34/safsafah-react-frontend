@@ -29,6 +29,7 @@ export interface HomeCategory {
   id: number;
   nameAr: string;
   nameEn: string;
+  slug?: string | null;
   image: string;
 }
 
@@ -39,5 +40,6 @@ export interface HomeBrand {
   id: number;
   nameAr: string;
   nameEn: string;
+  slug?: string | null;
   logo: string;
 }

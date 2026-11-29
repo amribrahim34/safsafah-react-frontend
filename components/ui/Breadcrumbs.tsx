@@ -10,13 +10,14 @@ export interface BreadcrumbItem {
 interface BreadcrumbsProps {
   items: BreadcrumbItem[];
   locale: string;
+  ariaLabel?: string;
 }
 
 /**
  * Shared breadcrumb trail. Pass already-localized labels and locale-prefixed
  * hrefs; the last item (no href) is rendered as the current page.
  */
-export default function Breadcrumbs({ items, locale }: BreadcrumbsProps) {
+export default function Breadcrumbs({ items, locale, ariaLabel }: BreadcrumbsProps) {
   const isRTL = locale === 'ar';
 
   const chevron = (
@@ -32,7 +33,7 @@ export default function Breadcrumbs({ items, locale }: BreadcrumbsProps) {
   );
 
   return (
-    <nav aria-label="breadcrumb" className="bg-white border-b border-neutral-100">
+    <nav aria-label={ariaLabel ?? 'breadcrumb'} className="bg-white border-b border-neutral-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
         <ol
           className="flex items-center gap-2 flex-wrap text-sm text-neutral-500"

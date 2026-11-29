@@ -18,6 +18,7 @@ interface ProductGridItem {
   finalPrice?: number;
   brand?: {
     id?: number;
+    slug?: string | null;
     nameAr?: string;
     nameEn?: string;
     name_ar?: string;
@@ -45,12 +46,14 @@ export default function ProductGrid({ products, brand }: ProductGridProps) {
         const brandNameAr = p.brand?.nameAr ?? p.brand?.name_ar;
         const brandNameEn = p.brand?.nameEn ?? p.brand?.name_en;
         const brandId = p.brand?.id;
+        const brandSlug = p.brand?.slug;
 
         return (
           <ProductCard
             key={p.id}
             {...p}
             brandId={brandId}
+            brandSlug={brandSlug}
             brandNameAr={brandNameAr}
             brandNameEn={brandNameEn}
             brand={brand}

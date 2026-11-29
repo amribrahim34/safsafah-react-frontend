@@ -8,6 +8,10 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   whatsapp: '201061016045',
   email: 'safsafah035@gmail.com',
   mobile: '201061016045',
+  codAvailable: true,
+  deliveryWindowAr: '1-5 أيام',
+  deliveryWindowEn: '1-5 days',
+  returnWindowDays: 14,
 };
 
 /**
@@ -26,6 +30,20 @@ export async function getSettingsServer(): Promise<SiteSettings> {
     const data = json?.data ?? json;
     if (!data || typeof data !== 'object') return DEFAULT_SITE_SETTINGS;
 
+    const rawCod = data.codAvailable ?? data.cod_available ?? data.cod;
+    const rawDeliveryAr =
+      data.deliveryWindowAr ?? data.delivery_window_ar ?? data.deliveryWindow ?? data.delivery_window;
+    const rawDeliveryEn =
+      data.deliveryWindowEn ?? data.delivery_window_en ?? data.deliveryWindow ?? data.delivery_window;
+    const rawReturnDays =
+      data.returnWindowDays ?? data.return_window_days ?? data.returnWindow ?? data.return_window;
+    const parsedReturnDays =
+      typeof rawReturnDays === 'number' && Number.isFinite(rawReturnDays) && rawReturnDays > 0
+        ? rawReturnDays
+        : typeof rawReturnDays === 'string' && /^\d+$/.test(rawReturnDays.trim())
+          ? Number(rawReturnDays.trim())
+          : DEFAULT_SITE_SETTINGS.returnWindowDays;
+
     return {
       facebook: data.facebook ?? null,
       instagram: data.instagram ?? null,
@@ -33,6 +51,17 @@ export async function getSettingsServer(): Promise<SiteSettings> {
       whatsapp: data.whatsapp ?? null,
       email: data.email ?? null,
       mobile: data.mobile ?? null,
+      codAvailable:
+        typeof rawCod === 'boolean' ? rawCod : DEFAULT_SITE_SETTINGS.codAvailable,
+      deliveryWindowAr:
+        typeof rawDeliveryAr === 'string' && rawDeliveryAr.trim()
+          ? rawDeliveryAr.trim()
+          : DEFAULT_SITE_SETTINGS.deliveryWindowAr,
+      deliveryWindowEn:
+        typeof rawDeliveryEn === 'string' && rawDeliveryEn.trim()
+          ? rawDeliveryEn.trim()
+          : DEFAULT_SITE_SETTINGS.deliveryWindowEn,
+      returnWindowDays: parsedReturnDays,
     };
   } catch {
     return DEFAULT_SITE_SETTINGS;
