@@ -137,15 +137,40 @@ function fitTitleUnder60(candidates: string[]): string {
   return truncateAtWord(candidates[candidates.length - 1] ?? '', MAX_TITLE_LEN);
 }
 
+/**
+ * Resolves a language-matching SEO text field from a category or brand payload,
+ * supporting both camelCase and snake_case keys and treating empty/HTML-only values as missing.
+ */
+function getLocalizedSeoText(
+  item: CategorySeoItem | BrandSeoItem,
+  locale: string,
+  field: 'metaTitle' | 'metaDescription' | 'description',
+): string {
+  const isAr = locale === 'ar';
+  const raw =
+    field === 'metaTitle'
+      ? isAr
+        ? (item.metaTitleAr ?? item.meta_title_ar)
+        : (item.metaTitleEn ?? item.meta_title_en)
+      : field === 'metaDescription'
+        ? isAr
+          ? (item.metaDescriptionAr ?? item.meta_description_ar)
+          : (item.metaDescriptionEn ?? item.meta_description_en)
+        : isAr
+          ? (item.descriptionAr ?? item.description_ar)
+          : (item.descriptionEn ?? item.description_en);
+  return stripHtmlTags(raw);
+}
+
 function buildCategoryTitle(
   category: CategorySeoItem,
   products: Product[],
   locale: string,
-): string {
+): { title: string; isCustom: boolean } {
   const isAr = locale === 'ar';
-  const customMeta = (isAr ? category.metaTitleAr : category.metaTitleEn)?.trim();
+  const customMeta = getLocalizedSeoText(category, locale, 'metaTitle');
   if (customMeta) {
-    return truncateAtWord(customMeta, MAX_TITLE_LEN);
+    return { title: customMeta, isCustom: true };
   }
 
   const name = (isAr ? category.nameAr : category.nameEn)?.trim() || category.nameEn || category.nameAr;
@@ -165,14 +190,17 @@ function buildCategoryTitle(
   candidates.push(isAr ? `${name} في مصر ${suffix}` : `${name} in Egypt ${suffix}`);
   candidates.push(`${name} ${suffix}`);
 
-  return fitTitleUnder60(candidates);
+  return { title: fitTitleUnder60(candidates), isCustom: false };
 }
 
-function buildBrandTitle(brand: BrandSeoItem, locale: string): string {
+function buildBrandTitle(
+  brand: BrandSeoItem,
+  locale: string,
+): { title: string; isCustom: boolean } {
   const isAr = locale === 'ar';
-  const customMeta = (isAr ? brand.metaTitleAr : brand.metaTitleEn)?.trim();
+  const customMeta = getLocalizedSeoText(brand, locale, 'metaTitle');
   if (customMeta) {
-    return truncateAtWord(customMeta, MAX_TITLE_LEN);
+    return { title: customMeta, isCustom: true };
   }
 
   const arName = brand.nameAr?.trim() || brand.nameEn?.trim() || '';
@@ -180,21 +208,27 @@ function buildBrandTitle(brand: BrandSeoItem, locale: string): string {
   const latinUpper = enName.toUpperCase();
 
   if (isAr) {
-    return fitTitleUnder60([
-      `${arName} في مصر – منتجات ${latinUpper} الأصلية | صفصافه`,
-      `${arName} في مصر – ${latinUpper} الأصلية | صفصافه`,
-      `${arName} في مصر – ${latinUpper} | صفصافه`,
-      `${arName} – ${latinUpper} | صفصافه`,
-      `${arName} | صفصافه`,
-    ]);
+    return {
+      title: fitTitleUnder60([
+        `${arName} في مصر – منتجات ${latinUpper} الأصلية | صفصافه`,
+        `${arName} في مصر – ${latinUpper} الأصلية | صفصافه`,
+        `${arName} في مصر – ${latinUpper} | صفصافه`,
+        `${arName} – ${latinUpper} | صفصافه`,
+        `${arName} | صفصافه`,
+      ]),
+      isCustom: false,
+    };
   }
 
-  return fitTitleUnder60([
-    `${enName} in Egypt – Original Products | Safsafah`,
-    `${enName} Egypt – Original | Safsafah`,
-    `${enName} in Egypt | Safsafah`,
-    `${enName} | Safsafah`,
-  ]);
+  return {
+    title: fitTitleUnder60([
+      `${enName} in Egypt – Original Products | Safsafah`,
+      `${enName} Egypt – Original | Safsafah`,
+      `${enName} in Egypt | Safsafah`,
+      `${enName} | Safsafah`,
+    ]),
+    isCustom: false,
+  };
 }
 
 function getDistinctHighlightNames(
@@ -268,7 +302,7 @@ export function buildCollectionDescription({
   settings: SiteSettings;
 }): string {
   const isAr = locale === 'ar';
-  const customMeta = (isAr ? item.metaDescriptionAr : item.metaDescriptionEn)?.trim();
+  const customMeta = getLocalizedSeoText(item, locale, 'metaDescription');
   if (customMeta) {
     return customMeta;
   }
@@ -366,7 +400,7 @@ export function buildCollectionIntro({
   settings: SiteSettings;
 }): string {
   const isAr = locale === 'ar';
-  const rawDesc = stripHtmlTags(isAr ? item.descriptionAr : item.descriptionEn);
+  const rawDesc = getLocalizedSeoText(item, locale, 'description');
   if (rawDesc) {
     return rawDesc;
   }
@@ -436,7 +470,7 @@ export function buildCollectionMetadata({
   const routePath = mode === 'category' ? `/category/${slug}` : `/brand/${slug}`;
   const canonicalUrl = `${BASE_URL}/${lang}${routePath}`;
 
-  const rawTitle =
+  const { title: rawTitle, isCustom: isCustomTitle } =
     mode === 'category'
       ? buildCategoryTitle(item as CategorySeoItem, products, lang)
       : buildBrandTitle(item as BrandSeoItem, lang);
@@ -446,7 +480,8 @@ export function buildCollectionMetadata({
     rawTitle.includes('صفصافة') ||
     rawTitle.toLowerCase().includes('safsafah');
 
-  const title: Metadata['title'] = hasBrandSuffix ? { absolute: rawTitle } : rawTitle;
+  const title: Metadata['title'] =
+    isCustomTitle || hasBrandSuffix ? { absolute: rawTitle } : rawTitle;
   const description = buildCollectionDescription({
     mode,
     item,

@@ -16,17 +16,26 @@ export interface NormalizedFaqEntry {
   answer: string;
 }
 
-export interface CategorySeoItem {
+export interface CollectionSeoFields {
+  descriptionAr?: string | null;
+  descriptionEn?: string | null;
+  description_ar?: string | null;
+  description_en?: string | null;
+  metaTitleAr?: string | null;
+  metaTitleEn?: string | null;
+  meta_title_ar?: string | null;
+  meta_title_en?: string | null;
+  metaDescriptionAr?: string | null;
+  metaDescriptionEn?: string | null;
+  meta_description_ar?: string | null;
+  meta_description_en?: string | null;
+}
+
+export interface CategorySeoItem extends CollectionSeoFields {
   id: number;
   nameAr: string;
   nameEn: string;
   slug: string | null;
-  descriptionAr?: string | null;
-  descriptionEn?: string | null;
-  metaTitleAr?: string | null;
-  metaTitleEn?: string | null;
-  metaDescriptionAr?: string | null;
-  metaDescriptionEn?: string | null;
   image?: string | null;
   productsCount?: number;
   is_indexable?: boolean | null;
@@ -39,17 +48,11 @@ export interface CategorySeoItem {
   children?: CategorySeoItem[];
 }
 
-export interface BrandSeoItem {
+export interface BrandSeoItem extends CollectionSeoFields {
   id: number;
   nameAr: string;
   nameEn: string;
   slug: string | null;
-  descriptionAr?: string | null;
-  descriptionEn?: string | null;
-  metaTitleAr?: string | null;
-  metaTitleEn?: string | null;
-  metaDescriptionAr?: string | null;
-  metaDescriptionEn?: string | null;
   logo?: string | null;
   productsCount?: number;
   is_indexable?: boolean | null;

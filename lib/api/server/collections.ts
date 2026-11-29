@@ -87,16 +87,29 @@ export function hasActiveCollectionModifiers(query: CollectionQueryState): boole
   );
 }
 
+type FetchApiJsonOptions = {
+  revalidate?: number;
+  tags?: string[];
+  cache?: RequestCache;
+};
+
 async function fetchApiJson<T>(
   path: string,
-  revalidate = 3600,
-  tags?: string[],
+  { revalidate = 3600, tags, cache: fetchCache }: FetchApiJsonOptions = {},
 ): Promise<FetchDetailResult<T>> {
   try {
-    const res = await fetch(`${env.NEXT_PUBLIC_API_BASE_URL}${path}`, {
-      next: { revalidate, ...(tags ? { tags } : {}) },
+    const init: RequestInit & { next?: { revalidate?: number; tags?: string[] } } = {
       headers: { Accept: 'application/json' },
-    });
+    };
+
+    // Never mix `cache: 'no-store'` with `next.revalidate` in Next.js 16.
+    if (fetchCache) {
+      init.cache = fetchCache;
+    } else {
+      init.next = { revalidate, ...(tags ? { tags } : {}) };
+    }
+
+    const res = await fetch(`${env.NEXT_PUBLIC_API_BASE_URL}${path}`, init);
 
     if (res.status === 404) {
       return { status: 'not_found' };
@@ -122,8 +135,7 @@ export const getCategoryDetailServer = cache(
     const safeSlug = encodeURIComponent(slug);
     return fetchApiJson<CategoryDetailApiData>(
       `/categories/${safeSlug}?page=${page}&limit=${limit}`,
-      3600,
-      ['categories', `category:${slug}`],
+      { revalidate: 3600, tags: ['categories', `category:${slug}`] },
     );
   },
 );
@@ -137,20 +149,25 @@ export const getBrandDetailServer = cache(
     const safeSlug = encodeURIComponent(slug);
     return fetchApiJson<BrandDetailApiData>(
       `/brands/${safeSlug}?page=${page}&limit=${limit}`,
-      3600,
-      ['brands', `brand:${slug}`],
+      { cache: 'no-store' },
     );
   },
 );
 
 export const getCategoriesTreeServer = cache(async (): Promise<CategorySeoItem[]> => {
-  const res = await fetchApiJson<CategorySeoItem[]>('/categories', 3600, ['categories']);
+  const res = await fetchApiJson<CategorySeoItem[]>('/categories', {
+    revalidate: 3600,
+    tags: ['categories'],
+  });
   if (res.status !== 'ok') return [];
   return Array.isArray(res.data) ? res.data : [];
 });
 
 export const getAllBrandsServer = cache(async (): Promise<BrandSeoItem[]> => {
-  const res = await fetchApiJson<BrandSeoItem[]>('/brands', 3600, ['brands']);
+  const res = await fetchApiJson<BrandSeoItem[]>('/brands', {
+    revalidate: 3600,
+    tags: ['brands'],
+  });
   if (res.status !== 'ok') return [];
   return Array.isArray(res.data) ? res.data : [];
 });
@@ -213,10 +230,10 @@ function dedupeCategoryFilterTree(items: FilterOptionItem[]): FilterOptionItem[]
 export const getCollectionFilterOptionsServer = cache(
   async (): Promise<CollectionFilterOptions> => {
     const [brandsRes, categoriesRes, skinTypesRes, skinConcernsRes] = await Promise.all([
-      fetchApiJson<any[]>('/filters/brands', 3600, ['brands']),
-      fetchApiJson<any[]>('/filters/categories', 3600, ['categories']),
-      fetchApiJson<any[]>('/filters/skin-types', 3600),
-      fetchApiJson<any[]>('/filters/skin-concerns', 3600),
+      fetchApiJson<any[]>('/filters/brands', { revalidate: 3600, tags: ['brands'] }),
+      fetchApiJson<any[]>('/filters/categories', { revalidate: 3600, tags: ['categories'] }),
+      fetchApiJson<any[]>('/filters/skin-types', { revalidate: 3600 }),
+      fetchApiJson<any[]>('/filters/skin-concerns', { revalidate: 3600 }),
     ]);
 
     return {
