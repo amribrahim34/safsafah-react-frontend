@@ -8,9 +8,10 @@ import { getFixedT } from '@/lib/i18n-helpers';
 interface Props {
   tocItems: TocItem[];
   locale: string;
+  variant?: 'desktop' | 'mobile';
 }
 
-export default function BlogPostTocClient({ tocItems, locale }: Props) {
+export default function BlogPostTocClient({ tocItems, locale, variant = 'desktop' }: Props) {
   const t = getFixedT(locale, 'blog');
   const [activeId, setActiveId] = useState<string>('');
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -39,7 +40,7 @@ export default function BlogPostTocClient({ tocItems, locale }: Props) {
 
   if (tocItems.length === 0) return null;
 
-  const TocList = () => (
+  const renderTocList = () => (
     <nav aria-label={t('tableOfContents')}>
       <ul className="space-y-1 text-sm" dir={isRTL ? 'rtl' : 'ltr'}>
         {tocItems.map((item) => {
@@ -66,17 +67,8 @@ export default function BlogPostTocClient({ tocItems, locale }: Props) {
     </nav>
   );
 
-  return (
-    <>
-      {/* Desktop TOC */}
-      <div className="hidden lg:block">
-        <h2 className="text-xs font-semibold uppercase tracking-widest text-neutral-400 mb-4">
-          {t('tableOfContents')}
-        </h2>
-        <TocList />
-      </div>
-
-      {/* Mobile TOC — collapsible */}
+  if (variant === 'mobile') {
+    return (
       <div className="lg:hidden mb-6 rounded-2xl border border-neutral-200 bg-white overflow-hidden">
         <button
           onClick={() => setMobileOpen((prev) => !prev)}
@@ -96,10 +88,19 @@ export default function BlogPostTocClient({ tocItems, locale }: Props) {
         </button>
         {mobileOpen && (
           <div className="px-5 pb-4">
-            <TocList />
+            {renderTocList()}
           </div>
         )}
       </div>
-    </>
+    );
+  }
+
+  return (
+    <div>
+      <h2 className="text-xs font-semibold uppercase tracking-widest text-neutral-400 mb-4">
+        {t('tableOfContents')}
+      </h2>
+      {renderTocList()}
+    </div>
   );
 }

@@ -199,7 +199,7 @@ export default async function BlogPostPage({ params }: { params: PageParams }) {
           {/* Article column */}
           <div className="min-w-0 bg-white rounded-3xl shadow-sm px-6 py-8 sm:px-10 sm:py-12">
             {tocItems.length > 0 && (
-              <BlogPostTocClient tocItems={tocItems} locale={locale} />
+              <BlogPostTocClient tocItems={tocItems} locale={locale} variant="mobile" />
             )}
 
             <BlogPostContent

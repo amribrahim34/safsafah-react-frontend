@@ -20,7 +20,7 @@ export default function BlogPostSidebar({
       {/* Table of Contents — client component handles scroll-spy */}
       {tocItems.length > 0 && (
         <div className="bg-white rounded-2xl border border-neutral-100 p-6">
-          <BlogPostTocClient tocItems={tocItems} locale={locale} />
+          <BlogPostTocClient tocItems={tocItems} locale={locale} variant="desktop" />
         </div>
       )}
 
