@@ -1,6 +1,85 @@
 import { buildOfferShippingDetails } from "@/lib/seo";
-import type { Product } from "@/types/models/product";
+import { getProductMedia } from "@/lib/product-media";
+import type { Product, ProductMedia } from "@/types/models/product";
 import type { LocalReview } from "../types";
+
+const MAX_JSONLD_IMAGES = 10;
+
+function toAbsoluteUrl(url: string, siteUrl: string): string {
+  const trimmed = url.trim();
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (trimmed.startsWith("//")) return `https:${trimmed}`;
+  return `${siteUrl}${trimmed.startsWith("/") ? "" : "/"}${trimmed}`;
+}
+
+function buildJsonLdImages(product: Product, siteUrl: string): string[] | undefined {
+  const mediaItems = getProductMedia(product);
+  const videoUrls = new Set(
+    mediaItems
+      .filter((item) => item.type === "video")
+      .map((item) => toAbsoluteUrl(item.url, siteUrl))
+  );
+
+  const rawCandidates: string[] = [];
+  const hasExplicitImages = Array.isArray(product.images) && product.images.length > 0;
+
+  if (hasExplicitImages) {
+    rawCandidates.push(...product.images!);
+  } else {
+    if (product.image) rawCandidates.push(product.image);
+    rawCandidates.push(
+      ...mediaItems.filter((item) => item.type === "image").map((item) => item.url)
+    );
+  }
+
+  if (product.image && rawCandidates.length === 0) {
+    rawCandidates.push(product.image);
+  }
+
+  const uniqueImages: string[] = [];
+  const seen = new Set<string>();
+
+  for (const candidate of rawCandidates) {
+    if (typeof candidate !== "string" || !candidate.trim()) continue;
+    const abs = toAbsoluteUrl(candidate, siteUrl);
+    if (videoUrls.has(abs) || seen.has(abs)) continue;
+    seen.add(abs);
+    uniqueImages.push(abs);
+    if (uniqueImages.length >= MAX_JSONLD_IMAGES) break;
+  }
+
+  return uniqueImages.length > 0 ? uniqueImages : undefined;
+}
+
+type ProductMediaWithUploadDate = ProductMedia & { uploadDate?: string | null };
+
+function buildVideoObjects(
+  product: Product,
+  siteUrl: string,
+  productName?: string,
+  productDescription?: string
+): Record<string, unknown>[] {
+  const mediaItems = getProductMedia(product) as ProductMediaWithUploadDate[];
+  const videos: Record<string, unknown>[] = [];
+
+  for (const item of mediaItems) {
+    if (item.type !== "video") continue;
+    const thumbnail = item.thumbnail?.trim();
+    const uploadDate = item.uploadDate?.trim();
+    if (!thumbnail || !uploadDate || Number.isNaN(Date.parse(uploadDate))) continue;
+
+    videos.push({
+      "@type": "VideoObject",
+      name: item.alt?.trim() || productName || "Product video",
+      description: productDescription || item.alt?.trim() || productName || "Product video",
+      thumbnailUrl: toAbsoluteUrl(thumbnail, siteUrl),
+      contentUrl: toAbsoluteUrl(item.url, siteUrl),
+      uploadDate,
+    });
+  }
+
+  return videos;
+}
 
 interface BuildProductJsonLdOptions {
   product: Product;
@@ -20,7 +99,7 @@ export function buildProductJsonLd({
   slug,
   reviews = [],
 }: BuildProductJsonLdOptions): Record<string, unknown> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://safsafah.com";
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://safsafah.com").replace(/\/+$/, "");
   const productUrl = `${siteUrl}/${locale}/product/${slug}`;
 
   const name = locale === "ar" ? product.nameAr : product.nameEn;
@@ -59,12 +138,9 @@ export function buildProductJsonLd({
     ...(r.comment?.trim() ? { reviewBody: r.comment.trim() } : {}),
   }));
 
-  // Prefer the full gallery; fall back to the single primary image.
-  const images = product.images?.length
-    ? product.images
-    : product.image
-      ? [product.image]
-      : undefined;
+  // Prefer image-only gallery URLs (primary first, absolute, max 10); never include videos.
+  const images = buildJsonLdImages(product, siteUrl);
+  const videoObjects = buildVideoObjects(product, siteUrl, name, description);
 
   const categoryUrl = primaryCategory
     ? primaryCategory.slug
@@ -156,6 +232,9 @@ export function buildProductJsonLd({
             }
           : {}),
         ...(reviewItems.length ? { review: reviewItems } : {}),
+        ...(videoObjects.length
+          ? { subjectOf: videoObjects.length === 1 ? videoObjects[0] : videoObjects }
+          : {}),
       },
       breadcrumb,
     ],

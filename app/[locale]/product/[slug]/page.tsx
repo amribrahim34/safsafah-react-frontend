@@ -5,6 +5,7 @@ import enHome from "@/locales/en/home.json";
 import arHome from "@/locales/ar/home.json";
 import { BRAND } from "@/content/brand";
 import { ApiException } from "@/lib/api/client";
+import { getProductMedia } from "@/lib/product-media";
 import { productsService } from "@/lib/api/services/products.service";
 import type { Language } from "@/types/models/common";
 import type { BrandColors } from "@/types/models/brand";
@@ -46,7 +47,11 @@ export async function generateMetadata({
     const enSlug = product.slugEn?.trim() || slug;
     const canonicalSlug = locale === "ar" ? arSlug : enSlug;
     const productUrl = `${siteUrl}/${locale}/product/${canonicalSlug}`;
-    const imageUrl = product.image ?? "";
+    const imageUrl =
+      product.image?.trim() ||
+      product.images?.find((u) => typeof u === "string" && u.trim().length > 0)?.trim() ||
+      getProductMedia(product).find((m) => m.type === "image")?.url ||
+      "";
 
     return {
       title: title ?? undefined,

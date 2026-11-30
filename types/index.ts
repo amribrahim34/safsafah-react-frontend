@@ -31,6 +31,7 @@ export type { Brand } from './models/brand';
 
 export type {
   Product,
+  ProductMedia,
   ProductFilters,
   ProductSearchResult,
 } from './models/product';

@@ -22,6 +22,13 @@ export interface ProductCategory {
   updatedAt?: string;
 }
 
+export interface ProductMedia {
+  type: 'image' | 'video';
+  url: string;
+  thumbnail?: string | null;
+  alt?: string | null;
+}
+
 export interface Product {
   id: number;
   slugAr?: string;
@@ -46,6 +53,7 @@ export interface Product {
   reviews?: ProductReview[];
   tags?: string[];
   images?: string[];
+  media?: ProductMedia[];
   activeIngredients?: { id: number; nameAr: string; nameEn: string }[];
   skinTypes?: { id: number; nameAr: string; nameEn: string }[];
   skinConcerns?: Array<{ id: number; nameAr: string; nameEn: string } | string>;
