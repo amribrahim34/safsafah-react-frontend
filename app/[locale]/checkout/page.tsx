@@ -3,6 +3,12 @@
 import React, { useState, useRef, useEffect } from "react";
 import posthog from "@/lib/posthog-client";
 import { purchase as fbPurchase } from "@/lib/fbpixel";
+import {
+  pushPurchase,
+  mapOrderItemsToPurchaseItems,
+  resolveMerchantItemId,
+  type OrderItemLike,
+} from "@/lib/gtmPurchase";
 import { BRAND } from "@/content/brand";
 import { useDir } from "@/hooks/useDir";
 import { getFixedT } from "@/lib/i18n-helpers";
@@ -240,6 +246,28 @@ export default function CheckoutQuickPage() {
         item_count: cart?.items?.length,
       });
       fbPurchase(orderResult?.id, total);
+
+      const orderItemsFromApi = mapOrderItemsToPurchaseItems(
+        (orderResult as { items?: OrderItemLike[] } | undefined)?.items
+      );
+      const purchaseItems =
+        orderItemsFromApi.length > 0
+          ? orderItemsFromApi
+          : (cart?.items ?? []).map((item) => ({
+              item_id: resolveMerchantItemId(item.productId),
+              item_name: item.productNameEn || item.productNameAr || '',
+              price: item.quantity > 0 ? item.subtotal / item.quantity : item.productPrice,
+              quantity: item.quantity,
+            }));
+
+      const orderTotal = Number(orderResult?.total);
+      const orderShipping = Number(orderResult?.shipping);
+      pushPurchase({
+        orderId: orderResult?.id,
+        total: Number.isFinite(orderTotal) ? orderTotal : total,
+        shipping: Number.isFinite(orderShipping) ? orderShipping : shipping,
+        items: purchaseItems,
+      });
 
       await dispatch(fetchCart());
 

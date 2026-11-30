@@ -9,7 +9,17 @@ import { fetchCart } from '@/store/slices/cartsSlice';
 import { ordersService, ApiException } from '@/lib/api';
 import type { User } from '@/types';
 import posthog from '@/lib/posthog-client';
-import { addToCart as fbAddToCart, initiateCheckout as fbInitiateCheckout } from '@/lib/fbpixel';
+import {
+  addToCart as fbAddToCart,
+  initiateCheckout as fbInitiateCheckout,
+  purchase as fbPurchase,
+} from '@/lib/fbpixel';
+import {
+  pushPurchase,
+  mapOrderItemsToPurchaseItems,
+  resolveMerchantItemId,
+  type OrderItemLike,
+} from '@/lib/gtmPurchase';
 import { BundleSelector, FieldError, inputCls } from './BundleSelector';
 import {
   calculateShipping,
@@ -194,6 +204,40 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
         cart_total: totalPrice,
         item_count: units,
         source: 'landing_express_form',
+      });
+
+      const orderTotal = Number(result.order?.total);
+      const resolvedTotal = Number.isFinite(orderTotal) ? orderTotal : totalPrice;
+      const orderShipping = Number(result.order?.shipping);
+      const resolvedShipping = Number.isFinite(orderShipping)
+        ? orderShipping
+        : shipping > 0
+          ? shipping
+          : 0;
+
+      fbPurchase(result.order?.id, resolvedTotal);
+
+      const orderItemsFromApi = mapOrderItemsToPurchaseItems(
+        (result.order as { items?: OrderItemLike[] } | undefined)?.items
+      );
+      const unitPrice = units > 0 ? subtotal / units : product.price;
+      const purchaseItems =
+        orderItemsFromApi.length > 0
+          ? orderItemsFromApi
+          : [
+              {
+                item_id: resolveMerchantItemId(product.id),
+                item_name: product.nameEn || product.nameAr,
+                price: unitPrice,
+                quantity: units,
+              },
+            ];
+
+      pushPurchase({
+        orderId: result.order?.id,
+        total: resolvedTotal,
+        shipping: resolvedShipping,
+        items: purchaseItems,
       });
 
       // ── Success dialog ──────────────────────────────────────────────────
