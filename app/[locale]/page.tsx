@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { BRAND } from "@/content/brand";
 import { buildAlternates } from "@/lib/seo";
 // import { COPY } from "@/content/copy";
 
 import ClientWrapper from "@/components/ClientWrapper";
 import MoreBanners from "./_components/MoreBanners";
+import ResponsiveBanner from "./_components/ResponsiveBanner";
 import NewArrivals from "./_components/NewArrivals";
 import BestSellers from "./_components/BestSellers";
 import CategoriesSection from "./_components/CategoriesSection";
@@ -73,42 +72,17 @@ export default async function Home({ params }: PageProps) {
           brand={BRAND}
         />
       </section>
-      <section id="banner_1" className="w-full py-4">
-        <Link
-          href={`/${lang}/catalog`}
-          aria-label={
-            lang === 'ar'
-              ? 'بشرتكِ فيها مشكلة؟ عندنا الحل - اكتشفي حل مشكلتكِ'
-              : 'Have a skin concern? We have the solution - Discover your solution'
-          }
-          className="block w-full overflow-hidden"
-        >
-          <Image
-            src="/banners/skin-concerns-mobile.jpg"
-            alt={
-              lang === 'ar'
-                ? 'بشرتكِ فيها مشكلة؟ عندنا الحل - حب الشباب، الجفاف، التصبغات، المسامات - اكتشفي حل مشكلتكِ'
-                : 'Have a skin concern? We have the solution - Acne, Dryness, Pigmentation, Pores'
-            }
-            width={571}
-            height={1024}
-            sizes="100vw"
-            className="block md:hidden w-full h-auto"
-          />
-          <Image
-            src="/banners/skin-concerns-desktop.jpg"
-            alt={
-              lang === 'ar'
-                ? 'بشرتكِ فيها مشكلة؟ عندنا الحل - حب الشباب، الجفاف، التصبغات، المسامات - اكتشفي حل مشكلتكِ'
-                : 'Have a skin concern? We have the solution - Acne, Dryness, Pigmentation, Pores'
-            }
-            width={1024}
-            height={571}
-            sizes="100vw"
-            className="hidden md:block w-full h-auto"
-          />
-        </Link>
-      </section>
+      <ResponsiveBanner
+        id="banner_1"
+        href={`/${lang}/catalog`}
+        mobileSrc="/banners/skin-concerns-mobile.jpg"
+        desktopSrc="/banners/skin-concerns-desktop.jpg"
+        alt={
+          lang === 'ar'
+            ? 'بشرتكِ فيها مشكلة؟ عندنا الحل - حب الشباب، الجفاف، التصبغات، المسامات - اكتشفي حل مشكلتكِ'
+            : 'Have a skin concern? We have the solution - Acne, Dryness, Pigmentation, Pores'
+        }
+      />
       <section className="mx-2 lg:mx-10">
         <HomeProductSection
           titleKey="homeSections.category18.title"
@@ -116,11 +90,23 @@ export default async function Home({ params }: PageProps) {
           filters={{ categoryIds: [18] }}
           viewAllPath="/catalog?categoryIds=18"
           brand={BRAND}
-        /> 
+        />
         <section id="brands">
           <BrandsSection />
         </section>
-
+      </section>
+      <ResponsiveBanner
+        id="banner_2"
+        href={`/${lang}/catalog`}
+        mobileSrc="/banners/routine-banner-mobile.jpg"
+        desktopSrc="/banners/routine-banner-desktop.jpg"
+        alt={
+          lang === 'ar'
+            ? 'روتينك الكامل في ٣ خطوات - غسول، سيروم، واقي شمس مختارين بعناية - شوفي الروتينات'
+            : 'Your complete routine in 3 steps - Cleanser, serum, sunscreen carefully selected - View routines'
+        }
+      />
+      <section className="mx-2 lg:mx-10">
         <section id="bestsellers">
           <BestSellers brand={BRAND} />
         </section>
