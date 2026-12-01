@@ -115,7 +115,8 @@
   "homeSections": {
     "onSale": { "title": "عروض وتخفيضات", "viewAll": "المزيد" },
     "brandSomebymi": { "title": "تسوق Some By Mi", "viewAll": "المزيد" },
-    "category18": { "title": "منتجات الحماية من الشمس", "viewAll": "المزيد" }
+    "category18": { "title": "منتجات الحماية من الشمس", "viewAll": "المزيد" },
+    "category22": { "title": "ميك اب", "viewAll": "المزيد" }
   },
   "testimonials": {
     "title": "قالوا عنّا (مصريين)",

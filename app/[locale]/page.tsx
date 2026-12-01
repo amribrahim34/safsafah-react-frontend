@@ -107,6 +107,13 @@ export default async function Home({ params }: PageProps) {
         }
       />
       <section className="mx-2 lg:mx-10">
+        <HomeProductSection
+          titleKey="homeSections.category22.title"
+          viewAllKey="homeSections.category22.viewAll"
+          filters={{ categoryIds: [22] }}
+          viewAllPath="/catalog?categoryIds=22"
+          brand={BRAND}
+        />
         <section id="bestsellers">
           <BestSellers brand={BRAND} />
         </section>
