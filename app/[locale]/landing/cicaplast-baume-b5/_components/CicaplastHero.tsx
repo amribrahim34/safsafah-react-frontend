@@ -19,6 +19,7 @@ import { localStorageManager } from '@/lib/localStorageManager';
 import { showProductToast } from '@/lib/swal';
 import posthog from '@/lib/posthog-client';
 import { addToCart as fbAddToCart, initiateCheckout as fbInitiateCheckout } from '@/lib/fbpixel';
+import { pushAddToCart } from '@/lib/gtmPurchase';
 
 interface CicaplastHeroProps {
   product: CicaplastProductData;
@@ -74,6 +75,7 @@ export const CicaplastHero: React.FC<CicaplastHeroProps> = ({
         { id: product.id, nameEn: product.nameEn, nameAr: product.nameAr, price: product.price },
         qty
       );
+      pushAddToCart(product, qty);
 
       if (typeof document !== 'undefined') {
         document.dispatchEvent(new CustomEvent('open-mini-cart'));

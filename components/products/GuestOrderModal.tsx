@@ -7,6 +7,13 @@ import type { AppDispatch } from "@/store";
 import { setAuthData } from "@/store/slices/authSlice";
 import { ordersService, ApiException } from "@/lib/api";
 import { showProductToast } from "@/lib/swal";
+import { purchase as fbPurchase } from "@/lib/fbpixel";
+import {
+  pushPurchase,
+  mapOrderItemsToPurchaseItems,
+  resolveMerchantItemId,
+  type OrderItemLike,
+} from "@/lib/gtmPurchase";
 import type { User } from "@/types";
 
 interface GuestOrderModalProps {
@@ -91,6 +98,37 @@ export default function GuestOrderModal({
       };
 
       dispatch(setAuthData({ user: mappedUser, token: result.token }));
+
+      const orderTotal = Number(result.order?.total);
+      const resolvedTotal = Number.isFinite(orderTotal) ? orderTotal : 0;
+      const orderShipping = Number(result.order?.shipping);
+      const resolvedShipping = Number.isFinite(orderShipping) ? orderShipping : 0;
+
+      fbPurchase(result.order?.id, resolvedTotal);
+
+      const orderItemsFromApi = mapOrderItemsToPurchaseItems(
+        (result.order as { items?: OrderItemLike[] } | undefined)?.items
+      );
+      const purchaseItems =
+        orderItemsFromApi.length > 0
+          ? orderItemsFromApi
+          : [
+              {
+                item_id: resolveMerchantItemId(productId),
+                item_name: "",
+                item_brand: "",
+                price: resolvedTotal,
+                quantity: 1,
+              },
+            ];
+
+      pushPurchase({
+        orderId: result.order?.id,
+        total: resolvedTotal,
+        shipping: resolvedShipping,
+        items: purchaseItems,
+      });
+
       showProductToast(t.success, isRtl);
       onClose();
     } catch (err) {

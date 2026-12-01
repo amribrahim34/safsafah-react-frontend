@@ -15,6 +15,7 @@ import {
   purchase as fbPurchase,
 } from '@/lib/fbpixel';
 import {
+  pushAddToCart,
   pushPurchase,
   mapOrderItemsToPurchaseItems,
   resolveMerchantItemId,
@@ -161,6 +162,17 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
         { id: product.id, nameEn: product.nameEn, nameAr: product.nameAr, price: subtotal },
         units
       );
+      pushAddToCart(
+        {
+          id: product.id,
+          sku: product.sku,
+          nameEn: product.nameEn,
+          nameAr: product.nameAr,
+          brand: product.brand,
+          price: units > 0 ? subtotal / units : product.price,
+        },
+        units
+      );
 
       posthog.capture('checkout_started', {
         product_id: product.id,
@@ -226,8 +238,9 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
           ? orderItemsFromApi
           : [
               {
-                item_id: resolveMerchantItemId(product.id),
+                item_id: resolveMerchantItemId(product.id, product.sku),
                 item_name: product.nameEn || product.nameAr,
+                item_brand: product.brand ?? '',
                 price: unitPrice,
                 quantity: units,
               },

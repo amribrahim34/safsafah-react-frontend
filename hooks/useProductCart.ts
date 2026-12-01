@@ -3,6 +3,7 @@ import { addToCart as addToCartAction, updateCartItem, removeFromCart } from "..
 import type { Product } from "@/types/models/product";
 import posthog from "@/lib/posthog-client";
 import { addToCart as fbAddToCart } from "@/lib/fbpixel";
+import { pushAddToCart } from "@/lib/gtmPurchase";
 
 export function useProductCart(product: Product | null | undefined) {
   const dispatch = useAppDispatch();
@@ -27,6 +28,7 @@ export function useProductCart(product: Product | null | undefined) {
         quantity: 1,
       });
       fbAddToCart(product, 1);
+      pushAddToCart(product, 1);
 
       onSuccess?.();
     } catch (error) {

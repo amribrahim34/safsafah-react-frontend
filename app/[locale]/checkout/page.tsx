@@ -256,6 +256,7 @@ export default function CheckoutQuickPage() {
           : (cart?.items ?? []).map((item) => ({
               item_id: resolveMerchantItemId(item.productId),
               item_name: item.productNameEn || item.productNameAr || '',
+              item_brand: '',
               price: item.quantity > 0 ? item.subtotal / item.quantity : item.productPrice,
               quantity: item.quantity,
             }));

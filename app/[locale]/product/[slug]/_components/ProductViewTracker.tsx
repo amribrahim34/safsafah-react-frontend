@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import posthog from "@/lib/posthog-client";
 import type { Product } from "@/types/models/product";
 import { viewContent } from "@/lib/fbpixel";
+import { pushViewItem } from "@/lib/gtmPurchase";
 
 export default function ProductViewTracker({ product }: { product: Product }) {
   useEffect(() => {
@@ -14,6 +15,7 @@ export default function ProductViewTracker({ product }: { product: Product }) {
       price: typeof product.price === 'number' ? product.price : undefined,
     });
     viewContent(product);
+    pushViewItem(product);
   }, [product.id]); // eslint-disable-line react-hooks/exhaustive-deps
   return null;
 }

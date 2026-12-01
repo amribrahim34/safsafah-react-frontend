@@ -20,6 +20,7 @@ import { localStorageManager } from '@/lib/localStorageManager';
 import { showProductToast } from '@/lib/swal';
 import posthog from '@/lib/posthog-client';
 import { addToCart as fbAddToCart, initiateCheckout as fbInitiateCheckout } from '@/lib/fbpixel';
+import { pushAddToCart } from '@/lib/gtmPurchase';
 
 interface TetraGlowHeroProps {
   product: TetraGlowProductData;
@@ -92,6 +93,7 @@ export const TetraGlowHero: React.FC<TetraGlowHeroProps> = ({
         },
         qty
       );
+      pushAddToCart(product, qty);
 
       // Trigger the existing application mini-cart drawer event
       if (typeof document !== 'undefined') {

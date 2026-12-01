@@ -6,6 +6,7 @@ import { getLocalizedPath } from "@/lib/locale-navigation";
 import { useProductCart } from "@/hooks/useProductCart";
 import { useCardCart } from "@/hooks/useCardCart";
 import { useAppSelector } from "@/store/hooks";
+import { pushAddToCart } from "@/lib/gtmPurchase";
 import type { Product } from "@/types/models/product";
 import type { BrandColors } from "@/types/models/brand";
 
@@ -74,6 +75,9 @@ export default function AddToCartButton({
         onSuccess?.();
       });
     } else {
+      if (product && !cardInCart) {
+        pushAddToCart(product, 1);
+      }
       handleCardAdd();
       onSuccess?.();
     }

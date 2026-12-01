@@ -7,6 +7,7 @@ declare global {
 export interface PurchaseItem {
   item_id: string;
   item_name: string;
+  item_brand: string;
   price: number;
   quantity: number;
 }
@@ -18,11 +19,17 @@ export interface PushPurchaseParams {
   items: PurchaseItem[];
 }
 
+export interface OrderItemBrandLike {
+  nameEn?: string | null;
+  nameAr?: string | null;
+}
+
 export interface OrderItemProductLike {
   id: number | string;
   sku?: string | null;
   nameEn?: string | null;
   nameAr?: string | null;
+  brand?: OrderItemBrandLike | string | null;
   price?: number | string | null;
   finalPrice?: number | string | null;
 }
@@ -59,8 +66,37 @@ export function resolveMerchantItemId(
   return trimmedSku ? trimmedSku : `P${String(productId)}`;
 }
 
+function resolveBrandName(brand: OrderItemBrandLike | string | null | undefined): string {
+  if (typeof brand === 'string') {
+    return brand.trim();
+  }
+  if (brand && typeof brand === 'object') {
+    return brand.nameEn?.trim() || brand.nameAr?.trim() || '';
+  }
+  return '';
+}
+
 /**
- * Maps Laravel `OrderItemResource` entries (which embed `product.sku` and `product.finalPrice`)
+ * Maps a product-like object into a GA4/Merchant Center ecommerce item.
+ */
+export function mapProductToEcommerceItem(
+  product: OrderItemProductLike,
+  quantity = 1,
+  unitPriceOverride?: number | string | null
+): PurchaseItem {
+  const unitPrice = product.finalPrice ?? unitPriceOverride ?? product.price ?? 0;
+
+  return {
+    item_id: resolveMerchantItemId(product.id, product.sku),
+    item_name: product.nameEn?.trim() || product.nameAr?.trim() || '',
+    item_brand: resolveBrandName(product.brand),
+    price: toMoneyFloat(unitPrice),
+    quantity: toPositiveInt(quantity),
+  };
+}
+
+/**
+ * Maps Laravel `OrderItemResource` entries (which embed `product.sku`, `product.brand`, and `product.finalPrice`)
  * into GA4/Merchant Center `purchase` items.
  */
 export function mapOrderItemsToPurchaseItems(
@@ -76,16 +112,7 @@ export function mapOrderItemsToPurchaseItems(
       return [];
     }
 
-    const unitPrice = product.finalPrice ?? item.unitPrice ?? product.price ?? 0;
-
-    return [
-      {
-        item_id: resolveMerchantItemId(product.id, product.sku),
-        item_name: product.nameEn?.trim() || product.nameAr?.trim() || '',
-        price: toMoneyFloat(unitPrice),
-        quantity: toPositiveInt(item.quantity),
-      },
-    ];
+    return [mapProductToEcommerceItem(product, toPositiveInt(item.quantity), item.unitPrice)];
   });
 }
 
@@ -142,6 +169,7 @@ export function pushPurchase({
   const normalizedItems: PurchaseItem[] = items.map((item) => ({
     item_id: String(item.item_id),
     item_name: String(item.item_name),
+    item_brand: String(item.item_brand ?? ''),
     price: toMoneyFloat(item.price),
     quantity: toPositiveInt(item.quantity),
   }));
@@ -154,12 +182,59 @@ export function pushPurchase({
     event: 'purchase',
     ecommerce: {
       transaction_id: normalizedOrderId,
-      currency: 'EGP',
       value: toMoneyFloat(total),
+      currency: 'EGP',
       shipping: toMoneyFloat(shipping),
       items: normalizedItems,
     },
   });
 
   return true;
+}
+
+/**
+ * Pushes a GA4 `view_item` event to `window.dataLayer` with the same Merchant item shape.
+ */
+export function pushViewItem(product: OrderItemProductLike | null | undefined): void {
+  if (typeof window === 'undefined' || !product || product.id === undefined || product.id === null) {
+    return;
+  }
+
+  const item = mapProductToEcommerceItem(product, 1);
+
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ ecommerce: null });
+  window.dataLayer.push({
+    event: 'view_item',
+    ecommerce: {
+      currency: 'EGP',
+      value: item.price,
+      items: [item],
+    },
+  });
+}
+
+/**
+ * Pushes a GA4 `add_to_cart` event to `window.dataLayer` with the same Merchant item shape.
+ */
+export function pushAddToCart(
+  product: OrderItemProductLike | null | undefined,
+  quantity = 1
+): void {
+  if (typeof window === 'undefined' || !product || product.id === undefined || product.id === null) {
+    return;
+  }
+
+  const item = mapProductToEcommerceItem(product, quantity);
+
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ ecommerce: null });
+  window.dataLayer.push({
+    event: 'add_to_cart',
+    ecommerce: {
+      currency: 'EGP',
+      value: toMoneyFloat(item.price * item.quantity),
+      items: [item],
+    },
+  });
 }

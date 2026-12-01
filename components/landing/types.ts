@@ -29,6 +29,8 @@ export interface LandingBundle {
 export interface LandingProductMeta {
   /** Backend product id — MUST match a valid product in the API */
   id: number;
+  sku?: string;
+  brand?: string;
   nameAr: string;
   nameEn: string;
   price: number;
