@@ -12,11 +12,11 @@ export default function MoreBanners() {
     : 'Find the right products for your skin in a minute - Answer 5 questions for a personalized routine - Start the quiz';
 
   return (
-    <section className="max-w-7xl mx-auto px-4 py-8">
+    <section className="w-full py-4">
       <Link
         href={getLocalizedPath("/quize", lang)}
         aria-label={altText}
-        className="block w-full overflow-hidden rounded-2xl"
+        className="block w-full overflow-hidden"
       >
         <Image
           src="/banners/quiz-banner-mobile.jpg"
@@ -31,7 +31,7 @@ export default function MoreBanners() {
           alt={altText}
           width={1024}
           height={571}
-          sizes="(max-width: 1280px) 100vw, 1280px"
+          sizes="100vw"
           className="hidden md:block w-full h-auto"
         />
       </Link>

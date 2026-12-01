@@ -57,7 +57,9 @@ export default async function Home({ params }: PageProps) {
           viewAllPath="/catalog?sale=true"
           brand={BRAND}
         />
-        <MoreBanners />
+      </section>
+      <MoreBanners />
+      <section className="mx-2 lg:mx-10">
         <NewArrivals brand={BRAND} />
         <section id="categories">
           <CategoriesSection />
