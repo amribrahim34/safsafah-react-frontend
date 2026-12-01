@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import '../lib/i18n';
 import { useDir } from '../hooks/useDir';
 import { useLocale } from '@/lib/locale-navigation';
-import { BRAND } from '../content/brand';
 
 import HeroSlider from './home/hero/HeroSlider';
 
@@ -27,7 +26,7 @@ export default function LocaleProvider({ children }: LocaleProviderProps) {
 
   return (
     <>
-      <HeroSlider brand={BRAND} />
+      <HeroSlider />
       
       {/* Server-rendered content passed as children */}
       {children}

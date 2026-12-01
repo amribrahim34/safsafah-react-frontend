@@ -3,40 +3,38 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale, getLocalizedPath } from "@/lib/locale-navigation";
-import { getFixedT } from "@/lib/i18n-helpers";
-
-
-interface BannerCard {
-  img: string;
-  title: string;
-  href: string;
-}
 
 export default function MoreBanners() {
   const lang = useLocale();
-  const t = getFixedT(lang, 'home');
-
-  const cards: BannerCard[] = [
-    { img: "/credibility-badges/original.webp", title: t('extraBanners.items.0.title'), href: getLocalizedPath("/catalog", lang) },
-    { img: "/credibility-badges/cash.webp", title: t('extraBanners.items.1.title'), href: getLocalizedPath("/catalog", lang) },
-    { img: "/credibility-badges/sale.webp", title: t('extraBanners.items.2.title'), href: getLocalizedPath("/catalog?sale=true", lang) },
-  ];
+  const isAr = lang !== 'en';
+  const altText = isAr
+    ? 'اعرفي المنتجات المناسبة لبشرتك في دقيقة - جاوبي 5 أسئلة وهنرشحلك روتين مناسب ليكي - ابدئي الاختبار'
+    : 'Find the right products for your skin in a minute - Answer 5 questions for a personalized routine - Start the quiz';
 
   return (
     <section className="max-w-7xl mx-auto px-4 py-8">
-      <div className="grid md:grid-cols-3 gap-3">
-        {cards.map((c, i) => (
-          <Link key={i} href={c.href} className="group relative h-48 md:h-64 overflow-hidden">
-            <Image src={c.img} alt={c.title} fill sizes="(max-width: 768px) 100vw, 33vw"
-                 className="object-contain transition-transform duration-300 group-hover:scale-[1.03]" />
-            {/* <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" /> */}
-            <div className="absolute bottom-3 left-4 right-4 text-white">
-              {/* <div className="font-extrabold text-lg">{c.title}</div> */}
-              {/* <div className="text-sm opacity-90">{t('extraBanners.shopNow')} →</div> */}
-            </div>
-          </Link>
-        ))}
-      </div>
+      <Link
+        href={getLocalizedPath("/quize", lang)}
+        aria-label={altText}
+        className="block w-full overflow-hidden rounded-2xl"
+      >
+        <Image
+          src="/banners/quiz-banner-mobile.jpg"
+          alt={altText}
+          width={571}
+          height={1024}
+          sizes="100vw"
+          className="block md:hidden w-full h-auto"
+        />
+        <Image
+          src="/banners/quiz-banner-desktop.jpg"
+          alt={altText}
+          width={1024}
+          height={571}
+          sizes="(max-width: 1280px) 100vw, 1280px"
+          className="hidden md:block w-full h-auto"
+        />
+      </Link>
     </section>
   );
 }

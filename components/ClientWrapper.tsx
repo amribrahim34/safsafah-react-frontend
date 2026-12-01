@@ -14,7 +14,7 @@ interface ClientWrapperProps {
 export default function ClientWrapper({ children, className }: ClientWrapperProps) {
   return (
     <main id="home" className={`min-h-screen bg-white text-neutral-900${className ? ` ${className}` : ''}`}>
-      <HeroSlider brand={BRAND} />
+      <HeroSlider />
       
       {/* Server-rendered content passed as children */}
       {children}
