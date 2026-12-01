@@ -1,4 +1,5 @@
 import ImageGallery from "./ImageGallery";
+import ProductVideo from "./ProductVideo";
 import AddToCartControls from "./AddToCartControls";
 import AuthGatedReview from "./AuthGatedReview";
 import ProductMeta from "./ProductMeta";
@@ -24,13 +25,16 @@ export default function ProductHero({ product, brand, lang, reviews }: ProductHe
 
   return (
     <section className="max-w-7xl mx-auto px-4 py-6 grid md:grid-cols-2 gap-6">
-      <ImageGallery
-        key={product.id}
-        media={media}
-        brand={brand}
-        lang={lang}
-        productId={product.id}
-      />
+      <div className="space-y-4">
+        <ImageGallery
+          key={product.id}
+          media={media}
+          brand={brand}
+          lang={lang}
+          productId={product.id}
+        />
+        <ProductVideo videoUrl={product.video_url} title={title} lang={lang} />
+      </div>
 
       <div>
         <ProductMeta product={product} brand={brand} lang={lang} />

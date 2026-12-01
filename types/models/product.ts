@@ -54,6 +54,7 @@ export interface Product {
   tags?: string[];
   images?: string[];
   media?: ProductMedia[];
+  video_url?: string | null;
   activeIngredients?: { id: number; nameAr: string; nameEn: string }[];
   skinTypes?: { id: number; nameAr: string; nameEn: string }[];
   skinConcerns?: Array<{ id: number; nameAr: string; nameEn: string } | string>;

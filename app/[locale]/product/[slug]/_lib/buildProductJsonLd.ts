@@ -1,5 +1,6 @@
 import { buildOfferShippingDetails } from "@/lib/seo";
 import { getProductMedia } from "@/lib/product-media";
+import { parseProductVideoUrl } from "@/lib/product-video";
 import type { Product, ProductMedia } from "@/types/models/product";
 import type { LocalReview } from "../types";
 
@@ -81,6 +82,40 @@ function buildVideoObjects(
   return videos;
 }
 
+function buildShortDescription(raw?: string | null, fallback?: string): string | undefined {
+  const clean = raw
+    ? raw.replace(/<[^>]*>?/gm, " ").replace(/\s+/g, " ").trim().slice(0, 155).trim()
+    : "";
+  return clean || fallback || undefined;
+}
+
+function buildProductVideoObject(
+  product: Product,
+  siteUrl: string,
+  productName?: string,
+  productDescription?: string,
+  mainImageUrl?: string
+): Record<string, unknown> | undefined {
+  const parsed = parseProductVideoUrl(product.video_url);
+  if (!parsed) return undefined;
+
+  const embedUrl =
+    parsed.kind === "youtube" ? parsed.embedUrl : toAbsoluteUrl(parsed.url, siteUrl);
+  const shortDescription = buildShortDescription(productDescription, productName);
+  const uploadDate = product.createdAt?.trim();
+  const hasValidUploadDate = Boolean(uploadDate && !Number.isNaN(Date.parse(uploadDate)));
+
+  return {
+    "@type": "VideoObject",
+    ...(productName ? { name: productName } : {}),
+    ...(shortDescription ? { description: shortDescription } : {}),
+    ...(mainImageUrl ? { thumbnailUrl: mainImageUrl } : {}),
+    embedUrl,
+    ...(parsed.kind === "direct" ? { contentUrl: toAbsoluteUrl(parsed.url, siteUrl) } : {}),
+    ...(hasValidUploadDate ? { uploadDate } : {}),
+  };
+}
+
 interface BuildProductJsonLdOptions {
   product: Product;
   locale: string;
@@ -141,6 +176,13 @@ export function buildProductJsonLd({
   // Prefer image-only gallery URLs (primary first, absolute, max 10); never include videos.
   const images = buildJsonLdImages(product, siteUrl);
   const videoObjects = buildVideoObjects(product, siteUrl, name, description);
+  const productVideoObject = buildProductVideoObject(
+    product,
+    siteUrl,
+    name,
+    description,
+    images?.[0]
+  );
 
   const categoryUrl = primaryCategory
     ? primaryCategory.slug
@@ -235,6 +277,7 @@ export function buildProductJsonLd({
         ...(videoObjects.length
           ? { subjectOf: videoObjects.length === 1 ? videoObjects[0] : videoObjects }
           : {}),
+        ...(productVideoObject ? { video: productVideoObject } : {}),
       },
       breadcrumb,
     ],
