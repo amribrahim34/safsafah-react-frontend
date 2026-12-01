@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { BRAND } from "@/content/brand";
 import { buildAlternates } from "@/lib/seo";
 // import { COPY } from "@/content/copy";
@@ -71,18 +72,44 @@ export default async function Home({ params }: PageProps) {
           viewAllPath="/catalog?brandIds=3"
           brand={BRAND}
         />
-        <section id="banner_1" className="py-4">
-          <div className=" ">
-            <Image
-              src="/banners/discover_cleanser.jpeg"
-              alt="Discover Cleanser"
-              width={2400}
-              height={1792}
-              sizes="(max-width: 1024px) 100vw, 95vw"
-              className="w-full h-auto"
-            />
-          </div>
-        </section> 
+      </section>
+      <section id="banner_1" className="w-full py-4">
+        <Link
+          href={`/${lang}/catalog`}
+          aria-label={
+            lang === 'ar'
+              ? 'بشرتكِ فيها مشكلة؟ عندنا الحل - اكتشفي حل مشكلتكِ'
+              : 'Have a skin concern? We have the solution - Discover your solution'
+          }
+          className="block w-full overflow-hidden"
+        >
+          <Image
+            src="/banners/skin-concerns-mobile.jpg"
+            alt={
+              lang === 'ar'
+                ? 'بشرتكِ فيها مشكلة؟ عندنا الحل - حب الشباب، الجفاف، التصبغات، المسامات - اكتشفي حل مشكلتكِ'
+                : 'Have a skin concern? We have the solution - Acne, Dryness, Pigmentation, Pores'
+            }
+            width={571}
+            height={1024}
+            sizes="100vw"
+            className="block md:hidden w-full h-auto"
+          />
+          <Image
+            src="/banners/skin-concerns-desktop.jpg"
+            alt={
+              lang === 'ar'
+                ? 'بشرتكِ فيها مشكلة؟ عندنا الحل - حب الشباب، الجفاف، التصبغات، المسامات - اكتشفي حل مشكلتكِ'
+                : 'Have a skin concern? We have the solution - Acne, Dryness, Pigmentation, Pores'
+            }
+            width={1024}
+            height={571}
+            sizes="100vw"
+            className="hidden md:block w-full h-auto"
+          />
+        </Link>
+      </section>
+      <section className="mx-2 lg:mx-10">
         <HomeProductSection
           titleKey="homeSections.category18.title"
           viewAllKey="homeSections.category18.viewAll"
