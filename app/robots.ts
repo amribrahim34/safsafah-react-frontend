@@ -21,6 +21,9 @@ export default function robots(): MetadataRoute.Robots {
         '/_next/',
         '/ingest/',
       ],
+      other: {
+        'Content-Signal': 'search=yes, ai-input=yes, ai-train=no',
+      },
     },
     sitemap: `${BASE_URL}/sitemap.xml`,
   }
