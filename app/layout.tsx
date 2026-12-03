@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cairo } from "next/font/google";
+import Script from "next/script";
 import { Suspense } from "react";
 import AnalyticsScripts from "@/components/AnalyticsScripts";
 import FacebookPixelPageView from "@/components/FacebookPixelPageView";
@@ -72,6 +73,11 @@ export default async function RootLayout({
           <FacebookPixelPageView />
         </Suspense>
         <Providers>{children}</Providers>
+        <Script
+          src="https://agents.yozo.ai/widgets/yozo-widgets.js?v=1796301639246"
+          strategy="afterInteractive"
+          async
+        />
       </body>
     </html>
   );
