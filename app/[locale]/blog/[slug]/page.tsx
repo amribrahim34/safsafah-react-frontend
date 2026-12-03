@@ -52,10 +52,7 @@ export async function generateMetadata({ params }: { params: PageParams }): Prom
   }
 
   if (result.status === 'error') {
-    return {
-      title: isAr ? 'المدونة' : 'Blog',
-      robots: { index: true, follow: true },
-    };
+    throw new Error(`Failed to fetch blog post metadata for slug "${slug}"`);
   }
 
   const post = result.data;
@@ -84,22 +81,21 @@ export async function generateMetadata({ params }: { params: PageParams }): Prom
     resolveBlogCategoryName(getPrimaryBlogCategory(post), locale) || undefined;
   const publishedTime = post.publishedAt || post.createdAt || undefined;
   const modifiedTime = post.updatedAt || publishedTime;
-  const bothExist = hasArabicBlogContent(post) && hasEnglishBlogContent(post);
+  const hasAr = hasArabicBlogContent(post);
+  const hasEn = hasEnglishBlogContent(post);
+  const arUrl = `${siteUrl}/ar/blog/${canonicalSlug}`;
+  const enUrl = `${siteUrl}/en/blog/${canonicalSlug}`;
 
   return {
     title,
     description,
     alternates: {
       canonical: articleUrl,
-      ...(bothExist
-        ? {
-            languages: {
-              ar: `${siteUrl}/ar/blog/${canonicalSlug}`,
-              en: `${siteUrl}/en/blog/${canonicalSlug}`,
-              'x-default': `${siteUrl}/ar/blog/${canonicalSlug}`,
-            },
-          }
-        : {}),
+      languages: {
+        ...(hasAr ? { 'ar-EG': arUrl } : {}),
+        ...(hasEn ? { 'en-EG': enUrl } : {}),
+        'x-default': hasAr ? arUrl : enUrl,
+      },
     },
     robots: {
       index: true,
@@ -150,18 +146,7 @@ export default async function BlogPostPage({ params }: { params: PageParams }) {
   }
 
   if (result.status === 'error') {
-    return (
-      <main dir={isRTL ? 'rtl' : 'ltr'} className="min-h-screen bg-[#FAF7F2]">
-        <div className="max-w-3xl mx-auto px-4 py-20 text-center">
-          <h1 className="text-2xl font-bold text-neutral-900 mb-3">
-            {isRTL ? 'تعذر تحميل المقال حالياً' : 'Unable to load article right now'}
-          </h1>
-          <p className="text-neutral-600">
-            {isRTL ? 'يرجى المحاولة مرة أخرى لاحقاً.' : 'Please try again shortly.'}
-          </p>
-        </div>
-      </main>
-    );
+    throw new Error(`Failed to fetch blog post for slug "${slug}"`);
   }
 
   const post = result.data;

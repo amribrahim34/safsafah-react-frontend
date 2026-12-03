@@ -46,6 +46,97 @@ export const NOINDEX_ROBOTS: Metadata['robots'] = {
   },
 };
 
+const HTML_ENTITY_MAP: Record<string, string> = {
+  nbsp: ' ',
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  ndash: '–',
+  mdash: '—',
+  lsquo: '‘',
+  rsquo: '’',
+  ldquo: '“',
+  rdquo: '”',
+  bull: '•',
+  hellip: '…',
+  copy: '©',
+  reg: '®',
+  trade: '™',
+  deg: '°',
+  times: '×',
+  divide: '÷',
+  plusmn: '±',
+  laquo: '«',
+  raquo: '»',
+  middot: '·',
+  frac12: '½',
+  frac14: '¼',
+  frac34: '¾',
+  lrm: '',
+  rlm: '',
+  zwnj: '',
+  zwj: '',
+  shy: '',
+};
+
+/**
+ * Strips HTML tags and decodes named/numeric HTML entities into clean plain text.
+ */
+export function stripHtmlAndDecodeEntities(raw?: string | null): string {
+  if (!raw) return '';
+
+  const withoutTags = raw
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]*>?/gm, ' ');
+
+  const decoded = withoutTags.replace(
+    /&(?:#(\d+)|#x([0-9a-fA-F]+)|([a-zA-Z][a-zA-Z0-9]*));/g,
+    (match, dec: string | undefined, hex: string | undefined, named: string | undefined) => {
+      if (dec) {
+        const code = Number.parseInt(dec, 10);
+        if (Number.isFinite(code) && code > 0 && code <= 0x10ffff) {
+          return code === 160 ? ' ' : String.fromCodePoint(code);
+        }
+        return match;
+      }
+      if (hex) {
+        const code = Number.parseInt(hex, 16);
+        if (Number.isFinite(code) && code > 0 && code <= 0x10ffff) {
+          return code === 160 ? ' ' : String.fromCodePoint(code);
+        }
+        return match;
+      }
+      if (named) {
+        const key = named.toLowerCase();
+        if (key in HTML_ENTITY_MAP) {
+          return HTML_ENTITY_MAP[key];
+        }
+      }
+      return match;
+    },
+  );
+
+  return decoded
+    .replace(/\u00a0/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Builds noindex metadata with canonical & hreflang alternates for utility pages.
+ */
+export function buildNoIndexMetadata(
+  locale: string,
+  pathWithoutLocale: string,
+): Metadata {
+  return {
+    alternates: buildAlternates(locale, pathWithoutLocale),
+    robots: NOINDEX_ROBOTS,
+  };
+}
+
 /**
  * Build canonical + bidirectional hreflang alternates for a given path
  * (without locale prefix). Use `''` for the homepage (`/[locale]`).

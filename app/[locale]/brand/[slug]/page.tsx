@@ -42,9 +42,7 @@ export async function generateMetadata({
   }
 
   if (detailResult.status === 'error') {
-    return {
-      title: lang === 'ar' ? 'العلامة التجارية | صفصافه' : 'Brand | Safsafah',
-    };
+    throw new Error(`Failed to fetch brand metadata for slug "${slug}"`);
   }
 
   const { brand, products } = detailResult.data;
@@ -77,15 +75,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
   }
 
   if (detailResult.status === 'error') {
-    return (
-      <main className="min-h-screen bg-white text-neutral-900">
-        <div className="max-w-7xl mx-auto px-4 py-12 text-center text-red-600">
-          {isAr
-            ? 'تعذر تحميل العلامة التجارية حاليًا'
-            : 'Unable to load brand right now'}
-        </div>
-      </main>
-    );
+    throw new Error(`Failed to fetch brand page data for slug "${slug}"`);
   }
 
   const { brand, products: basePaginated, total: baseTotal } = detailResult.data;

@@ -37,6 +37,8 @@ export interface CategorySeoItem extends CollectionSeoFields {
   nameEn: string;
   slug: string | null;
   image?: string | null;
+  parentId?: number | null;
+  parent_id?: number | null;
   productsCount?: number;
   is_indexable?: boolean | null;
   isIndexable?: boolean | null;

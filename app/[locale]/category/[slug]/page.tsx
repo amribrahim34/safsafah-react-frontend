@@ -44,9 +44,7 @@ export async function generateMetadata({
   }
 
   if (detailResult.status === 'error') {
-    return {
-      title: lang === 'ar' ? 'الفئة | صفصافه' : 'Category | Safsafah',
-    };
+    throw new Error(`Failed to fetch category metadata for slug "${slug}"`);
   }
 
   const { category, products } = detailResult.data;
@@ -80,13 +78,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
   }
 
   if (detailResult.status === 'error') {
-    return (
-      <main className="min-h-screen bg-white text-neutral-900">
-        <div className="max-w-7xl mx-auto px-4 py-12 text-center text-red-600">
-          {isAr ? 'تعذر تحميل الفئة حاليًا' : 'Unable to load category right now'}
-        </div>
-      </main>
-    );
+    throw new Error(`Failed to fetch category page data for slug "${slug}"`);
   }
 
   const { category, children, siblings, products: basePaginated, total: baseTotal } =
@@ -109,18 +101,18 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
     category.nameEn ||
     category.nameAr;
 
-  const ancestors = findCategoryAncestors(tree, canonicalSlug);
+  const ancestors = findCategoryAncestors(tree, canonicalSlug, category.id);
   const breadcrumbs: BreadcrumbItem[] = [
     { label: isAr ? 'الرئيسية' : 'Home', href: `/${lang}` },
-    ...ancestors
-      .filter((a) => Boolean(a.slug))
-      .map((ancestor) => ({
-        label:
-          (isAr ? ancestor.nameAr : ancestor.nameEn)?.trim() ||
-          ancestor.nameEn ||
-          ancestor.nameAr,
-        href: `/${lang}/category/${ancestor.slug}`,
-      })),
+    ...ancestors.map((ancestor) => ({
+      label:
+        (isAr ? ancestor.nameAr : ancestor.nameEn)?.trim() ||
+        ancestor.nameEn ||
+        ancestor.nameAr,
+      href: ancestor.slug
+        ? `/${lang}/category/${ancestor.slug}`
+        : `/${lang}/catalog?categoryIds=${ancestor.id}`,
+    })),
     { label: categoryName },
   ];
 

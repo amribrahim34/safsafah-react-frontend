@@ -1,4 +1,4 @@
-import type { Product } from "@/types/models/product";
+import type { Product, ProductCategory } from "@/types/models/product";
 import type { LocalReview } from "../types";
 import { buildProductJsonLd } from "../_lib/buildProductJsonLd";
 
@@ -7,6 +7,7 @@ interface ProductJsonLdProps {
   locale: string;
   slug: string;
   reviews?: LocalReview[];
+  categoryTrail?: ProductCategory[];
 }
 
 /**
@@ -16,14 +17,22 @@ interface ProductJsonLdProps {
  * This is the Next.js-recommended approach:
  * https://nextjs.org/docs/app/building-your-application/optimizing/metadata#json-ld
  */
-const ProductJsonLd = ({ product, locale, slug, reviews }: ProductJsonLdProps) => {
-  const jsonLd = buildProductJsonLd({ product, locale, slug, reviews });
+const ProductJsonLd = ({
+  product,
+  locale,
+  slug,
+  reviews,
+  categoryTrail,
+}: ProductJsonLdProps) => {
+  const jsonLd = buildProductJsonLd({ product, locale, slug, reviews, categoryTrail });
 
   return (
     <script
       type="application/ld+json"
       // eslint-disable-next-line react/no-danger
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+      }}
     />
   );
 };

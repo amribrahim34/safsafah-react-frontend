@@ -5,7 +5,7 @@ import Breadcrumbs, { type BreadcrumbItem } from '@/components/ui/Breadcrumbs';
 import FloatingCart from '@/components/appchrome/FloatingCart';
 import { BRAND } from '@/content/brand';
 import { buildAlternates, buildOrganizationJsonLd } from '@/lib/seo';
-import { getAllBrandsServer, getSettingsServer } from '@/lib/api/server';
+import { getAllBrandsResultServer, getSettingsServer } from '@/lib/api/server';
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
@@ -61,10 +61,16 @@ export default async function BrandsHubPage({ params }: PageProps) {
   const isAr = lang === 'ar';
   const dir = isAr ? 'rtl' : 'ltr';
 
-  const [allBrands, settings] = await Promise.all([
-    getAllBrandsServer(),
+  const [brandsResult, settings] = await Promise.all([
+    getAllBrandsResultServer({ cache: 'no-store' }),
     getSettingsServer(),
   ]);
+
+  if (brandsResult.status === 'error') {
+    throw new Error('Failed to fetch brands list');
+  }
+
+  const allBrands = brandsResult.status === 'ok' ? brandsResult.data : [];
 
   const brands = allBrands.filter((b) => Boolean(b.slug));
   const heading = isAr ? 'العلامات التجارية' : 'Brands';

@@ -18,6 +18,9 @@ export interface ProductCategory {
   slug?: string | null;
   image: string | null;
   parentId?: number | null;
+  parent_id?: number | null;
+  parent?: ProductCategory | null;
+  ancestors?: ProductCategory[];
   createdAt?: string;
   updatedAt?: string;
 }
@@ -47,6 +50,12 @@ export interface Product {
   finalPrice?: number;
   image: string;
   sku: string;
+  gtin?: string | null;
+  gtin8?: string | null;
+  gtin12?: string | null;
+  gtin13?: string | null;
+  gtin14?: string | null;
+  barcode?: string | null;
   canAddRating?: boolean;
   averageRating?: number;
   ratingCount?: number;

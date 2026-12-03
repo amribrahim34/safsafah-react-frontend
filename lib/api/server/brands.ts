@@ -17,6 +17,7 @@ export async function getBrandsServer(): Promise<HomeBrand[]> {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
         },
+        signal: AbortSignal.timeout(env.NEXT_PUBLIC_API_TIMEOUT),
       }
     );
 

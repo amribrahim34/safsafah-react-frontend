@@ -95,8 +95,14 @@ export async function generateMetadata({
     getBlogCategoriesServer(),
   ]);
 
+  if (postsResult.status === 'error') {
+    throw new Error('Failed to fetch blog posts metadata');
+  }
+  if (postsResult.status === 'not_found') {
+    notFound();
+  }
+
   if (
-    postsResult.status === 'ok' &&
     page > 1 &&
     postsResult.data.total > 0 &&
     page > postsResult.data.lastPage
@@ -158,8 +164,8 @@ export async function generateMetadata({
     alternates: {
       canonical: canonicalUrl,
       languages: {
-        ar: `${siteUrl}${arPath}`,
-        en: `${siteUrl}${enPath}`,
+        'ar-EG': `${siteUrl}${arPath}`,
+        'en-EG': `${siteUrl}${enPath}`,
         'x-default': `${siteUrl}${arPath}`,
       },
     },
@@ -213,8 +219,14 @@ export default async function BlogPage({ params, searchParams }: PageProps) {
     getBlogCategoriesServer(),
   ]);
 
+  if (postsResult.status === 'error') {
+    throw new Error('Failed to fetch blog posts');
+  }
+  if (postsResult.status === 'not_found') {
+    notFound();
+  }
+
   if (
-    postsResult.status === 'ok' &&
     page > 1 &&
     postsResult.data.total > 0 &&
     page > postsResult.data.lastPage
@@ -222,17 +234,7 @@ export default async function BlogPage({ params, searchParams }: PageProps) {
     notFound();
   }
 
-  const listData =
-    postsResult.status === 'ok'
-      ? postsResult.data
-      : {
-          posts: [],
-          total: 0,
-          currentPage: page,
-          lastPage: 1,
-          perPage: BLOG_PAGE_SIZE,
-          hasMore: false,
-        };
+  const listData = postsResult.data;
 
   const { posts, total, currentPage, lastPage, perPage } = listData;
   const hasFilters = Boolean(search || categorySlug || categoryId);
@@ -415,15 +417,7 @@ export default async function BlogPage({ params, searchParams }: PageProps) {
               {activeCategoryName || t('latestArticles')}
             </h2>
 
-            {postsResult.status === 'error' ? (
-              <div className="text-center py-16 bg-white rounded-2xl border border-neutral-100">
-                <p className="text-neutral-600">
-                  {isRTL
-                    ? 'تعذر تحميل المقالات حالياً. يرجى المحاولة لاحقاً.'
-                    : 'Unable to load articles right now. Please try again shortly.'}
-                </p>
-              </div>
-            ) : posts.length === 0 ? (
+            {posts.length === 0 ? (
               <div className="text-center py-20 bg-white rounded-2xl border border-neutral-100 px-4">
                 <p className="text-2xl mb-2" aria-hidden="true">✦</p>
                 <p className="text-neutral-700 font-medium">{t('noResults')}</p>

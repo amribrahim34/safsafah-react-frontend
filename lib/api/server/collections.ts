@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import { env } from '@/config';
+import { stripHtmlAndDecodeEntities } from '@/lib/seo';
 import type {
   BrandSeoItem,
   CategoryDetailApiData,
@@ -11,7 +12,7 @@ import type {
   NormalizedFaqEntry,
   SeoFaqEntry,
 } from '@/types/api/collection.types';
-import type { Product } from '@/types/models/product';
+import type { Product, ProductCategory } from '@/types/models/product';
 
 export const COLLECTION_PAGE_SIZE = 24;
 
@@ -100,6 +101,7 @@ async function fetchApiJson<T>(
   try {
     const init: RequestInit & { next?: { revalidate?: number; tags?: string[] } } = {
       headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(env.NEXT_PUBLIC_API_TIMEOUT),
     };
 
     // Never mix `cache: 'no-store'` with `next.revalidate` in Next.js 16.
@@ -163,13 +165,23 @@ export const getCategoriesTreeServer = cache(async (): Promise<CategorySeoItem[]
   return Array.isArray(res.data) ? res.data : [];
 });
 
+export const getAllBrandsResultServer = cache(
+  async (
+    options: FetchApiJsonOptions = { revalidate: 3600, tags: ['brands'] },
+  ): Promise<FetchDetailResult<BrandSeoItem[]>> => {
+    const res = await fetchApiJson<BrandSeoItem[]>('/brands', options);
+    if (res.status !== 'ok') return res;
+    return {
+      status: 'ok',
+      data: Array.isArray(res.data) ? res.data : [],
+    };
+  },
+);
+
 export const getAllBrandsServer = cache(async (): Promise<BrandSeoItem[]> => {
-  const res = await fetchApiJson<BrandSeoItem[]>('/brands', {
-    revalidate: 3600,
-    tags: ['brands'],
-  });
+  const res = await getAllBrandsResultServer();
   if (res.status !== 'ok') return [];
-  return Array.isArray(res.data) ? res.data : [];
+  return res.data;
 });
 
 function normalizeFilterOption(raw: any): FilterOptionItem {
@@ -257,20 +269,38 @@ export const getCollectionFilterOptionsServer = cache(
   },
 );
 
-function findCategoryAncestorsRecursive(
+function matchesCategoryNode(
+  node: CategorySeoItem,
+  targetSlug?: string | null,
+  targetId?: number | null,
+): boolean {
+  if (targetId != null && node.id === targetId) return true;
+  if (targetSlug && node.slug === targetSlug) return true;
+  return false;
+}
+
+function findCategoryPathRecursive(
   tree: CategorySeoItem[],
-  targetSlug: string,
+  targetSlug: string | null | undefined,
+  targetId: number | null | undefined,
   trail: CategorySeoItem[],
+  visited: Set<number>,
 ): CategorySeoItem[] | null {
   for (const node of tree) {
-    if (node.slug === targetSlug) {
-      return trail;
+    if (visited.has(node.id)) continue;
+    visited.add(node.id);
+    const nextTrail = [...trail, node];
+    if (matchesCategoryNode(node, targetSlug, targetId)) {
+      return nextTrail;
     }
     if (node.children?.length) {
-      const found = findCategoryAncestorsRecursive(node.children, targetSlug, [
-        ...trail,
-        node,
-      ]);
+      const found = findCategoryPathRecursive(
+        node.children,
+        targetSlug,
+        targetId,
+        nextTrail,
+        visited,
+      );
       if (found !== null) {
         return found;
       }
@@ -279,14 +309,174 @@ function findCategoryAncestorsRecursive(
   return null;
 }
 
+function indexCategoryNodesById(
+  nodes: CategorySeoItem[],
+  byId = new Map<number, CategorySeoItem>(),
+  visited = new Set<number>(),
+): Map<number, CategorySeoItem> {
+  for (const node of nodes) {
+    if (visited.has(node.id)) continue;
+    visited.add(node.id);
+    byId.set(node.id, node);
+    if (node.children?.length) {
+      indexCategoryNodesById(node.children, byId, visited);
+    }
+  }
+  return byId;
+}
+
+function findCategoryPathByParentId(
+  tree: CategorySeoItem[],
+  targetSlug?: string | null,
+  targetId?: number | null,
+): CategorySeoItem[] {
+  const byId = indexCategoryNodesById(tree);
+  let target: CategorySeoItem | undefined;
+  if (targetId != null) {
+    target = byId.get(targetId);
+  }
+  if (!target && targetSlug) {
+    for (const node of byId.values()) {
+      if (node.slug === targetSlug) {
+        target = node;
+        break;
+      }
+    }
+  }
+  if (!target) return [];
+
+  const path: CategorySeoItem[] = [];
+  const seen = new Set<number>();
+  let current: CategorySeoItem | undefined = target;
+  while (current && !seen.has(current.id)) {
+    seen.add(current.id);
+    path.unshift(current);
+    const parentId: number | null | undefined = current.parentId ?? current.parent_id;
+    current = parentId != null ? byId.get(parentId) : undefined;
+  }
+  return path;
+}
+
 /**
- * Finds the ancestor chain (from root down to direct parent) for a category slug.
+ * Finds the full category path (from root down to the target category) with no depth limit.
+ */
+export function findCategoryPath(
+  tree: CategorySeoItem[],
+  targetSlug?: string | null,
+  targetId?: number | null,
+): CategorySeoItem[] {
+  if (!tree.length || (!targetSlug && targetId == null)) return [];
+
+  const nestedPath = findCategoryPathRecursive(
+    tree,
+    targetSlug,
+    targetId,
+    [],
+    new Set<number>(),
+  );
+  if (nestedPath && nestedPath.length > 1) {
+    return nestedPath;
+  }
+
+  const parentIdPath = findCategoryPathByParentId(tree, targetSlug, targetId);
+  if (parentIdPath.length > (nestedPath?.length ?? 0)) {
+    return parentIdPath;
+  }
+
+  return nestedPath ?? [];
+}
+
+/**
+ * Finds the ancestor chain (from root down to direct parent) for a category slug or ID.
  */
 export function findCategoryAncestors(
   tree: CategorySeoItem[],
   targetSlug: string,
+  targetId?: number | null,
 ): CategorySeoItem[] {
-  return findCategoryAncestorsRecursive(tree, targetSlug, []) ?? [];
+  const fullPath = findCategoryPath(tree, targetSlug, targetId);
+  return fullPath.length > 0 ? fullPath.slice(0, -1) : [];
+}
+
+function toProductCategory(node: CategorySeoItem): ProductCategory {
+  return {
+    id: node.id,
+    nameAr: node.nameAr,
+    nameEn: node.nameEn,
+    slug: node.slug,
+    image: node.image ?? null,
+    parentId: node.parentId ?? node.parent_id ?? null,
+  };
+}
+
+function resolveInlineProductCategoryPath(
+  category: ProductCategory,
+  byId: Map<number, ProductCategory>,
+): ProductCategory[] {
+  if (Array.isArray(category.ancestors) && category.ancestors.length > 0) {
+    const seen = new Set<number>();
+    const chain: ProductCategory[] = [];
+    for (const node of [...category.ancestors, category]) {
+      if (!node || typeof node.id !== 'number' || seen.has(node.id)) continue;
+      seen.add(node.id);
+      chain.push(node);
+    }
+    return chain;
+  }
+
+  const chain: ProductCategory[] = [];
+  const seen = new Set<number>();
+  let current: ProductCategory | null | undefined = category;
+  while (current && typeof current.id === 'number' && !seen.has(current.id)) {
+    seen.add(current.id);
+    chain.unshift(current);
+    if (current.parent) {
+      current = current.parent;
+    } else {
+      const parentId: number | null | undefined = current.parentId ?? current.parent_id;
+      current = parentId != null ? byId.get(parentId) : null;
+    }
+  }
+  return chain;
+}
+
+/**
+ * Resolves the full root-to-leaf category path for a product with no depth limit.
+ */
+export function resolveProductCategoryTrail(
+  product: Product,
+  tree: CategorySeoItem[],
+): ProductCategory[] {
+  const candidates: ProductCategory[] = [];
+  if (Array.isArray(product.categories) && product.categories.length > 0) {
+    candidates.push(...product.categories.filter(Boolean));
+  } else if (product.category) {
+    candidates.push(product.category);
+  }
+
+  if (candidates.length === 0) return [];
+
+  const candidateById = new Map<number, ProductCategory>();
+  for (const cat of candidates) {
+    if (typeof cat.id === 'number') candidateById.set(cat.id, cat);
+  }
+
+  let bestTrail: ProductCategory[] = [];
+  for (const candidate of candidates) {
+    const treePath = findCategoryPath(tree, candidate.slug, candidate.id).map(
+      toProductCategory,
+    );
+    const resolved =
+      treePath.length > 0
+        ? treePath
+        : resolveInlineProductCategoryPath(candidate, candidateById);
+
+    if (resolved.length > bestTrail.length) {
+      bestTrail = resolved;
+    }
+  }
+
+  return bestTrail;
 }
 
 function collectNodeSubtreeIds(node: CategorySeoItem): number[] {
@@ -348,7 +538,10 @@ function buildProductsQueryParams(
   return params;
 }
 
-async function fetchProductsPage(params: URLSearchParams): Promise<{
+async function fetchProductsPage(
+  params: URLSearchParams,
+  { throwOnError = false }: { throwOnError?: boolean } = {},
+): Promise<{
   products: Product[];
   total: number;
   lastPage: number;
@@ -359,9 +552,13 @@ async function fetchProductsPage(params: URLSearchParams): Promise<{
       {
         next: { revalidate: 300 },
         headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(env.NEXT_PUBLIC_API_TIMEOUT),
       },
     );
     if (!res.ok) {
+      if (throwOnError) {
+        throw new Error(`Products API responded with ${res.status}`);
+      }
       return { products: [], total: 0, lastPage: 1 };
     }
     const json = await res.json();
@@ -370,7 +567,10 @@ async function fetchProductsPage(params: URLSearchParams): Promise<{
       total: Number(json?.meta?.total ?? json?.data?.length ?? 0),
       lastPage: Math.max(1, Number(json?.meta?.last_page ?? 1)),
     };
-  } catch {
+  } catch (err) {
+    if (throwOnError) {
+      throw err instanceof Error ? err : new Error('Failed to fetch collection products');
+    }
     return { products: [], total: 0, lastPage: 1 };
   }
 }
@@ -405,7 +605,7 @@ export async function getCollectionProductsServer({
     1,
     COLLECTION_PAGE_SIZE,
   );
-  const result = await fetchProductsPage(params);
+  const result = await fetchProductsPage(params, { throwOnError: true });
   return {
     products: result.products,
     total: result.total,
@@ -502,10 +702,5 @@ export function normalizeFaqEntries(
  * Extracts plain text from optional HTML strings.
  */
 export function stripHtmlTags(raw?: string | null): string {
-  if (!raw) return '';
-  return raw
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return stripHtmlAndDecodeEntities(raw);
 }

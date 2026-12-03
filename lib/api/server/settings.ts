@@ -23,6 +23,7 @@ export async function getSettingsServer(): Promise<SiteSettings> {
     const response = await fetch(`${env.NEXT_PUBLIC_API_BASE_URL}/settings`, {
       next: { revalidate: 3600, tags: ['settings'] },
       headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(env.NEXT_PUBLIC_API_TIMEOUT),
     });
     if (!response.ok) return DEFAULT_SITE_SETTINGS;
 

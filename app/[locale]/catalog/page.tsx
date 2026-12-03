@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { NOINDEX_ROBOTS } from '@/lib/seo';
+import { buildAlternates, NOINDEX_ROBOTS } from '@/lib/seo';
 import CatalogClient from './_components/CatalogClient';
 import { validateCatalogRequest, type RawSearchParams } from './_lib/validateCatalogParams';
 
@@ -33,6 +33,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates: buildAlternates(locale, '/catalog'),
     robots: NOINDEX_ROBOTS,
   };
 }

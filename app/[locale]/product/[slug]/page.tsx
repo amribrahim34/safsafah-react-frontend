@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import { cache } from "react";
 import { notFound } from "next/navigation";
-import enHome from "@/locales/en/home.json";
-import arHome from "@/locales/ar/home.json";
 import { BRAND } from "@/content/brand";
 import { ApiException } from "@/lib/api/client";
+import { getCategoriesTreeServer, resolveProductCategoryTrail } from "@/lib/api/server";
 import { getProductMedia } from "@/lib/product-media";
+import { stripHtmlAndDecodeEntities } from "@/lib/seo";
 import { productsService } from "@/lib/api/services/products.service";
 import type { Language } from "@/types/models/common";
-import type { BrandColors } from "@/types/models/brand";
 import type { LocalReview } from "./types";
 
 const getProductCached = cache((slug: string) => productsService.getProductBySlug(slug));
@@ -39,7 +38,7 @@ export async function generateMetadata({
       : `Shop ${title || 'this product'} at Safsafah. Premium beauty and skincare products.`;
 
     const rawDesc = locale === "ar" ? product.descriptionAr : product.descriptionEn;
-    const cleanDesc = rawDesc ? rawDesc.replace(/<[^>]*>?/gm, '').trim().slice(0, 155) : "";
+    const cleanDesc = stripHtmlAndDecodeEntities(rawDesc).slice(0, 155).trim();
     const description = cleanDesc || fallbackDesc;
 
     const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://safsafah.com").replace(/\/+$/, "");
@@ -105,29 +104,8 @@ export async function generateMetadata({
     if (err instanceof ApiException && (err.statusCode === 404 || err.statusCode === 422)) {
       notFound();
     }
-    return {};
+    throw err;
   }
-}
-
-// ─── Error fallback ────────────────────────────────────────────────────────────
-function ErrorState({
-  lang,
-  error,
-}: {
-  lang: Language;
-  brand: BrandColors;
-  error?: string | null;
-}) {
-  return (
-    <main className="min-h-screen bg-white text-neutral-900">
-       <div className="max-w-7xl mx-auto px-4 py-12 text-center">
-        <div className="text-xl text-red-600">
-          {lang === "ar" ? "فشل تحميل المنتج" : "Failed to load product"}
-        </div>
-        {error && <div className="text-sm text-neutral-600 mt-2">{error}</div>}
-      </div>
-    </main>
-  );
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
@@ -138,7 +116,6 @@ export default async function ProductPage({
 }) {
   const { slug, locale } = await params;
   const lang = (locale === "en" ? "en" : "ar") as Language;
-  const homeT = lang === 'ar' ? arHome : enHome;
 
   let product;
   try {
@@ -147,7 +124,7 @@ export default async function ProductPage({
     if (err instanceof ApiException && (err.statusCode === 404 || err.statusCode === 422)) {
       notFound();
     }
-    return <ErrorState lang={lang} brand={BRAND} error={null} />;
+    throw err;
   }
 
   if (!product) {
@@ -157,40 +134,40 @@ export default async function ProductPage({
   const canonicalSlug =
     lang === "ar" ? (product.slugAr?.trim() || slug) : (product.slugEn?.trim() || slug);
 
-  let reviews: LocalReview[] = [];
-  try {
-    const res = await productsService.getProductReviews(product.id);
-    const raw = res as unknown as LocalReview[] | { data: LocalReview[] };
-    reviews = Array.isArray(raw) ? raw : (raw.data ?? []);
-  } catch {
-    reviews = [];
-  }
+  const [reviews, categoriesTree] = await Promise.all([
+    productsService
+      .getProductReviews(product.id)
+      .then((res) => {
+        const raw = res as unknown as LocalReview[] | { data: LocalReview[] };
+        return Array.isArray(raw) ? raw : (raw.data ?? []);
+      })
+      .catch((): LocalReview[] => []),
+    getCategoriesTreeServer(),
+  ]);
 
   const productName = lang === "ar" ? product.nameAr : product.nameEn;
-  const primaryCategory = product.categories?.[0] ?? product.category;
-  const categoryName = lang === "ar" ? primaryCategory?.nameAr : primaryCategory?.nameEn;
-  const categoryHref = primaryCategory
-    ? primaryCategory.slug
-      ? `/${locale}/category/${primaryCategory.slug}`
-      : `/${locale}/catalog?categoryIds=${primaryCategory.id}`
-    : undefined;
+  const categoryTrail = resolveProductCategoryTrail(product, categoriesTree);
   const breadcrumbItems = [
     { label: lang === "ar" ? "الرئيسية" : "Home", href: `/${locale}` },
-    ...(primaryCategory
-      ? [
-          {
-            label: categoryName ?? "",
-            href: categoryHref,
-          },
-        ]
-      : []),
+    ...categoryTrail.map((cat) => ({
+      label: (lang === "ar" ? cat.nameAr : cat.nameEn)?.trim() || cat.nameEn || cat.nameAr || "",
+      href: cat.slug
+        ? `/${locale}/category/${cat.slug}`
+        : `/${locale}/catalog?categoryIds=${cat.id}`,
+    })),
     { label: productName ?? "" },
   ];
 
   return (
     <main className="min-h-screen bg-white text-neutral-900">
       {/* Structured data for Google rich results (price, stock, rating) */}
-      <ProductJsonLd product={product} locale={locale} slug={canonicalSlug} reviews={reviews} />
+      <ProductJsonLd
+        product={product}
+        locale={locale}
+        slug={canonicalSlug}
+        reviews={reviews}
+        categoryTrail={categoryTrail}
+      />
 
       <Breadcrumbs
         items={breadcrumbItems}

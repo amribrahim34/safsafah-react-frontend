@@ -5,15 +5,30 @@ export const revalidate = 300
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com'
 const FALLBACK_PROD_API = 'https://api.safsafah.com/api'
+const SITEMAP_FETCH_TIMEOUT_MS = 15000
 
 function normalizeApiUrl(rawUrl?: string): string {
   if (!rawUrl || !rawUrl.trim()) return FALLBACK_PROD_API
   return rawUrl.trim().replace(/\/api\/v1\/?$/, '/api').replace(/\/+$/, '')
 }
 
+function toIsoLastModified(value: unknown): string | undefined {
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime()) ? undefined : value.toISOString()
+  }
+  if (typeof value !== 'string') return undefined
+  const raw = value.trim()
+  if (!raw) return undefined
+  const normalized = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}(?:\.\d+)?$/.test(raw)
+    ? `${raw.replace(' ', 'T')}Z`
+    : raw
+  const parsed = new Date(normalized)
+  return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString()
+}
+
 // ─── Static routes ────────────────────────────────────────────────────────────
-// Use real last-modified dates — not new Date() — so Google doesn't think
-// these pages change on every crawl.
+// Use real ISO 8601 last-modified dates — not new Date() — so Google doesn't
+// think these pages change on every crawl.
 
 const staticRoutes: {
   path: string
@@ -21,13 +36,13 @@ const staticRoutes: {
   changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']
   priority: number
 }[] = [
-  { path: '', lastModified: '2025-01-01', changeFrequency: 'weekly', priority: 1.0 },
-  { path: '/brands', lastModified: '2026-11-29', changeFrequency: 'weekly', priority: 0.8 },
-  { path: '/landing/beauty-of-joseon-relief-sun-aqua-fresh', lastModified: '2026-11-25', changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/landing/dr-althea-345-relief-cream', lastModified: '2026-11-25', changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/landing/cicaplast-baume-b5', lastModified: '2026-11-25', changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/landing/vichy-normaderm', lastModified: '2026-11-25', changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/landing/tetra-glow', lastModified: '2026-11-25', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '', lastModified: '2026-11-29T00:00:00.000Z', changeFrequency: 'weekly', priority: 1.0 },
+  { path: '/brands', lastModified: '2026-11-29T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.8 },
+  { path: '/landing/beauty-of-joseon-relief-sun-aqua-fresh', lastModified: '2026-11-25T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/landing/dr-althea-345-relief-cream', lastModified: '2026-11-25T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/landing/cicaplast-baume-b5', lastModified: '2026-11-25T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/landing/vichy-normaderm', lastModified: '2026-11-25T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/landing/tetra-glow', lastModified: '2026-11-25T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
 ]
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -56,7 +71,7 @@ function mapProduct(p: any): ProductSlug {
   return {
     slugEn: typeof p?.slugEn === 'string' && p.slugEn.trim() ? p.slugEn.trim() : undefined,
     slugAr: typeof p?.slugAr === 'string' && p.slugAr.trim() ? p.slugAr.trim() : undefined,
-    updatedAt: p?.updatedAt || p?.updated_at || undefined,
+    updatedAt: toIsoLastModified(p?.updated_at ?? p?.updatedAt),
   }
 }
 
@@ -66,6 +81,7 @@ async function fetchProductsFromApi(baseUrl: string): Promise<ProductSlug[]> {
   // Use limit=100 and per_page=100 so Laravel accepts the batch size
   const firstRes = await fetch(`${baseUrl}/products?limit=100&per_page=100&page=1`, {
     headers: { Accept: 'application/json' },
+    signal: AbortSignal.timeout(SITEMAP_FETCH_TIMEOUT_MS),
   })
 
   if (!firstRes.ok) {
@@ -88,6 +104,7 @@ async function fetchProductsFromApi(baseUrl: string): Promise<ProductSlug[]> {
         batch.map(async (page) => {
           const res = await fetch(`${baseUrl}/products?limit=100&per_page=100&page=${page}`, {
             headers: { Accept: 'application/json' },
+            signal: AbortSignal.timeout(SITEMAP_FETCH_TIMEOUT_MS),
           })
           if (!res.ok) throw new Error(`Page ${page} failed with ${res.status}`)
           const json = await res.json()
@@ -133,7 +150,7 @@ const getCachedProductSlugs = unstable_cache(
       throw primaryErr
     }
   },
-  ['sitemap-products-slugs-v2'], // cache key
+  ['sitemap-products-slugs-v3'], // cache key
   { revalidate: 3600 }           // refresh every hour; stale value kept on error
 )
 
@@ -145,7 +162,7 @@ function mapCollectionEntry(item: any): CollectionSlugEntry | null {
     slug,
     productsCount: Number(item?.productsCount ?? item?.products_count ?? 0),
     isIndexable,
-    updatedAt: item?.updatedAt || item?.updated_at || undefined,
+    updatedAt: toIsoLastModified(item?.updated_at ?? item?.updatedAt),
   }
 }
 
@@ -176,6 +193,7 @@ async function fetchCollectionWithFallback<T>(
   const attempt = async (baseUrl: string): Promise<T[]> => {
     const res = await fetch(`${baseUrl}${endpoint}`, {
       headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(SITEMAP_FETCH_TIMEOUT_MS),
     })
     if (!res.ok) {
       throw new Error(`${endpoint} API responded with ${res.status} (${baseUrl})`)
@@ -198,7 +216,7 @@ async function fetchCollectionWithFallback<T>(
 
 const getCachedCategorySlugs = unstable_cache(
   () => fetchCollectionWithFallback('/categories', flattenCategoryEntries),
-  ['sitemap-category-slugs-v1'],
+  ['sitemap-category-slugs-v2'],
   { revalidate: 3600 },
 )
 
@@ -207,7 +225,7 @@ const getCachedBrandSlugs = unstable_cache(
     fetchCollectionWithFallback('/brands', (items) =>
       items.map(mapCollectionEntry).filter((b): b is CollectionSlugEntry => b !== null),
     ),
-  ['sitemap-brand-slugs-v1'],
+  ['sitemap-brand-slugs-v2'],
   { revalidate: 3600 },
 )
 
@@ -224,13 +242,16 @@ function mapBlogEntry(raw: any): BlogSlugEntry | null {
     slug,
     hasAr: Boolean(titleAr && contentAr),
     hasEn: Boolean(titleEn && contentEn),
-    updatedAt: raw?.updatedAt || raw?.updated_at || raw?.publishedAt || raw?.published_at || undefined,
+    updatedAt: toIsoLastModified(
+      raw?.updated_at ?? raw?.updatedAt ?? raw?.published_at ?? raw?.publishedAt,
+    ),
   }
 }
 
 async function fetchBlogsFromApi(baseUrl: string): Promise<BlogSlugEntry[]> {
   const firstRes = await fetch(`${baseUrl}/blogs?limit=100&per_page=100&page=1`, {
     headers: { Accept: 'application/json' },
+    signal: AbortSignal.timeout(SITEMAP_FETCH_TIMEOUT_MS),
   })
   if (!firstRes.ok) {
     throw new Error(`Blogs API responded with ${firstRes.status} (${baseUrl})`)
@@ -253,6 +274,7 @@ async function fetchBlogsFromApi(baseUrl: string): Promise<BlogSlugEntry[]> {
         batch.map(async (page) => {
           const res = await fetch(`${baseUrl}/blogs?limit=100&per_page=100&page=${page}`, {
             headers: { Accept: 'application/json' },
+            signal: AbortSignal.timeout(SITEMAP_FETCH_TIMEOUT_MS),
           })
           if (!res.ok) throw new Error(`Blog page ${page} failed with ${res.status}`)
           const json = await res.json()
@@ -288,38 +310,102 @@ const getCachedBlogSlugs = unstable_cache(
       throw primaryErr
     }
   },
-  ['sitemap-blog-slugs-v2'],
+  ['sitemap-blog-slugs-v3'],
   { revalidate: 300 },
 )
+
+function buildLocaleAlternates(arUrl?: string, enUrl?: string) {
+  const defaultUrl = arUrl ?? enUrl
+  if (!defaultUrl) return undefined
+  return {
+    languages: {
+      ...(arUrl ? { 'ar-EG': arUrl } : {}),
+      ...(enUrl ? { 'en-EG': enUrl } : {}),
+      'x-default': defaultUrl,
+    },
+  }
+}
+
+function getLatestIsoDate(values: Array<string | undefined>): string | undefined {
+  let latestMs = -Infinity
+  let latestIso: string | undefined
+  for (const val of values) {
+    const iso = toIsoLastModified(val)
+    if (!iso) continue
+    const ms = Date.parse(iso)
+    if (ms > latestMs) {
+      latestMs = ms
+      latestIso = iso
+    }
+  }
+  return latestIso
+}
 
 // ─── Sitemap ──────────────────────────────────────────────────────────────────
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = []
 
-  // 1. Static pages — one entry per locale, each with hreflang alternates
-  //    Both EN and AR are listed explicitly so Google indexes both as first-class pages.
-  for (const route of staticRoutes) {
-    const alternates = {
-      languages: {
-        en: `${BASE_URL}/en${route.path}`,
-        ar: `${BASE_URL}/ar${route.path}`,
-      },
-    }
+  // Fetch dynamic sections first so the homepage lastModified reflects latest catalog updates
+  const [productsResult, categoriesResult, brandsResult, blogsResult] = await Promise.allSettled([
+    getCachedProductSlugs(),
+    getCachedCategorySlugs(),
+    getCachedBrandSlugs(),
+    getCachedBlogSlugs(),
+  ])
 
-    // English entry
+  const products = productsResult.status === 'fulfilled' ? productsResult.value : []
+  if (productsResult.status === 'rejected') {
+    console.error('[sitemap] Failed to fetch product slugs:', productsResult.reason)
+  }
+
+  const categories = categoriesResult.status === 'fulfilled' ? categoriesResult.value : []
+  if (categoriesResult.status === 'rejected') {
+    console.error('[sitemap] Failed to fetch category slugs:', categoriesResult.reason)
+  }
+
+  const brands = brandsResult.status === 'fulfilled' ? brandsResult.value : []
+  if (brandsResult.status === 'rejected') {
+    console.error('[sitemap] Failed to fetch brand slugs:', brandsResult.reason)
+  }
+
+  const blogs = blogsResult.status === 'fulfilled' ? blogsResult.value : []
+  if (blogsResult.status === 'rejected') {
+    console.error('[sitemap] Failed to fetch blog slugs:', blogsResult.reason)
+  }
+
+  const latestCatalogUpdate = getLatestIsoDate([
+    ...products.map((p) => p.updatedAt),
+    ...categories.map((c) => c.updatedAt),
+    ...brands.map((b) => b.updatedAt),
+    ...blogs.map((b) => b.updatedAt),
+  ])
+
+  const latestBrandsUpdate = getLatestIsoDate(brands.map((b) => b.updatedAt))
+
+  // 1. Static pages — one entry per locale, each with ar-EG / en-EG / x-default hreflang
+  for (const route of staticRoutes) {
+    const arUrl = `${BASE_URL}/ar${route.path}`
+    const enUrl = `${BASE_URL}/en${route.path}`
+    const alternates = buildLocaleAlternates(arUrl, enUrl)
+    const lastModified =
+      route.path === '' && latestCatalogUpdate
+        ? latestCatalogUpdate
+        : route.path === '/brands' && latestBrandsUpdate
+          ? latestBrandsUpdate
+          : route.lastModified
+
     entries.push({
-      url: `${BASE_URL}/en${route.path}`,
-      lastModified: route.lastModified,
+      url: enUrl,
+      lastModified,
       changeFrequency: route.changeFrequency,
       priority: route.priority,
       alternates,
     })
 
-    // Arabic entry
     entries.push({
-      url: `${BASE_URL}/ar${route.path}`,
-      lastModified: route.lastModified,
+      url: arUrl,
+      lastModified,
       changeFrequency: route.changeFrequency,
       priority: route.priority,
       alternates,
@@ -327,64 +413,37 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   // 2. Dynamic product pages — stale cache survives an API outage
-  let products: ProductSlug[] = []
-  try {
-    products = await getCachedProductSlugs()
-  } catch (err) {
-    // Log so we can monitor API health; sitemap still returns static entries
-    console.error('[sitemap] Failed to fetch product slugs:', err)
-  }
-
   for (const product of products) {
     // Skip products that are missing both slugs
     if (!product.slugEn && !product.slugAr) continue
 
-    const modified = product.updatedAt ? new Date(product.updatedAt) : new Date('2025-01-01')
+    const modified = toIsoLastModified(product.updatedAt)
+    const arUrl = product.slugAr ? `${BASE_URL}/ar/product/${product.slugAr}` : undefined
+    const enUrl = product.slugEn ? `${BASE_URL}/en/product/${product.slugEn}` : undefined
+    const alternates = buildLocaleAlternates(arUrl, enUrl)
 
-    // Use the EN URL as the canonical; AR as the alternate (and vice-versa)
-    if (product.slugEn) {
+    if (enUrl) {
       entries.push({
-        url: `${BASE_URL}/en/product/${product.slugEn}`,
-        lastModified: modified,
+        url: enUrl,
+        ...(modified ? { lastModified: modified } : {}),
         changeFrequency: 'weekly',
         priority: 0.8,
-        alternates: {
-          languages: {
-            en: `${BASE_URL}/en/product/${product.slugEn}`,
-            ...(product.slugAr && { ar: `${BASE_URL}/ar/product/${product.slugAr}` }),
-          },
-        },
+        ...(alternates ? { alternates } : {}),
       })
     }
 
-    if (product.slugAr) {
+    if (arUrl) {
       entries.push({
-        url: `${BASE_URL}/ar/product/${product.slugAr}`,
-        lastModified: modified,
+        url: arUrl,
+        ...(modified ? { lastModified: modified } : {}),
         changeFrequency: 'weekly',
         priority: 0.8,
-        alternates: {
-          languages: {
-            ar: `${BASE_URL}/ar/product/${product.slugAr}`,
-            ...(product.slugEn && { en: `${BASE_URL}/en/product/${product.slugEn}` }),
-          },
-        },
+        ...(alternates ? { alternates } : {}),
       })
     }
   }
 
   // 3. Category & Brand pages — skip empty (0 products) or non-indexable entries
-  let categories: CollectionSlugEntry[] = []
-  let brands: CollectionSlugEntry[] = []
-  try {
-    ;[categories, brands] = await Promise.all([
-      getCachedCategorySlugs(),
-      getCachedBrandSlugs(),
-    ])
-  } catch (err) {
-    console.error('[sitemap] Failed to fetch category/brand slugs:', err)
-  }
-
   const pushCollectionEntries = (
     items: CollectionSlugEntry[],
     segment: 'category' | 'brand',
@@ -392,25 +451,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const item of items) {
       if (!item.isIndexable || item.productsCount <= 0) continue
 
-      const modified = item.updatedAt ? new Date(item.updatedAt) : new Date('2025-01-01')
-      const alternates = {
-        languages: {
-          en: `${BASE_URL}/en/${segment}/${item.slug}`,
-          ar: `${BASE_URL}/ar/${segment}/${item.slug}`,
-        },
-      }
+      const modified = toIsoLastModified(item.updatedAt)
+      const arUrl = `${BASE_URL}/ar/${segment}/${item.slug}`
+      const enUrl = `${BASE_URL}/en/${segment}/${item.slug}`
+      const alternates = buildLocaleAlternates(arUrl, enUrl)
 
       entries.push({
-        url: `${BASE_URL}/en/${segment}/${item.slug}`,
-        lastModified: modified,
+        url: enUrl,
+        ...(modified ? { lastModified: modified } : {}),
         changeFrequency: 'weekly',
         priority: 0.8,
         alternates,
       })
 
       entries.push({
-        url: `${BASE_URL}/ar/${segment}/${item.slug}`,
-        lastModified: modified,
+        url: arUrl,
+        ...(modified ? { lastModified: modified } : {}),
         changeFrequency: 'weekly',
         priority: 0.8,
         alternates,
@@ -422,45 +478,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   pushCollectionEntries(brands, 'brand')
 
   // 4. Blog index & published blog article pages
-  let blogs: BlogSlugEntry[] = []
-  try {
-    blogs = await getCachedBlogSlugs()
-  } catch (err) {
-    console.error('[sitemap] Failed to fetch blog slugs:', err)
-  }
-
-  const parseValidDate = (value?: string): Date => {
-    if (!value) return new Date('2026-11-29')
-    const parsed = new Date(value)
-    return Number.isNaN(parsed.getTime()) ? new Date('2026-11-29') : parsed
-  }
-
-  const latestBlogModified = blogs.reduce<Date>(
-    (latest, b) => {
-      const candidate = parseValidDate(b.updatedAt)
-      return candidate.getTime() > latest.getTime() ? candidate : latest
-    },
-    parseValidDate(blogs[0]?.updatedAt),
+  const latestBlogModified = getLatestIsoDate(blogs.map((b) => b.updatedAt))
+  const blogIndexAlternates = buildLocaleAlternates(
+    `${BASE_URL}/ar/blog`,
+    `${BASE_URL}/en/blog`,
   )
-
-  const blogIndexAlternates = {
-    languages: {
-      en: `${BASE_URL}/en/blog`,
-      ar: `${BASE_URL}/ar/blog`,
-    },
-  }
 
   entries.push(
     {
       url: `${BASE_URL}/en/blog`,
-      lastModified: latestBlogModified,
+      ...(latestBlogModified ? { lastModified: latestBlogModified } : {}),
       changeFrequency: 'daily',
       priority: 0.8,
       alternates: blogIndexAlternates,
     },
     {
       url: `${BASE_URL}/ar/blog`,
-      lastModified: latestBlogModified,
+      ...(latestBlogModified ? { lastModified: latestBlogModified } : {}),
       changeFrequency: 'daily',
       priority: 0.8,
       alternates: blogIndexAlternates,
@@ -470,31 +504,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const blog of blogs) {
     if (!blog.hasAr && !blog.hasEn) continue
 
-    const modified = parseValidDate(blog.updatedAt)
-    const bothExist = blog.hasAr && blog.hasEn
-    const alternates = bothExist
-      ? {
-          languages: {
-            ar: `${BASE_URL}/ar/blog/${blog.slug}`,
-            en: `${BASE_URL}/en/blog/${blog.slug}`,
-          },
-        }
-      : undefined
+    const modified = toIsoLastModified(blog.updatedAt)
+    const arUrl = blog.hasAr ? `${BASE_URL}/ar/blog/${blog.slug}` : undefined
+    const enUrl = blog.hasEn ? `${BASE_URL}/en/blog/${blog.slug}` : undefined
+    const alternates = buildLocaleAlternates(arUrl, enUrl)
 
-    if (blog.hasAr) {
+    if (arUrl) {
       entries.push({
-        url: `${BASE_URL}/ar/blog/${blog.slug}`,
-        lastModified: modified,
+        url: arUrl,
+        ...(modified ? { lastModified: modified } : {}),
         changeFrequency: 'weekly',
         priority: 0.7,
         ...(alternates ? { alternates } : {}),
       })
     }
 
-    if (blog.hasEn) {
+    if (enUrl) {
       entries.push({
-        url: `${BASE_URL}/en/blog/${blog.slug}`,
-        lastModified: modified,
+        url: enUrl,
+        ...(modified ? { lastModified: modified } : {}),
         changeFrequency: 'weekly',
         priority: 0.7,
         ...(alternates ? { alternates } : {}),

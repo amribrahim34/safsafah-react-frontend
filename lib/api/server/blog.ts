@@ -35,6 +35,7 @@ export const getBlogPostBySlugServer = cache(
         {
           cache: 'no-store',
           headers: { Accept: 'application/json' },
+          signal: AbortSignal.timeout(env.NEXT_PUBLIC_API_TIMEOUT),
         },
       );
 
@@ -80,6 +81,7 @@ export const getBlogPostsServer = cache(
       const res = await fetch(`${env.NEXT_PUBLIC_API_BASE_URL}/blogs?${params.toString()}`, {
         cache: 'no-store',
         headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(env.NEXT_PUBLIC_API_TIMEOUT),
       });
 
       if (!res.ok) {
@@ -131,6 +133,7 @@ export const getBlogCategoriesServer = cache(async (): Promise<BlogCategory[]> =
     const res = await fetch(`${env.NEXT_PUBLIC_API_BASE_URL}/blog-categories`, {
       next: { revalidate: 300, tags: ['blog-categories'] },
       headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(env.NEXT_PUBLIC_API_TIMEOUT),
     });
     if (!res.ok) return [];
 
@@ -385,6 +388,7 @@ async function fetchProductBySlugServer(slug: string): Promise<Product | null> {
       {
         next: { revalidate: 3600 },
         headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(env.NEXT_PUBLIC_API_TIMEOUT),
       },
     );
     if (!res.ok) return null;
@@ -403,6 +407,7 @@ async function fetchProductsQueryServer(params: URLSearchParams): Promise<Produc
       {
         next: { revalidate: 3600 },
         headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(env.NEXT_PUBLIC_API_TIMEOUT),
       },
     );
     if (!res.ok) return [];

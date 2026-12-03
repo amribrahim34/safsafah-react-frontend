@@ -1,7 +1,7 @@
-import { buildOfferShippingDetails } from "@/lib/seo";
+import { buildOfferShippingDetails, stripHtmlAndDecodeEntities } from "@/lib/seo";
 import { getProductMedia } from "@/lib/product-media";
 import { parseProductVideoUrl } from "@/lib/product-video";
-import type { Product, ProductMedia } from "@/types/models/product";
+import type { Product, ProductCategory, ProductMedia } from "@/types/models/product";
 import type { LocalReview } from "../types";
 
 const MAX_JSONLD_IMAGES = 10;
@@ -83,10 +83,96 @@ function buildVideoObjects(
 }
 
 function buildShortDescription(raw?: string | null, fallback?: string): string | undefined {
-  const clean = raw
-    ? raw.replace(/<[^>]*>?/gm, " ").replace(/\s+/g, " ").trim().slice(0, 155).trim()
-    : "";
+  const clean = stripHtmlAndDecodeEntities(raw).slice(0, 155).trim();
   return clean || fallback || undefined;
+}
+
+type GtinProperty = "gtin8" | "gtin12" | "gtin13" | "gtin14";
+
+function resolveProductGtin(product: Product): Partial<Record<GtinProperty, string>> {
+  const record = product as unknown as Record<string, unknown>;
+  const rawCandidates: unknown[] = [
+    product.gtin,
+    product.gtin13,
+    product.gtin12,
+    product.gtin8,
+    product.gtin14,
+    product.barcode,
+    record.ean,
+    record.upc,
+  ];
+
+  for (const candidate of rawCandidates) {
+    if (typeof candidate !== "string" && typeof candidate !== "number") continue;
+    const normalized = String(candidate).trim().replace(/[\s-]+/g, "");
+    if (!/^\d+$/.test(normalized) || /^0+$/.test(normalized)) continue;
+
+    switch (normalized.length) {
+      case 8:
+        return { gtin8: normalized };
+      case 12:
+        return { gtin12: normalized };
+      case 13:
+        return { gtin13: normalized };
+      case 14:
+        return { gtin14: normalized };
+      default:
+        continue;
+    }
+  }
+
+  return {};
+}
+
+function resolveInlineCategoryChain(
+  primaryCategory?: ProductCategory | null,
+  allCategories?: ProductCategory[],
+): ProductCategory[] {
+  const candidates =
+    Array.isArray(allCategories) && allCategories.length > 0
+      ? allCategories.filter(Boolean)
+      : primaryCategory
+        ? [primaryCategory]
+        : [];
+  if (candidates.length === 0) return [];
+
+  const byId = new Map<number, ProductCategory>();
+  for (const cat of candidates) {
+    if (typeof cat.id === "number") byId.set(cat.id, cat);
+  }
+
+  let bestChain: ProductCategory[] = [];
+  for (const category of candidates) {
+    let chain: ProductCategory[] = [];
+    if (Array.isArray(category.ancestors) && category.ancestors.length > 0) {
+      const seen = new Set<number>();
+      for (const node of [...category.ancestors, category]) {
+        if (!node || typeof node.id !== "number" || seen.has(node.id)) continue;
+        seen.add(node.id);
+        chain.push(node);
+      }
+    } else {
+      const seen = new Set<number>();
+      let current: ProductCategory | null | undefined = category;
+      while (current && typeof current.id === "number" && !seen.has(current.id)) {
+        seen.add(current.id);
+        chain.unshift(current);
+        if (current.parent) {
+          current = current.parent;
+        } else {
+          const parentId: number | null | undefined =
+            current.parentId ?? current.parent_id;
+          current = parentId != null ? byId.get(parentId) : null;
+        }
+      }
+    }
+
+    if (chain.length > bestChain.length) {
+      bestChain = chain;
+    }
+  }
+
+  return bestChain;
 }
 
 function buildProductVideoObject(
@@ -122,6 +208,8 @@ interface BuildProductJsonLdOptions {
   slug: string;
   /** Real reviews fetched for the product, used to emit review + rating data. */
   reviews?: LocalReview[];
+  /** Full ancestor-to-leaf category path for BreadcrumbList without depth limit. */
+  categoryTrail?: ProductCategory[];
 }
 
 /**
@@ -133,15 +221,25 @@ export function buildProductJsonLd({
   locale,
   slug,
   reviews = [],
+  categoryTrail,
 }: BuildProductJsonLdOptions): Record<string, unknown> {
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://safsafah.com").replace(/\/+$/, "");
   const productUrl = `${siteUrl}/${locale}/product/${slug}`;
 
   const name = locale === "ar" ? product.nameAr : product.nameEn;
-  const description = locale === "ar" ? product.descriptionAr : product.descriptionEn;
+  const rawDescription = locale === "ar" ? product.descriptionAr : product.descriptionEn;
+  const cleanDescription = stripHtmlAndDecodeEntities(rawDescription);
+  const description = cleanDescription || undefined;
+
   const primaryCategory = product.categories?.[0] ?? product.category;
+  const resolvedCategories =
+    categoryTrail && categoryTrail.length > 0
+      ? categoryTrail
+      : resolveInlineCategoryChain(primaryCategory, product.categories);
+  const leafCategory = resolvedCategories[resolvedCategories.length - 1] ?? primaryCategory;
   const categoryName =
-    locale === "ar" ? primaryCategory?.nameAr : primaryCategory?.nameEn;
+    locale === "ar" ? leafCategory?.nameAr : leafCategory?.nameEn;
+  const gtinFields = resolveProductGtin(product);
 
   // ─── Reviews + rating ────────────────────────────────────────────────────
   // Google requires a POSITIVE ratingValue/reviewCount for AggregateRating —
@@ -184,11 +282,18 @@ export function buildProductJsonLd({
     images?.[0]
   );
 
-  const categoryUrl = primaryCategory
-    ? primaryCategory.slug
-      ? `${siteUrl}/${locale}/category/${primaryCategory.slug}`
-      : `${siteUrl}/${locale}/catalog?categoryIds=${primaryCategory.id}`
-    : undefined;
+  const categoryBreadcrumbItems = resolvedCategories.map((cat, idx) => {
+    const catName = (locale === "ar" ? cat.nameAr : cat.nameEn)?.trim() || cat.nameEn || cat.nameAr;
+    const catUrl = cat.slug
+      ? `${siteUrl}/${locale}/category/${cat.slug}`
+      : `${siteUrl}/${locale}/catalog?categoryIds=${cat.id}`;
+    return {
+      "@type": "ListItem",
+      position: idx + 2,
+      name: catName,
+      item: catUrl,
+    };
+  });
 
   const breadcrumb = {
     "@type": "BreadcrumbList",
@@ -199,19 +304,10 @@ export function buildProductJsonLd({
         name: locale === "ar" ? "الرئيسية" : "Home",
         item: `${siteUrl}/${locale}`,
       },
-      ...(primaryCategory
-        ? [
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: categoryName,
-              item: categoryUrl,
-            },
-          ]
-        : []),
+      ...categoryBreadcrumbItems,
       {
         "@type": "ListItem",
-        position: primaryCategory ? 3 : 2,
+        position: categoryBreadcrumbItems.length + 2,
         name,
         item: productUrl,
       },
@@ -224,9 +320,10 @@ export function buildProductJsonLd({
       {
         "@type": "Product",
         name: name ?? undefined,
-        description: description ?? undefined,
+        description,
         image: images,
         sku: product.sku ?? undefined,
+        ...gtinFields,
         ...(categoryName ? { category: categoryName } : {}),
         brand: product.brand
           ? {
