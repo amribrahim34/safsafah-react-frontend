@@ -22,6 +22,7 @@ export const NOINDEX_PATHS = new Set([
   '/contact',
   '/about',
   '/refund-policy',
+  '/shipping-policy',
 ]);
 
 /**
@@ -212,8 +213,8 @@ function buildEgyptShippingCondition({
       businessDays: EGYPT_TRANSIT_DAYS,
       duration: {
         '@type': 'QuantitativeValue',
-        minValue: 1,
-        maxValue: 5,
+        minValue: 3,
+        maxValue: 7,
         unitCode: 'DAY',
       },
     },
@@ -226,7 +227,7 @@ function buildEgyptShippingService() {
     '@id': EGYPT_SHIPPING_SERVICE_ID,
     name: 'Standard Shipping (Egypt Only)',
     description:
-      'Standard courier delivery within Egypt only: 50 EGP for orders under 2,000 EGP, free shipping for orders of 2,000 EGP or more. Handling in 0–1 business days (Sun–Thu); transit in 1–5 business days (Sat–Thu).',
+      'Standard courier delivery within Egypt only: 50 EGP for orders under 2,000 EGP, free shipping for orders of 2,000 EGP or more. Handling in 0–1 business days (Sun–Thu); transit in 3–7 days (Sat–Thu).',
     fulfillmentType: 'https://schema.org/FulfillmentTypeDelivery',
     handlingTime: {
       '@type': 'ServicePeriod',

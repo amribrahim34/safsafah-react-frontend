@@ -9,8 +9,8 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   email: 'safsafah035@gmail.com',
   mobile: '201061016045',
   codAvailable: true,
-  deliveryWindowAr: '1-5 أيام',
-  deliveryWindowEn: '1-5 days',
+  deliveryWindowAr: '3-7 أيام',
+  deliveryWindowEn: '3-7 days',
   returnWindowDays: 14,
 };
 

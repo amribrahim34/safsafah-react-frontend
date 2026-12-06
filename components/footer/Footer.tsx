@@ -28,6 +28,7 @@ interface FooterTranslations {
   shoppingCart: string;
   checkout: string;
   refundPolicy: string;
+  shippingPolicy: string;
   skinQuiz: string;
   aboutUs: string;
   contactUs: string;
@@ -102,6 +103,7 @@ export default function Footer({ brand, settings }: FooterProps) {
       shoppingCart: "سلة التسوق",
       checkout: "الدفع",
       refundPolicy: "سياسة الإرجاع",
+      shippingPolicy: "سياسة الشحن",
       skinQuiz: "اختبار البشرة",
       aboutUs: "من نحن",
       contactUs: "تواصل معنا",
@@ -118,6 +120,7 @@ export default function Footer({ brand, settings }: FooterProps) {
       shoppingCart: "Shopping Cart",
       checkout: "Checkout",
       refundPolicy: "Refund Policy",
+      shippingPolicy: "Shipping Policy",
       skinQuiz: "Skin Quiz",
       aboutUs: "About Us",
       contactUs: "Contact Us",
@@ -289,6 +292,15 @@ export default function Footer({ brand, settings }: FooterProps) {
                 style={{ color: brand.primary }}
               >
                 {t.refundPolicy}
+              </Link>
+            </li>
+            <li>
+              <Link 
+                href={getLocalizedPath('/shipping-policy', locale)} 
+                className="hover:underline transition-colors"
+                style={{ color: brand.primary }}
+              >
+                {t.shippingPolicy}
               </Link>
             </li>
           </ul>

@@ -356,7 +356,7 @@ export function buildProductJsonLd({
             returnFees: "https://schema.org/FreeReturn",
           },
           // Reference the organization-level Egypt-only ShippingService via @id
-          // (50 EGP under 2,000 EGP, free 2,000+ EGP, 0–1 day handling, 1–5 day transit).
+          // (50 EGP under 2,000 EGP, free 2,000+ EGP, 0–1 day handling, 3–7 day transit).
           shippingDetails: buildOfferShippingDetails(),
         },
         ...(hasRating

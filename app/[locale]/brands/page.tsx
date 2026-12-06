@@ -24,8 +24,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     : 'Authentic Skincare Brands in Egypt | Safsafah';
 
   const description = isAr
-    ? 'تصفحي جميع العلامات التجارية الأصلية للعناية بالبشرة والشعر في متجر صفصافه مصر مع الدفع عند الاستلام وتوصيل سريع 1-5 أيام وإرجاع خلال 14 يومًا.'
-    : 'Browse all authentic skincare and beauty brands at Safsafah Egypt with cash on delivery, fast 1-5 day nationwide shipping, and 14-day easy returns.';
+    ? 'تصفحي جميع العلامات التجارية الأصلية للعناية بالبشرة والشعر في متجر صفصافه مصر مع الدفع عند الاستلام وتوصيل سريع 3-7 أيام وإرجاع خلال 14 يومًا.'
+    : 'Browse all authentic skincare and beauty brands at Safsafah Egypt with cash on delivery, fast 3-7 day nationwide shipping, and 14-day easy returns.';
 
   const canonicalUrl = `${BASE_URL}/${lang}/brands`;
 

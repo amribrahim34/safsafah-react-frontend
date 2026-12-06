@@ -323,8 +323,8 @@ export function buildCollectionDescription({
     mode === 'brand' ? name : undefined,
   );
   const deliveryWindow = isAr
-    ? settings.deliveryWindowAr?.trim() || '1-5 أيام'
-    : settings.deliveryWindowEn?.trim() || '1-5 days';
+    ? settings.deliveryWindowAr?.trim() || '3-7 أيام'
+    : settings.deliveryWindowEn?.trim() || '3-7 days';
   const returnDays = settings.returnWindowDays ?? 14;
   const codSupported = settings.codAvailable !== false;
 
@@ -408,8 +408,8 @@ export function buildCollectionIntro({
   const name = (isAr ? item.nameAr : item.nameEn)?.trim() || item.nameEn || item.nameAr;
   const highlights = getDistinctHighlightNames(mode, products, locale);
   const deliveryWindow = isAr
-    ? settings.deliveryWindowAr?.trim() || '1-5 أيام'
-    : settings.deliveryWindowEn?.trim() || '1-5 days';
+    ? settings.deliveryWindowAr?.trim() || '3-7 أيام'
+    : settings.deliveryWindowEn?.trim() || '3-7 days';
   const returnDays = settings.returnWindowDays ?? 14;
   const formattedCount = totalCount.toLocaleString(isAr ? 'ar-EG' : 'en-EG');
 
