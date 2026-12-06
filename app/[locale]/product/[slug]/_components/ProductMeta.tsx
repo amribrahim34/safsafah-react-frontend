@@ -3,15 +3,16 @@ import Stars from "@/components/ui/Stars";
 import ProductBadges from "./ProductBadges";
 import ShowReviewsButton from "./ShowReviewsButton";
 import type { Product } from '@/types/models/product';
-import type { BrandColors } from '../types';
+import type { BrandColors, LocalReview } from '../types';
 
 interface ProductMetaProps {
   product: Product;
   brand: BrandColors;
   lang: string;
+  reviews?: LocalReview[];
 }
 
-export default function ProductMeta({ product, brand, lang }: ProductMetaProps) {
+export default function ProductMeta({ product, brand, lang, reviews = [] }: ProductMetaProps) {
   const title     = lang === "ar" ? product.nameAr     : product.nameEn;
   const brandName = lang === "ar" ? product.brand?.nameAr : product.brand?.nameEn;
   const price     = typeof product.price === "number" ? product.price : 0;
@@ -19,8 +20,21 @@ export default function ProductMeta({ product, brand, lang }: ProductMetaProps) 
   const originalPrice = typeof product.originalPrice === "number" ? product.originalPrice : price;
   const discountPercentage = product.discountPercentage ?? 0;
   const hasDiscount = discountPercentage > 0;
-  const rating    = Number(product.averageRating ?? 0);
-  const reviewCount = product.ratingCount ?? product.reviews?.length ?? 0;
+  const ratedReviews = (reviews.length ? reviews : (product.reviews ?? [])).filter(
+    (r) => typeof r.rating === "number" && r.rating > 0
+  );
+  const reviewCount = Number(product.ratingCount ?? 0) || ratedReviews.length;
+  const rating =
+    Number(product.averageRating ?? 0) ||
+    (ratedReviews.length
+      ? ratedReviews.reduce((sum, r) => sum + r.rating, 0) / ratedReviews.length
+      : 0);
+  const hasReviews =
+    Number.isFinite(reviewCount) &&
+    reviewCount > 0 &&
+    Number.isFinite(rating) &&
+    rating > 0;
+  const sku = product.sku?.trim();
 
   const priceFmt = new Intl.NumberFormat(
     lang === "ar" ? "ar-EG" : "en-EG",
@@ -47,21 +61,17 @@ export default function ProductMeta({ product, brand, lang }: ProductMetaProps) 
 
       <h1 className="text-2xl md:text-3xl font-extrabold leading-snug md:leading-snug">{title}</h1>
 
-      <div className="mt-3 flex items-center gap-2 flex-wrap">
-        <Stars rating={rating} />
+      {hasReviews && (
+        <div className="mt-3 flex items-center gap-2 flex-wrap">
+          <Stars rating={rating} />
 
-        {rating > 0 ? (
           <span className="text-sm text-neutral-600">
             {rating.toFixed(1)} · {reviewCount} {lang === "ar" ? "تقييم" : "ratings"}
           </span>
-        ) : (
-          <span className="text-sm text-neutral-400">
-            {lang === "ar" ? "لا توجد تقييمات بعد" : "No ratings yet"}
-          </span>
-        )}
 
-        <ShowReviewsButton lang={lang} reviewCount={reviewCount} />
-      </div>
+          <ShowReviewsButton lang={lang} reviewCount={reviewCount} />
+        </div>
+      )}
 
       <div className="mt-4 flex items-center gap-3 flex-wrap">
         <div className="text-2xl font-black">{priceFmt(finalPrice)}</div>
@@ -83,9 +93,11 @@ export default function ProductMeta({ product, brand, lang }: ProductMetaProps) 
         </div>
       )}
 
-      <div className="mt-2 text-xs text-neutral-500">
-        {lang === "ar" ? "رمز المنتج: " : "SKU: "}{product.sku}
-      </div>
+      {sku && (
+        <div className="mt-2 text-xs text-neutral-500">
+          {lang === "ar" ? "رمز المنتج: " : "SKU: "}{sku}
+        </div>
+      )}
 
       <ProductBadges product={product} lang={lang} />
     </div>

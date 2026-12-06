@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const isAr = locale !== 'en';
   return {
     title: isAr
-      ? 'صفصافه | مستحضرات التجميل والعناية بالبشرة'
+      ? 'صفصافه | مستحضرات تجميل ومنتجات عناية بالبشرة أصلية في مصر'
       : 'Safsafah | Premium Cosmetics & Skincare',
     description: isAr
       ? 'اكتشفي صفصافه – وجهتك المثالية لأفضل مستحضرات التجميل والعناية بالبشرة. تسوّقي من أشهر الماركات، وروتينات العناية المختارة بعناية، وأحدث منتجات الجمال. استمتعي بتوصيل سريع وعروض حصرية يومية.'

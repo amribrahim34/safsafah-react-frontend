@@ -37,7 +37,7 @@ export default function ProductHero({ product, brand, lang, reviews }: ProductHe
       </div>
 
       <div>
-        <ProductMeta product={product} brand={brand} lang={lang} />
+        <ProductMeta product={product} brand={brand} lang={lang} reviews={reviews} />
 
         <AddToCartControls product={product} brand={brand} lang={lang} />
 

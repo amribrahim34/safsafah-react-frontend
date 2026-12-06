@@ -247,13 +247,17 @@ export function buildProductJsonLd({
   // counts and only attach the rating block when at least one rating exists.
   const ratedReviews = reviews.filter((r) => typeof r.rating === "number" && r.rating > 0);
 
-  const ratingCount = product.ratingCount ?? ratedReviews.length;
+  const ratingCount = Number(product.ratingCount ?? 0) || ratedReviews.length;
   const averageRating =
-    product.averageRating ??
+    Number(product.averageRating ?? 0) ||
     (ratedReviews.length
       ? ratedReviews.reduce((sum, r) => sum + r.rating, 0) / ratedReviews.length
       : 0);
-  const hasRating = ratingCount > 0 && averageRating > 0;
+  const hasRating =
+    Number.isFinite(ratingCount) &&
+    ratingCount > 0 &&
+    Number.isFinite(averageRating) &&
+    averageRating > 0;
 
   const reviewItems = ratedReviews.slice(0, 20).map((r) => ({
     "@type": "Review",
@@ -322,7 +326,7 @@ export function buildProductJsonLd({
         name: name ?? undefined,
         description,
         image: images,
-        sku: product.sku ?? undefined,
+        sku: product.sku?.trim() || undefined,
         ...gtinFields,
         ...(categoryName ? { category: categoryName } : {}),
         brand: product.brand
