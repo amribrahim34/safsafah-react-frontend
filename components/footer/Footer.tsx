@@ -191,6 +191,24 @@ export default function Footer({ brand, settings }: FooterProps) {
             </li>
             <li>
               <Link 
+                href={getLocalizedPath('/ingredients', locale)} 
+                className="hover:underline transition-colors"
+                style={{ color: brand.primary }}
+              >
+                {isRTL ? "المكونات الفعالة" : "Ingredients"}
+              </Link>
+            </li>
+            <li>
+              <Link 
+                href={getLocalizedPath('/concerns', locale)} 
+                className="hover:underline transition-colors"
+                style={{ color: brand.primary }}
+              >
+                {isRTL ? "مشاكل البشرة" : "Skin Concerns"}
+              </Link>
+            </li>
+            <li>
+              <Link 
                 href={getLocalizedPath('/blog', locale)} 
                 className="hover:underline transition-colors"
                 style={{ color: brand.primary }}

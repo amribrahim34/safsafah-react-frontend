@@ -36,6 +36,9 @@ interface ProductCardProps {
   priority?: boolean;
   isRecommended?: boolean;
   isInWishlist?: boolean;
+  inStock?: boolean;
+  stock?: number;
+  showStockBadge?: boolean;
   className?: string;
   brand: {
     primary: string;
@@ -63,6 +66,9 @@ export default function ProductCard({
   priority = false,
   isRecommended = false,
   isInWishlist = false,
+  inStock,
+  stock,
+  showStockBadge = false,
   className = "",
   brand,
 }: ProductCardProps) {
@@ -174,14 +180,32 @@ export default function ProductCard({
 
         {/* Stars + price + cart */}
         <div className="mt-auto pt-2 min-w-0">
-          {/* Stars */}
-          <div className="flex items-center gap-1 text-amber-500 mb-1">
-            {rating ? (
-              <>
-                <Star className="w-4 h-4 fill-current" />
-                <span className="ms-1 text-xs text-neutral-600">{rating}</span>
-              </>
-            ) : null}
+          {/* Stars + Stock status */}
+          <div className="flex items-center justify-between gap-2 mb-1 min-h-[16px]">
+            <div className="flex items-center gap-1 text-amber-500">
+              {rating ? (
+                <>
+                  <Star className="w-4 h-4 fill-current" />
+                  <span className="ms-1 text-xs text-neutral-600">{rating}</span>
+                </>
+              ) : null}
+            </div>
+            {(showStockBadge || inStock === false || (typeof stock === "number" && stock <= 0)) && (() => {
+              const outOfStock = inStock === false || (typeof stock === "number" && stock <= 0);
+              return (
+                <span
+                  className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                    outOfStock
+                      ? "bg-neutral-100 text-neutral-500"
+                      : "bg-[#8DA78A]/15 text-[#288880]"
+                  }`}
+                >
+                  {outOfStock
+                    ? lang === "ar" ? "غير متوفر" : "Out of Stock"
+                    : lang === "ar" ? "متوفر" : "In Stock"}
+                </span>
+              );
+            })()}
           </div>
 
           <div className="flex flex-wrap justify-between items-center gap-1 min-w-0">

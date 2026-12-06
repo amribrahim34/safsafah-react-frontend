@@ -64,9 +64,32 @@ export interface Product {
   images?: string[];
   media?: ProductMedia[];
   video_url?: string | null;
-  activeIngredients?: { id: number; nameAr: string; nameEn: string }[];
+  activeIngredients?: {
+    id: number;
+    nameAr: string;
+    nameEn: string;
+    slugAr?: string | null;
+    slugEn?: string | null;
+    slug_ar?: string | null;
+    slug_en?: string | null;
+    isIndexable?: boolean | null;
+    is_indexable?: boolean | null;
+  }[];
   skinTypes?: { id: number; nameAr: string; nameEn: string }[];
-  skinConcerns?: Array<{ id: number; nameAr: string; nameEn: string } | string>;
+  skinConcerns?: Array<
+    | {
+        id: number;
+        nameAr: string;
+        nameEn: string;
+        slugAr?: string | null;
+        slugEn?: string | null;
+        slug_ar?: string | null;
+        slug_en?: string | null;
+        isIndexable?: boolean | null;
+        is_indexable?: boolean | null;
+      }
+    | string
+  >;
   onSale?: boolean;
   inStock?: boolean;
   stock?: number;
