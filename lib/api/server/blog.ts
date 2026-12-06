@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import { env } from '@/config';
+import { encodeSlugSegment } from '@/lib/seo';
 import {
   getSiteUrl,
   hasBlogLocaleContent,
@@ -23,15 +24,8 @@ export const BLOG_PAGE_SIZE = 12;
 export const getBlogPostBySlugServer = cache(
   async (slug: string): Promise<FetchDetailResult<BlogPost>> => {
     try {
-      let decodedSlug = slug;
-      try {
-        decodedSlug = decodeURIComponent(slug);
-      } catch {
-        decodedSlug = slug;
-      }
-
       const res = await fetch(
-        `${env.NEXT_PUBLIC_API_BASE_URL}/blogs/${encodeURIComponent(decodedSlug)}`,
+        `${env.NEXT_PUBLIC_API_BASE_URL}/blogs/${encodeSlugSegment(slug)}`,
         {
           cache: 'no-store',
           headers: { Accept: 'application/json' },

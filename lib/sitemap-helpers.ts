@@ -165,6 +165,8 @@ const staticRoutes: {
   { path: '/brands', lastModified: '2026-11-29T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/ingredients', lastModified: '2026-12-06T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/concerns', lastModified: '2026-12-06T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.8 },
+  { path: '/refund-policy', lastModified: '2026-12-06T00:00:00.000Z', changeFrequency: 'monthly', priority: 0.5 },
+  { path: '/shipping-policy', lastModified: '2026-12-06T00:00:00.000Z', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/landing/beauty-of-joseon-relief-sun-aqua-fresh', lastModified: '2026-11-25T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/landing/dr-althea-345-relief-cream', lastModified: '2026-11-25T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/landing/cicaplast-baume-b5', lastModified: '2026-11-25T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },

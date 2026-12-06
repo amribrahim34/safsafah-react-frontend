@@ -6,7 +6,7 @@ const BASE_URL = 'https://safsafah.com'
 // project root is NOT served by Next — only files in public/ are — so this
 // route is the reliable way to serve it alongside app/sitemap.ts.
 //
-// NOTE: Do NOT Disallow /catalog, /login, /signup, /contact, /about, /refund-policy,
+// NOTE: Do NOT Disallow /catalog, /login, /signup, /contact, /about,
 // /cart, /checkout, /account, etc. here!
 // Googlebot must be allowed to crawl those URLs so it can see the
 // `noindex, follow` meta tag / X-Robots-Tag header (and 404 on invalid URLs)

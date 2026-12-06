@@ -22,8 +22,6 @@ export const NOINDEX_PATHS = new Set([
   '/catalog',
   '/contact',
   '/about',
-  '/refund-policy',
-  '/shipping-policy',
 ]);
 
 /**
@@ -47,6 +45,33 @@ export const NOINDEX_ROBOTS: Metadata['robots'] = {
     follow: true,
   },
 };
+
+/** Shared indexable robots metadata object */
+export const INDEX_ROBOTS: Metadata['robots'] = {
+  index: true,
+  follow: true,
+  googleBot: {
+    index: true,
+    follow: true,
+    'max-snippet': -1,
+    'max-image-preview': 'large',
+    'max-video-preview': -1,
+  },
+};
+
+/**
+ * Normalizes a route slug that may already be percent-encoded by Next.js
+ * App Router before encoding it once for downstream API requests.
+ */
+export function encodeSlugSegment(slug: string): string {
+  let decoded = slug;
+  try {
+    decoded = decodeURIComponent(slug);
+  } catch {
+    decoded = slug;
+  }
+  return encodeURIComponent(decoded);
+}
 
 const HTML_ENTITY_MAP: Record<string, string> = {
   nbsp: ' ',

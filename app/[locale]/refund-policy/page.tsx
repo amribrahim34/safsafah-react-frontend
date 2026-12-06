@@ -1,18 +1,33 @@
 import React from "react";
 import type { Metadata } from "next";
-import { settingsService, type SiteSettings } from '@/lib/api/services/settings.service';
-import { buildAlternates, NOINDEX_ROBOTS } from '@/lib/seo';
+import { getSettingsServer } from '@/lib/api/server';
+import { buildAlternates, INDEX_ROBOTS } from '@/lib/seo';
+
+const BASE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const isAr = locale === 'ar';
+  const lang = locale === 'en' ? 'en' : 'ar';
+  const isAr = lang === 'ar';
+  const title = isAr ? 'سياسة الاسترجاع' : 'Refund Policy';
+  const description = isAr
+    ? 'تعرفي على سياسة الاسترجاع والاستبدال في صفصافه.'
+    : "Learn about Safsafah's return and refund policy.";
+
   return {
-    title: isAr ? 'سياسة الاسترجاع' : 'Refund Policy',
-    description: isAr
-      ? 'تعرفي على سياسة الاسترجاع والاستبدال في صفصافه.'
-      : "Learn about Safsafah's return and refund policy.",
-    alternates: buildAlternates(locale, '/refund-policy'),
-    robots: NOINDEX_ROBOTS,
+    title,
+    description,
+    alternates: buildAlternates(lang, '/refund-policy'),
+    robots: INDEX_ROBOTS,
+    openGraph: {
+      type: 'website',
+      title,
+      description,
+      url: `${BASE_URL}/${lang}/refund-policy`,
+      siteName: isAr ? 'Safsafah | صفصافه' : 'Safsafah',
+      locale: isAr ? 'ar_EG' : 'en_US',
+    },
   };
 }
 
@@ -22,12 +37,7 @@ export default async function RefundPolicy({ params }: { params: Promise<{ local
   const lang = locale === 'en' ? 'en' : 'ar';
   const dir = lang === 'ar' ? 'rtl' : 'ltr';
 
-  let siteSettings: SiteSettings | null = null;
-  try {
-    siteSettings = await settingsService.getSettings();
-  } catch {
-    siteSettings = null;
-  }
+  const siteSettings = await getSettingsServer();
 
   const updated = new Date('2025-01-01').toLocaleDateString(
     lang === 'ar' ? 'ar-EG' : 'en-GB',

@@ -44,9 +44,9 @@ interface FooterSectionProps {
 }
 
 /**
- * FooterSection - Collapsible section for mobile, always open on desktop
+ * FooterSection - Collapsible section on mobile (expanded by default so links stay visible and crawlable), always open on desktop
  */
-function FooterSection({ title, children, defaultOpen = false }: FooterSectionProps) {
+function FooterSection({ title, children, defaultOpen = true }: FooterSectionProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
   return (

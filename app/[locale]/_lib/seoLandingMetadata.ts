@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { NOINDEX_ROBOTS, stripHtmlAndDecodeEntities } from '@/lib/seo';
+import { INDEX_ROBOTS, NOINDEX_ROBOTS, stripHtmlAndDecodeEntities } from '@/lib/seo';
 import {
   evaluateSeoLandingIndexability,
   resolveSeoLandingSlug,
@@ -100,19 +100,7 @@ export function buildSeoLandingMetadata({
         'x-default': `${BASE_URL}/en/${segment}/${slugEn}`,
       },
     },
-    robots: isIndexable
-      ? {
-          index: true,
-          follow: true,
-          googleBot: {
-            index: true,
-            follow: true,
-            'max-snippet': -1,
-            'max-image-preview': 'large',
-            'max-video-preview': -1,
-          },
-        }
-      : NOINDEX_ROBOTS,
+    robots: isIndexable ? INDEX_ROBOTS : NOINDEX_ROBOTS,
     openGraph: {
       type: 'website',
       title: rawTitle,
@@ -174,19 +162,7 @@ export function buildSeoLandingHubMetadata({
         'x-default': `${BASE_URL}/en${routePath}`,
       },
     },
-    robots: hasItems
-      ? {
-          index: true,
-          follow: true,
-          googleBot: {
-            index: true,
-            follow: true,
-            'max-snippet': -1,
-            'max-image-preview': 'large',
-            'max-video-preview': -1,
-          },
-        }
-      : NOINDEX_ROBOTS,
+    robots: hasItems ? INDEX_ROBOTS : NOINDEX_ROBOTS,
     openGraph: {
       type: 'website',
       title: rawTitle,

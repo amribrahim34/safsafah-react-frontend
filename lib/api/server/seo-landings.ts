@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import { env } from '@/config';
+import { encodeSlugSegment } from '@/lib/seo';
 import type { FetchDetailResult } from './collections';
 import type {
   NormalizedSeoFaq,
@@ -199,10 +200,11 @@ async function fetchSeoLandingDetail(
   slug: string,
   limit = SEO_LANDING_PRODUCT_LIMIT,
 ): Promise<FetchDetailResult<SeoLandingDetailPayload>> {
+  const safeSlug = encodeSlugSegment(slug);
   const endpoint =
     kind === 'ingredient'
-      ? `/active-ingredients/${encodeURIComponent(slug)}?limit=${limit}`
-      : `/skin-concerns/${encodeURIComponent(slug)}?limit=${limit}`;
+      ? `/active-ingredients/${safeSlug}?limit=${limit}`
+      : `/skin-concerns/${safeSlug}?limit=${limit}`;
 
   const res = await fetchSeoApiJson<any>(endpoint, { cache: 'no-store' });
   if (res.status !== 'ok') return res;

@@ -1,6 +1,6 @@
 import { cache } from 'react';
 import { env } from '@/config';
-import { stripHtmlAndDecodeEntities } from '@/lib/seo';
+import { encodeSlugSegment, stripHtmlAndDecodeEntities } from '@/lib/seo';
 import type {
   BrandSeoItem,
   CategoryDetailApiData,
@@ -134,7 +134,7 @@ export const getCategoryDetailServer = cache(
     page = 1,
     limit = COLLECTION_PAGE_SIZE,
   ): Promise<FetchDetailResult<CategoryDetailApiData>> => {
-    const safeSlug = encodeURIComponent(slug);
+    const safeSlug = encodeSlugSegment(slug);
     return fetchApiJson<CategoryDetailApiData>(
       `/categories/${safeSlug}?page=${page}&limit=${limit}`,
       { cache: 'no-store' },
@@ -148,7 +148,7 @@ export const getBrandDetailServer = cache(
     page = 1,
     limit = COLLECTION_PAGE_SIZE,
   ): Promise<FetchDetailResult<BrandDetailApiData>> => {
-    const safeSlug = encodeURIComponent(slug);
+    const safeSlug = encodeSlugSegment(slug);
     return fetchApiJson<BrandDetailApiData>(
       `/brands/${safeSlug}?page=${page}&limit=${limit}`,
       { cache: 'no-store' },
