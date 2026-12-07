@@ -248,13 +248,13 @@ const authSlice = createSlice({
         state.isLoading = false;
         // Map API response to user object
         state.user = {
-          id: action.payload.id.toString(),
-          name: action.payload.name,
-          email: action.payload.email,
-          phone: action.payload.mobile || '',
+          id: action.payload?.id != null ? action.payload.id.toString() : '',
+          name: action.payload?.name || '',
+          email: action.payload?.email || '',
+          phone: action.payload?.mobile || '',
           tier: 'Bronze',
-          points: action.payload.points || 0,
-          addresses: action.payload.addresses || [],
+          points: action.payload?.points || 0,
+          addresses: action.payload?.addresses || [],
         };
         state.error = null;
       })

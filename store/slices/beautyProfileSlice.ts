@@ -30,7 +30,7 @@ const initialState: BeautyProfileState = {
 /**
  * Async thunk for fetching the user's beauty profile
  */
-export const fetchBeautyProfile = createAsyncThunk<BeautyProfile, void, { rejectValue: string }>(
+export const fetchBeautyProfile = createAsyncThunk<BeautyProfile | null, void, { rejectValue: string }>(
   'beautyProfile/fetch',
   async (_, { rejectWithValue }) => {
     try {

@@ -6,6 +6,7 @@
  */
 
 import { get, post, del, put } from '../client';
+import { encodeSlugSegment } from '@/lib/seo';
 import type {
   Product,
   ProductFilters,
@@ -68,7 +69,7 @@ export const productsService = {
    * @returns Product details
    */
   async getProductBySlug(slug: string): Promise<Product> {
-    const response = await get<any>(`/products/${slug}`);
+    const response = await get<any>(`/products/${encodeSlugSegment(slug)}`);
     return (response.data ?? response) as unknown as Product;
   },
 

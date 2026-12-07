@@ -16,6 +16,23 @@ import type {
   BeautyProfile,
 } from '@/types/models/beauty-profile';
 
+function unwrapBeautyProfile(response: unknown): BeautyProfile | null {
+  if (!response || typeof response !== 'object') {
+    return null;
+  }
+
+  const record = response as Record<string, unknown>;
+  if ('beautyProfile' in record) {
+    return (record.beautyProfile as BeautyProfile | null) ?? null;
+  }
+
+  if ('data' in record) {
+    return (record.data as BeautyProfile | null) ?? null;
+  }
+
+  return response as BeautyProfile;
+}
+
 export const beautyProfileService = {
   /**
    * Fetches beauty questionnaire options
@@ -43,36 +60,16 @@ export const beautyProfileService = {
     profileData: CreateBeautyProfileRequest
   ): Promise<BeautyProfile> {
     const response = await post<BeautyProfileResponse>('/beauty-profile', profileData);
-
-    // Handle different response structures
-    if ('beautyProfile' in response) {
-      return (response as any).beautyProfile;
-    }
-
-    if ('data' in response && response.data) {
-      return (response as any).data;
-    }
-
-    return response as unknown as BeautyProfile;
+    return unwrapBeautyProfile(response) as BeautyProfile;
   },
 
   /**
    * Fetches the user's current beauty profile
-   * @returns User's beauty profile
+   * @returns User's beauty profile, or null if not yet created
    */
-  async getBeautyProfile(): Promise<BeautyProfile> {
-    const response = await get<BeautyProfileResponse>('/beauty-profile');
-
-    // Handle different response structures
-    if ('beautyProfile' in response) {
-      return (response as any).beautyProfile;
-    }
-
-    if ('data' in response && response.data) {
-      return (response as any).data;
-    }
-
-    return response as unknown as BeautyProfile;
+  async getBeautyProfile(): Promise<BeautyProfile | null> {
+    const response = await get<BeautyProfileResponse | null>('/beauty-profile');
+    return unwrapBeautyProfile(response);
   },
 
   /**
@@ -84,16 +81,6 @@ export const beautyProfileService = {
     profileData: UpdateBeautyProfileRequest
   ): Promise<BeautyProfile> {
     const response = await put<BeautyProfileResponse>('/beauty-profile', profileData);
-
-    // Handle different response structures
-    if ('beautyProfile' in response) {
-      return (response as any).beautyProfile;
-    }
-
-    if ('data' in response && response.data) {
-      return (response as any).data;
-    }
-
-    return response as unknown as BeautyProfile;
+    return unwrapBeautyProfile(response) as BeautyProfile;
   },
 };

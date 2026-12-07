@@ -27,13 +27,13 @@ export const usersService = {
   },
 
   /**
-   * Fetches the current user's profile from /profile/me endpoint
+   * Fetches the current user's profile from /profile endpoint
    * @returns User profile data
    */
   async getProfileMe(): Promise<any> {
-    const response = await apiClient.get('/profile/me');
-    // API returns user object directly, not wrapped in ApiResponse
-    return response.data;
+    const response = await apiClient.get('/profile');
+    // Backend UserResource wraps the user object in { data: ... }
+    return response.data?.data ?? response.data;
   },
 
   /**

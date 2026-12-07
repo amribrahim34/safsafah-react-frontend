@@ -16,11 +16,14 @@ interface BeautyProfileCardProps {
 export default function BeautyProfileCard({ brand, lang, t }: BeautyProfileCardProps) {
   const isRTL = lang === 'ar';
   const dispatch = useAppDispatch();
+  const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
   const { profile, isLoading, error } = useAppSelector((state) => state.beautyProfile);
 
   useEffect(() => {
-    dispatch(fetchBeautyProfile());
-  }, [dispatch]);
+    if (isAuthenticated) {
+      dispatch(fetchBeautyProfile());
+    }
+  }, [dispatch, isAuthenticated]);
 
   if (isLoading) {
     return (
