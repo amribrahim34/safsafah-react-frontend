@@ -18,6 +18,7 @@ export interface OrdersListTranslations {
   error: string;
   empty: string;
   viewAll: string;
+  seeOrder: string;
   statuses: Record<string, string>;
 }
 

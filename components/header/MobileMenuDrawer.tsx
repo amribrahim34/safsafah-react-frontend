@@ -1,6 +1,6 @@
 'use client';
 
-import { X, User2, LogOut } from 'lucide-react';
+import { X, User2, Package, LogOut } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -109,6 +109,14 @@ export default function MobileMenuDrawer({
                 >
                   <User2 className="w-5 h-5" />
                   <span className="font-medium">{t('header.myAccount')}</span>
+                </Link>
+                <Link
+                  href={getLocalizedPath('/orders', lang)}
+                  className="flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-700 hover:bg-neutral-100 transition-colors"
+                  onClick={onClose}
+                >
+                  <Package className="w-5 h-5" aria-hidden="true" />
+                  <span className="font-medium">{t('header.myOrders')}</span>
                 </Link>
                 <button
                   type="button"

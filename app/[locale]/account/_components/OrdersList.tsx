@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect } from 'react';
+import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { getLocalizedPath } from '@/lib/locale-navigation';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchPaginatedOrders, PaginatedOrderItem } from '@/store/slices/ordersSlice';
 import type { BrandConfig, OrdersListTranslations } from './_types';
@@ -37,9 +39,13 @@ export default function OrdersList({ brand, lang, t }: OrdersListProps) {
     <section className="rounded-3xl border border-neutral-200 p-4 bg-white">
       <div className="flex items-center justify-between mb-3">
         <h3 className="text-lg font-extrabold">{t.title}</h3>
-        <a href="/orders" className="text-sm font-semibold" style={{ color: brand.primary }}>
-          {t.viewAll} <ArrowRight className="inline w-3.5 h-3.5" />
-        </a>
+        <Link
+          href={getLocalizedPath('/orders', lang)}
+          className="inline-flex items-center gap-1 text-sm font-semibold"
+          style={{ color: brand.primary }}
+        >
+          {t.viewAll} <ArrowRight className={`inline w-3.5 h-3.5 ${isRTL ? 'rotate-180' : ''}`} />
+        </Link>
       </div>
 
       {isLoading && (
@@ -81,10 +87,18 @@ export default function OrdersList({ brand, lang, t }: OrdersListProps) {
                 <div className="ms-auto text-sm font-extrabold">{fmt(order.total)}</div>
               </div>
 
-              <div className="mt-2 flex items-center gap-2 text-xs">
+              <div className="mt-3 flex items-center justify-between gap-2 text-xs">
                 <span className="px-2 py-1 rounded-full border bg-neutral-50">
                   {statusLabel(order.status)}
                 </span>
+                <Link
+                  href={getLocalizedPath(`/orders#order-${order.id}`, lang)}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl font-semibold text-white hover:opacity-90 transition-opacity"
+                  style={{ background: brand.primary }}
+                >
+                  {t.seeOrder}
+                  <ArrowRight className={`w-3.5 h-3.5 ${isRTL ? 'rotate-180' : ''}`} />
+                </Link>
               </div>
             </article>
           ))}

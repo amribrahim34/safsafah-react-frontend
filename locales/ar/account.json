@@ -15,6 +15,7 @@
     "error": "حدث خطأ أثناء تحميل الطلبات",
     "empty": "لا توجد طلبات",
     "viewAll": "عرض الكل",
+    "seeOrder": "عرض الطلب",
     "statuses": {
       "DELIVERED": "تم التسليم",
       "OUT_FOR_DELIVERY": "خارج للتسليم",

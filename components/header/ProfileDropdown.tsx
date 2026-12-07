@@ -1,6 +1,6 @@
 'use client';
 
-import { User2, LogOut } from 'lucide-react';
+import { User2, Package, LogOut } from 'lucide-react';
 import Link from 'next/link';
 import { getLocalizedPath, Locale } from '@/lib/locale-navigation';
 import { getFixedT } from '@/lib/i18n-helpers';
@@ -51,6 +51,14 @@ export default function ProfileDropdown({
             >
               <User2 className="w-5 h-5" aria-hidden="true" />
               <span className="font-medium">{t('header.myAccount')}</span>
+            </Link>
+            <Link
+              href={getLocalizedPath('/orders', lang)}
+              className="flex items-center gap-3 px-4 py-2.5 hover:bg-neutral-50 transition-colors text-neutral-700"
+              onClick={onClose}
+            >
+              <Package className="w-5 h-5" aria-hidden="true" />
+              <span className="font-medium">{t('header.myOrders')}</span>
             </Link>
             <button
               type="button"

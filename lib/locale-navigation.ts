@@ -64,8 +64,9 @@ export function useLocaleRouter() {
      */
     switchLocale: (newLocale: Locale) => {
       const pathname = window.location.pathname;
-      const pathWithoutLocale = pathname.replace(/^\/(ar|en)/, '');
-      const newPath = `/${newLocale}${pathWithoutLocale || ''}`;
+      const pathWithoutLocale = pathname.replace(/^\/(ar|en)(?=\/|$)/, '');
+      const normalizedPath = pathWithoutLocale === '/' ? '' : pathWithoutLocale;
+      const newPath = `/${newLocale}${normalizedPath}${window.location.search}${window.location.hash}`;
       router.push(newPath);
     }
   }), [router, currentLocale]);

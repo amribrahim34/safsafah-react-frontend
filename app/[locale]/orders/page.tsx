@@ -123,6 +123,16 @@ export default function OrdersPage() {
 
   const orders = mappedOrders.filter(filter);
 
+  useEffect(() => {
+    if (isLoading || orders.length === 0) return;
+    const hash = window.location.hash;
+    if (!hash.startsWith('#order-')) return;
+    const el = document.getElementById(hash.slice(1));
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, [isLoading, orders.length]);
+
   const tabCounts: TabCounts = {
     all: pagination?.total ?? mappedOrders.length,
     progress: mappedOrders.filter((o) => o.status === 'In Progress').length,

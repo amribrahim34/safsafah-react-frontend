@@ -15,6 +15,7 @@
     "error": "Error loading orders",
     "empty": "No orders yet",
     "viewAll": "View all",
+    "seeOrder": "See order",
     "statuses": {
       "DELIVERED": "Delivered",
       "OUT_FOR_DELIVERY": "Out for delivery",

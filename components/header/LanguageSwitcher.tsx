@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useTransition } from 'react';
-import { useParams, useRouter } from 'next/navigation';
-import {  getOppositeLocale } from '@/lib/locale-navigation';
+import { useParams, usePathname, useRouter } from 'next/navigation';
+import { getOppositeLocale } from '@/lib/locale-navigation';
 
 interface LanguageSwitcherProps {
   className?: string;
@@ -13,18 +13,23 @@ export default function LanguageSwitcher({ className = '' }: LanguageSwitcherPro
   const locale = params?.locale as string | undefined;
   const lang = (locale === 'en' || locale === 'ar') ? locale : 'ar';
   const router = useRouter();
+  const pathname = usePathname();
   const [isPending, startTransition] = useTransition();
 
   const oppositeLang = getOppositeLocale(lang);
-  const oppositeUrl = `/${oppositeLang}`;
+  const pathWithoutLocale = (pathname || '/').replace(/^\/(ar|en)(?=\/|$)/, '');
+  const normalizedPath = pathWithoutLocale === '/' ? '' : pathWithoutLocale;
+  const oppositeUrl = `/${oppositeLang}${normalizedPath}`;
 
   useEffect(() => {
     router.prefetch(oppositeUrl);
   }, [router, oppositeUrl]);
 
   const handleToggleLang = () => {
+    const search = typeof window !== 'undefined' ? window.location.search : '';
+    const hash = typeof window !== 'undefined' ? window.location.hash : '';
     startTransition(() => {
-      router.push(oppositeUrl);
+      router.push(`${oppositeUrl}${search}${hash}`);
     });
   };
 
