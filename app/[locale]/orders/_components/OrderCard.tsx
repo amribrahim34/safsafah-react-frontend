@@ -62,8 +62,7 @@ export default function OrderCard({ lang = 'ar', brand, order, onCancel }: Order
 
   return (
     <article
-      id={`order-${order.rawId}`}
-      className="scroll-mt-36 rounded-2xl border border-neutral-100 bg-white p-3 md:p-4 hover:shadow-md transition-shadow
+      className="rounded-2xl border border-neutral-100 bg-white p-3 md:p-4 hover:shadow-md transition-shadow
                  min-h-[188px] flex flex-col"
     >
       {/* id / date / total */}

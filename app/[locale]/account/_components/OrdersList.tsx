@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getLocalizedPath } from '@/lib/locale-navigation';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchPaginatedOrders, PaginatedOrderItem } from '@/store/slices/ordersSlice';
+import OrderDetailsModal from './OrderDetailsModal';
 import type { BrandConfig, OrdersListTranslations } from './_types';
 
 interface OrdersListProps {
@@ -17,6 +18,7 @@ interface OrdersListProps {
 export default function OrdersList({ brand, lang, t }: OrdersListProps) {
   const isRTL = lang === 'ar';
   const dispatch = useAppDispatch();
+  const [selectedOrder, setSelectedOrder] = useState<PaginatedOrderItem | null>(null);
   const { paginatedOrders = [], isLoading, error } = useAppSelector(
     (state) => state.orders || {}
   );
@@ -91,18 +93,29 @@ export default function OrdersList({ brand, lang, t }: OrdersListProps) {
                 <span className="px-2 py-1 rounded-full border bg-neutral-50">
                   {statusLabel(order.status)}
                 </span>
-                <Link
-                  href={getLocalizedPath(`/orders#order-${order.id}`, lang)}
+                <button
+                  type="button"
+                  onClick={() => setSelectedOrder(order)}
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl font-semibold text-white hover:opacity-90 transition-opacity"
                   style={{ background: brand.primary }}
                 >
                   {t.seeOrder}
-                  <ArrowRight className={`w-3.5 h-3.5 ${isRTL ? 'rotate-180' : ''}`} />
-                </Link>
+                </button>
               </div>
             </article>
           ))}
         </div>
+      )}
+
+      {selectedOrder && (
+        <OrderDetailsModal
+          order={selectedOrder}
+          brand={brand}
+          lang={lang}
+          statusLabel={statusLabel(selectedOrder.status)}
+          viewAllLabel={t.viewAll}
+          onClose={() => setSelectedOrder(null)}
+        />
       )}
     </section>
   );
