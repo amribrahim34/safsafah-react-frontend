@@ -166,7 +166,12 @@ export default function CheckoutQuickPage() {
     setFieldError(field, error);
   };
 
-  const isUsingSavedAddress = selectedAddressId && selectedAddressId !== "new";
+  const isUsingSavedAddress = Boolean(selectedAddressId && selectedAddressId !== "new");
+  const selectedSavedAddress = isUsingSavedAddress
+    ? user?.addresses?.find((addr) => addr.id === selectedAddressId)
+    : undefined;
+  const resolvedAddress = (formData.address || selectedSavedAddress?.details || "").trim();
+
   const valid = isUsingSavedAddress
     ? formData.fullName.trim().length >= 2 && formData.mobile.trim().length >= 11
     : isFormValid(formData.fullName, formData.mobile, formData.address);
@@ -218,6 +223,17 @@ export default function CheckoutQuickPage() {
       wallet: "WALLET",
     };
 
+    const rawLat = formData.coords?.lat ?? selectedSavedAddress?.latitude;
+    const rawLng = formData.coords?.lng ?? selectedSavedAddress?.longitude;
+    const latitude =
+      rawLat !== null && rawLat !== undefined && String(rawLat).trim() !== ""
+        ? String(rawLat)
+        : "0";
+    const longitude =
+      rawLng !== null && rawLng !== undefined && String(rawLng).trim() !== ""
+        ? String(rawLng)
+        : "0";
+
     const orderData: CreateOrderApiRequest = {
       customerName: formData.fullName,
       customerMobile: formData.mobile,
@@ -225,12 +241,17 @@ export default function CheckoutQuickPage() {
       paymentType: paymentTypeMap[payment],
     };
 
-    if (selectedAddressId && selectedAddressId !== "new") {
+    if (isUsingSavedAddress) {
       orderData.addressId = selectedAddressId as number;
+      if (resolvedAddress) {
+        orderData.customerAddress = resolvedAddress;
+        orderData.latitude = latitude;
+        orderData.longitude = longitude;
+      }
     } else {
       orderData.customerAddress = formData.address;
-      orderData.latitude = formData.coords?.lat?.toString() || "0";
-      orderData.longitude = formData.coords?.lng?.toString() || "0";
+      orderData.latitude = latitude;
+      orderData.longitude = longitude;
     }
 
     try {
