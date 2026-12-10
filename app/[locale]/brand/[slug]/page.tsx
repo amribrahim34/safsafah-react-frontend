@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
   COLLECTION_PAGE_SIZE,
+  getCollectionPageProductsServer,
+  hasActiveCollectionModifiers,
   getBrandDetailServer,
   getCollectionFilterOptionsServer,
   getCollectionProductsServer,
@@ -21,6 +23,7 @@ import CollectionPageView from '@/app/[locale]/_components/collection/Collection
 import type { CollectionChipItem } from '@/app/[locale]/_components/collection/CollectionChips';
 import type { BreadcrumbItem } from '@/components/ui/Breadcrumbs';
 import { redirectToCanonicalSlug } from '@/lib/redirect-canonical';
+import { pagePath, parsePageParam, totalPages } from '@/lib/pagination';
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -29,9 +32,14 @@ type PageProps = {
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: PageProps): Promise<Metadata> {
   const { locale, slug } = await params;
   const lang = locale === 'en' ? 'en' : 'ar';
+  const rawSearch = await searchParams;
+  const page = hasActiveCollectionModifiers(parseCollectionQueryState(rawSearch))
+    ? 1
+    : parsePageParam(rawSearch.page);
 
   const [detailResult, settings] = await Promise.all([
     getBrandDetailServer(slug, 1, COLLECTION_PAGE_SIZE),
@@ -56,6 +64,7 @@ export async function generateMetadata({
     locale: lang,
     slug: brand.slug ?? slug,
     settings,
+    page,
   });
 }
 
@@ -90,7 +99,15 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
   });
   const baseProducts = basePaginated?.data ?? [];
 
-  const [{ products, total }, relatedBrands] = await Promise.all([
+  // Unfiltered collections are split into crawlable pages (?page=n); filtered views stay on one page.
+  const filtered = hasActiveCollectionModifiers(query);
+  const page = filtered ? 1 : parsePageParam((await searchParams).page);
+  const pageCount = totalPages(baseTotal, COLLECTION_PAGE_SIZE);
+  if (page > pageCount) {
+    notFound();
+  }
+
+  const [{ products: firstPageProducts, total }, relatedBrands] = await Promise.all([
     getCollectionProductsServer({
       scope: 'brand',
       scopeId: brand.id,
@@ -100,6 +117,18 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
     }),
     getRelatedBrandsByConcernServer(brand.id, baseProducts),
   ]);
+
+  let products = firstPageProducts;
+  if (page > 1) {
+    const pageProducts = await getCollectionPageProductsServer('brand', slug, page);
+    if (pageProducts === null) {
+      throw new Error(`Failed to fetch page ${page} of brand "${slug}"`);
+    }
+    if (pageProducts.length === 0) {
+      notFound();
+    }
+    products = pageProducts;
+  }
 
   const brandName =
     (isAr ? brand.nameAr : brand.nameEn)?.trim() || brand.nameEn || brand.nameAr;
@@ -143,7 +172,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
     name: brandName,
     description: metaDescription,
     locale: lang,
-    pathWithoutLocale: `/brand/${canonicalSlug}`,
+    pathWithoutLocale: pagePath(`/brand/${canonicalSlug}`, page),
     breadcrumbs,
     products,
     faq,
@@ -173,6 +202,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
       filterOptions={filterOptions}
       faq={faq}
       jsonLd={jsonLd}
+      pagination={!filtered && pageCount > 1 ? { page, totalPages: pageCount } : undefined}
     />
   );
 }

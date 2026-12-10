@@ -156,6 +156,23 @@ export const getBrandDetailServer = cache(
   },
 );
 
+/**
+ * Products of one numbered page (?page=n) of an unfiltered category or brand.
+ * Returns null when the API call failed, so the caller can tell that from an empty page.
+ */
+export async function getCollectionPageProductsServer(
+  scope: 'category' | 'brand',
+  slug: string,
+  page: number,
+): Promise<Product[] | null> {
+  const result =
+    scope === 'category'
+      ? await getCategoryDetailServer(slug, page, COLLECTION_PAGE_SIZE)
+      : await getBrandDetailServer(slug, page, COLLECTION_PAGE_SIZE);
+  if (result.status !== 'ok') return null;
+  return result.data.products?.data ?? [];
+}
+
 export const getCategoriesTreeServer = cache(async (): Promise<CategorySeoItem[]> => {
   const res = await fetchApiJson<CategorySeoItem[]>('/categories', {
     revalidate: 3600,

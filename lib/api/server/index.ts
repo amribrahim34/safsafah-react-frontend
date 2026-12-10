@@ -23,6 +23,7 @@ export {
   parseCollectionQueryState,
   hasActiveCollectionModifiers,
   getCategoryDetailServer,
+  getCollectionPageProductsServer,
   getBrandDetailServer,
   getCategoriesTreeServer,
   getAllBrandsServer,

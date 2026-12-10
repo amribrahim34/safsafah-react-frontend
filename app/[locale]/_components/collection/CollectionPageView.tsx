@@ -11,6 +11,7 @@ import type { Product } from '@/types/models/product';
 import CollectionChips, { type CollectionChipItem } from './CollectionChips';
 import CollectionControls from './CollectionControls';
 import CollectionInfiniteGrid from './CollectionInfiniteGrid';
+import CollectionPagination from './CollectionPagination';
 import CollectionFaq from './CollectionFaq';
 
 interface CollectionPageViewProps {
@@ -32,6 +33,8 @@ interface CollectionPageViewProps {
   filterOptions: CollectionFilterOptions;
   faq: NormalizedFaqEntry[];
   jsonLd: Record<string, unknown>;
+  /** Set for unfiltered collections with more than one page. */
+  pagination?: { page: number; totalPages: number };
 }
 
 export default function CollectionPageView({
@@ -53,6 +56,7 @@ export default function CollectionPageView({
   filterOptions,
   faq,
   jsonLd,
+  pagination,
 }: CollectionPageViewProps) {
   const isAr = locale === 'ar';
   const dir = isAr ? 'rtl' : 'ltr';
@@ -147,12 +151,13 @@ export default function CollectionPageView({
 
           {products.length > 0 ? (
             <CollectionInfiniteGrid
-              key={`grid-${filterKey}`}
+              key={`grid-${filterKey}-${pagination?.page ?? 1}`}
               mode={mode}
               slug={slug}
               scopeId={scopeId}
               descendantCategoryIds={descendantCategoryIds}
               initialProducts={products}
+              initialPage={pagination?.page ?? 1}
               total={totalProducts}
               query={query}
               locale={locale}
@@ -164,6 +169,15 @@ export default function CollectionPageView({
                 ? 'لا توجد منتجات مطابقة للتصفية الحالية.'
                 : 'No products match the selected filters.'}
             </div>
+          )}
+
+          {pagination && pagination.totalPages > 1 && (
+            <CollectionPagination
+              basePath={basePath}
+              page={pagination.page}
+              totalPages={pagination.totalPages}
+              locale={locale}
+            />
           )}
         </section>
 

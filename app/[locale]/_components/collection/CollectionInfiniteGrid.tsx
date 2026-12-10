@@ -16,6 +16,8 @@ interface CollectionInfiniteGridProps {
   scopeId: number;
   descendantCategoryIds?: number[];
   initialProducts: Product[];
+  /** Page the initial products belong to (?page=n); scrolling continues from the next one. */
+  initialPage?: number;
   total: number;
   query: CollectionQueryState;
   locale: string;
@@ -40,6 +42,7 @@ export default function CollectionInfiniteGrid({
   scopeId,
   descendantCategoryIds = [],
   initialProducts,
+  initialPage = 1,
   total,
   query,
   locale,
@@ -50,10 +53,12 @@ export default function CollectionInfiniteGrid({
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [loadError, setLoadError] = useState(false);
   const [reachedEnd, setReachedEnd] = useState(
-    initialProducts.length >= total || initialProducts.length === 0,
+    initialProducts.length >= total ||
+      initialProducts.length === 0 ||
+      initialPage * PAGE_SIZE >= total,
   );
 
-  const currentPageRef = useRef(1);
+  const currentPageRef = useRef(initialPage);
   const isFetchingRef = useRef(false);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
@@ -117,7 +122,7 @@ export default function CollectionInfiniteGrid({
         setReachedEnd(true);
       } else {
         currentPageRef.current = nextPage;
-        if (nextProducts.length < PAGE_SIZE) {
+        if (nextProducts.length < PAGE_SIZE || nextPage * PAGE_SIZE >= total) {
           setReachedEnd(true);
         }
         setProducts((prev) => {

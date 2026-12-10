@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { buildAlternates, NOINDEX_ROBOTS } from '@/lib/seo';
+import { pagePath, titleWithPage } from '@/lib/pagination';
 import type { SiteSettings } from '@/lib/api/services/settings.service';
 import type { BrandSeoItem, CategorySeoItem } from '@/types/api/collection.types';
 import type { Product } from '@/types/models/product';
@@ -457,6 +458,7 @@ export function buildCollectionMetadata({
   locale,
   slug,
   settings,
+  page = 1,
 }: {
   mode: 'category' | 'brand';
   item: CategorySeoItem | BrandSeoItem;
@@ -464,16 +466,19 @@ export function buildCollectionMetadata({
   locale: string;
   slug: string;
   settings: SiteSettings;
+  /** Page 2+ of an unfiltered collection: self-referencing canonical, own title. */
+  page?: number;
 }): Metadata {
   const lang = locale === 'en' ? 'en' : 'ar';
   const isAr = lang === 'ar';
-  const routePath = mode === 'category' ? `/category/${slug}` : `/brand/${slug}`;
+  const routePath = pagePath(mode === 'category' ? `/category/${slug}` : `/brand/${slug}`, page);
   const canonicalUrl = `${BASE_URL}/${lang}${routePath}`;
 
-  const { title: rawTitle, isCustom: isCustomTitle } =
+  const { title: firstPageTitle, isCustom: isCustomTitle } =
     mode === 'category'
       ? buildCategoryTitle(item as CategorySeoItem, products, lang)
       : buildBrandTitle(item as BrandSeoItem, lang);
+  const rawTitle = titleWithPage(firstPageTitle, page, lang);
 
   const hasBrandSuffix =
     rawTitle.includes('صفصافه') ||
