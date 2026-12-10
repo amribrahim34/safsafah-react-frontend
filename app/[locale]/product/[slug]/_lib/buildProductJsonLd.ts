@@ -1,4 +1,5 @@
 import { buildOfferShippingDetails, stripHtmlAndDecodeEntities } from "@/lib/seo";
+import { buildReturnPolicy } from "@/lib/return-policy";
 import { getProductMedia } from "@/lib/product-media";
 import { parseProductVideoUrl } from "@/lib/product-video";
 import type { Product, ProductCategory, ProductMedia } from "@/types/models/product";
@@ -351,14 +352,7 @@ export function buildProductJsonLd({
             name: locale === "ar" ? "صفصافة" : "Safsafah",
             url: siteUrl,
           },
-          hasMerchantReturnPolicy: {
-            "@type": "MerchantReturnPolicy",
-            applicableCountry: "EG",
-            returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-            merchantReturnDays: 14,
-            returnMethod: "https://schema.org/ReturnByMail",
-            returnFees: "https://schema.org/FreeReturn",
-          },
+          hasMerchantReturnPolicy: buildReturnPolicy(),
           // Reference the organization-level Egypt-only ShippingService via @id
           // (50 EGP under 2,000 EGP, free 2,000+ EGP, 0–1 day handling, 3–7 day transit).
           shippingDetails: buildOfferShippingDetails(),

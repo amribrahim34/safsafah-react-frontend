@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { SiteSettings } from '@/lib/api/services/settings.service';
+import { buildReturnPolicy } from './return-policy';
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
@@ -309,7 +310,9 @@ export function buildOrganizationJsonLd(settings: SiteSettings) {
 
   return {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    // OnlineStore is the schema.org subtype of Organization for a web shop; Google's example for
+    // shipping and return policies uses it.
+    '@type': 'OnlineStore',
     '@id': `${BASE_URL}#organization`,
     name: 'Safsafah',
     alternateName: 'صفصافة',
@@ -332,5 +335,6 @@ export function buildOrganizationJsonLd(settings: SiteSettings) {
       name: 'Egypt',
     },
     hasShippingService: buildEgyptShippingService(),
+    hasMerchantReturnPolicy: buildReturnPolicy(),
   };
 }
