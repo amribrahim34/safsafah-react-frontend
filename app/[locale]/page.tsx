@@ -27,10 +27,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const isAr = locale !== 'en';
   return {
     title: isAr
-      ? 'صفصافه | مستحضرات تجميل ومنتجات عناية بالبشرة أصلية في مصر'
+      ? 'صفصافة | مستحضرات تجميل ومنتجات عناية بالبشرة أصلية في مصر'
       : 'Safsafah | Premium Cosmetics & Skincare',
     description: isAr
-      ? 'اكتشفي صفصافه – وجهتك المثالية لأفضل مستحضرات التجميل والعناية بالبشرة. تسوّقي من أشهر الماركات، وروتينات العناية المختارة بعناية، وأحدث منتجات الجمال. استمتعي بتوصيل سريع وعروض حصرية يومية.'
+      ? 'اكتشفي صفصافة – وجهتك المثالية لأفضل مستحضرات التجميل والعناية بالبشرة. تسوّقي من أشهر الماركات، وروتينات العناية المختارة بعناية، وأحدث منتجات الجمال. استمتعي بتوصيل سريع وعروض حصرية يومية.'
       : 'Discover Safsafah – your destination for premium cosmetics and skincare products. Shop trusted brands, expert-curated routines, and the latest beauty essentials. Enjoy fast delivery and exclusive deals every day.',
     alternates: buildAlternates(locale, ''),
     robots: {
@@ -56,7 +56,7 @@ export default async function Home({ params }: PageProps) {
       <section className="mx-2 lg:mx-10">
         <h1 className="sr-only">
           {lang === 'ar' 
-            ? 'صفصافه - أفضل منتجات العناية بالبشرة والتجميل' 
+            ? 'صفصافة - أفضل منتجات العناية بالبشرة والتجميل' 
             : 'Safsafah - Premium Skincare & Cosmetics'}
         </h1>
         {/* Server-rendered content */}

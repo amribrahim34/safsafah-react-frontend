@@ -33,8 +33,8 @@ function buildFallbackHeroIntro(
   const formattedCount = total.toLocaleString(locale === 'ar' ? 'ar-EG' : 'en-EG');
   if (locale === 'ar') {
     return kind === 'ingredient'
-      ? `اكتشفي ${formattedCount} منتجًا أصليًا غنيًا بـ ${name} للعناية بالبشرة في مصر عبر صفصافه، مع نصائح الخبراء والروتين المناسب وتوصيل سريع والدفع عند الاستلام.`
-      : `تصفحي ${formattedCount} منتجًا أصليًا مخصصًا لـ ${name} في مصر عبر صفصافه، مختارة بعناية من ماركات عالمية موثوقة مع توصيل سريع والدفع عند الاستلام.`;
+      ? `اكتشفي ${formattedCount} منتجًا أصليًا غنيًا بـ ${name} للعناية بالبشرة في مصر عبر صفصافة، مع نصائح الخبراء والروتين المناسب وتوصيل سريع والدفع عند الاستلام.`
+      : `تصفحي ${formattedCount} منتجًا أصليًا مخصصًا لـ ${name} في مصر عبر صفصافة، مختارة بعناية من ماركات عالمية موثوقة مع توصيل سريع والدفع عند الاستلام.`;
   }
   return kind === 'ingredient'
     ? `Explore ${formattedCount} authentic ${name} skincare products in Egypt at Safsafah, complete with dermatologist layering guidance, curated routines, and cash on delivery.`

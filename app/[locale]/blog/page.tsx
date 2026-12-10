@@ -124,18 +124,18 @@ export async function generateMetadata({
 
   const rawTitle = activeCategoryName
     ? isAr
-      ? `${activeCategoryName} – مدونة صفصافه${pageSuffixAr} | صفصافه`
+      ? `${activeCategoryName} – مدونة صفصافة${pageSuffixAr} | صفصافة`
       : `${activeCategoryName} – Safsafah Blog${pageSuffixEn} | Safsafah`
     : isAr
-      ? `مدونة صفصافه${pageSuffixAr} | نصائح العناية بالبشرة والجمال`
+      ? `مدونة صفصافة${pageSuffixAr} | نصائح العناية بالبشرة والجمال`
       : `Safsafah Blog${pageSuffixEn} | Skincare Guides & Beauty Tips`;
 
   const description = activeCategoryName
     ? isAr
-      ? `تصفحي مقالات ${activeCategoryName} في مدونة صفصافه${pageSuffixAr}. نصائح خبراء العناية بالبشرة ومراجعات المنتجات الأصلية.`
+      ? `تصفحي مقالات ${activeCategoryName} في مدونة صفصافة${pageSuffixAr}. نصائح خبراء العناية بالبشرة ومراجعات المنتجات الأصلية.`
       : `Browse ${activeCategoryName} articles on the Safsafah Blog${pageSuffixEn}. Expert skincare advice and authentic product guides.`
     : isAr
-      ? `اكتشفي أحدث مقالات العناية بالبشرة والجمال من مدونة صفصافه${pageSuffixAr}. نصائح خبراء، مكونات فعالة، وروتينات مختارة بعناية.`
+      ? `اكتشفي أحدث مقالات العناية بالبشرة والجمال من مدونة صفصافة${pageSuffixAr}. نصائح خبراء، مكونات فعالة، وروتينات مختارة بعناية.`
       : `Discover the latest skincare guides, ingredient breakdowns, and beauty routines from the Safsafah Blog${pageSuffixEn}.`;
 
   const canonicalPath = buildBlogIndexHref(locale, {
@@ -185,7 +185,7 @@ export async function generateMetadata({
       title: rawTitle,
       description,
       url: canonicalUrl,
-      siteName: isAr ? 'صفصافه | Safsafah' : 'Safsafah',
+      siteName: isAr ? 'صفصافة | Safsafah' : 'Safsafah',
       locale: isAr ? 'ar_EG' : 'en_US',
       images: [{ url: ogImage, alt: rawTitle }],
     },

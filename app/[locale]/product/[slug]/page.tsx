@@ -35,7 +35,7 @@ export async function generateMetadata({
     const title = rawTitle ? rawTitle.slice(0, 60) : undefined;
 
     const fallbackDesc = locale === "ar"
-      ? `تسوقي ${title || 'هذا المنتج'} من صفصافه. أفضل منتجات العناية والجمال.`
+      ? `تسوقي ${title || 'هذا المنتج'} من صفصافة. أفضل منتجات العناية والجمال.`
       : `Shop ${title || 'this product'} at Safsafah. Premium beauty and skincare products.`;
 
     const rawDesc = locale === "ar" ? product.descriptionAr : product.descriptionEn;
@@ -85,7 +85,7 @@ export async function generateMetadata({
         type: "website",
         title: title ?? undefined,
         description: description ?? undefined,
-        siteName: locale === "ar" ? "Safsafah | صفصافه" : "Safsafah",
+        siteName: locale === "ar" ? "Safsafah | صفصافة" : "Safsafah",
         locale: locale === "ar" ? "ar_EG" : "en_US",
         url: productUrl,
         images: imageUrl

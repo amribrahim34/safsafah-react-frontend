@@ -15,7 +15,7 @@ import { Providers } from "./providers";
 import { LocaleSync } from "./LocaleSync";
 
 export const metadata: Metadata = {
-  title: "Safsafah | صفصافه",
+  title: "Safsafah | صفصافة",
   description: "Discover Safsafah – your destination for premium cosmetics and skincare products. Shop trusted brands, expert-curated routines, and the latest beauty essentials. Enjoy fast delivery and exclusive deals every day.",
 };
 

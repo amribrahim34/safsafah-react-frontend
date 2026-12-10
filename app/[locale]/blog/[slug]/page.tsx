@@ -114,7 +114,7 @@ export async function generateMetadata({ params }: { params: PageParams }): Prom
       title: rawTitle,
       description,
       url: articleUrl,
-      siteName: isAr ? 'صفصافه | Safsafah' : 'Safsafah',
+      siteName: isAr ? 'صفصافة | Safsafah' : 'Safsafah',
       locale: isAr ? 'ar_EG' : 'en_US',
       images: [{ url: ogImage, width: 1200, height: 630, alt: articleTitle }],
       ...(publishedTime ? { publishedTime } : {}),

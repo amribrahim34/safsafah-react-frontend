@@ -20,7 +20,7 @@ export async function generateMetadata({
 
   const title = isAr ? 'تسوقي جميع المنتجات' : 'Shop All Products';
   const description = isAr
-    ? 'تصفحي جميع منتجات العناية بالبشرة والتجميل من صفصافه. فلاتر متقدمة حسب النوع، الماركة، ونوع البشرة.'
+    ? 'تصفحي جميع منتجات العناية بالبشرة والتجميل من صفصافة. فلاتر متقدمة حسب النوع، الماركة، ونوع البشرة.'
     : 'Browse all skincare and beauty products at Safsafah. Advanced filters by category, brand, and skin type.';
 
   if (hasFilters) {

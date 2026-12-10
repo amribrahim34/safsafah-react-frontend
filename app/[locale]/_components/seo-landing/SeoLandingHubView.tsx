@@ -38,10 +38,10 @@ export default function SeoLandingHubView({
   const intro =
     kind === 'ingredient'
       ? isAr
-        ? 'استكشفي المكونات الفعالة في منتجات العناية بالبشرة المتوفرة في صفصافه مصر. اختاري أي مكون للتعرف على فوائده، وطريقة استخدامه، وأفضل المنتجات الأصلية التي تحتوي عليه.'
+        ? 'استكشفي المكونات الفعالة في منتجات العناية بالبشرة المتوفرة في صفصافة مصر. اختاري أي مكون للتعرف على فوائده، وطريقة استخدامه، وأفضل المنتجات الأصلية التي تحتوي عليه.'
         : 'Browse active skincare ingredients curated at Safsafah Egypt. Select an ingredient to explore how it works, layering compatibility, and authentic formulas available with fast delivery.'
       : isAr
-        ? 'اختاري مشكلة البشرة التي تودين معالجتها لاستعراض المنتجات الموصى بها، والنصائح العلمية، والروتين المتكامل المتاح في صفصافه مصر.'
+        ? 'اختاري مشكلة البشرة التي تودين معالجتها لاستعراض المنتجات الموصى بها، والنصائح العلمية، والروتين المتكامل المتاح في صفصافة مصر.'
         : 'Find targeted skincare routines and dermatologist-backed formulas by skin concern at Safsafah Egypt, with fast nationwide shipping and cash on delivery.';
 
   const breadcrumbs: BreadcrumbItem[] = [

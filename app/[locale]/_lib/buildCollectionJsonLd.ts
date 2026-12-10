@@ -95,7 +95,7 @@ export function buildCollectionJsonLd({
       '@type': 'WebSite',
       '@id': websiteId,
       url: BASE_URL,
-      name: isAr ? 'صفصافه' : 'Safsafah',
+      name: isAr ? 'صفصافة' : 'Safsafah',
       inLanguage: isAr ? 'ar-EG' : 'en-EG',
       publisher: { '@id': organizationId },
     },

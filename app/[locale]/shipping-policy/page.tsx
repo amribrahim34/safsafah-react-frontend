@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const isAr = lang === 'ar';
   const title = isAr ? 'سياسة الشحن' : 'Shipping Policy';
   const description = isAr
-    ? 'تعرفي على مناطق التوصيل ومواعيده وتكلفة الشحن في صفصافه. نوصل لكل أنحاء مصر خلال 3 إلى 7 أيام.'
+    ? 'تعرفي على مناطق التوصيل ومواعيده وتكلفة الشحن في صفصافة. نوصل لكل أنحاء مصر خلال 3 إلى 7 أيام.'
     : 'Delivery areas, times and shipping costs at Safsafah. We deliver across Egypt in 3 to 7 days.';
 
   return {
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       title,
       description,
       url: `${BASE_URL}/${lang}/shipping-policy`,
-      siteName: isAr ? 'Safsafah | صفصافه' : 'Safsafah',
+      siteName: isAr ? 'Safsafah | صفصافة' : 'Safsafah',
       locale: isAr ? 'ar_EG' : 'en_US',
     },
   };
@@ -108,7 +108,7 @@ export default async function ShippingPolicy({ params }: { params: Promise<{ loc
     ar: {
       title: "سياسة الشحن",
       introTitle: "نشكر ثقتكِ في التسوق معنا.",
-      introBody: "هنا تعرفين كيف يتم التوصيل في صفصافه.",
+      introBody: "هنا تعرفين كيف يتم التوصيل في صفصافة.",
       lastUpdated: "آخر تحديث:",
       sections: [
         {

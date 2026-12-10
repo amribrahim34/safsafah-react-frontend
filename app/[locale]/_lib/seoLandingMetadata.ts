@@ -17,8 +17,8 @@ function buildFallbackTitle(
 ): string {
   if (lang === 'ar') {
     return kind === 'ingredient'
-      ? `منتجات ${name} للعناية بالبشرة في مصر | صفصافه`
-      : `منتجات ${name} للعناية بالبشرة في مصر | صفصافه`;
+      ? `منتجات ${name} للعناية بالبشرة في مصر | صفصافة`
+      : `منتجات ${name} للعناية بالبشرة في مصر | صفصافة`;
   }
   return `${name} Skincare Products in Egypt | Safsafah`;
 }
@@ -30,8 +30,8 @@ function buildFallbackDescription(
 ): string {
   if (lang === 'ar') {
     return kind === 'ingredient'
-      ? `تسوقي أفضل منتجات ${name} الأصلية للعناية بالبشرة في مصر عبر صفصافه، مع نصائح الاستخدام والروتين المناسب وتوصيل سريع والدفع عند الاستلام.`
-      : `اكتشفي أفضل منتجات العناية بالبشرة لعلاج ${name} في مصر عبر صفصافه، مختارة بعناية من ماركات عالمية أصلية مع توصيل سريع والدفع عند الاستلام.`;
+      ? `تسوقي أفضل منتجات ${name} الأصلية للعناية بالبشرة في مصر عبر صفصافة، مع نصائح الاستخدام والروتين المناسب وتوصيل سريع والدفع عند الاستلام.`
+      : `اكتشفي أفضل منتجات العناية بالبشرة لعلاج ${name} في مصر عبر صفصافة، مختارة بعناية من ماركات عالمية أصلية مع توصيل سريع والدفع عند الاستلام.`;
   }
   return kind === 'ingredient'
     ? `Shop authentic ${name} skincare products in Egypt at Safsafah. Discover expert layering tips, curated routines, fast delivery, and cash on delivery.`
@@ -106,7 +106,7 @@ export function buildSeoLandingMetadata({
       title: rawTitle,
       description,
       url: canonicalUrl,
-      siteName: isAr ? 'Safsafah | صفصافه' : 'Safsafah',
+      siteName: isAr ? 'Safsafah | صفصافة' : 'Safsafah',
       locale: isAr ? 'ar_EG' : 'en_US',
       images: firstImage ? [{ url: firstImage, alt: displayName }] : [],
     },
@@ -136,19 +136,19 @@ export function buildSeoLandingHubMetadata({
   const rawTitle =
     kind === 'ingredient'
       ? isAr
-        ? 'دليل المكونات الفعالة للعناية بالبشرة في مصر | صفصافه'
+        ? 'دليل المكونات الفعالة للعناية بالبشرة في مصر | صفصافة'
         : 'Active Skincare Ingredients Guide in Egypt | Safsafah'
       : isAr
-        ? 'دليل مشاكل البشرة وحلولها في مصر | صفصافه'
+        ? 'دليل مشاكل البشرة وحلولها في مصر | صفصافة'
         : 'Skin Concerns & Targeted Solutions in Egypt | Safsafah';
 
   const description =
     kind === 'ingredient'
       ? isAr
-        ? 'تصفحي دليل المكونات الفعالة في صفصافه مصر مثل النياسيناميد والريتينول وحمض الهيالورونيك، واكتشفي المنتجات الأصلية المناسبة لبشرتك.'
+        ? 'تصفحي دليل المكونات الفعالة في صفصافة مصر مثل النياسيناميد والريتينول وحمض الهيالورونيك، واكتشفي المنتجات الأصلية المناسبة لبشرتك.'
         : 'Explore Safsafah Egypt’s directory of active skincare ingredients including niacinamide, hyaluronic acid, retinol, and more with curated routines.'
       : isAr
-        ? 'اكتشفي حلول مشاكل البشرة في مصر عبر صفصافه مثل حب الشباب والتصبغات والجفاف والحساسية مع منتجات أصلية وروتين عناية متكامل.'
+        ? 'اكتشفي حلول مشاكل البشرة في مصر عبر صفصافة مثل حب الشباب والتصبغات والجفاف والحساسية مع منتجات أصلية وروتين عناية متكامل.'
         : 'Browse targeted skincare solutions by skin concern at Safsafah Egypt, from acne and hyperpigmentation to dryness and barrier repair.';
 
   return {
@@ -168,7 +168,7 @@ export function buildSeoLandingHubMetadata({
       title: rawTitle,
       description,
       url: canonicalUrl,
-      siteName: isAr ? 'Safsafah | صفصافه' : 'Safsafah',
+      siteName: isAr ? 'Safsafah | صفصافة' : 'Safsafah',
       locale: isAr ? 'ar_EG' : 'en_US',
     },
     twitter: {

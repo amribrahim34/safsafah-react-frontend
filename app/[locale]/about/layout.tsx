@@ -5,9 +5,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const isAr = locale === 'ar';
   return {
-    title: isAr ? 'عن صفصافه' : 'About Safsafah',
+    title: isAr ? 'عن صفصافة' : 'About Safsafah',
     description: isAr
-      ? 'تعرفي على قصة صفصافه وكيف نختار أفضل منتجات العناية والجمال في مصر.'
+      ? 'تعرفي على قصة صفصافة وكيف نختار أفضل منتجات العناية والجمال في مصر.'
       : 'Learn about Safsafah and how we curate the best beauty and skincare products in Egypt.',
     alternates: buildAlternates(locale, '/about'),
     robots: NOINDEX_ROBOTS,

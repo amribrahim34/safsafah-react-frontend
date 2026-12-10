@@ -177,7 +177,7 @@ function buildCategoryTitle(
   const name = (isAr ? category.nameAr : category.nameEn)?.trim() || category.nameEn || category.nameAr;
   const keywords = extractCategoryKeywords(products, name, locale);
   const sep = isAr ? '، ' : ', ';
-  const suffix = isAr ? '| صفصافه' : '| Safsafah';
+  const suffix = isAr ? '| صفصافة' : '| Safsafah';
 
   const candidates: string[] = [];
   for (let count = Math.min(3, keywords.length); count >= 1; count--) {
@@ -211,11 +211,11 @@ function buildBrandTitle(
   if (isAr) {
     return {
       title: fitTitleUnder60([
-        `${arName} في مصر – منتجات ${latinUpper} الأصلية | صفصافه`,
-        `${arName} في مصر – ${latinUpper} الأصلية | صفصافه`,
-        `${arName} في مصر – ${latinUpper} | صفصافه`,
-        `${arName} – ${latinUpper} | صفصافه`,
-        `${arName} | صفصافه`,
+        `${arName} في مصر – منتجات ${latinUpper} الأصلية | صفصافة`,
+        `${arName} في مصر – ${latinUpper} الأصلية | صفصافة`,
+        `${arName} في مصر – ${latinUpper} | صفصافة`,
+        `${arName} – ${latinUpper} | صفصافة`,
+        `${arName} | صفصافة`,
       ]),
       isCustom: false,
     };
@@ -354,13 +354,13 @@ export function buildCollectionDescription({
         : `تسوقي منتجات ${name} الأصلية في مصر`;
 
     return pickDescriptionInRange([
-      `${lead} ${formatGroup(list3)} في صفصافه مع ${codPhrase} ${deliveryPhrase} ${returnPhrase} على كل الطلبات.`,
-      `${lead} ${formatGroup(list3)} عبر صفصافه مع ${codPhrase} ${deliveryPhrase} ${returnPhrase}.`,
-      `${lead} ${formatGroup(list2)} عبر متجر صفصافه في جميع المحافظات مع ${codPhrase} ${deliveryPhrase} ${returnPhrase}.`,
-      `${lead} ${formatGroup(list2)} من صفصافه مع ${codPhrase} ${deliveryPhrase} ${returnPhrase} بضمان الأصالة.`,
-      `${lead} ${formatGroup(compact3)} في صفصافه مع ${codPhrase} ${deliveryShort} ${returnShort} بضمان الأصالة.`,
-      `${lead} ${formatGroup(compact2)} من صفصافه في مصر مع ${codPhrase} ${deliveryPhrase} ${returnPhrase}.`,
-      `${lead} عبر متجر صفصافه بضمان الأصالة في جميع المحافظات مع ${codPhrase} ${deliveryPhrase} ${returnPhrase}.`,
+      `${lead} ${formatGroup(list3)} في صفصافة مع ${codPhrase} ${deliveryPhrase} ${returnPhrase} على كل الطلبات.`,
+      `${lead} ${formatGroup(list3)} عبر صفصافة مع ${codPhrase} ${deliveryPhrase} ${returnPhrase}.`,
+      `${lead} ${formatGroup(list2)} عبر متجر صفصافة في جميع المحافظات مع ${codPhrase} ${deliveryPhrase} ${returnPhrase}.`,
+      `${lead} ${formatGroup(list2)} من صفصافة مع ${codPhrase} ${deliveryPhrase} ${returnPhrase} بضمان الأصالة.`,
+      `${lead} ${formatGroup(compact3)} في صفصافة مع ${codPhrase} ${deliveryShort} ${returnShort} بضمان الأصالة.`,
+      `${lead} ${formatGroup(compact2)} من صفصافة في مصر مع ${codPhrase} ${deliveryPhrase} ${returnPhrase}.`,
+      `${lead} عبر متجر صفصافة بضمان الأصالة في جميع المحافظات مع ${codPhrase} ${deliveryPhrase} ${returnPhrase}.`,
     ]);
   }
 
@@ -418,16 +418,16 @@ export function buildCollectionIntro({
     const namesText = highlights.join(' و');
     if (mode === 'category') {
       const firstSentence = namesText
-        ? `تضم فئة ${name} في صفصافه ${formattedCount} منتجًا أصليًا من أبرز العلامات التجارية مثل ${namesText}.`
-        : `تضم فئة ${name} في صفصافه ${formattedCount} منتجًا أصليًا مختارًا بعناية للعناية اليومية.`;
+        ? `تضم فئة ${name} في صفصافة ${formattedCount} منتجًا أصليًا من أبرز العلامات التجارية مثل ${namesText}.`
+        : `تضم فئة ${name} في صفصافة ${formattedCount} منتجًا أصليًا مختارًا بعناية للعناية اليومية.`;
       const secondSentence = `اختاري التركيبة المناسبة لنوع بشرتك واحتياجاتك مع تفاصيل واضحة للمكونات وطريقة الاستخدام.`;
       const thirdSentence = `نوفر خدمة الدفع عند الاستلام وتوصيل سريع خلال ${deliveryWindow} مع إرجاع خلال ${returnDays} يومًا.`;
       return `${firstSentence} ${secondSentence} ${thirdSentence}`;
     }
 
     const firstSentence = namesText
-      ? `اكتشفي منتجات ${name} الأصلية في مصر عبر صفصافه، وتشمل ${formattedCount} منتجًا من بينها ${namesText}.`
-      : `اكتشفي تشكيلة ${name} الأصلية في مصر عبر صفصافه مع ${formattedCount} منتجًا مختارًا بعناية.`;
+      ? `اكتشفي منتجات ${name} الأصلية في مصر عبر صفصافة، وتشمل ${formattedCount} منتجًا من بينها ${namesText}.`
+      : `اكتشفي تشكيلة ${name} الأصلية في مصر عبر صفصافة مع ${formattedCount} منتجًا مختارًا بعناية.`;
     const secondSentence = `تجمع منتجات ${name} بين الفعالية الموثوقة والمكونات المدروسة لتلبية احتياجات العناية اليومية.`;
     const thirdSentence = `اطلبي الآن مع الدفع عند الاستلام وتوصيل خلال ${deliveryWindow} وضمان إرجاع خلال ${returnDays} يومًا.`;
     return `${firstSentence} ${secondSentence} ${thirdSentence}`;
@@ -525,7 +525,7 @@ export function buildCollectionMetadata({
       title: rawTitle,
       description,
       url: canonicalUrl,
-      siteName: isAr ? 'Safsafah | صفصافه' : 'Safsafah',
+      siteName: isAr ? 'Safsafah | صفصافة' : 'Safsafah',
       locale: isAr ? 'ar_EG' : 'en_US',
       images: imageUrl ? [{ url: imageUrl, alt: displayName }] : [],
     },

@@ -20,11 +20,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const isAr = lang === 'ar';
 
   const rawTitle = isAr
-    ? 'العلامات التجارية الأصلية في مصر | صفصافه'
+    ? 'العلامات التجارية الأصلية في مصر | صفصافة'
     : 'Authentic Skincare Brands in Egypt | Safsafah';
 
   const description = isAr
-    ? 'تصفحي جميع العلامات التجارية الأصلية للعناية بالبشرة والشعر في متجر صفصافه مصر مع الدفع عند الاستلام وتوصيل سريع 3-7 أيام وإرجاع خلال 14 يومًا.'
+    ? 'تصفحي جميع العلامات التجارية الأصلية للعناية بالبشرة والشعر في متجر صفصافة مصر مع الدفع عند الاستلام وتوصيل سريع 3-7 أيام وإرجاع خلال 14 يومًا.'
     : 'Browse all authentic skincare and beauty brands at Safsafah Egypt with cash on delivery, fast 3-7 day nationwide shipping, and 14-day easy returns.';
 
   const canonicalUrl = `${BASE_URL}/${lang}/brands`;
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: rawTitle,
       description,
       url: canonicalUrl,
-      siteName: isAr ? 'Safsafah | صفصافه' : 'Safsafah',
+      siteName: isAr ? 'Safsafah | صفصافة' : 'Safsafah',
       locale: isAr ? 'ar_EG' : 'en_US',
     },
   };
@@ -93,7 +93,7 @@ export default async function BrandsHubPage({ params }: PageProps) {
         '@type': 'WebSite',
         '@id': websiteId,
         url: BASE_URL,
-        name: isAr ? 'صفصافه' : 'Safsafah',
+        name: isAr ? 'صفصافة' : 'Safsafah',
         inLanguage: isAr ? 'ar-EG' : 'en-EG',
         publisher: { '@id': orgId },
       },
@@ -155,7 +155,7 @@ export default async function BrandsHubPage({ params }: PageProps) {
 
         <p className="mt-4 max-w-3xl text-sm sm:text-base leading-relaxed text-neutral-700">
           {isAr
-            ? 'تصفحي دليل العلامات التجارية الأصلية المتوفرة في صفصافه مصر. اختاري ماركتك المفضلة لاستعراض جميع منتجاتها الأصلية بأسعار واضحة وتوصيل سريع والدفع عند الاستلام.'
+            ? 'تصفحي دليل العلامات التجارية الأصلية المتوفرة في صفصافة مصر. اختاري ماركتك المفضلة لاستعراض جميع منتجاتها الأصلية بأسعار واضحة وتوصيل سريع والدفع عند الاستلام.'
             : 'Explore all authentic skincare and beauty brands available at Safsafah Egypt. Choose a brand below to browse its full range with fast nationwide delivery and cash on delivery.'}
         </p>
 

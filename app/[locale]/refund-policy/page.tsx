@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const isAr = lang === 'ar';
   const title = isAr ? 'سياسة الاسترجاع' : 'Refund Policy';
   const description = isAr
-    ? 'تعرفي على سياسة الاسترجاع والاستبدال في صفصافه.'
+    ? 'تعرفي على سياسة الاسترجاع والاستبدال في صفصافة.'
     : "Learn about Safsafah's return and refund policy.";
 
   return {
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       title,
       description,
       url: `${BASE_URL}/${lang}/refund-policy`,
-      siteName: isAr ? 'Safsafah | صفصافه' : 'Safsafah',
+      siteName: isAr ? 'Safsafah | صفصافة' : 'Safsafah',
       locale: isAr ? 'ar_EG' : 'en_US',
     },
   };
