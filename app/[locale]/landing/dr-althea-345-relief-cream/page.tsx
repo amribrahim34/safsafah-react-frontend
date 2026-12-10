@@ -4,6 +4,7 @@ import FloatingCart from '@/components/appchrome/FloatingCart';
 import { BRAND } from '@/content/brand';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import { buildOfferShippingDetails } from '@/lib/seo';
+import { buildReturnPolicy } from '@/lib/return-policy';
 import { DR_ALTHEA_345_DATA } from './_data/drAlthea345Data';
 import DrAltheaHero from './_components/DrAltheaHero';
 import DrAltheaHighlights from './_components/DrAltheaHighlights';
@@ -155,14 +156,7 @@ export default async function DrAlthea345LandingPage({ params }: PageProps) {
         name: 'Safsafah',
         url: siteUrl,
       },
-      hasMerchantReturnPolicy: {
-        '@type': 'MerchantReturnPolicy',
-        applicableCountry: 'EG',
-        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-        merchantReturnDays: 14,
-        returnMethod: 'https://schema.org/ReturnByMail',
-        returnFees: 'https://schema.org/FreeReturn',
-      },
+      hasMerchantReturnPolicy: buildReturnPolicy(),
       shippingDetails: buildOfferShippingDetails(),
     },
     aggregateRating: {

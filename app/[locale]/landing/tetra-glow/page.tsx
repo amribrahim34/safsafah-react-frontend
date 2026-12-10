@@ -4,6 +4,7 @@ import FloatingCart from '@/components/appchrome/FloatingCart';
 import { BRAND } from '@/content/brand';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import { buildOfferShippingDetails } from '@/lib/seo';
+import { buildReturnPolicy } from '@/lib/return-policy';
 import { TETRA_GLOW_DATA } from './_data/tetraGlowData';
 import TetraGlowHero from './_components/TetraGlowHero';
 import TetraGlowHighlights from './_components/TetraGlowHighlights';
@@ -159,14 +160,7 @@ export default async function TetraGlowLandingPage({ params }: PageProps) {
         ? 'https://schema.org/InStock'
         : 'https://schema.org/OutOfStock',
       itemCondition: 'https://schema.org/NewCondition',
-      hasMerchantReturnPolicy: {
-        '@type': 'MerchantReturnPolicy',
-        applicableCountry: 'EG',
-        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-        merchantReturnDays: 14,
-        returnMethod: 'https://schema.org/ReturnByMail',
-        returnFees: 'https://schema.org/FreeReturn',
-      },
+      hasMerchantReturnPolicy: buildReturnPolicy(),
       shippingDetails: buildOfferShippingDetails(),
       seller: {
         '@type': 'Organization',

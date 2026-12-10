@@ -4,6 +4,7 @@ import FloatingCart from '@/components/appchrome/FloatingCart';
 import { BRAND } from '@/content/brand';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import { buildOfferShippingDetails } from '@/lib/seo';
+import { buildReturnPolicy } from '@/lib/return-policy';
 import { VICHY_NORMADERM_DATA } from './_data/vichyNormadermData';
 import VichyNormadermHero from './_components/VichyNormadermHero';
 import VichyNormadermHighlights from './_components/VichyNormadermHighlights';
@@ -159,14 +160,7 @@ export default async function VichyNormadermLandingPage({ params }: PageProps) {
         name: 'Safsafah',
         url: siteUrl,
       },
-      hasMerchantReturnPolicy: {
-        '@type': 'MerchantReturnPolicy',
-        applicableCountry: 'EG',
-        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-        merchantReturnDays: 14,
-        returnMethod: 'https://schema.org/ReturnByMail',
-        returnFees: 'https://schema.org/FreeReturn',
-      },
+      hasMerchantReturnPolicy: buildReturnPolicy(),
       shippingDetails: buildOfferShippingDetails(),
     },
     aggregateRating: {

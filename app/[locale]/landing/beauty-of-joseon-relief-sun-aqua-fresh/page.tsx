@@ -4,6 +4,7 @@ import FloatingCart from '@/components/appchrome/FloatingCart';
 import { BRAND } from '@/content/brand';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import { buildOfferShippingDetails } from '@/lib/seo';
+import { buildReturnPolicy } from '@/lib/return-policy';
 import { BOJ_AQUA_FRESH_DATA } from './_data/bojAquaFreshData';
 import BojHero from './_components/BojHero';
 import BojHighlights from './_components/BojHighlights';
@@ -156,14 +157,7 @@ export default async function BojAquaFreshLandingPage({ params }: PageProps) {
         name: 'Safsafah',
         url: siteUrl,
       },
-      hasMerchantReturnPolicy: {
-        '@type': 'MerchantReturnPolicy',
-        applicableCountry: 'EG',
-        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-        merchantReturnDays: 14,
-        returnMethod: 'https://schema.org/ReturnByMail',
-        returnFees: 'https://schema.org/FreeReturn',
-      },
+      hasMerchantReturnPolicy: buildReturnPolicy(),
       shippingDetails: buildOfferShippingDetails(),
     },
   };

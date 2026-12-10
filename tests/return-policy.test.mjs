@@ -27,3 +27,20 @@ test('each call returns a fresh object, so one page cannot mutate another', () =
   a.merchantReturnDays = 1;
   assert.equal(buildReturnPolicy().merchantReturnDays, 14);
 });
+
+test('no page defines its own return policy: they all use the shared builder', async () => {
+  const { readdirSync, readFileSync, statSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const root = new URL('..', import.meta.url).pathname;
+  const offenders = [];
+  const walk = (dir) => {
+    for (const name of readdirSync(dir)) {
+      if (['node_modules', '.next', '.git', 'tests'].includes(name)) continue;
+      const path = join(dir, name);
+      if (statSync(path).isDirectory()) walk(path);
+      else if (/\.(ts|tsx)$/.test(name) && !path.endsWith('lib/return-policy.ts') && readFileSync(path, 'utf8').includes('merchantReturnDays')) offenders.push(path.replace(root, ''));
+    }
+  };
+  walk(root);
+  assert.deepEqual(offenders, []);
+});
