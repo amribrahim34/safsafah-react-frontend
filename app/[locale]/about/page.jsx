@@ -7,6 +7,7 @@ import { getFixedT } from '@/lib/i18n-helpers';
 import Image from 'next/image';
 import { BRAND } from '@/content/brand';
 import VisionMission from './_components/VisionMission';
+import SourcingSection from './_components/SourcingSection';
 import QuickFAQ from '@/components/QuickFAQ';
 import ContactPanel from './_components/ContactPanel';
 
@@ -44,6 +45,8 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+
+        <SourcingSection brand={BRAND} lang={lang} />
 
         <VisionMission brand={BRAND} t={t('visionMission', { returnObjects: true })} />
 

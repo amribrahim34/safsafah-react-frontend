@@ -1,6 +1,6 @@
 {
   "whoWeAre": "Who We Are",
-  "intro": "We are an independent e-commerce store for skincare and cosmetics products within Egypt. We don't manufacture products — we act as a distributor that selects its goods from trusted suppliers and wholesalers, with careful attention to verifying authenticity, packaging condition, and expiry dates before shipping. Our goal is to make buying skincare a simple, transparent, and hype-free experience.",
+  "intro": "We are an independent e-commerce store for skincare and cosmetics products within Egypt. We don't manufacture products. We buy each brand from its official distributor in Egypt, the one the brand lists on its own website, and we pay careful attention to packaging condition and expiry dates before shipping. Our goal is to make buying skincare a simple, transparent, and hype-free experience.",
   "philosophy": "Our philosophy rests on three pillars: transparency in information, reliability in execution, and respect for the customer's time and budget. Your trust is not earned by a slogan — it's built through a consistent experience with every single order.",
   "imgAlt": "Order preparation",
   "bottomTabs": {
@@ -21,11 +21,11 @@
     "disclaimer": "* All timeframes are estimates and depend on the courier, weather conditions, and external logistical factors.",
     "delivery": {
       "title": "Delivery",
-      "text": "Delivery to most governorates via shipping partners. Typically 1–3 business days within Greater Cairo, and 2–5 business days for other governorates (may vary by courier and location)."
+      "text": "Delivery to all governorates via shipping partners. Typically 3–7 days in total: 1–2 days to prepare your order plus 2–5 days with the courier (may vary by courier and location)."
     },
     "payment": {
       "title": "Payment Options",
-      "text": "Cash on delivery, or by card/available wallets depending on the courier. All transactions are processed through certified payment channels."
+      "text": "Cash on delivery: you pay the courier in cash when your order arrives. Nothing is charged online."
     },
     "returns": {
       "title": "Return Policy",
@@ -41,15 +41,15 @@
     "items": [
       {
         "q": "Are the products authentic?",
-        "a": "We purchase from trusted suppliers and wholesalers within Egypt and retain purchase proofs. We inspect packaging and expiry dates before shipping."
+        "a": "We buy each brand from its official distributor in Egypt, the one listed on the brand's own website, and we retain purchase proofs. We inspect packaging and expiry dates before shipping. You can read exactly how we check on the “How we choose our suppliers” page."
       },
       {
         "q": "How can I pay?",
-        "a": "You can pay cash on delivery, or by card/available wallets depending on the courier."
+        "a": "Cash on delivery: you pay the courier in cash when your order arrives. Nothing is charged online."
       },
       {
         "q": "When will my order arrive?",
-        "a": "Typically 1–3 business days within Greater Cairo, and 2–5 business days for other governorates. The timeframe is an estimate and depends on the courier."
+        "a": "Typically 3–7 days across Egypt (1–2 days to prepare your order plus 2–5 days with the courier). The timeframe is an estimate and depends on the courier."
       },
       {
         "q": "What is the return policy?",
