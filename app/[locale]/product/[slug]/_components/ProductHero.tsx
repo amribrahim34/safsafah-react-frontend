@@ -2,6 +2,7 @@ import ImageGallery from "./ImageGallery";
 import ProductVideo from "./ProductVideo";
 import AddToCartControls from "./AddToCartControls";
 import AuthGatedReview from "./AuthGatedReview";
+import TrustSignals from "@/components/trust/TrustSignals";
 import ProductMeta from "./ProductMeta";
 import { getProductMedia } from "@/lib/product-media";
 import type { Product } from '@/types/models/product';
@@ -40,6 +41,8 @@ export default function ProductHero({ product, brand, lang, reviews }: ProductHe
         <ProductMeta product={product} brand={brand} lang={lang} reviews={reviews} />
 
         <AddToCartControls product={product} brand={brand} lang={lang} />
+
+        <TrustSignals lang={lang} variant="list" className="mt-4" />
 
         <AuthGatedReview product={product} brand={brand} lang={lang} reviews={reviews} />
       </div>

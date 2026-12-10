@@ -365,6 +365,7 @@ export default function CheckoutQuickPage() {
             shipping={shipping}
             total={total}
             onCheckout={undefined}
+            trustItems={['distributor', 'returns']}
             checkoutButton={
               <button
                 type="submit"

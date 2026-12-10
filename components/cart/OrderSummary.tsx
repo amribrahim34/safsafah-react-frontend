@@ -3,6 +3,8 @@ import React from "react";
 import { useParams } from "next/navigation";
 import { getFixedT } from "@/lib/i18n-helpers";
 import DeliveryETA from "../product_details/DeliveryETA";
+import TrustSignals from "../trust/TrustSignals";
+import type { TrustItemId } from "@/lib/trust";
 
 interface OrderSummaryProps {
   brand: { primary: string };
@@ -13,6 +15,8 @@ interface OrderSummaryProps {
   total: number;
   onCheckout?: () => void;
   checkoutButton?: React.ReactNode;
+  /** Reassurances to show under the totals (cart and checkout choose their own). Omit for none. */
+  trustItems?: readonly TrustItemId[];
 }
 
 interface RowProps {
@@ -21,7 +25,7 @@ interface RowProps {
   bold?: boolean;
 }
 
-export default function OrderSummary({ brand, fmt, subtotal, discount, shipping, total, onCheckout, checkoutButton }: OrderSummaryProps) {
+export default function OrderSummary({ brand, fmt, subtotal, discount, shipping, total, onCheckout, checkoutButton, trustItems }: OrderSummaryProps) {
   const params = useParams();
   const locale = params?.locale as string | undefined;
   const lang = (locale === 'en' || locale === 'ar') ? locale : 'ar';
@@ -57,6 +61,10 @@ export default function OrderSummary({ brand, fmt, subtotal, discount, shipping,
             {t('payment_info')}
           </div>
         </div>
+      )}
+
+      {trustItems && trustItems.length > 0 && (
+        <TrustSignals lang={lang} variant="list" items={trustItems} className="mt-4" />
       )}
 
       <div className="mt-4">

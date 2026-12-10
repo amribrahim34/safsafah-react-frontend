@@ -214,6 +214,7 @@ export default function CartPage() {
                   shipping={shipping}
                   total={total}
                   checkoutButton={null}
+                  trustItems={['distributor', 'cod', 'returns']}
                   onCheckout={() => {
                     posthog.capture('checkout_started', {
                       cart_total: total,

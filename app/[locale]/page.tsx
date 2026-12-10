@@ -14,6 +14,8 @@ import BestSellers from "./_components/BestSellers";
 import CategoriesSection from "./_components/CategoriesSection";
 import BrandsSection from "./_components/BrandsSection";
 import HomeProductSection from "./_components/HomeProductSection";
+import TrustSignals from "@/components/trust/TrustSignals";
+import SourcingCallout from "@/components/trust/SourcingCallout";
 
 
 type PageProps = {
@@ -59,6 +61,8 @@ export default async function Home({ params }: PageProps) {
             ? 'صفصافة - أفضل منتجات العناية بالبشرة والتجميل' 
             : 'Safsafah - Premium Skincare & Cosmetics'}
         </h1>
+        {/* Reassurance for first-time buyers: official distributors, cash on delivery, returns, delivery time */}
+        <TrustSignals variant="strip" lang={lang} className="mt-4 mb-2" />
         {/* Server-rendered content */}
         <HomeProductSection
           titleKey="homeSections.onSale.title"
@@ -104,6 +108,7 @@ export default async function Home({ params }: PageProps) {
           lang={lang}
           brand={BRAND}
         />
+        <SourcingCallout lang={lang} className="mt-6" />
         <section id="brands">
           <BrandsSection lang={lang} />
         </section>

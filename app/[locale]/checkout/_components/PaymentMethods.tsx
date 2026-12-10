@@ -1,5 +1,6 @@
 import React from "react";
 import { getFixedT } from "@/lib/i18n-helpers";
+import { getTrustCopy } from "@/lib/trust";
 import { Language } from "@/types/models/common";
 import { BrandColors } from "@/types/models/brand";
 
@@ -14,6 +15,7 @@ interface PaymentMethodsProps {
 
 export default function PaymentMethodsLite({ lang, brand, value, onChange }: PaymentMethodsProps) {
   const t = getFixedT(lang, 'checkout');
+  const trust = getTrustCopy(lang);
 
   const options: { id: PaymentMethod; label: string }[] = [
     { id: "cod",    label: t('payment.cod') },
@@ -34,7 +36,12 @@ export default function PaymentMethodsLite({ lang, brand, value, onChange }: Pay
                 checked={value === o.id}
                 onChange={() => onChange(o.id)}
               />
-              <div className="font-semibold">{o.label}</div>
+              <div>
+                <div className="font-semibold">{o.label}</div>
+                {o.id === "cod" && (
+                  <div className="text-xs text-neutral-600 mt-0.5">{trust.codNote}</div>
+                )}
+              </div>
             </div>
             {o.id === "cod" && (
               <span className="text-xs px-2 py-1 rounded-full" style={{ background: brand.light + "22", color: brand.dark }}>

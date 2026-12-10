@@ -9,6 +9,7 @@ import logo from "../../assets/safsafah-logo1.png";
 import { useLocale, getLocalizedPath } from "@/lib/locale-navigation";
 import type { SiteSettings } from "@/lib/api/services/settings.service";
 import { useAppSelector } from '@/store/hooks';
+import { SOURCING_PATH } from '@/lib/trust';
 
 interface FooterProps {
   brand: {
@@ -31,6 +32,7 @@ interface FooterTranslations {
   shippingPolicy: string;
   skinQuiz: string;
   aboutUs: string;
+  sourcing: string;
   contactUs: string;
   ecoPackaging: string;
   secureCheckout: string;
@@ -106,6 +108,7 @@ export default function Footer({ brand, settings }: FooterProps) {
       shippingPolicy: "سياسة الشحن",
       skinQuiz: "اختبار البشرة",
       aboutUs: "من نحن",
+      sourcing: "كيف نختار مورّدينا",
       contactUs: "تواصل معنا",
       ecoPackaging: "تعبئة صديقة للبيئة",
       secureCheckout: "دفع آمن وبطاقات محلية",
@@ -123,6 +126,7 @@ export default function Footer({ brand, settings }: FooterProps) {
       shippingPolicy: "Shipping Policy",
       skinQuiz: "Skin Quiz",
       aboutUs: "About Us",
+      sourcing: "How we choose our suppliers",
       contactUs: "Contact Us",
       ecoPackaging: "Eco-friendly packaging",
       secureCheckout: "Secure checkout & local cards",
@@ -250,6 +254,15 @@ export default function Footer({ brand, settings }: FooterProps) {
                 style={{ color: brand.primary }}
               >
                 {t.aboutUs}
+              </Link>
+            </li>
+            <li>
+              <Link 
+                href={getLocalizedPath(SOURCING_PATH, locale)} 
+                className="hover:underline transition-colors"
+                style={{ color: brand.primary }}
+              >
+                {t.sourcing}
               </Link>
             </li>
             <li>
