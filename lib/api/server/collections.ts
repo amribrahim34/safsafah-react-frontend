@@ -135,9 +135,11 @@ export const getCategoryDetailServer = cache(
     limit = COLLECTION_PAGE_SIZE,
   ): Promise<FetchDetailResult<CategoryDetailApiData>> => {
     const safeSlug = encodeSlugSegment(slug);
+    // Cached for 5 minutes, per slug and page: the response is ~0.6 MB (under Next's 2 MB limit)
+    // and costs the API ~0.8 s, which was paid again on every category and brand view.
     return fetchApiJson<CategoryDetailApiData>(
       `/categories/${safeSlug}?page=${page}&limit=${limit}`,
-      { cache: 'no-store' },
+      { revalidate: 300, tags: ['categories'] },
     );
   },
 );
@@ -149,9 +151,11 @@ export const getBrandDetailServer = cache(
     limit = COLLECTION_PAGE_SIZE,
   ): Promise<FetchDetailResult<BrandDetailApiData>> => {
     const safeSlug = encodeSlugSegment(slug);
+    // Cached for 5 minutes, per slug and page: the response is ~0.6 MB (under Next's 2 MB limit)
+    // and costs the API ~0.8 s, which was paid again on every category and brand view.
     return fetchApiJson<BrandDetailApiData>(
       `/brands/${safeSlug}?page=${page}&limit=${limit}`,
-      { cache: 'no-store' },
+      { revalidate: 300, tags: ['brands'] },
     );
   },
 );
