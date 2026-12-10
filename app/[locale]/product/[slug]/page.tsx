@@ -6,6 +6,7 @@ import { ApiException } from "@/lib/api/client";
 import { getCategoriesTreeServer, resolveProductCategoryTrail } from "@/lib/api/server";
 import { getProductMedia } from "@/lib/product-media";
 import { stripHtmlAndDecodeEntities } from "@/lib/seo";
+import { redirectToCanonicalSlug } from "@/lib/redirect-canonical";
 import { productsService } from "@/lib/api/services/products.service";
 import type { Language } from "@/types/models/common";
 import type { LocalReview } from "./types";
@@ -133,6 +134,9 @@ export default async function ProductPage({
 
   const canonicalSlug =
     lang === "ar" ? (product.slugAr?.trim() || slug) : (product.slugEn?.trim() || slug);
+
+  // Old, numeric-id or other-language slugs answer with a single permanent redirect.
+  redirectToCanonicalSlug({ locale, section: "product", requestedSlug: slug, canonicalSlug: canonicalSlug });
 
   const [reviews, categoriesTree] = await Promise.all([
     productsService

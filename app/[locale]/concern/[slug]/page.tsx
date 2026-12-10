@@ -7,6 +7,7 @@ import {
 } from '@/lib/api/server';
 import { buildSeoLandingMetadata } from '@/app/[locale]/_lib/seoLandingMetadata';
 import SeoLandingPageView from '@/app/[locale]/_components/seo-landing/SeoLandingPageView';
+import { redirectToCanonicalSlug } from '@/lib/redirect-canonical';
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -52,6 +53,7 @@ export default async function ConcernDetailPage({ params }: PageProps) {
 
   const { entity, products, total } = detailResult.data;
   const canonicalSlug = resolveSeoLandingSlug(entity, lang, slug);
+  redirectToCanonicalSlug({ locale, section: 'concern', requestedSlug: slug, canonicalSlug });
 
   return (
     <SeoLandingPageView

@@ -20,6 +20,7 @@ import { buildCollectionJsonLd } from '@/app/[locale]/_lib/buildCollectionJsonLd
 import CollectionPageView from '@/app/[locale]/_components/collection/CollectionPageView';
 import type { CollectionChipItem } from '@/app/[locale]/_components/collection/CollectionChips';
 import type { BreadcrumbItem } from '@/components/ui/Breadcrumbs';
+import { redirectToCanonicalSlug } from '@/lib/redirect-canonical';
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -80,6 +81,13 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
 
   const { brand, products: basePaginated, total: baseTotal } = detailResult.data;
   const canonicalSlug = brand.slug ?? slug;
+  redirectToCanonicalSlug({
+    locale,
+    section: 'brand',
+    requestedSlug: slug,
+    canonicalSlug,
+    searchParams: await searchParams,
+  });
   const baseProducts = basePaginated?.data ?? [];
 
   const [{ products, total }, relatedBrands] = await Promise.all([

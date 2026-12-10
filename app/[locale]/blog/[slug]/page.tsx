@@ -30,6 +30,7 @@ import BlogPostSidebar from './_components/BlogPostSidebar';
 import BlogPostTocClient from './_components/BlogPostTocClient';
 import BlogPostShareButtons from './_components/BlogPostShareButtons';
 import BlogPostRelatedPosts from './_components/BlogPostRelatedPosts';
+import { redirectToCanonicalSlug } from '@/lib/redirect-canonical';
 
 type PageParams = Promise<{ slug: string; locale: string }>;
 
@@ -153,6 +154,7 @@ export default async function BlogPostPage({ params }: { params: PageParams }) {
   if (!hasBlogLocaleContent(post, locale)) {
     notFound();
   }
+  redirectToCanonicalSlug({ locale, section: 'blog', requestedSlug: slug, canonicalSlug: post.slug });
 
   const canonicalSlug = post.slug || slug;
   const articleUrl = `${siteUrl}/${locale}/blog/${canonicalSlug}`;
