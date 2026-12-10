@@ -1,0 +1,60 @@
+{
+  "heading": "Shop with confidence",
+  "learnMore": "How we choose our suppliers",
+  "codNote": "Pay the courier in cash when your order arrives. Nothing is charged online.",
+  "items": {
+    "distributor": {
+      "title": "Official Egyptian distributors only",
+      "desc": "We buy each brand from the distributor (agent) it lists for Egypt on its own website."
+    },
+    "cod": {
+      "title": "Cash on delivery",
+      "desc": "Pay the courier in cash when your order arrives."
+    },
+    "returns": {
+      "title": "14-day returns",
+      "desc": "For unopened products in their original sealed packaging."
+    },
+    "delivery": {
+      "title": "Delivery across Egypt",
+      "desc": "Arrives in {{min}} to {{max}} days."
+    }
+  },
+  "sourcing": {
+    "metaDescription": "Safsafah buys every brand from its official distributor in Egypt, the one the brand lists on its own website. See how we check, and how you can check too.",
+    "title": "How we choose our suppliers",
+    "lastUpdated": "Last updated:",
+    "introTitle": "You shouldn't have to take our word for it.",
+    "introBody": "Counterfeit and grey-market cosmetics are common, and when you shop online it's hard to tell them apart from the real thing. So we follow one clear rule about where our products come from, and we show you how to check it yourself.",
+    "ruleTitle": "Our rule",
+    "ruleBody": "We buy each brand from its official distributor in Egypt (the وكيل), the company the brand itself lists for the Egyptian market.",
+    "stepsTitle": "How we check",
+    "steps": [
+      {
+        "title": "We start with the brand's own website",
+        "body": "We open the brand's official website, not a seller's advert or a marketplace listing."
+      },
+      {
+        "title": "We find who it lists for Egypt",
+        "body": "Most brands publish their official distributors by country, often under “Where to buy” or “Distributors”. We look for the one named for Egypt."
+      },
+      {
+        "title": "We buy from that distributor",
+        "body": "Once the brand itself confirms who its distributor in Egypt is, that is who we buy from."
+      }
+    ],
+    "verifyTitle": "Check it yourself",
+    "verifyBody": "You can repeat the same check in a minute: open the brand's official website, find its list of distributors, and look for Egypt. If you'd like to know where a particular product comes from, contact us.",
+    "countOnTitle": "What you can count on",
+    "contactTitle": "Questions about where a product comes from?",
+    "contactBody": "We're happy to answer.",
+    "contactEmail": "Email",
+    "contactPhone": "Phone / WhatsApp",
+    "links": {
+      "refund": "Read our return policy",
+      "shipping": "Read our shipping policy"
+    },
+    "aboutTeaser": "Every brand we sell is bought from its official distributor in Egypt. This is how we check.",
+    "aboutCta": "Read how we choose our suppliers"
+  }
+}
