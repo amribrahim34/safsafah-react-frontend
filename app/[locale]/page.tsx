@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { BRAND } from "@/content/brand";
 import { buildAlternates } from "@/lib/seo";
+import { getBrandsServer } from "@/lib/api/server/brands";
+import { getCategoriesTreeServer } from "@/lib/api/server/collections";
+import { collectionViewAllPath, findSlugById } from "@/lib/home-links";
 // import { COPY } from "@/content/copy";
 
 import ClientWrapper from "@/components/ClientWrapper";
@@ -40,7 +43,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function Home({ params }: PageProps) {
   const { locale } = await params;
   const lang = (locale === 'en' || locale === 'ar') ? locale : 'ar';
-  
+
+  // "View all" links go to the indexable /brand and /category pages, so the homepage passes
+  // link equity to them. They fall back to the noindex /catalog filter only if no slug is known.
+  const [brands, categoryTree] = await Promise.all([getBrandsServer(), getCategoriesTreeServer()]);
+  const somebymiPath = collectionViewAllPath('brand', 3, brands.find((b) => b.id === 3)?.slug);
+  const category18Path = collectionViewAllPath('category', 18, findSlugById(categoryTree, 18));
+  const category22Path = collectionViewAllPath('category', 22, findSlugById(categoryTree, 22));
+
   return (
     <ClientWrapper lang={lang} className="">
       <section className="mx-2 lg:mx-10">
@@ -55,20 +65,22 @@ export default async function Home({ params }: PageProps) {
           viewAllKey="homeSections.onSale.viewAll"
           filters={{ sale: true }}
           viewAllPath="/catalog?sale=true"
+          lang={lang}
           brand={BRAND}
         />
       </section>
       <MoreBanners />
       <section className="mx-2 lg:mx-10">
-        <NewArrivals brand={BRAND} />
+        <NewArrivals brand={BRAND} lang={lang} />
         <section id="categories">
-          <CategoriesSection />
+          <CategoriesSection lang={lang} />
         </section>
         <HomeProductSection
           titleKey="homeSections.brandSomebymi.title"
           viewAllKey="homeSections.brandSomebymi.viewAll"
           filters={{ brandIds: [3] }}
-          viewAllPath="/catalog?brandIds=3"
+          viewAllPath={somebymiPath}
+          lang={lang}
           brand={BRAND}
         />
       </section>
@@ -88,11 +100,12 @@ export default async function Home({ params }: PageProps) {
           titleKey="homeSections.category18.title"
           viewAllKey="homeSections.category18.viewAll"
           filters={{ categoryIds: [18] }}
-          viewAllPath="/catalog?categoryIds=18"
+          viewAllPath={category18Path}
+          lang={lang}
           brand={BRAND}
         />
         <section id="brands">
-          <BrandsSection />
+          <BrandsSection lang={lang} />
         </section>
       </section>
       <ResponsiveBanner
@@ -111,11 +124,12 @@ export default async function Home({ params }: PageProps) {
           titleKey="homeSections.category22.title"
           viewAllKey="homeSections.category22.viewAll"
           filters={{ categoryIds: [22] }}
-          viewAllPath="/catalog?categoryIds=22"
+          viewAllPath={category22Path}
+          lang={lang}
           brand={BRAND}
         />
         <section id="bestsellers">
-          <BestSellers brand={BRAND} />
+          <BestSellers brand={BRAND} lang={lang} />
         </section>
         
         

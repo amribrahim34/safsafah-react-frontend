@@ -3,7 +3,10 @@
 import { usePathname, useRouter } from 'next/navigation';
 import { useMemo } from 'react';
 
-export type Locale = 'ar' | 'en';
+import { getLocalizedPath, type Locale } from './localized-path';
+
+export { getLocalizedPath };
+export type { Locale };
 
 /**
  * Extract the current locale from the URL pathname
@@ -20,25 +23,6 @@ export function useLocale(): Locale {
   }, [pathname]);
   
   return locale;
-}
-
-/**
- * Get a localized path by prepending the locale
- * @param path - The path to localize (e.g., '/catalog', '/product/123')
- * @param locale - Optional locale to use. If not provided, uses current locale from URL
- * @returns Localized path (e.g., '/ar/catalog', '/en/product/123')
- */
-export function getLocalizedPath(path: string, locale?: Locale): string {
-  // Remove any existing locale prefix from the path
-  const pathWithoutLocale = path.replace(/^\/(ar|en)/, '');
-  
-  // Ensure path starts with /
-  const cleanPath = pathWithoutLocale.startsWith('/') ? pathWithoutLocale : `/${pathWithoutLocale}`;
-  
-  // Use provided locale or default to 'ar'
-  const targetLocale = locale || 'ar';
-  
-  return `/${targetLocale}${cleanPath}`;
 }
 
 /**

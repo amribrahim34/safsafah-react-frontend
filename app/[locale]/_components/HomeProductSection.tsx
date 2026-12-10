@@ -1,20 +1,16 @@
-'use client';
-
-import { useState, useEffect } from "react";
-import { useParams } from "next/navigation";
 import ProductGrid from "./ProductGrid";
 import SectionHeader from "./SectionHeader";
-import { productsService } from "@/lib/api/services";
-import type { ProductFilters } from "@/types";
-import type { Product } from "@/types";
-import { getLocalizedPath } from '@/lib/locale-navigation';
-import { getFixedT } from "@/lib/i18n-helpers";
+import { getHomeSectionProducts } from "@/lib/api/server/home";
+import type { HomeQueryFilters } from "@/lib/home-links";
+import { getLocalizedPath } from '@/lib/localized-path';
+import { makeHomeT } from "@/lib/home-t";
 
 interface HomeProductSectionProps {
   titleKey: string;
   viewAllKey: string;
-  filters: ProductFilters;
+  filters: HomeQueryFilters;
   viewAllPath: string;
+  lang: 'ar' | 'en';
   brand: {
     primary: string;
     dark: string;
@@ -22,44 +18,10 @@ interface HomeProductSectionProps {
   };
 }
 
-export default function HomeProductSection({ titleKey, viewAllKey, filters, viewAllPath, brand }: HomeProductSectionProps) {
-  const params = useParams();
-  const locale = params?.locale as string | undefined;
-  const lang = (locale === 'en' || locale === 'ar') ? locale : 'ar';
-  const t = getFixedT(lang, 'home');
-  const [products, setProducts] = useState<Product[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        setIsLoading(true);
-        const result = await productsService.getProducts({ ...filters, limit: 4, page: 1 });
-        setProducts(result.products);
-      } catch {
-        setProducts([]);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchProducts();
-  }, []);
-
-  if (isLoading) {
-    return (
-      <section className="bg-neutral-50">
-        <div className="px-4 py-8">
-          <SectionHeader title={t(titleKey)} titleSize="base" />
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="bg-white rounded-2xl border border-neutral-200 h-[264px] sm:h-[344px] animate-pulse" />
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  }
+/** Server component: the products are in the HTML Google receives, not fetched after load. */
+export default async function HomeProductSection({ titleKey, viewAllKey, filters, viewAllPath, lang, brand }: HomeProductSectionProps) {
+  const t = makeHomeT(lang);
+  const products = await getHomeSectionProducts(filters);
 
   if (products.length === 0) {
     return null;

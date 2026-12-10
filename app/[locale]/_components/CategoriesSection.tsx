@@ -1,40 +1,12 @@
-'use client';
-
 import Image from "next/image";
-import { useState, useEffect } from "react";
 import Link from "next/link";
-import { homeService } from "@/lib/api/services";
+import { getHomeCategoriesServer } from "@/lib/api/server/home";
 import SectionHeader from "./SectionHeader";
 import { env } from "@/config/env";
-import type { HomeCategory } from "@/types";
-import { useParams } from "next/navigation";
-import { getLocalizedPath } from '@/lib/locale-navigation';
+import { getLocalizedPath } from '@/lib/localized-path';
 
-export default function CategoriesSection() {
-  const [categories, setCategories] = useState<HomeCategory[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const params = useParams();
-  const locale = params?.locale as string | undefined;
-  const lang = (locale === 'en' || locale === 'ar') ? locale : 'ar';
-
-  useEffect(() => {
-    const fetchCategories = async () => {
-      try {
-        setIsLoading(true);
-        setError(null);
-        const data = await homeService.getCategories();
-        setCategories(data);
-      } catch (err) {
-        console.error('Failed to fetch categories:', err);
-        setError(err instanceof Error ? err.message : 'Failed to load categories');
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchCategories();
-  }, []);
+export default async function CategoriesSection({ lang }: { lang: 'ar' | 'en' }) {
+  const categories = await getHomeCategoriesServer();
 
   const getImageUrl = (imageUrl: string | null | undefined) => {
     if (!imageUrl) return '';
@@ -44,32 +16,6 @@ export default function CategoriesSection() {
     const baseUrl = env.NEXT_PUBLIC_API_BASE_URL || '';
     return `${baseUrl}${imageUrl.startsWith('/') ? '' : '/'}${imageUrl}`;
   };
-
-  if (error) {
-    return (
-      <section className="mx-auto px-4 py-4">
-        <div className="text-center text-red-600">
-          {lang === "ar" ? "فشل تحميل الفئات" : "Failed to load categories"}
-        </div>
-      </section>
-    );
-  }
-
-  if (isLoading) {
-    return (
-      <section className="mx-auto px-4 py-4">
-        <SectionHeader title={lang === "ar" ? "تسوق حسب الفئة" : "Shop by category"} titleSize="base" />
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          {[1, 2, 3, 4].map((i) => (
-            <div
-              key={i}
-              className="relative rounded-2xl overflow-hidden border border-neutral-200 h-44 bg-neutral-200 animate-pulse"
-            />
-          ))}
-        </div>
-      </section>
-    );
-  }
 
   if (categories.length === 0) {
     return null;

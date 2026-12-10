@@ -94,7 +94,7 @@ type FetchApiJsonOptions = {
   cache?: RequestCache;
 };
 
-async function fetchApiJson<T>(
+export async function fetchApiJson<T>(
   path: string,
   { revalidate = 3600, tags, cache: fetchCache }: FetchApiJsonOptions = {},
 ): Promise<FetchDetailResult<T>> {
