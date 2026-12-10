@@ -1,97 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Safsafah — Bilingual Beauty Storefront (Next.js)
 
-## Getting Started
+The customer-facing website for **Safsafah**, a skincare & beauty e-commerce store for Arabic and English markets. Built with the Next.js App Router, server-rendered for SEO, fully RTL-aware, and backed by the [Safsafah Laravel API](../safsafah-laravel).
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)
+![Redux Toolkit](https://img.shields.io/badge/Redux-Toolkit-764ABC?logo=redux&logoColor=white)
 
 ---
 
-## Internationalisation (i18n)
+## Highlights
 
-Supported locales: **`ar`** (default, RTL) and **`en`** (LTR). All routes are prefixed with the locale segment: `/ar/about`, `/en/about`. The middleware in `middleware.ts` redirects un-prefixed requests to the default locale.
+- **Locale-prefixed routing (`/ar`, `/en`)** — middleware 301-redirects unlocalized URLs to the default locale (Arabic), strips trailing slashes so duplicate URLs never reach Google's index, and passes the locale to server components via an `x-locale` header.
+- **SEO-first architecture** — server-rendered pages, canonical + hreflang tags, JSON-LD structured data, dynamic sitemaps (store, ingredients, concerns), `robots.ts`, and an `X-Robots-Tag: noindex` policy for utility and filtered pages.
+- **Content-led landing pages** — dedicated pages for brands, categories, **active ingredients** and **skin concerns**, plus a blog and campaign landing pages for featured products.
+- **Personalization** — a skin quiz builds a beauty profile (skin type and concerns) that is synced to the backend.
+- **Full shopping flow** — catalog with multi-facet filters (category, brand, skin type, concern, ingredient, price, sale), product pages with an image/video gallery and lightbox, cart (guest and logged-in), wishlist, promo codes, checkout, order history, saved addresses.
+- **Analytics & marketing** — PostHog (proxied through `/ingest` to avoid ad-blockers), Google Tag Manager purchase events, Facebook Pixel page views.
+- **AI-agent readiness** — publishes an [`llms.txt`](public/llms.txt) and registers **WebMCP tools** (`search_products`, `get_product_details`, `get_catalog_filters`, `get_cart`, `add_to_cart`, `navigate_to_page`) so in-browser AI agents can browse and shop through typed tool calls.
+- **Performance tuning** — AVIF/WebP image pipeline, inlined critical CSS, legacy polyfills stripped from the client bundle, `standalone` output for slim deployments.
 
-Translation files live in `locales/<locale>/<namespace>.json` (namespaces: `home`, `about`).
+---
 
-### Pattern A — Server Components
+## Tech Stack
 
-Import the JSON files directly and select by locale from `params`.
+| Area | Choice |
+|---|---|
+| Framework | Next.js 16 (App Router, middleware, route handlers), React 19 |
+| Language | TypeScript |
+| Styling | Tailwind CSS 4, Typography plugin, Framer Motion, Swiper |
+| State | Redux Toolkit (`auth`, `carts`, `products`, `wishlist`, `orders`, `addresses`, `beautyProfile` slices) |
+| i18n | i18next / react-i18next with `ar` and `en` resource bundles |
+| HTTP | Axios client with typed service modules |
+| Validation / env | Zod, `@t3-oss/env-core` |
+| Analytics | PostHog (client + server), GTM, Facebook Pixel |
+| Deployment | `output: 'standalone'`, PM2 (`ecosystem.config.js`) |
 
-```jsx
-import enAbout from '@/locales/en/about.json';
-import arAbout from '@/locales/ar/about.json';
+---
 
-export default async function Page({ params }) {
-  const { locale } = await params;
-  const t = locale === 'en' ? enAbout : arAbout;
-  return <h1>{t.whoWeAre}</h1>;
-}
+## Architecture
+
+```
+Browser ──► Next.js middleware ──► app/[locale]/…  (Server Components + metadata)
+              │ locale redirect        │
+              │ trailing-slash 301     ├─ components/   (UI, client islands)
+              │ x-locale / robots hdr  ├─ store/        (Redux Toolkit slices)
+                                       ├─ lib/api/      (Axios client + typed services)
+                                       └─ lib/seo.ts    (canonical, hreflang, noindex rules)
+                                                │
+                                                ▼
+                                   Laravel REST API  (/api/…)
 ```
 
-### Pattern B — Client Components (preferred for interactive pages)
-
-Import `@/lib/i18n` once to initialise i18next, use the `useTranslation` hook, and sync the active language with the URL locale via `useLocale()`.
-
-```jsx
-'use client';
-
-import '@/lib/i18n';
-import { useTranslation } from 'react-i18next';
-import { useLocale } from '@/lib/locale-navigation';
-import { useDir } from '@/hooks/useDir';
-
-export default function Page() {
-  const lang = useLocale();                   // reads locale from URL pathname
-  const { t, i18n } = useTranslation('about');
-  const { t: tHome } = useTranslation('home');
-
-  useDir(); // syncs document.dir with URL locale (RTL/LTR)
-
-  // Keep i18next in sync with the URL locale — must run before render
-  if (i18n.language !== lang) i18n.changeLanguage(lang);
-
-  return (
-    <>
-      <h1>{t('whoWeAre')}</h1>
-      {/* Nested objects: */}
-      <VisionMission t={t('visionMission', { returnObjects: true })} />
-    </>
-  );
-}
+```
+app/
+├── [locale]/          Pages: catalog, product, category, brand(s), ingredient(s),
+│                      concern(s), blog, cart, checkout, orders, account, skin-quiz, landing/*
+├── api/               Route handlers
+├── sitemap*.xml/      Dynamic sitemap routes (store, ingredients, concerns)
+└── robots.ts
+components/            header, footer, home, catalog, product_details, cart, quiz, ui, webmcp …
+store/slices/          Redux state per domain
+lib/
+├── api/               Axios client, services and server-side fetchers
+├── seo.ts             SEO helpers (noindex rules, metadata)
+├── i18n*.ts           Locale helpers
+├── webmcp.ts          WebMCP tool definitions for AI agents
+└── posthog-*.ts · gtmPurchase.ts · fbpixel.ts
+locales/{ar,en}/       Translation bundles
+types/                 Shared API and domain types
 ```
 
-**Rules of thumb:**
-- Always import `@/lib/i18n` in the component that bootstraps the client tree for a page.
-- Use `{ returnObjects: true }` when passing a nested translation object as a prop to a child component.
-- Never call `useTranslation` in server components — use Pattern A there.
-- `useDir()` sets `document.documentElement.dir`; also set `dir` on the page root `<div>` for correct layout before hydration.
+**Design notes**
+- SEO-critical pages are rendered on the server; interactive pieces (cart, filters, quiz) are client components.
+- Direction (`rtl`/`ltr`) is derived from the locale through a `useDir` hook and the root layout.
+- The backend negotiates language through the `Accept-Language` header (`ar` / `en`).
+
+---
+
+## Getting Started
+
+**Requirements:** Node 20+, a running Safsafah API.
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev        # http://localhost:3000  → redirects to /ar
+```
+
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_API_BASE_URL` | Laravel API base URL (e.g. `http://localhost:8000/api`) |
+| `NEXT_PUBLIC_API_TIMEOUT` | Request timeout in ms |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL used for SEO and sitemaps |
+| `NEXT_PUBLIC_APP_NAME` / `NEXT_PUBLIC_APP_ENV` | App metadata |
+
+```bash
+npm run dev        # development server
+npm run build      # production build (webpack)
+npm start          # serve the production build
+npm run lint       # ESLint
+```
+
+### Deployment
+
+Builds to Next.js `standalone` output and runs under PM2 on port 3010 (see [ecosystem.config.js](ecosystem.config.js)).
+
+---
+
+## Related repositories
+
+- **Backend API** — Laravel 12 (`safsafah-laravel`)
+- **Admin dashboard** — React + Vite (`safsafah-admin`)
+
+## What this project demonstrates
+
+- Production SEO engineering on the App Router (redirect policy, hreflang, sitemaps, structured data)
+- Bilingual RTL/LTR UX with locale-aware routing and data
+- Typed API layer and predictable global state with Redux Toolkit
+- Analytics integration, performance tuning and deployment-ready builds
+- Forward-looking features such as `llms.txt` and WebMCP agent tools
