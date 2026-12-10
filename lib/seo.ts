@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { SiteSettings } from '@/lib/api/services/settings.service';
 import { buildReturnPolicy } from './return-policy';
+import { HANDLING_DAYS, TRANSIT_DAYS, TOTAL_DELIVERY_DAYS } from './shipping-times';
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
@@ -240,8 +241,8 @@ function buildEgyptShippingCondition({
       businessDays: EGYPT_TRANSIT_DAYS,
       duration: {
         '@type': 'QuantitativeValue',
-        minValue: 3,
-        maxValue: 7,
+        minValue: TRANSIT_DAYS.min,
+        maxValue: TRANSIT_DAYS.max,
         unitCode: 'DAY',
       },
     },
@@ -254,15 +255,15 @@ function buildEgyptShippingService() {
     '@id': EGYPT_SHIPPING_SERVICE_ID,
     name: 'Standard Shipping (Egypt Only)',
     description:
-      'Standard courier delivery within Egypt only: 50 EGP for orders under 2,000 EGP, free shipping for orders of 2,000 EGP or more. Handling in 0–1 business days (Sun–Thu); transit in 3–7 days (Sat–Thu).',
+      `Standard courier delivery within Egypt only: 50 EGP for orders under 2,000 EGP, free shipping for orders of 2,000 EGP or more. Orders are processed in ${HANDLING_DAYS.min}–${HANDLING_DAYS.max} business days (Sun–Thu) and delivered in ${TRANSIT_DAYS.min}–${TRANSIT_DAYS.max} days (Sat–Thu), ${TOTAL_DELIVERY_DAYS.min}–${TOTAL_DELIVERY_DAYS.max} days in total.`,
     fulfillmentType: 'https://schema.org/FulfillmentTypeDelivery',
     handlingTime: {
       '@type': 'ServicePeriod',
       businessDays: EGYPT_HANDLING_DAYS,
       duration: {
         '@type': 'QuantitativeValue',
-        minValue: 0,
-        maxValue: 1,
+        minValue: HANDLING_DAYS.min,
+        maxValue: HANDLING_DAYS.max,
         unitCode: 'DAY',
       },
     },
