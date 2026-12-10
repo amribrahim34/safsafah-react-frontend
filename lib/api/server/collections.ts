@@ -655,7 +655,9 @@ export const getRelatedBrandsByConcernServer = cache(
       fetchProductsPage(
         new URLSearchParams({
           'skinConcernIds[]': String(topConcernId),
-          limit: '100',
+          // 100 products is ~3.2 MB, over Next's 2 MB fetch-cache limit, so it was re-downloaded
+          // on every brand page view. 50 stays cacheable and ranks the same brands in practice.
+          limit: '50',
           page: '1',
         }),
       ),
