@@ -8,6 +8,7 @@ import type { Product } from '@/types/models/product';
 import { buildSeoLandingJsonLd } from '@/app/[locale]/_lib/buildSeoLandingJsonLd';
 import FeaturedTopPicksStrip from './FeaturedTopPicksStrip';
 import SeoLandingProductBrowser from './SeoLandingProductBrowser';
+import { slimProductForListing } from '@/lib/slim-product';
 import EditorialBuyingGuide from './EditorialBuyingGuide';
 import IngredientLayeringGuide from './IngredientLayeringGuide';
 import RoutineStepsCard from './RoutineStepsCard';
@@ -139,7 +140,7 @@ export default function SeoLandingPageView({
 
         {/* Quick Filter Bar (client state) + Main Product Grid */}
         <SeoLandingProductBrowser
-          products={products}
+          products={products.map(slimProductForListing)}
           totalCount={total}
           locale={locale}
         />

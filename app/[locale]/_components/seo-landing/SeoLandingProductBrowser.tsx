@@ -4,10 +4,10 @@ import { useMemo, useState } from 'react';
 import { RotateCcw, SlidersHorizontal } from 'lucide-react';
 import ProductCard from '@/components/products/ProductCard';
 import { BRAND } from '@/content/brand';
-import type { Product } from '@/types/models/product';
+import type { ListingProduct } from '@/lib/slim-product';
 
 interface SeoLandingProductBrowserProps {
-  products: Product[];
+  products: ListingProduct[];
   totalCount: number;
   locale: 'ar' | 'en';
 }
@@ -20,7 +20,7 @@ interface FilterItem {
   label: string;
 }
 
-function getEffectivePrice(product: Product): number {
+function getEffectivePrice(product: ListingProduct): number {
   return Number(product.finalPrice ?? product.price ?? 0);
 }
 
@@ -344,10 +344,10 @@ export default function SeoLandingProductBrowser({
               discount={p.discount}
               discountPercentage={p.discountPercentage}
               finalPrice={p.finalPrice}
-              rating={(p as any).rating ?? p.averageRating ?? 0}
+              rating={p.rating ?? p.averageRating ?? 0}
               image={p.image}
               priority={index < 4}
-              isRecommended={(p as any).isRecommended}
+              isRecommended={p.isRecommended}
               isInWishlist={p.isInWishlist}
               inStock={p.inStock}
               stock={p.stock}
