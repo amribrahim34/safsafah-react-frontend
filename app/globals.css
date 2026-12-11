@@ -8,3 +8,36 @@
     display: none;
   }
 }
+
+/* The skin quiz: a step (or the results) slides in from the side the reader is heading towards. */
+@keyframes quiz-step-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@utility quiz-step-in {
+  animation: quiz-step-in 220ms ease-out both;
+  [dir="rtl"] & {
+    animation-name: quiz-step-in-rtl;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes quiz-step-in-rtl {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

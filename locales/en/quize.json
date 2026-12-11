@@ -1,41 +1,82 @@
 {
-  "pageTitle": "Discover Your Perfect Skincare Routine",
-  "pageDescription": "Answer a few simple questions and we'll help you choose the right products for your skin",
-  "submitButton": "Save My Beauty Profile",
-  "successMessage": "Your beauty profile has been saved successfully! Redirecting...",
-  "stepHint": "Please complete this step to continue",
-  "alerts": {
-    "noSkinType": "Please select a skin type",
-    "noConcerns": "Please select at least one concern",
-    "saveError": "An error occurred while saving. Please try again",
-    "validationTitle": "Hold on!",
-    "errorTitle": "Oops!",
-    "successTitle": "Profile Saved!",
-    "successText": "Your beauty profile has been saved. View personalized product recommendations now.",
-    "viewRecommendations": "View My Recommendations",
-    "backToAccount": "Go to Account"
+  "pageTitle": "Find the right skincare for your skin",
+  "pageDescription": "Three quick questions, about 30 seconds. We'll match you with products that suit your skin.",
+  "reassurance": "Your answers are only used to pick products for you.",
+  "progress": {
+    "label": "Quiz progress",
+    "stepOf": "Step {{current}} of {{total}}"
+  },
+  "steps": {
+    "skinType": "Skin type",
+    "concerns": "Concerns",
+    "preferences": "Preferences"
+  },
+  "stepHints": {
+    "skinType": "Choose your skin type to continue",
+    "concerns": "Choose at least one concern to continue"
   },
   "navigation": {
     "back": "Back",
     "next": "Next",
-    "saving": "Saving..."
+    "saving": "Saving...",
+    "seeResults": "See my results",
+    "saveAndSeeResults": "Save and see my results"
   },
   "skinType": {
     "title": "What's your skin type?",
-    "description": "Select your skin type to get personalized recommendations"
+    "description": "Pick the one that fits best"
   },
   "skinConcerns": {
     "title": "What are your main skin concerns?",
-    "description": "You can select multiple concerns"
+    "description": "Choose everything that applies",
+    "selected": "{{count}} selected"
   },
   "ingredients": {
-    "title": "Ingredients & Allergies",
-    "description": "Help us personalize recommendations based on your preferences",
-    "preferred": "Preferred Ingredients",
-    "avoided": "Ingredients to Avoid",
-    "allergiesLabel": "Allergies (Optional)",
-    "allergiesPlaceholder": "Example: fragrance sensitivity, nuts..."
+    "title": "Anything we should know?",
+    "description": "Optional. If you're not sure, go straight to your results.",
+    "tabsLabel": "Ingredient preferences",
+    "preferred": "Look for",
+    "avoided": "Avoid",
+    "searchLabel": "Search ingredients",
+    "clearSearch": "Clear search",
+    "searchPlaceholder": "Search ingredients",
+    "noMatches": "No ingredient matches \"{{query}}\"",
+    "empty": "No ingredients to choose from yet.",
+    "allergiesLabel": "Allergies (optional)",
+    "allergiesPlaceholder": "Example: fragrance sensitivity, nuts...",
+    "allergiesCount": "{{count}}/{{max}}"
   },
-  "loader": { "message": "Loading questionnaire..." },
-  "error": { "title": "Something went wrong", "retry": "Try Again" }
+  "errors": {
+    "noSkinType": "Choose your skin type to continue",
+    "noConcerns": "Choose at least one concern to continue",
+    "saveError": "We couldn't save your profile. Check your connection and try again."
+  },
+  "loader": { "message": "Loading the questions..." },
+  "error": {
+    "title": "We couldn't load the questions",
+    "description": "Check your connection and try again.",
+    "retry": "Try again"
+  },
+  "results": {
+    "title": "Your skin profile",
+    "skinType": "Skin type",
+    "concerns": "Concerns",
+    "preferred": "Looking for",
+    "avoided": "Avoiding",
+    "allergies": "Allergies",
+    "savedToProfile": "Saved to your profile",
+    "guestTitle": "Sign in to save this profile",
+    "guestDescription": "Your ingredient and allergy choices only shape the Recommended filter once the profile is saved to your account.",
+    "signIn": "Sign in to save",
+    "productsTitle": "Picked for your skin",
+    "seeAll": "See all matches ({{count}})",
+    "browseMatches": "Browse matching products",
+    "loadingProducts": "Loading your matches...",
+    "emptyTitle": "No products match every answer yet",
+    "emptyDescription": "Browse the catalog filtered by your skin type, or retake the quiz with fewer concerns.",
+    "emptyCta": "Browse the catalog",
+    "loadError": "We couldn't load your matches.",
+    "retry": "Try again",
+    "retake": "Retake the quiz"
+  }
 }

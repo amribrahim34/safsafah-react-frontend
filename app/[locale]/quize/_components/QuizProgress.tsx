@@ -1,35 +1,63 @@
-/**
- * QuizProgress Component
- * Displays a visual progress bar for the quiz
- */
+'use client';
+
+import { useQuizText } from '../_hooks/useQuizText';
 
 interface QuizProgressProps {
   currentStep: number;
   totalSteps: number;
-  primaryColor: string;
+  /** Lets a shopper jump back to an answered step. */
+  onJump: (step: number) => void;
 }
 
-
-export default function QuizProgress({ currentStep, totalSteps, primaryColor }: QuizProgressProps) {
-  const progress = ((currentStep + 1) / totalSteps) * 100;
+/** Three labelled segments instead of a bare percentage: it says what is left, not just how much. */
+export default function QuizProgress({ currentStep, totalSteps, onJump }: QuizProgressProps) {
+  const { t } = useQuizText();
+  const labels = [t('steps.skinType'), t('steps.concerns'), t('steps.preferences')];
 
   return (
-    <div className="mb-6">
-      <div className="flex justify-between items-center mb-2 text-sm text-neutral-600">
-        <span>
-          {currentStep + 1} / {totalSteps}
-        </span>
-        <span>{Math.round(progress)}%</span>
-      </div>
-      <div className="h-2 rounded-full bg-neutral-100 overflow-hidden">
-        <div
-          className="h-full transition-all duration-300 ease-out"
-          style={{
-            width: `${progress}%`,
-            backgroundColor: primaryColor,
-          }}
-        />
-      </div>
-    </div>
+    <nav aria-label={t('progress.label')} className="mb-6">
+      <p className="sr-only" role="status">
+        {t('progress.stepOf', { current: currentStep + 1, total: totalSteps })}
+      </p>
+      <ol className="grid grid-cols-3 gap-2">
+        {labels.slice(0, totalSteps).map((label, index) => {
+          const isDone = index < currentStep;
+          const isCurrent = index === currentStep;
+          const content = (
+            <>
+              <span
+                aria-hidden="true"
+                className={`block h-1.5 rounded-full transition-colors ${
+                  isDone || isCurrent ? 'bg-brand' : 'bg-neutral-200'
+                }`}
+              />
+              <span
+                className={`mt-1.5 block text-start text-xs font-semibold ${
+                  isCurrent ? 'text-brand-ink' : isDone ? 'text-brand' : 'text-neutral-500'
+                }`}
+              >
+                {label}
+              </span>
+            </>
+          );
+
+          return (
+            <li key={label} aria-current={isCurrent ? 'step' : undefined}>
+              {isDone ? (
+                <button
+                  type="button"
+                  onClick={() => onJump(index)}
+                  className="block min-h-11 w-full rounded-md py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                >
+                  {content}
+                </button>
+              ) : (
+                <div className="py-2">{content}</div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
 }

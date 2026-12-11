@@ -1,12 +1,8 @@
-/**
- * SkinTypeStep Component
- * First step - Select skin type
- */
+'use client';
 
-import { useParams } from 'next/navigation';
 import type { SkinType } from '@/types';
-import enQuize from '@/locales/en/quize.json';
-import arQuize from '@/locales/ar/quize.json';
+import { useQuizText } from '../_hooks/useQuizText';
+import ChoiceOption from './ChoiceOption';
 
 interface SkinTypeStepProps {
   skinTypes: SkinType[];
@@ -14,67 +10,34 @@ interface SkinTypeStepProps {
   onSelect: (skinTypeId: number) => void;
 }
 
-export default function SkinTypeStep({  skinTypes, selectedSkinType, onSelect }: SkinTypeStepProps) {
-  const params = useParams();
-  const locale = params?.locale as string | undefined;
-  const lang = (locale === 'en' || locale === 'ar') ? locale : 'ar';
-  const t = lang === 'en' ? enQuize : arQuize;
-    
+/** Step 1. Pick one: the page moves on by itself once an answer is chosen. */
+export default function SkinTypeStep({ skinTypes, selectedSkinType, onSelect }: SkinTypeStepProps) {
+  const { lang, t } = useQuizText();
 
   return (
-    <div className="space-y-4">
-      <div>
-        <h3 className="text-xl font-bold mb-1">{t.skinType.title}</h3>
-        <p className="text-sm text-neutral-600">{t.skinType.description}</p>
-      </div>
+    <fieldset className="quiz-step-in space-y-4">
+      <legend className="mb-4">
+        <h2 tabIndex={-1} className="scroll-mt-24 text-2xl font-bold text-brand-ink outline-none">
+          {t('skinType.title')}
+        </h2>
+        <span className="mt-1 block text-sm text-neutral-700">{t('skinType.description')}</span>
+      </legend>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        {skinTypes.map((skinType) => {
-          const isSelected = selectedSkinType === skinType.id;
-          const name = lang === 'ar' ? skinType.nameAr : skinType.nameEn;
-          const desc = lang === 'ar' ? skinType.descriptionAr : skinType.descriptionEn;
-
-          return (
-            <button
-              key={skinType.id}
-              onClick={() => onSelect(skinType.id)}
-              className={`
-                p-4 rounded-xl border-2 text-start transition-all
-                ${
-                  isSelected
-                    ? 'border-[#288880] bg-[#288880]/5 shadow-md'
-                    : 'border-neutral-200 hover:border-neutral-300'
-                }
-              `}
-            >
-              <div className="flex items-start justify-between">
-                <div className="flex-1">
-                  <h4 className="font-semibold text-base mb-1">{name}</h4>
-                  <p className="text-sm text-neutral-600 leading-relaxed">{desc}</p>
-                </div>
-                <div
-                  className={`
-                    w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ms-3 mt-1
-                    ${isSelected ? 'border-[#288880] bg-[#288880]' : 'border-neutral-300'}
-                  `}
-                >
-                  {isSelected && (
-                    <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                      <path
-                        fillRule="evenodd"
-                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  )}
-                </div>
-              </div>
-            </button>
-          );
-        })}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {skinTypes.map((skinType) => (
+          <ChoiceOption
+            key={skinType.id}
+            type="radio"
+            name="skin-type"
+            variant="row"
+            checked={selectedSkinType === skinType.id}
+            onChange={() => onSelect(skinType.id)}
+            description={lang === 'ar' ? skinType.descriptionAr : skinType.descriptionEn}
+          >
+            {lang === 'ar' ? skinType.nameAr : skinType.nameEn}
+          </ChoiceOption>
+        ))}
       </div>
-    </div>
+    </fieldset>
   );
 }
-
-

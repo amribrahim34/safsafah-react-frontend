@@ -1,45 +1,30 @@
-/**
- * QuizError Component
- * Error state for the quiz
- */
+'use client';
 
-import { useParams } from "next/navigation";
-import enQuize from '@/locales/en/quize.json';
-import arQuize from '@/locales/ar/quize.json';
+import { AlertCircle } from 'lucide-react';
+import { useQuizText } from '../_hooks/useQuizText';
 
 interface QuizErrorProps {
-  error: string;
-  onRetry?: () => void;
+  onRetry: () => void;
 }
-export default function QuizError({ error, onRetry }: QuizErrorProps) {
-  const params = useParams();
-  const locale = params?.locale as string | undefined;
-  const lang = (locale === 'en' || locale === 'ar') ? locale : 'ar';
-  const t = lang === 'en' ? enQuize : arQuize;
+
+/** The questions could not be loaded. The cause is logged; the shopper gets a plain message and a retry. */
+export default function QuizError({ onRetry }: QuizErrorProps) {
+  const { t } = useQuizText();
 
   return (
-    <div className="flex flex-col items-center justify-center py-16 px-4">
-      <div className="w-16 h-16 mb-4 rounded-full bg-red-100 flex items-center justify-center">
-        <svg className="w-8 h-8 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-          />
-        </svg>
+    <div role="alert" className="flex flex-col items-center px-4 py-14 text-center">
+      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-50 text-red-700">
+        <AlertCircle aria-hidden="true" className="h-7 w-7" />
       </div>
-      <h3 className="text-lg font-bold mb-2 text-neutral-900">{t.error.title}</h3>
-      <p className="text-neutral-600 text-center mb-6 max-w-md">{error}</p>
-      {onRetry && (
-        <button
-          onClick={onRetry}
-          className="px-6 py-2.5 bg-[#237971] text-white rounded-xl font-semibold hover:bg-[#1c5f59] transition-colors"
-        >
-          {t.error.retry}
-        </button>
-      )}
+      <h2 className="mb-1 text-lg font-bold text-brand-ink">{t('error.title')}</h2>
+      <p className="mb-6 max-w-sm text-sm text-neutral-700">{t('error.description')}</p>
+      <button
+        type="button"
+        onClick={onRetry}
+        className="inline-flex h-12 items-center rounded-xl bg-brand px-6 font-semibold text-white transition-colors hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      >
+        {t('error.retry')}
+      </button>
     </div>
   );
 }
-

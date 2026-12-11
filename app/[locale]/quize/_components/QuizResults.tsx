@@ -1,0 +1,169 @@
+'use client';
+
+import Link from 'next/link';
+import { CheckCircle2, UserRound } from 'lucide-react';
+import ProductGrid from '@/components/products/ProductGrid';
+import { BRAND } from '@/content/brand';
+import { buildAuthUrl } from '@/lib/auth-redirect';
+import type { BeautyQuestionnaireOptions } from '@/types/models/beauty-profile';
+import { buildResultsQuery, type QuizFormData } from '../_lib/quizState';
+import { useQuizMatches } from '../_hooks/useQuizMatches';
+import { useQuizText } from '../_hooks/useQuizText';
+import StickyBar from './StickyBar';
+
+interface QuizResultsProps {
+  form: QuizFormData;
+  options: BeautyQuestionnaireOptions;
+  /** True once the profile is stored on the shopper's account. */
+  saved: boolean;
+  onRetake: () => void;
+}
+
+const primaryLink =
+  'inline-flex h-12 w-full items-center justify-center rounded-xl bg-brand px-6 font-semibold text-white transition-colors hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
+
+/** The payoff: the answers as a skin profile, and the products that fit it. */
+export default function QuizResults({ form, options, saved, onRetake }: QuizResultsProps) {
+  const { lang, t } = useQuizText();
+  const { matches, retry } = useQuizMatches(form, saved);
+
+  const name = (item: { nameAr: string; nameEn: string }) => (lang === 'ar' ? item.nameAr : item.nameEn);
+  const skinType = options.skinTypes.find((s) => s.id === form.skinTypeId);
+  const concerns = options.skinConcerns.filter((c) => form.skinConcernIds.includes(c.id));
+  const preferred = options.activeIngredients.filter((i) => form.preferredIngredientIds.includes(i.id));
+  const avoided = options.activeIngredients.filter((i) => form.avoidedIngredientIds.includes(i.id));
+
+  const catalogHref = (recommended: boolean) =>
+    `/${lang}/catalog?${buildResultsQuery(form, recommended)}`;
+  const recommendedUsed = matches.status === 'ready' && matches.recommended;
+  const total = matches.status === 'ready' ? matches.total : null;
+
+  return (
+    <div className="quiz-step-in">
+      <h2 tabIndex={-1} className="sr-only">
+        {t('results.title')}
+      </h2>
+
+      <section aria-label={t('results.title')} className="rounded-3xl bg-brand-ink p-5 text-white md:p-6">
+        <p className="text-sm text-white/75">{t('results.skinType')}</p>
+        <p className="mt-0.5 text-3xl font-extrabold leading-tight">{skinType ? name(skinType) : ''}</p>
+
+        <p className="mt-5 text-sm text-white/75">{t('results.concerns')}</p>
+        <ul className="mt-2 flex flex-wrap gap-2">
+          {concerns.map((concern) => (
+            <li key={concern.id} className="rounded-full bg-white/15 px-3 py-1.5 text-sm font-semibold">
+              {name(concern)}
+            </li>
+          ))}
+        </ul>
+
+        {preferred.length > 0 && (
+          <p className="mt-5 text-sm leading-relaxed">
+            <span className="text-white/75">{t('results.preferred')}: </span>
+            {preferred.map(name).join(lang === 'ar' ? '، ' : ', ')}
+          </p>
+        )}
+        {avoided.length > 0 && (
+          <p className="mt-2 text-sm leading-relaxed">
+            <span className="text-white/75">{t('results.avoided')}: </span>
+            {avoided.map(name).join(lang === 'ar' ? '، ' : ', ')}
+          </p>
+        )}
+        {form.allergies.trim() && (
+          <p className="mt-2 text-sm leading-relaxed">
+            <span className="text-white/75">{t('results.allergies')}: </span>
+            {form.allergies.trim()}
+          </p>
+        )}
+
+        {saved && (
+          <p className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-mint">
+            <CheckCircle2 aria-hidden="true" className="h-5 w-5" />
+            {t('results.savedToProfile')}
+          </p>
+        )}
+      </section>
+
+      <section className="mt-6" aria-live="polite">
+        <h3 className="mb-3 text-xl font-bold text-brand-ink">{t('results.productsTitle')}</h3>
+
+        {matches.status === 'loading' && (
+          <div role="status" aria-busy="true" className="animate-pulse">
+            <span className="sr-only">{t('results.loadingProducts')}</span>
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+              {[0, 1, 2, 3].map((i) => (
+                <div key={i}>
+                  <div className="aspect-square rounded-xl bg-neutral-100" />
+                  <div className="mt-2 h-4 w-3/4 rounded bg-neutral-100" />
+                  <div className="mt-1.5 h-4 w-1/3 rounded bg-neutral-100" />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {matches.status === 'error' && (
+          <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-4 text-center">
+            <p className="text-sm font-medium text-red-800">{t('results.loadError')}</p>
+            <button
+              type="button"
+              onClick={retry}
+              className="mt-3 inline-flex h-11 items-center rounded-xl bg-red-700 px-5 text-sm font-semibold text-white hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+            >
+              {t('results.retry')}
+            </button>
+          </div>
+        )}
+
+        {matches.status === 'ready' && matches.products.length > 0 && (
+          <ProductGrid
+            products={matches.products}
+            brand={BRAND}
+            columnsClassName="grid-cols-2 md:grid-cols-4 gap-3"
+          />
+        )}
+
+        {matches.status === 'ready' && matches.products.length === 0 && (
+          <div className="rounded-2xl border border-neutral-200 p-5 text-center">
+            <p className="font-bold text-brand-ink">{t('results.emptyTitle')}</p>
+            <p className="mx-auto mt-1 max-w-sm text-sm text-neutral-700">{t('results.emptyDescription')}</p>
+            <Link href={catalogHref(false)} className={`${primaryLink} mx-auto mt-4 max-w-xs`}>
+              {t('results.emptyCta')}
+            </Link>
+          </div>
+        )}
+      </section>
+
+      {!saved && (
+        <section className="mt-8 flex items-start gap-3 rounded-2xl border border-neutral-200 p-4">
+          <UserRound aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
+          <div className="min-w-0 flex-1">
+            <h3 className="font-bold text-brand-ink">{t('results.guestTitle')}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-neutral-700">{t('results.guestDescription')}</p>
+            <Link
+              href={buildAuthUrl('login', lang, `/${lang}/quize`)}
+              className="mt-3 inline-flex h-11 items-center rounded-xl border-2 border-brand px-5 text-sm font-semibold text-brand transition-colors hover:bg-brand-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              {t('results.signIn')}
+            </Link>
+          </div>
+        </section>
+      )}
+
+      <StickyBar>
+        <Link href={catalogHref(recommendedUsed)} className={primaryLink}>
+          {total !== null && total > 0
+            ? t('results.seeAll', { count: total })
+            : t('results.browseMatches')}
+        </Link>
+        <button
+          type="button"
+          onClick={onRetake}
+          className="mt-2 inline-flex h-11 w-full items-center justify-center text-sm font-semibold text-neutral-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        >
+          {t('results.retake')}
+        </button>
+      </StickyBar>
+    </div>
+  );
+}

@@ -1,76 +1,50 @@
-/**
- * SkinConcernsStep Component
- * Second step - Select skin concerns (multiple selection)
- */
+'use client';
+
 import type { SkinConcern } from '@/types';
-import { useParams } from 'next/navigation';
-import enQuize from '@/locales/en/quize.json';
-import arQuize from '@/locales/ar/quize.json';
+import { toggleId } from '../_lib/quizState';
+import { useQuizText } from '../_hooks/useQuizText';
+import ChoiceOption from './ChoiceOption';
 
 interface SkinConcernsStepProps {
   skinConcerns: SkinConcern[];
   selectedConcerns: number[];
-  onToggle: (concernIds: number[]) => void;
-  primaryColor?: string;
+  onChange: (concernIds: number[]) => void;
 }
 
+/** Step 2. Pick as many as apply. */
 export default function SkinConcernsStep({
   skinConcerns,
   selectedConcerns,
-  onToggle,
-  primaryColor,
+  onChange,
 }: SkinConcernsStepProps) {
-  const handleToggle = (concernId: number) => {
-    if (selectedConcerns.includes(concernId)) {
-      onToggle(selectedConcerns.filter((id) => id !== concernId));
-    } else {
-      onToggle([...selectedConcerns, concernId]);
-    }
-  };
-
-  const params = useParams();
-  const locale = params?.locale as string | undefined;
-  const lang = (locale === 'en' || locale === 'ar') ? locale : 'ar';
-  const t = lang === 'en' ? enQuize : arQuize;
+  const { lang, t } = useQuizText();
 
   return (
-    <div className="space-y-4">
-      <div>
-        <h3 className="text-xl font-bold mb-1">{t.skinConcerns.title}</h3>
-        <p className="text-sm text-neutral-600">{t.skinConcerns.description}</p>
+    <fieldset className="quiz-step-in space-y-4">
+      <legend className="mb-4">
+        <h2 tabIndex={-1} className="scroll-mt-24 text-2xl font-bold text-brand-ink outline-none">
+          {t('skinConcerns.title')}
+        </h2>
+        <span className="mt-1 block text-sm text-neutral-700">{t('skinConcerns.description')}</span>
+      </legend>
+
+      <div className="grid grid-cols-2 gap-2.5">
+        {skinConcerns.map((concern) => (
+          <ChoiceOption
+            key={concern.id}
+            type="checkbox"
+            variant="tile"
+            checked={selectedConcerns.includes(concern.id)}
+            onChange={() => onChange(toggleId(selectedConcerns, concern.id))}
+          >
+            {lang === 'ar' ? concern.nameAr : concern.nameEn}
+          </ChoiceOption>
+        ))}
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        {skinConcerns.map((concern) => {
-          const isSelected = selectedConcerns.includes(concern.id);
-          const name = lang === 'ar' ? concern.nameAr : concern.nameEn;
-
-          return (
-            <button
-              key={concern.id}
-              onClick={() => handleToggle(concern.id)}
-              className={`
-                px-4 py-2.5 rounded-full border-2 font-medium transition-all
-                ${
-                  isSelected
-                    ? 'text-white shadow-md'
-                    : 'text-neutral-700 border-neutral-200 hover:border-neutral-300'
-                }
-              `}
-              style={
-                isSelected
-                  ? {
-                      backgroundColor: primaryColor,
-                      borderColor: primaryColor,
-                    }
-                  : {}
-              }
-            >
-              {name}
-            </button>
-          );
-        })}
-      </div>
-    </div>
+      <p aria-live="polite" className="min-h-5 text-sm font-medium text-brand">
+        {selectedConcerns.length > 0 && t('skinConcerns.selected', { count: selectedConcerns.length })}
+      </p>
+    </fieldset>
   );
 }

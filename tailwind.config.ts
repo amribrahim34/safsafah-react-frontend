@@ -20,6 +20,8 @@ const config: Config = {
           cream: '#FAF7F2',
           charcoal: '#2C2C2C',
           terracotta: '#BD412E',
+          mint: '#EAF4F2',
+          ink: '#16302D',
         },
       },
       fontFamily: {

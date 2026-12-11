@@ -3,54 +3,72 @@ import { useState, useEffect, useCallback } from 'react';
 import { beautyProfileService } from '@/lib/api';
 import type {
   BeautyQuestionnaireOptions,
-  BeautyProfile,
   CreateBeautyProfileRequest,
 } from '@/types/models/beauty-profile';
 
-export function useBeautyQuestionnaire() {
-  const [data, setData] = useState<BeautyQuestionnaireOptions | null>(null);
-  const [loading, setLoading] = useState(true);
+/**
+ * The quiz's questions. When the server already fetched them (`initial`), they are used as is
+ * with no spinner. Otherwise they are fetched here, and `retry` fetches again after a failure.
+ */
+export function useBeautyQuestionnaire(initial: BeautyQuestionnaireOptions | null = null) {
+  const [data, setData] = useState<BeautyQuestionnaireOptions | null>(initial);
+  const [loading, setLoading] = useState(initial === null);
   const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    const fetchQuestionnaireOptions = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-        const options = await beautyProfileService.getQuestionnaireOptions();
-        setData(options);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load questionnaire options');
-        logger.error('Error fetching questionnaire options:', err);
-      } finally {
-        setLoading(false);
-      }
-    };
+    if (data) return;
+    let cancelled = false;
 
-    fetchQuestionnaireOptions();
+    beautyProfileService
+      .getQuestionnaireOptions()
+      .then((options) => {
+        if (!cancelled) setData(options);
+      })
+      .catch((err: unknown) => {
+        logger.error('Error fetching questionnaire options:', err);
+        if (!cancelled) setError(err instanceof Error ? err.message : 'Failed to load questionnaire options');
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+    // `data` is deliberately left out: a successful fetch sets it, which must not fetch again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [attempt]);
+
+  const retry = useCallback(() => {
+    setError(null);
+    setLoading(true);
+    setAttempt((n) => n + 1);
   }, []);
 
-  return { data, loading, error };
+  return { data, loading, error, retry };
 }
 
 export function useBeautyProfileSubmit() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
-  const [beautyProfile, setBeautyProfile] = useState<BeautyProfile | null>(null);
 
   const submitProfile = useCallback(async (profileData: CreateBeautyProfileRequest) => {
     try {
       setLoading(true);
       setError(null);
-      setSuccess(false);
-      const result = await beautyProfileService.createBeautyProfile(profileData);
-      setBeautyProfile(result);
-      setSuccess(true);
-      return result;
+      try {
+        return await beautyProfileService.createBeautyProfile(profileData);
+      } catch (err) {
+        // Someone who already has a profile is retaking the quiz: update it instead.
+        const status = (err as { statusCode?: number }).statusCode;
+        if (status === 409 || status === 422) {
+          return await beautyProfileService.updateBeautyProfile(profileData);
+        }
+        throw err;
+      }
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Failed to save beauty profile';
-      setError(errorMessage);
+      setError(err instanceof Error ? err.message : 'Failed to save beauty profile');
       logger.error('Error submitting beauty profile:', err);
       throw err;
     } finally {
@@ -58,50 +76,7 @@ export function useBeautyProfileSubmit() {
     }
   }, []);
 
-  const reset = useCallback(() => {
-    setLoading(false);
-    setError(null);
-    setSuccess(false);
-    setBeautyProfile(null);
-  }, []);
+  const reset = useCallback(() => setError(null), []);
 
-  return { submitProfile, loading, error, success, beautyProfile, reset };
-}
-
-export function useBeautyProfile() {
-  const [profile, setProfile] = useState<BeautyProfile | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const fetchProfile = useCallback(async () => {
-    try {
-      const data = await beautyProfileService.getBeautyProfile();
-      setError(null);
-      setProfile(data);
-    } catch (err) {
-      if ((err as { statusCode?: number }).statusCode === 404) {
-        setProfile(null);
-      } else {
-        setError(err instanceof Error ? err.message : 'Failed to load beauty profile');
-        logger.error('Error fetching beauty profile:', err);
-      }
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  // `loading` starts true, so the first load needs no extra state update here.
-  useEffect(() => {
-    // Loading a remote profile on mount is what effects are for; every state update in
-    // fetchProfile happens after the request resolves.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    fetchProfile();
-  }, [fetchProfile]);
-
-  const refetch = useCallback(() => {
-    setLoading(true);
-    return fetchProfile();
-  }, [fetchProfile]);
-
-  return { profile, loading, error, refetch };
+  return { submitProfile, loading, error, reset };
 }
