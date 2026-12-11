@@ -88,6 +88,20 @@ export default function ProductMeta({ product, brand, lang, reviews = [] }: Prod
         )}
       </div>
 
+      {product.inStock !== undefined && (
+        <div
+          className={`mt-2 inline-flex items-center gap-1.5 text-sm font-semibold ${
+            product.inStock ? "text-[#288880]" : "text-neutral-500"
+          }`}
+        >
+          <span
+            aria-hidden="true"
+            className={`h-2 w-2 rounded-full ${product.inStock ? "bg-[#8DA78A]" : "bg-neutral-400"}`}
+          />
+          {product.inStock ? t('productMeta.inStock') : t('productMeta.outOfStock')}
+        </div>
+      )}
+
       {product.stock != null && (
         <div className="mt-1 text-sm">
           {lang === "ar"

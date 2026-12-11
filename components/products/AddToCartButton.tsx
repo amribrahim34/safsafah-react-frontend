@@ -21,6 +21,11 @@ interface AddToCartButtonProps {
   lang: string;
   /** `card` = compact icon button + "In cart" link. `detail` = full button + stepper. */
   variant: Variant;
+  /**
+   * Whether the product can't be bought. Defaults to what `product` says (`inStock === false` or
+   * no stock left); pass it when only `productId` is known, as the card does.
+   */
+  outOfStock?: boolean;
   onSuccess?: () => void;
 }
 
@@ -36,6 +41,7 @@ export default function AddToCartButton({
   brand,
   lang,
   variant,
+  outOfStock,
   onSuccess,
 }: AddToCartButtonProps) {
   const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
@@ -58,7 +64,8 @@ export default function AddToCartButton({
     handleAddToCart: handleCardAdd,
   } = useCardCart(productId, langKey);
 
-  const isOutOfStock = product?.stock != null && product.stock < 1;
+  const isOutOfStock =
+    outOfStock ?? (product?.inStock === false || (product?.stock != null && product.stock < 1));
   const atStockLimit = Boolean(
     product?.stock && cartItem && cartItem.quantity >= product.stock
   );
@@ -85,6 +92,19 @@ export default function AddToCartButton({
 
   // ─── Card variant — compact, icon-only ──────────────────────────────────────
   if (variant === "card") {
+    if (isOutOfStock) {
+      return (
+        <button
+          type="button"
+          disabled
+          aria-label={langKey === "ar" ? "غير متوفر" : "Out of stock"}
+          className="rounded-lg bg-neutral-200 text-neutral-400 min-h-11 min-w-11 px-2.5 flex items-center justify-center shrink-0 cursor-not-allowed"
+        >
+          <ShoppingCart className="w-4 h-4" />
+        </button>
+      );
+    }
+
     if (cardInCart) {
       return (
         <Link

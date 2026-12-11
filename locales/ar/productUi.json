@@ -27,7 +27,9 @@
   },
   "productMeta": {
     "ratings": "تقييم",
-    "sku": "رمز المنتج: "
+    "sku": "رمز المنتج: ",
+    "inStock": "متوفر",
+    "outOfStock": "غير متوفر"
   },
   "productVideo": {
     "productVideo": "فيديو المنتج"
@@ -53,7 +55,8 @@
     "decreaseQuantity": "تقليل الكمية",
     "increaseQuantity": "زيادة الكمية",
     "adding": "جاري الإضافة...",
-    "addToCart": "أضِف إلى السلة"
+    "addToCart": "أضِف إلى السلة",
+    "outOfStock": "غير متوفر"
   },
   "buildProductJsonLd": {
     "customer": "عميل",

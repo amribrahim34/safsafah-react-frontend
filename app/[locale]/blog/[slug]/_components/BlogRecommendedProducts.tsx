@@ -67,6 +67,7 @@ export default function BlogRecommendedProducts({ products, t }: Props) {
               rating={rating}
               image={product.image}
               isInWishlist={product.isInWishlist}
+              inStock={product.inStock}
               brand={BRAND}
               className={hideOrphanOnMobile}
             />

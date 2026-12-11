@@ -30,6 +30,7 @@ interface ProductGridItem {
   averageRating?: number;
   isRecommended?: boolean;
   isInWishlist?: boolean;
+  inStock?: boolean;
 }
 
 interface ProductGridProps {

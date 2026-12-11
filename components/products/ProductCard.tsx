@@ -87,6 +87,7 @@ export default function ProductCard({
     intlLocaleFor(lang === "ar"),
     { style: "currency", currency: "EGP", maximumFractionDigits: 0 }
   );
+  const isOutOfStock = inStock === false || (typeof stock === "number" && stock <= 0);
   const hasDiscount = (discountPercentage ?? 0) > 0;
   const displayPrice = finalPrice ?? price;
   const priceFmt = fmt.format(displayPrice);
@@ -192,22 +193,19 @@ export default function ProductCard({
                 </>
               ) : null}
             </div>
-            {(showStockBadge || inStock === false || (typeof stock === "number" && stock <= 0)) && (() => {
-              const outOfStock = inStock === false || (typeof stock === "number" && stock <= 0);
-              return (
-                <span
-                  className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                    outOfStock
-                      ? "bg-neutral-100 text-neutral-500"
-                      : "bg-[#8DA78A]/15 text-[#288880]"
-                  }`}
-                >
-                  {outOfStock
-                    ? t('productCard.outOfStock')
-                    : t('productCard.inStock')}
-                </span>
-              );
-            })()}
+            {(showStockBadge || isOutOfStock) && (
+              <span
+                className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                  isOutOfStock
+                    ? "bg-neutral-100 text-neutral-500"
+                    : "bg-[#8DA78A]/15 text-[#288880]"
+                }`}
+              >
+                {isOutOfStock
+                  ? t('productCard.outOfStock')
+                  : t('productCard.inStock')}
+              </span>
+            )}
           </div>
 
           <div className="flex flex-wrap justify-between items-center gap-1 min-w-0">
@@ -222,7 +220,7 @@ export default function ProductCard({
             </div>
 
             <div className="flex items-center gap-1 min-w-0 ms-auto shrink-0">
-              {!isAuthenticated && (
+              {!isAuthenticated && !isOutOfStock && (
                 <button
                   onClick={() => setGuestModalOpen(true)}
                   aria-label={t('productCard.orderNowWithoutAnAccount')}
@@ -237,6 +235,7 @@ export default function ProductCard({
               <AddToCartButton
                 variant="card"
                 productId={id}
+                outOfStock={isOutOfStock}
                 brand={brand}
                 lang={lang}
               />

@@ -105,6 +105,7 @@ export async function LandingSimilarProducts({
               finalPrice={product.finalPrice}
               rating={product.averageRating}
               image={product.image}
+              inStock={product.inStock}
               brand={BRAND}
             />
           ))}

@@ -27,7 +27,9 @@
   },
   "productMeta": {
     "ratings": "ratings",
-    "sku": "SKU: "
+    "sku": "SKU: ",
+    "inStock": "In stock",
+    "outOfStock": "Out of stock"
   },
   "productVideo": {
     "productVideo": "Product video"
@@ -53,7 +55,8 @@
     "decreaseQuantity": "Decrease quantity",
     "increaseQuantity": "Increase quantity",
     "adding": "Adding...",
-    "addToCart": "Add to cart"
+    "addToCart": "Add to cart",
+    "outOfStock": "Out of stock"
   },
   "buildProductJsonLd": {
     "customer": "Customer",

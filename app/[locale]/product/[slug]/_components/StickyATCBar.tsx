@@ -36,6 +36,8 @@ export default function StickyATCBar({ product, brand, lang }: StickyATCBarProps
 
   if (!visible) return null;
 
+  const isOutOfStock =
+    product.inStock === false || (typeof product.stock === "number" && product.stock < 1);
   const title = lang === "ar" ? product.nameAr : product.nameEn;
   const price = typeof product.finalPrice === "number" ? product.finalPrice : (typeof product.price === "number" ? product.price : 0);
 
@@ -89,13 +91,15 @@ export default function StickyATCBar({ product, brand, lang }: StickyATCBarProps
         ) : (
           <button
             onClick={() => handleAddToCart(() => document.dispatchEvent(new CustomEvent('open-mini-cart')))}
-            disabled={isLoading}
-            className="px-5 py-3 rounded-2xl text-white font-semibold disabled:opacity-50"
+            disabled={isLoading || isOutOfStock}
+            className="px-5 py-3 rounded-2xl text-white font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
             style={{ background: brand.primary }}
           >
             {isLoading
               ? t('stickyATCBar.adding')
-              : t('stickyATCBar.addToCart')}
+              : isOutOfStock
+                ? t('stickyATCBar.outOfStock')
+                : t('stickyATCBar.addToCart')}
           </button>
         )}
       </div>
