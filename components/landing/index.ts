@@ -1,4 +1,4 @@
-// Barrel export for all shared landing components
+// Shared building blocks for landing pages. Import sections from here or from ./sections directly.
 export { BundleSelector, FieldError, inputCls } from './BundleSelector';
 export { LandingGuestOrderForm } from './LandingGuestOrderForm';
 export { LandingStickyCta } from './LandingStickyCta';

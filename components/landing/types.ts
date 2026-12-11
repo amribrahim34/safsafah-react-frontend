@@ -41,3 +41,102 @@ export interface LandingProductMeta {
 }
 
 export type LandingLang = 'ar' | 'en';
+
+// ─── Product content shared by every landing page ─────────────────────────────
+// Each landing page keeps its own typed data file; these are the pieces they all have in common.
+
+export interface Bilingual {
+  ar: string;
+  en: string;
+}
+
+export interface LandingGalleryImage {
+  id: string;
+  src: string;
+  altAr: string;
+  altEn: string;
+  captionAr?: string;
+  captionEn?: string;
+  badgeAr?: string;
+  badgeEn?: string;
+}
+
+export interface IngredientHighlight {
+  nameAr: string;
+  nameEn: string;
+  roleAr: string;
+  roleEn: string;
+  descriptionAr: string;
+  descriptionEn: string;
+  icon: string;
+}
+
+export interface LandingReview {
+  id: string;
+  author: string;
+  authorAr?: string;
+  cityAr: string;
+  cityEn: string;
+  rating: number;
+  date: string;
+  dateEn?: string;
+  titleAr: string;
+  titleEn: string;
+  commentAr: string;
+  commentEn: string;
+  verified: boolean;
+  highlightAr?: string;
+  highlightEn?: string;
+  sourceAr?: string;
+  sourceEn?: string;
+}
+
+export interface LandingFaqItem {
+  id: string;
+  questionAr: string;
+  questionEn: string;
+  answerAr: string;
+  answerEn: string;
+  category: 'usage' | 'safety' | 'results' | 'shipping';
+}
+
+/** The fields every landing page's product data must provide. */
+export interface LandingProductBase {
+  id: number;
+  slug: string;
+  nameAr: string;
+  nameEn: string;
+  taglineAr: string;
+  taglineEn: string;
+  size: string;
+  price: number;
+  originalPrice: number;
+  discountPercentage: number;
+  rating: number;
+  ratingCount: number;
+  inStock: boolean;
+  stockCount: number;
+  images: LandingGalleryImage[];
+  ingredients: IngredientHighlight[];
+  reviews: LandingReview[];
+  faqs: LandingFaqItem[];
+  highlightsAr: string[];
+  highlightsEn: string[];
+  safetyBadgesAr: string[];
+  safetyBadgesEn: string[];
+}
+
+/** Copy and settings for the sections that close every landing page: FAQ, order form, related products, sticky bar. */
+export interface LandingClosingContent {
+  faq: { eyebrow: Bilingual; title: Bilingual; openFirst: boolean };
+  order: { unitLabel: Bilingual; subtitle: Bilingual };
+  similar: { categoryId?: number; badge: Bilingual; title: Bilingual; subtitle: Bilingual };
+  sticky: {
+    shortName: Bilingual;
+    fallbackImage: string;
+    imageFit: 'cover' | 'contain';
+    maximumFractionDigits: number;
+    alwaysVisible?: boolean;
+    highlightCta?: boolean;
+  };
+}

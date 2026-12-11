@@ -1,45 +1,28 @@
 'use client';
 
 import React, { useState } from 'react';
-import { LandingPriceNote } from '@/components/landing/LandingPriceNote';
-import {
-  ShieldCheck,
-  Truck,
-  RotateCcw,
-  Lock,
-  ShoppingCart,
-  Zap,
-  Heart,
-} from 'lucide-react';
-import DrAltheaGallery from './DrAltheaGallery';
-import DrAltheaCountdown from './DrAltheaCountdown';
+import { ShieldCheck, Lock, Heart } from 'lucide-react';
+import { LandingGallery } from '@/components/landing/LandingGallery';
+import { LandingHeroCtas } from '@/components/landing/LandingHeroCtas';
+import { LandingReassuranceRow } from '@/components/landing/LandingReassuranceRow';
+import { useLandingCartActions } from '@/components/landing/useLandingCartActions';
+import type { LandingLang } from '@/components/landing/types';
+import { LandingCountdown } from '@/components/landing/LandingCountdown';
 import Stars from '@/components/ui/Stars';
-import DrAltheaAnimatedCtaRing from './DrAltheaAnimatedCtaRing';
 import type { DrAlthea345ProductData } from '../_types';
-import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { addToCart, addLocalCartItem } from '@/store/slices/cartsSlice';
-import { localStorageManager } from '@/lib/localStorageManager';
-import { showProductToast } from '@/lib/swal';
-import posthog from '@/lib/posthog-client';
-import { addToCart as fbAddToCart, initiateCheckout as fbInitiateCheckout } from '@/lib/fbpixel';
-import { pushAddToCart } from '@/lib/gtmPurchase';
 
 interface DrAltheaHeroProps {
   product: DrAlthea345ProductData;
-  lang: string;
-  onScrollToOrder?: () => void;
+  lang: LandingLang;
 }
 
 export const DrAltheaHero: React.FC<DrAltheaHeroProps> = ({
   product,
   lang,
-  onScrollToOrder,
 }) => {
-  const dispatch = useAppDispatch();
-  const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
 
   const [isLiked, setIsLiked] = useState(false);
-  const [isAdding, setIsAdding] = useState(false);
+  const { isAdding, handleAddToCart, handleBuyNow, scrollToOrderForm } = useLandingCartActions(product, lang);
 
   const isAr = lang === 'ar';
 
@@ -49,73 +32,6 @@ export const DrAltheaHero: React.FC<DrAltheaHeroProps> = ({
       currency: 'EGP',
       maximumFractionDigits: 1,
     }).format(val);
-
-  const executeAddToCart = async (qty: number): Promise<boolean> => {
-    try {
-      if (isAuthenticated) {
-        await dispatch(addToCart({ productId: product.id, quantity: qty })).unwrap();
-      } else {
-        const currentItems = localStorageManager.getCartItems();
-        const existing = currentItems.find((i) => i.productId === product.id);
-        if (existing) {
-          existing.quantity += qty;
-        } else {
-          currentItems.push({ productId: product.id, quantity: qty });
-        }
-        localStorageManager.setCartItems(currentItems);
-        dispatch(addLocalCartItem(product.id));
-      }
-
-      posthog.capture('product_added_to_cart', {
-        product_id: product.id,
-        product_name_en: product.nameEn,
-        product_name_ar: product.nameAr,
-        price: product.price,
-        quantity: qty,
-      });
-
-      fbAddToCart(
-        { id: product.id, nameEn: product.nameEn, nameAr: product.nameAr, price: product.price },
-        qty
-      );
-      pushAddToCart(product, qty);
-
-      if (typeof document !== 'undefined') {
-        document.dispatchEvent(new CustomEvent('open-mini-cart'));
-      }
-
-      return true;
-    } catch (err) {
-      console.error('Failed to add product to cart:', err);
-      return false;
-    }
-  };
-
-  const handleAddToCart = async () => {
-    setIsAdding(true);
-    try {
-      const success = await executeAddToCart(1);
-      if (success) {
-        showProductToast(
-          isAr ? 'تمت إضافة المنتج إلى السلة بنجاح' : 'Added to cart successfully',
-          isAr
-        );
-      }
-    } finally {
-      setIsAdding(false);
-    }
-  };
-
-  const scrollToExpressForm = () => {
-    if (onScrollToOrder) {
-      onScrollToOrder();
-      return;
-    }
-    const target = document.getElementById('express-order-section');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   const scrollToReviews = () => {
     const target = document.getElementById('customer-reviews-section');
@@ -127,24 +43,17 @@ export const DrAltheaHero: React.FC<DrAltheaHeroProps> = ({
   const formattedRating = product.rating.toFixed(1);
   const formattedReviewCount = product.ratingCount.toLocaleString('en-US');
 
-  const handleBuyNow = () => {
-    posthog.capture('order_cta_clicked', {
-      product_id: product.id,
-      cart_total: product.price,
-      item_count: 1,
-      source: 'landing_hero_buy_now',
-    });
-    fbInitiateCheckout(product.price, 1);
-    scrollToExpressForm();
-  };
-
   return (
     <section className="w-full py-4 sm:py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
           {/* Left Column: Image Gallery */}
           <div className="lg:col-span-6 w-full lg:sticky lg:top-24">
-            <DrAltheaGallery images={product.images} lang={lang} />
+            <LandingGallery
+              images={product.images}
+              lang={lang}
+              badges={{ primary: { ar: 'تركيبة 3-4-5 المهدئة', en: '3-4-5 Relief Formula' }, secondary: { ar: 'خالٍ من الزيوت العطرية · 50 مل', en: 'Essential-Oil-Free · 50ml' } }}
+            />
           </div>
 
           {/* Right Column: Product Details & Purchase Controls */}
@@ -238,64 +147,18 @@ export const DrAltheaHero: React.FC<DrAltheaHeroProps> = ({
                     : 'Delivery in 3–7 Days & Cash on Delivery Available Across Egypt'}
                 </span>
               </div>
-              <DrAltheaCountdown lang={lang} />
+              <LandingCountdown lang={lang} />
             </div>
 
             {/* Action CTAs: Order Now (COD) & Add to Cart */}
-            <div className="space-y-3 pt-2">
-              <DrAltheaAnimatedCtaRing variant="hero">
-                <button
-                  type="button"
-                  onClick={handleBuyNow}
-                  disabled={isAdding}
-                  className="relative z-10 w-full py-3.5 px-6 rounded-[13px] font-extrabold text-sm sm:text-base text-white bg-gradient-to-r from-teal-700 via-teal-600 to-teal-700 hover:from-teal-800 hover:via-teal-700 hover:to-teal-800 active:scale-[0.98] transition-all text-center flex items-center justify-center gap-2 disabled:opacity-60 overflow-hidden cursor-pointer"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent"
-                  />
-                  <Zap className="w-4 h-4 sm:w-5 sm:h-5 fill-amber-300 text-amber-300 animate-pulse motion-reduce:animate-none" />
-                  <span>
-                    {isAr ? 'اطلبي الآن (دفع عند الاستلام)' : 'Order Now (Cash on Delivery)'}
-                  </span>
-                </button>
-              </DrAltheaAnimatedCtaRing>
-
-              <LandingPriceNote lang={lang === 'ar' ? 'ar' : 'en'} />
-
-
-              <button
-
-                type="button"
-
-                onClick={handleAddToCart}
-                disabled={isAdding}
-                className="w-full py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base text-teal-800 bg-teal-50 hover:bg-teal-100/80 active:scale-[0.98] border border-teal-200 transition-all flex items-center justify-center gap-2 shadow-xs disabled:opacity-60"
-              >
-                <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5 text-teal-700" />
-                <span>
-                  {isAdding
-                    ? isAr
-                      ? 'جاري الإضافة...'
-                      : 'Adding to cart...'
-                    : isAr
-                    ? 'أضف إلى السلة'
-                    : 'Add to Cart'}
-                </span>
-              </button>
-
-              <div className="pt-1 text-center">
-                <button
-                  type="button"
-                  onClick={scrollToExpressForm}
-                  className="text-xs sm:text-sm font-semibold text-neutral-600 hover:text-teal-700 underline transition-colors"
-                >
-                  {isAr
-                    ? 'أو اطلبي بالدفع عند الاستلام السريع من هذه الصفحة مباشرة ↓'
-                    : 'Or order directly with Express Cash on Delivery below ↓'}
-                </button>
-              </div>
-            </div>
+            <LandingHeroCtas
+              lang={lang}
+              isAdding={isAdding}
+              onBuyNow={handleBuyNow}
+              onAddToCart={handleAddToCart}
+              onJumpToOrderForm={scrollToOrderForm}
+              highlightBuyNow
+            />
 
             {/* Wishlist Button */}
             <button
@@ -310,32 +173,7 @@ export const DrAltheaHero: React.FC<DrAltheaHeroProps> = ({
             </button>
 
             {/* Reassurance Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-3 border-t border-neutral-100">
-              <div className="flex items-center gap-1.5 text-neutral-600">
-                <Truck className="w-3.5 h-3.5 text-teal-700 flex-shrink-0" />
-                <span className="text-[11px] font-medium leading-tight">
-                  {isAr ? 'توصيل خلال 3 إلى 7 أيام' : 'Delivery in 3–7 Days'}
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5 text-neutral-600">
-                <Lock className="w-3.5 h-3.5 text-teal-700 flex-shrink-0" />
-                <span className="text-[11px] font-medium leading-tight">
-                  {isAr ? 'إرجاع خلال 14 يومًا' : '14-Day Returns'}
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5 text-neutral-600">
-                <ShieldCheck className="w-3.5 h-3.5 text-teal-700 flex-shrink-0" />
-                <span className="text-[11px] font-medium leading-tight">
-                  {isAr ? 'أصلي 100٪ ومضمون' : '100% Genuine'}
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5 text-neutral-600">
-                <RotateCcw className="w-3.5 h-3.5 text-teal-700 flex-shrink-0" />
-                <span className="text-[11px] font-medium leading-tight">
-                  {isAr ? 'استرجاع 14 يوم' : '14 Days Return'}
-                </span>
-              </div>
-            </div>
+            <LandingReassuranceRow lang={lang} packaging={{ ar: 'إرجاع خلال 14 يومًا', en: '14-Day Returns' }} />
           </div>
         </div>
       </div>
