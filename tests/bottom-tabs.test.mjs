@@ -14,6 +14,8 @@ test('the tab bar is hidden where a page has its own fixed bottom bar', () => {
     '/ar/landing/vichy-normaderm',
     '/ar/landing/cicaplast-baume-b5',
     '/en/landing/tetra-glow',
+    '/ar/quize',
+    '/en/quize',
   ]) {
     assert.equal(shouldHideBottomTabs(path), true, path);
   }
