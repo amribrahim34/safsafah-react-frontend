@@ -5,6 +5,7 @@
  * password reset, and token management.
  */
 
+import { logger } from '@/lib/logger';
 import { apiClient, post } from '../client';
 import { tokenManager } from '../client';
 import type {
@@ -51,7 +52,7 @@ export const authService = {
       await post('/auth/logout');
     } catch (error) {
       // Continue with logout even if API call fails
-      console.error('Logout API call failed:', error);
+      logger.error('Logout API call failed:', error);
     } finally {
       // Always clear local tokens
       tokenManager.clearTokens();

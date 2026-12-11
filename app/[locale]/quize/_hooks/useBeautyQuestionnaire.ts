@@ -1,3 +1,4 @@
+import { logger } from '@/lib/logger';
 import { useState, useEffect, useCallback } from 'react';
 import { beautyProfileService } from '@/lib/api';
 import type {
@@ -20,7 +21,7 @@ export function useBeautyQuestionnaire() {
         setData(options);
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Failed to load questionnaire options');
-        console.error('Error fetching questionnaire options:', err);
+        logger.error('Error fetching questionnaire options:', err);
       } finally {
         setLoading(false);
       }
@@ -50,7 +51,7 @@ export function useBeautyProfileSubmit() {
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Failed to save beauty profile';
       setError(errorMessage);
-      console.error('Error submitting beauty profile:', err);
+      logger.error('Error submitting beauty profile:', err);
       throw err;
     } finally {
       setLoading(false);
@@ -82,7 +83,7 @@ export function useBeautyProfile() {
         setProfile(null);
       } else {
         setError(err instanceof Error ? err.message : 'Failed to load beauty profile');
-        console.error('Error fetching beauty profile:', err);
+        logger.error('Error fetching beauty profile:', err);
       }
     } finally {
       setLoading(false);

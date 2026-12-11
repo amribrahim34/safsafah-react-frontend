@@ -1,5 +1,6 @@
 'use client';
 
+import { logger } from '@/lib/logger';
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Star } from "lucide-react";
@@ -83,7 +84,7 @@ export default function AddReview({ product, brand, lang, userReview, onSuccess 
       onSuccess?.();
       router.refresh();
     } catch (err) {
-      console.error("Failed to submit review:", err);
+      logger.error("Failed to submit review:", err);
       setError(
         lang === "ar"
           ? isEditing ? "فشل في تحديث المراجعة. الرجاء المحاولة مرة أخرى." : "فشل في إرسال المراجعة. الرجاء المحاولة مرة أخرى."

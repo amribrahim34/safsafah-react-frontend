@@ -2,12 +2,13 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import Lightbox from 'yet-another-react-lightbox';
-import Zoom from 'yet-another-react-lightbox/plugins/zoom';
-import 'yet-another-react-lightbox/styles.css';
+import dynamic from 'next/dynamic';
 import { ChevronLeft, ChevronRight, Maximize2, ShieldCheck, Sparkles } from 'lucide-react';
 import { pick } from './pick';
 import type { Bilingual, LandingGalleryImage, LandingLang } from './types';
+
+// The viewer and its stylesheet are only needed once a shopper taps an image.
+const LandingGalleryLightbox = dynamic(() => import('./LandingGalleryLightbox'), { ssr: false });
 
 export interface LandingGalleryBadges {
   /** Highlight shown on the image, e.g. what kind of product this is. */
@@ -26,10 +27,16 @@ interface LandingGalleryProps {
 export function LandingGallery({ images, lang, badges }: LandingGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxRequested, setLightboxRequested] = useState(false);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const isAr = lang === 'ar';
 
   const currentImage = images[activeIndex] || images[0];
+
+  const openLightbox = () => {
+    setLightboxRequested(true);
+    setLightboxOpen(true);
+  };
 
   const handleNext = () => {
     setActiveIndex((prev) => (prev + 1) % images.length);
@@ -92,7 +99,7 @@ export function LandingGallery({ images, lang, badges }: LandingGalleryProps) {
         {/* Zoom Button */}
         <button
           type="button"
-          onClick={() => setLightboxOpen(true)}
+          onClick={openLightbox}
           className="absolute top-2.5 end-2.5 sm:top-3.5 sm:end-3.5 z-10 p-1.5 sm:p-2.5 rounded-full bg-white/90 backdrop-blur-md text-neutral-700 hover:text-teal-700 hover:bg-white shadow-sm transition-transform duration-200 hover:scale-105 active:scale-95"
           aria-label={isAr ? 'تكبير الصورة' : 'Zoom Image'}
         >
@@ -102,7 +109,7 @@ export function LandingGallery({ images, lang, badges }: LandingGalleryProps) {
         {/* Responsive Main Image View */}
         <div
           className="relative w-full aspect-square max-h-[460px] sm:max-h-[520px] flex items-center justify-center p-2 sm:p-6 cursor-zoom-in"
-          onClick={() => setLightboxOpen(true)}
+          onClick={openLightbox}
         >
           {images.map((img, idx) => (
             <div
@@ -214,14 +221,14 @@ export function LandingGallery({ images, lang, badges }: LandingGalleryProps) {
         </div>
       )}
 
-      {/* Fullscreen Lightbox with Zoom */}
-      <Lightbox
-        open={lightboxOpen}
-        close={() => setLightboxOpen(false)}
-        index={activeIndex}
-        slides={lightboxSlides}
-        plugins={[Zoom]}
-      />
+      {lightboxRequested && (
+        <LandingGalleryLightbox
+          open={lightboxOpen}
+          index={activeIndex}
+          slides={lightboxSlides}
+          onClose={() => setLightboxOpen(false)}
+        />
+      )}
     </div>
   );
 }

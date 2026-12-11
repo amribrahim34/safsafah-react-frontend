@@ -1,5 +1,6 @@
 'use client';
 
+import { logger } from '@/lib/logger';
 import { Menu, ShoppingBag } from 'lucide-react';
 import { useIsClient } from '@/hooks/useIsClient';
 import Link from 'next/link';
@@ -108,7 +109,7 @@ export default function Header({ brand }: HeaderProps) {
     try {
       await dispatch(logout()).unwrap();
     } catch (error) {
-      console.error('Logout failed:', error);
+      logger.error('Logout failed:', error);
     } finally {
       router.push(getLocalizedPath('/login', lang));
     }

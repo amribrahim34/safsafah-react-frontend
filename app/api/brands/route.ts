@@ -1,3 +1,4 @@
+import { logger } from '@/lib/logger';
 import { NextResponse } from 'next/server';
 import { env } from '@/config';
 
@@ -17,7 +18,7 @@ export async function GET() {
     );
 
     if (!response.ok) {
-      console.error(`Failed to fetch brands: ${response.status} ${response.statusText}`);
+      logger.error(`Failed to fetch brands: ${response.status} ${response.statusText}`);
       return NextResponse.json([], { status: 200 });
     }
 
@@ -26,7 +27,7 @@ export async function GET() {
     
     return NextResponse.json(brands);
   } catch (error) {
-    console.error('Error fetching brands:', error);
+    logger.error('Error fetching brands:', error);
     return NextResponse.json([], { status: 200 });
   }
 }

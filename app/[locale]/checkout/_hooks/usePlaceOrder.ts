@@ -1,3 +1,4 @@
+import { logger } from '@/lib/logger';
 import { useRef, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import type { TFunction } from 'i18next';
@@ -213,7 +214,7 @@ export function usePlaceOrder({
         error_message: (error as Error)?.message || String(error),
         source: isGuest ? 'checkout_guest' : 'checkout',
       });
-      console.error("Order creation failed:", error);
+      logger.error("Order creation failed:", error);
       const noAnswer = error instanceof ApiException && !error.statusCode;
       onError(
         noAnswer

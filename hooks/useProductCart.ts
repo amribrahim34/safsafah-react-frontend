@@ -1,3 +1,4 @@
+import { logger } from '@/lib/logger';
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { addToCart as addToCartAction, updateCartItem, removeFromCart } from "../store/slices/cartsSlice";
 import type { Product } from "@/types/models/product";
@@ -33,7 +34,7 @@ export function useProductCart(product: Product | null | undefined) {
       onSuccess?.();
     } catch (error) {
       posthog.captureException(error);
-      console.error('Failed to add to cart:', error);
+      logger.error('Failed to add to cart:', error);
     }
   };
 
@@ -52,7 +53,7 @@ export function useProductCart(product: Product | null | undefined) {
         quantity: newQuantity,
       })).unwrap();
     } catch (error) {
-      console.error('Failed to update cart:', error);
+      logger.error('Failed to update cart:', error);
     }
   };
 
@@ -72,7 +73,7 @@ export function useProductCart(product: Product | null | undefined) {
         });
       } catch (error) {
         posthog.captureException(error);
-        console.error('Failed to remove from cart:', error);
+        logger.error('Failed to remove from cart:', error);
       }
       return;
     }
@@ -84,7 +85,7 @@ export function useProductCart(product: Product | null | undefined) {
         quantity: newQuantity,
       })).unwrap();
     } catch (error) {
-      console.error('Failed to update cart:', error);
+      logger.error('Failed to update cart:', error);
     }
   };
 

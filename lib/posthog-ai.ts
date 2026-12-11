@@ -1,3 +1,4 @@
+import { logger } from '@/lib/logger';
 import { PostHog } from "posthog-node";
 
 export type AiMessage = {
@@ -30,7 +31,7 @@ if ((!posthogKey || !posthogHost) && process.env.NODE_ENV !== "production") {
     ? "NEXT_PUBLIC_POSTHOG_HOST"
     : "NEXT_PUBLIC_POSTHOG_KEY";
 
-  console.warn(
+  logger.warn(
     `${missingVariable} variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once ${missingVariable} is configured`,
   );
 }

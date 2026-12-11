@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { LandingFaq } from './LandingFaq';
 import { LandingOrderSection } from './LandingOrderSection';
 import { LandingSimilarProducts } from './LandingSimilarProducts';
@@ -30,14 +30,17 @@ export function LandingClosingSections({ product, lang, content }: LandingClosin
         unitLabel={order.unitLabel}
         subtitle={order.subtitle}
       />
-      <LandingSimilarProducts
-        lang={lang}
-        currentProductId={product.id}
-        categoryId={similar.categoryId}
-        badge={similar.badge}
-        title={similar.title}
-        subtitle={similar.subtitle}
-      />
+      {/* Related products come from the API; stream them in instead of delaying the whole page. */}
+      <Suspense fallback={null}>
+        <LandingSimilarProducts
+          lang={lang}
+          currentProductId={product.id}
+          categoryId={similar.categoryId}
+          badge={similar.badge}
+          title={similar.title}
+          subtitle={similar.subtitle}
+        />
+      </Suspense>
       <LandingStickyBar
         product={product}
         lang={lang}

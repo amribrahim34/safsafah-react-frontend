@@ -1,5 +1,6 @@
 'use client';
 
+import { logger } from '@/lib/logger';
 import { useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { addToCart, addLocalCartItem } from '@/store/slices/cartsSlice';
@@ -58,7 +59,7 @@ export function useLandingCartActions(product: CartProduct, lang: LandingLang) {
       document.dispatchEvent(new CustomEvent('open-mini-cart'));
       return true;
     } catch (err) {
-      console.error('Failed to add product to cart:', err);
+      logger.error('Failed to add product to cart:', err);
       return false;
     }
   };

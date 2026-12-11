@@ -1,3 +1,4 @@
+import { logger } from '@/lib/logger';
 import React from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
@@ -52,7 +53,7 @@ export async function LandingSimilarProducts({
   try {
     products = await loadSimilarProducts(categoryId, currentProductId);
   } catch (error) {
-    console.error(`Failed to load similar products for product ${currentProductId}:`, error);
+    logger.error(`Failed to load similar products for product ${currentProductId}:`, error);
     return null;
   }
   if (products.length === 0) return null;

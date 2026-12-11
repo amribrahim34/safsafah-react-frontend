@@ -1,3 +1,4 @@
+import { logger } from '@/lib/logger';
 import { unstable_cache } from 'next/cache';
 import { field, isRecord, textOrNull } from '@/lib/api/raw';
 
@@ -628,7 +629,7 @@ export async function buildSeoLandingSitemapEntries(
         ? await getCachedIngredientSlugs()
         : await getCachedConcernSlugs();
   } catch (err) {
-    console.warn(`[sitemap-${kind}s] Failed to fetch slugs:`, err);
+    logger.warn(`[sitemap-${kind}s] Failed to fetch slugs:`, err);
     return [];
   }
 

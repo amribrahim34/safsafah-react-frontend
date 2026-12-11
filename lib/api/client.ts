@@ -5,6 +5,7 @@
  * and response transformation.
  */
 
+import { logger } from '@/lib/logger';
 import axios, { AxiosHeaders, AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { env } from '@/config';
 import type { ApiResponse, ApiError } from '@/types';
@@ -134,7 +135,7 @@ function createApiClient(): AxiosInstance {
 
       // Log request in development mode
       if (env.NEXT_PUBLIC_APP_ENV === 'development') {
-        console.log('[API Request]', {
+        logger.debug('[API Request]', {
           method: config.method?.toUpperCase(),
           url: config.url,
           params: config.params,
@@ -146,7 +147,7 @@ function createApiClient(): AxiosInstance {
       return config;
     },
     (error: AxiosError) => {
-      console.error('[API Request Error]', error);
+      logger.error('[API Request Error]', error);
       return Promise.reject(error);
     }
   );
@@ -159,7 +160,7 @@ function createApiClient(): AxiosInstance {
     (response) => {
       // Log response in development mode
       if (env.NEXT_PUBLIC_APP_ENV === 'development') {
-        console.log('[API Response]', {
+        logger.debug('[API Response]', {
           status: response.status,
           url: response.config.url,
           data: response.data,
@@ -171,7 +172,7 @@ function createApiClient(): AxiosInstance {
     async (error: AxiosError<ApiError>) => {
       // Log error in development mode
       if (env.NEXT_PUBLIC_APP_ENV === 'development') {
-        console.error('[API Error]', {
+        logger.error('[API Error]', {
           status: error.response?.status,
           url: error.config?.url,
           message: error.response?.data?.message || error.message,

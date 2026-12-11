@@ -1,5 +1,6 @@
 'use client';
 
+import { logger } from '@/lib/logger';
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -17,7 +18,7 @@ export default function LocaleError({
   const isAr = locale === 'ar';
 
   useEffect(() => {
-    console.error('[LocaleError]', error);
+    logger.error('[LocaleError]', error);
   }, [error]);
 
   return (

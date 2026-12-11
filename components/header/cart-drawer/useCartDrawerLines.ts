@@ -1,3 +1,4 @@
+import { logger } from '@/lib/logger';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import {
   removeFromCart,
@@ -32,7 +33,7 @@ export function useCartDrawerLines(lang: 'ar' | 'en') {
     try {
       await dispatch(removeFromCart(itemId)).unwrap();
     } catch (error) {
-      console.error('Failed to remove item from cart:', error);
+      logger.error('Failed to remove item from cart:', error);
     }
   };
 
@@ -41,7 +42,7 @@ export function useCartDrawerLines(lang: 'ar' | 'en') {
     try {
       await dispatch(updateCartItem({ itemId, quantity })).unwrap();
     } catch (error) {
-      console.error('Failed to update cart item quantity:', error);
+      logger.error('Failed to update cart item quantity:', error);
     }
   };
 

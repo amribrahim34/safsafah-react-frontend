@@ -1,5 +1,6 @@
 'use client';
 
+import { logger } from '@/lib/logger';
 import { useState, useMemo, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { createThemedSwal } from '@/lib/swal';
@@ -95,7 +96,7 @@ export default function SkinCareQuize() {
 
       router.push(result.isConfirmed ? catalogUrl : `/${lang}/account`);
     } catch (err) {
-      console.error('Failed to submit beauty profile:', err);
+      logger.error('Failed to submit beauty profile:', err);
       await swal.fire({ icon: 'error', title: t.alerts.errorTitle, text: submitError || t.alerts.saveError });
     }
   }, [formData, submitProfile, router, submitError, t, lang]);

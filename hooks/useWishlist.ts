@@ -1,3 +1,4 @@
+import { logger } from '@/lib/logger';
 import { useState, useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { addToWishlist, removeFromWishlist } from "../store/slices/wishlistSlice";
@@ -91,7 +92,7 @@ export function useWishlist(product: Product | null | undefined) {
       onSuccess?.(previousValue ? "removed" : "added");
     } catch (error) {
       posthog.captureException(error);
-      console.error("Failed to toggle wishlist:", error);
+      logger.error("Failed to toggle wishlist:", error);
       // 4. Rollback on API failure — restore both the UI and Redux.
       setOptimisticStatus(previousValue);
       dispatch(setCurrentProductWishlistStatus(previousValue));
