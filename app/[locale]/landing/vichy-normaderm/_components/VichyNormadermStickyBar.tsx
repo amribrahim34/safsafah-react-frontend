@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { LandingStickyCta } from '@/components/landing/LandingStickyCta';
 import Image from 'next/image';
 import type { VichyNormadermProductData } from '../_types';
 
@@ -14,11 +15,6 @@ export const VichyNormadermStickyBar: React.FC<VichyNormadermStickyBarProps> = (
   lang,
 }) => {
   const isAr = lang === 'ar';
-
-  const scrollToOrder = () => {
-    const target = document.getElementById('express-order-section');
-    if (target) target.scrollIntoView({ behavior: 'smooth' });
-  };
 
   const priceFmt = (val: number) =>
     new Intl.NumberFormat(isAr ? 'ar-EG' : 'en-EG', {
@@ -55,13 +51,7 @@ export const VichyNormadermStickyBar: React.FC<VichyNormadermStickyBarProps> = (
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={scrollToOrder}
-          className="py-2.5 px-3 sm:px-5 rounded-xl font-extrabold text-[11px] sm:text-xs text-white bg-teal-700 hover:bg-teal-800 active:scale-[0.98] shadow-md shadow-teal-700/20 flex-shrink-0 whitespace-nowrap"
-        >
-          {isAr ? 'اطلبي الآن · دفع عند الاستلام' : 'Order Now · COD'}
-        </button>
+        <LandingStickyCta lang={isAr ? 'ar' : 'en'} className="py-2.5 px-3 sm:px-5 rounded-xl font-extrabold text-[11px] sm:text-xs text-white bg-teal-700 hover:bg-teal-800 active:scale-[0.98] shadow-md shadow-teal-700/20 flex-shrink-0 whitespace-nowrap" />
       </div>
     </div>
   );

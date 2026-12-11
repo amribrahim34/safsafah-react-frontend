@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { LandingStickyCta } from '@/components/landing/LandingStickyCta';
 import Image from 'next/image';
 import type { BojAquaFreshProductData } from '../_types';
 
@@ -20,11 +21,6 @@ export const BojStickyBar: React.FC<BojStickyBarProps> = ({ product, lang }) => 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const scrollToOrder = () => {
-    const target = document.getElementById('express-order-section');
-    if (target) target.scrollIntoView({ behavior: 'smooth' });
-  };
 
   const priceFmt = (val: number) =>
     new Intl.NumberFormat(isAr ? 'ar-EG' : 'en-EG', {
@@ -63,13 +59,7 @@ export const BojStickyBar: React.FC<BojStickyBarProps> = ({ product, lang }) => 
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={scrollToOrder}
-          className="py-2.5 px-5 rounded-xl font-extrabold text-xs text-white bg-teal-700 hover:bg-teal-800 active:scale-[0.98] shadow-md shadow-teal-700/20 flex-shrink-0 whitespace-nowrap"
-        >
-          {isAr ? 'اطلبي الآن · دفع عند الاستلام' : 'Order Now · COD'}
-        </button>
+        <LandingStickyCta lang={isAr ? 'ar' : 'en'} className="py-2.5 px-5 rounded-xl font-extrabold text-xs text-white bg-teal-700 hover:bg-teal-800 active:scale-[0.98] shadow-md shadow-teal-700/20 flex-shrink-0 whitespace-nowrap" />
       </div>
     </div>
   );

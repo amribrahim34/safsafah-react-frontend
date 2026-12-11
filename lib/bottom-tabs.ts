@@ -1,0 +1,17 @@
+/**
+ * Sections where the mobile bottom tab bar must not render.
+ *
+ * Each of these has its own fixed bar pinned to the bottom of the screen (sticky add-to-cart,
+ * the cart/checkout totals bar, the landing-page order bar). Stacking the tab bar on top of
+ * them hides the main buy button and sends taps to a tab instead.
+ */
+const HIDDEN_SECTIONS = new Set(['cart', 'checkout', 'product', 'landing']);
+
+const LOCALES = new Set(['ar', 'en']);
+
+export function shouldHideBottomTabs(pathname: string | null | undefined): boolean {
+  if (!pathname) return false;
+  const [, first, second] = pathname.split('/');
+  const section = LOCALES.has(first) ? second : first;
+  return HIDDEN_SECTIONS.has(section);
+}

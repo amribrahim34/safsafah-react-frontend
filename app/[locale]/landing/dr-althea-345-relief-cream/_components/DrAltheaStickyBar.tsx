@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { LandingStickyCta } from '@/components/landing/LandingStickyCta';
 import Image from 'next/image';
 import DrAltheaAnimatedCtaRing from './DrAltheaAnimatedCtaRing';
 import type { DrAlthea345ProductData } from '../_types';
@@ -12,11 +13,6 @@ interface DrAltheaStickyBarProps {
 
 export const DrAltheaStickyBar: React.FC<DrAltheaStickyBarProps> = ({ product, lang }) => {
   const isAr = lang === 'ar';
-
-  const scrollToOrder = () => {
-    const target = document.getElementById('express-order-section');
-    if (target) target.scrollIntoView({ behavior: 'smooth' });
-  };
 
   const priceFmt = (val: number) =>
     new Intl.NumberFormat(isAr ? 'ar-EG' : 'en-EG', {
@@ -54,13 +50,7 @@ export const DrAltheaStickyBar: React.FC<DrAltheaStickyBarProps> = ({ product, l
         </div>
 
         <DrAltheaAnimatedCtaRing variant="sticky" className="flex-shrink-0">
-          <button
-            type="button"
-            onClick={scrollToOrder}
-            className="relative z-10 py-2.5 px-3 sm:px-5 rounded-[10px] font-extrabold text-[11px] sm:text-xs text-white bg-teal-700 hover:bg-teal-800 active:scale-[0.98] whitespace-nowrap cursor-pointer"
-          >
-            {isAr ? 'اطلبي الآن · دفع عند الاستلام' : 'Order Now · COD'}
-          </button>
+          <LandingStickyCta lang={isAr ? 'ar' : 'en'} className="relative z-10 py-2.5 px-3 sm:px-5 rounded-[10px] font-extrabold text-[11px] sm:text-xs text-white bg-teal-700 hover:bg-teal-800 active:scale-[0.98] whitespace-nowrap cursor-pointer" />
         </DrAltheaAnimatedCtaRing>
       </div>
     </div>

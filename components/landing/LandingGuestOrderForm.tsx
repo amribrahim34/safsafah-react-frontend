@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Truck, ShieldCheck, Lock, Sparkles, Send } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Truck, ShieldCheck, Lock, Sparkles, Send, AlertCircle } from 'lucide-react';
 import Swal from 'sweetalert2';
 import { useAppDispatch } from '@/store/hooks';
 import { setAuthData, fetchUserProfile } from '@/store/slices/authSlice';
@@ -21,6 +21,7 @@ import {
   resolveMerchantItemId,
   type OrderItemLike,
 } from '@/lib/gtmPurchase';
+import { isValidEgyptianMobile, normalizeEgyptianMobile } from '@/lib/phone';
 import { BundleSelector, FieldError, inputCls } from './BundleSelector';
 import {
   calculateShipping,
@@ -28,9 +29,10 @@ import {
   type LandingProductMeta,
   type LandingLang,
 } from './types';
+import { LANDING_ORDER_FORM_ID, useOrderSectionInView } from './useOrderSectionInView';
 
-// ─── Egyptian mobile: 010/011/012/015 + 8 digits ─────────────────────────────
-const EG_PHONE_REGEX = /^(010|011|012|015)\d{8}$/;
+/** Analytics `source` property shared by every event this form sends. */
+const FORM_SOURCE = 'landing_express_form';
 
 interface FieldErrors {
   name?: string;
@@ -77,8 +79,42 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
   const [notes, setNotes] = useState('');
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // Why the last attempt failed on the server side. Shown inline next to the submit button.
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
+  // State is async, so a second tap (or the sticky bar's submit button) could slip in before
+  // `isSubmitting` is true. A ref closes that gap and prevents duplicate orders.
+  const isSubmittingRef = useRef(false);
+  const alertRef = useRef<HTMLDivElement>(null);
+  const startedFieldsRef = useRef<Set<string>>(new Set());
+  const viewedRef = useRef(false);
 
   const dispatch = useAppDispatch();
+
+  // ── Funnel analytics (never sends what the shopper typed, only which field) ──────────
+  const formInView = useOrderSectionInView();
+  useEffect(() => {
+    if (formInView && !viewedRef.current) {
+      viewedRef.current = true;
+      posthog.capture('landing_form_viewed', { product_id: product.id, source: FORM_SOURCE });
+    }
+  }, [formInView, product.id]);
+
+  const markStarted = (field: keyof FieldErrors) => {
+    if (startedFieldsRef.current.has(field)) return;
+    startedFieldsRef.current.add(field);
+    posthog.capture('landing_form_field_started', {
+      field,
+      product_id: product.id,
+      source: FORM_SOURCE,
+    });
+  };
+
+  // After a server-side failure the shopper is usually looking at the sticky bar or the
+  // button, not at the top of the form, so bring the message into view.
+  useEffect(() => {
+    if (submitError) alertRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [submitError]);
 
   const priceFmt = (val: number) =>
     new Intl.NumberFormat(isAr ? 'ar-EG' : 'en-EG', {
@@ -86,6 +122,8 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
       currency: 'EGP',
       maximumFractionDigits: 0,
     }).format(val);
+
+  const hasFieldErrors = Object.values(fieldErrors).some(Boolean);
 
   const hasBundles = !!bundles;
   const currentBundle = bundles ? bundles[selectedBundle] : null;
@@ -102,7 +140,7 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
   const validate = (): FieldErrors => {
     const errors: FieldErrors = {};
     const cleanName = name.trim();
-    const cleanPhone = phone.replace(/\s/g, '');
+    const cleanPhone = phone.trim();
     const cleanAddress = address.trim();
 
     if (!cleanName) {
@@ -113,10 +151,11 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
 
     if (!cleanPhone) {
       errors.phone = isAr ? 'رقم الهاتف مطلوب' : 'Phone number is required';
-    } else if (!EG_PHONE_REGEX.test(cleanPhone)) {
+    } else if (!isValidEgyptianMobile(cleanPhone)) {
+      // Arabic digits and +20 are accepted, so the number really is wrong if we get here.
       errors.phone = isAr
-        ? 'رقم الهاتف غير صحيح — يجب أن يبدأ بـ 010، 011، 012، أو 015'
-        : 'Invalid — must start with 010, 011, 012, or 015';
+        ? 'رقم الهاتف غير صحيح — اكتبي 11 رقمًا يبدأ بـ 010 أو 011 أو 012 أو 015'
+        : 'Invalid number — enter 11 digits starting with 010, 011, 012, or 015';
     }
 
     // Address: just require non-empty with minimal length
@@ -136,16 +175,28 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
   // ── Submit ─────────────────────────────────────────────────────────────────
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmittingRef.current) return;
 
     const errors = validate();
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
+      setSubmitError(null);
+      posthog.capture('landing_form_validation_failed', {
+        fields: Object.keys(errors),
+        product_id: product.id,
+        source: FORM_SOURCE,
+      });
       const firstKey = Object.keys(errors)[0] as keyof FieldErrors;
       document.getElementById(`lg-field-${firstKey}`)?.focus();
       return;
     }
     setFieldErrors({});
+    setSubmitError(null);
+    isSubmittingRef.current = true;
     setIsSubmitting(true);
+
+    // Local 01XXXXXXXXX form, whatever the shopper typed (Arabic digits, +20, spaces).
+    const mobile = normalizeEgyptianMobile(phone);
 
     try {
       // ── Analytics ───────────────────────────────────────────────────────
@@ -186,7 +237,7 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
       // ── Guest order API ─────────────────────────────────────────────────
       const result = await ordersService.guestOrder({
         customerName: name.trim(),
-        customerMobile: phone.replace(/\s/g, ''),
+        customerMobile: mobile,
         customerAddress: address.trim(),
         deliveryNotes: notes.trim() || undefined,
         paymentType: 'CASH_ON_DELIVERY',
@@ -260,7 +311,7 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
         html: `
           <div style="font-size:14px;text-align:${isAr ? 'right' : 'left'};line-height:1.8;">
             <p><strong>${isAr ? 'الاسم:' : 'Name:'}</strong> ${name.trim()}</p>
-            <p><strong>${isAr ? 'رقم الهاتف:' : 'Phone:'}</strong> ${phone.replace(/\s/g, '')}</p>
+            <p><strong>${isAr ? 'رقم الهاتف:' : 'Phone:'}</strong> ${mobile}</p>
             <p><strong>${isAr ? 'المنتج:' : 'Product:'}</strong> ${isAr ? product.nameAr : product.nameEn}</p>
             <p><strong>${isAr ? 'الكمية:' : 'Qty:'}</strong> ${units} ${isAr ? product.unitLabelAr : product.unitLabelEn}</p>
             <p><strong>${isAr ? 'سعر المنتج:' : 'Product Price:'}</strong> ${priceFmt(subtotal)}</p>
@@ -298,13 +349,29 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
         message = err.message;
       }
 
-      Swal.fire({
-        icon: 'error',
-        title: isAr ? 'حدث خطأ' : 'Something went wrong',
-        html: `<div style="white-space: pre-line; line-height: 1.6; text-align: ${isAr ? 'right' : 'left'}; font-size: 14px;">${message}</div>`,
-        confirmButtonColor: '#237971',
+      // No status code means the request never got an answer (offline, flaky mobile data, an
+      // in-app browser killing the request). The client's own text is English-only.
+      if (err instanceof ApiException && !err.statusCode) {
+        message = isAr
+          ? 'تعذّر الاتصال بالخادم. تأكدي من اتصال الإنترنت ثم اضغطي تأكيد الطلب مرة أخرى.'
+          : 'Could not reach the server. Check your connection and tap Confirm Order again.';
+      }
+
+      // Until now a failed order was invisible to analytics: only a popup the shopper saw.
+      posthog.capture('order_placement_failed', {
+        product_id: product.id,
+        cart_total: totalPrice,
+        item_count: units,
+        status_code: err instanceof ApiException ? err.statusCode : undefined,
+        reason: message.slice(0, 200),
+        source: FORM_SOURCE,
       });
+
+      // Shown inline above the button (as plain text) instead of in a popup, so it stays
+      // on screen while the shopper fixes the problem.
+      setSubmitError(message);
     } finally {
+      isSubmittingRef.current = false;
       setIsSubmitting(false);
     }
   };
@@ -328,7 +395,12 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+          <form
+            id={LANDING_ORDER_FORM_ID}
+            onSubmit={handleSubmit}
+            className="space-y-6"
+            noValidate
+          >
 
             {/* Optional Step 1 — Bundle selector (only shown when bundles are configured) */}
             {hasBundles && bundles && (
@@ -373,7 +445,7 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
                     type="text"
                     required
                     value={name}
-                    onChange={(e) => { setName(e.target.value); clearError('name'); }}
+                    onChange={(e) => { setName(e.target.value); clearError('name'); markStarted('name'); }}
                     placeholder={isAr ? 'مثال: سارة محمد' : 'e.g. Sarah Mohamed'}
                     aria-invalid={!!fieldErrors.name}
                     aria-describedby={fieldErrors.name ? 'lg-err-name' : undefined}
@@ -396,14 +468,13 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
                     type="tel"
                     required
                     value={phone}
-                    onChange={(e) => { setPhone(e.target.value); clearError('phone'); }}
+                    onChange={(e) => { setPhone(e.target.value); clearError('phone'); markStarted('phone'); }}
                     placeholder="01xxxxxxxxx"
                     aria-invalid={!!fieldErrors.phone}
                     aria-describedby={fieldErrors.phone ? 'lg-err-phone' : undefined}
                     dir="ltr"
                     inputMode="tel"
                     autoComplete="tel"
-                    maxLength={11}
                     className={inputCls(!!fieldErrors.phone)}
                   />
                   <FieldError id="lg-err-phone" message={fieldErrors.phone} />
@@ -423,7 +494,7 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
                   type="text"
                   required
                   value={address}
-                  onChange={(e) => { setAddress(e.target.value); clearError('address'); }}
+                  onChange={(e) => { setAddress(e.target.value); clearError('address'); markStarted('address'); }}
                   placeholder={
                     isAr
                       ? 'مثال: القاهرة، المعادي، شارع النصر، عمارة 12'
@@ -504,6 +575,39 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
                 </span>
               </div>
             </div>
+
+            {/* Error summary: sits right above the button, where the shopper just tapped */}
+            {hasFieldErrors && (
+              <div
+                role="alert"
+                className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"
+              >
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>
+                  {isAr
+                    ? 'لم نستطع إرسال الطلب بعد. راجعي الحقول المميزة باللون الأحمر أعلاه.'
+                    : 'We could not send your order yet. Please check the fields marked in red above.'}
+                </span>
+              </div>
+            )}
+            {submitError && (
+              <div
+                ref={alertRef}
+                role="alert"
+                className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+              >
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                <div>
+                  <p className="font-bold">
+                    {isAr ? 'لم يتم تأكيد طلبك' : 'Your order was not placed'}
+                  </p>
+                  <p className="mt-0.5 whitespace-pre-line">{submitError}</p>
+                  <p className="mt-1 text-xs text-red-600">
+                    {isAr ? 'لم يتم خصم أي مبلغ. يمكنك المحاولة مرة أخرى.' : 'You have not been charged. Please try again.'}
+                  </p>
+                </div>
+              </div>
+            )}
 
             {/* Submit */}
             <button

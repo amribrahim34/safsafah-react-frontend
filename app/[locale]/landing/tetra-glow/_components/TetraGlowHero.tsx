@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { LandingPriceNote } from '@/components/landing/LandingPriceNote';
 import {
   ShieldCheck,
   Truck,
@@ -133,7 +134,7 @@ export const TetraGlowHero: React.FC<TetraGlowHeroProps> = ({
    */
   const handleBuyNow = () => {
     // Track intent
-    posthog.capture('checkout_started', {
+    posthog.capture('order_cta_clicked', {
       product_id: product.id,
       cart_total: product.price,
       item_count: 1,
@@ -257,6 +258,8 @@ export const TetraGlowHero: React.FC<TetraGlowHeroProps> = ({
                   {isAr ? 'اطلبي الآن (دفع عند الاستلام)' : 'Order Now (Cash on Delivery)'}
                 </span>
               </button>
+
+              <LandingPriceNote lang={lang === 'ar' ? 'ar' : 'en'} />
 
               {/* Secondary CTA: ADD TO CART */}
               <button

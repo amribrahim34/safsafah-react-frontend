@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { LandingPriceNote } from '@/components/landing/LandingPriceNote';
 import {
   ShieldCheck,
   Truck,
@@ -115,7 +116,7 @@ export const VichyNormadermHero: React.FC<VichyNormadermHeroProps> = ({
   };
 
   const handleBuyNow = () => {
-    posthog.capture('checkout_started', {
+    posthog.capture('order_cta_clicked', {
       product_id: product.id,
       cart_total: product.price,
       item_count: 1,
@@ -214,8 +215,13 @@ export const VichyNormadermHero: React.FC<VichyNormadermHeroProps> = ({
                 </span>
               </button>
 
+              <LandingPriceNote lang={lang === 'ar' ? 'ar' : 'en'} />
+
+
               <button
+
                 type="button"
+
                 onClick={handleAddToCart}
                 disabled={isAdding}
                 className="w-full py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base text-teal-800 bg-teal-50 hover:bg-teal-100/80 active:scale-[0.98] border border-teal-200 transition-all flex items-center justify-center gap-2 shadow-xs disabled:opacity-60"
