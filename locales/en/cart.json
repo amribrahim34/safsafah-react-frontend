@@ -20,5 +20,12 @@
   "remove": "Remove",
   "decrease_qty": "Decrease quantity",
   "increase_qty": "Increase quantity",
-  "per_item": "/ each"
+  "per_item": "/ each",
+  "promo_invalid": "That promo code is not valid. Check it is typed exactly as you received it.",
+  "promo_applied": "Promo code {{code}} applied.",
+  "promo_error": "We could not apply the promo code right now. Please try again.",
+  "promo_needs_account": "Code {{code}} is saved for you. Sign in or create an account to apply it to your cart, and we will bring you back here.",
+  "promo_login": "Sign in",
+  "promo_signup": "Create account",
+  "promo_applying": "Applying promo code {{code}}…"
 }

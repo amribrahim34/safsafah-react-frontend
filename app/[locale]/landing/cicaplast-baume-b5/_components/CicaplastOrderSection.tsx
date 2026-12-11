@@ -34,8 +34,8 @@ const CicaplastOrderSection: React.FC<CicaplastOrderSectionProps> = ({ product, 
       lang={isAr ? 'ar' : 'en'}
       titleAr="اطلبي الآن والدفع عند الاستلام"
       titleEn="Order Now with Cash on Delivery"
-      subtitleAr="املئي البيانات التالية وسنقوم بتوصيل طلبك حتى باب منزلك في تغليف سري ومحكم تماماً خلال 72 ساعة."
-      subtitleEn="Fill in your details; our courier delivers right to your door in secure packaging within 72 hours."
+      subtitleAr="املئي البيانات التالية وسنقوم بتوصيل طلبك حتى باب منزلك في تغليف سري ومحكم تماماً خلال 3 إلى 7 أيام."
+      subtitleEn="Fill in your details; our courier delivers right to your door in secure packaging within 3 to 7 days."
     />
   );
 };

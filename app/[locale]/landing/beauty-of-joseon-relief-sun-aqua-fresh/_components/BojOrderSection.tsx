@@ -29,8 +29,8 @@ const BojOrderSection: React.FC<BojOrderSectionProps> = ({ product, lang }) => {
       lang={isAr ? 'ar' : 'en'}
       titleAr="اطلبي الآن والدفع عند الاستلام"
       titleEn="Order Now with Cash on Delivery"
-      subtitleAr="املئي البيانات التالية وسنقوم بتوصيل طلبك حتى باب منزلك خلال 72 ساعة."
-      subtitleEn="Fill in your details; our courier delivers right to your door within 72 hours."
+      subtitleAr="املئي البيانات التالية وسنقوم بتوصيل طلبك حتى باب منزلك خلال 3 إلى 7 أيام."
+      subtitleEn="Fill in your details; our courier delivers right to your door within 3 to 7 days."
     />
   );
 };

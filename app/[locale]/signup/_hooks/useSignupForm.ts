@@ -3,7 +3,7 @@
 import { useState, useCallback, FormEvent } from 'react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { register, clearError } from '@/store/slices/authSlice';
-import { fetchCart } from '@/store/slices/cartsSlice';
+import { readNextFromLocation } from '@/lib/auth-redirect';
 import { useLocaleRouter, type Locale } from '@/lib/locale-navigation';
 import posthog from '@/lib/posthog-client';
 import { completeRegistration as fbCompleteRegistration } from '@/lib/fbpixel';
@@ -140,8 +140,9 @@ export function useSignupForm(locale: Locale) {
         name: name.trim(),
       });
       fbCompleteRegistration();
-      dispatch(fetchCart());
-      router.push('/');
+      // The cart is loaded by AuthSyncInitializer after it has merged the guest cart.
+      // A second fetchCart here raced with it and could overwrite the merged cart.
+      router.push(readNextFromLocation());
     }
   }, [name, email, mobile, password, agree, isRTL, dispatch, router]);
 

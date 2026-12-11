@@ -6,6 +6,7 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { clearError } from '@/store/slices/authSlice';
 import { useLocale, useLocaleRouter, getOppositeLocale, getLocalizedPath } from '@/lib/locale-navigation';
 import { useDir } from '@/hooks/useDir';
+import { readNextFromLocation } from '@/lib/auth-redirect';
 import { BRAND } from '@/content/brand';
 import AuthHeroPanel from '@/components/auth/AuthHeroPanel';
 import PasswordInput from './_components/PasswordInput';
@@ -64,7 +65,7 @@ export default function SignupPage() {
   } = useSignupForm(locale);
 
   useEffect(() => {
-    if (isAuthenticated) router.push('/');
+    if (isAuthenticated) router.push(readNextFromLocation());
   }, [isAuthenticated, router]);
 
   useEffect(() => {
@@ -203,7 +204,18 @@ export default function SignupPage() {
 
                 <div className="text-sm text-neutral-700 mt-3">
                   {isRTL ? 'لديك حساب؟' : 'Already have an account?'}{' '}
-                  <Link href={getLocalizedPath('/login', locale)} className="font-semibold" style={{ color: BRAND.primary }}>
+                  <Link
+                    href={getLocalizedPath('/login', locale)}
+                    onClick={(e) => {
+                      const next = new URLSearchParams(window.location.search).get('next');
+                      if (next) {
+                        e.preventDefault();
+                        router.push(`/login?next=${encodeURIComponent(next)}`);
+                      }
+                    }}
+                    className="font-semibold"
+                    style={{ color: BRAND.primary }}
+                  >
                     {isRTL ? 'تسجيل الدخول' : 'Sign in'}
                   </Link>
                 </div>

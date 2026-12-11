@@ -34,9 +34,9 @@ export default function Breadcrumbs({ items, locale, ariaLabel }: BreadcrumbsPro
 
   return (
     <nav aria-label={ariaLabel ?? 'breadcrumb'} className="bg-white border-b border-neutral-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 md:py-3">
         <ol
-          className="flex items-center gap-2 flex-wrap text-sm text-neutral-500"
+          className="flex items-center gap-2 flex-nowrap overflow-x-auto whitespace-nowrap md:flex-wrap md:whitespace-normal text-sm text-neutral-500 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           dir={isRTL ? 'rtl' : 'ltr'}
         >
           {items.map((item, index) => {
@@ -47,7 +47,7 @@ export default function Breadcrumbs({ items, locale, ariaLabel }: BreadcrumbsPro
                 <li
                   className={
                     isLast
-                      ? 'text-neutral-800 font-medium truncate max-w-[200px] sm:max-w-xs'
+                      ? 'text-neutral-800 font-medium truncate max-w-[200px] sm:max-w-xs shrink-0'
                       : ''
                   }
                   {...(isLast ? { 'aria-current': 'page' } : {})}

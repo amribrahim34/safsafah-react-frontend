@@ -3,7 +3,7 @@
 import { useState, useCallback, FormEvent } from 'react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { login, clearError } from '@/store/slices/authSlice';
-import { fetchCart } from '@/store/slices/cartsSlice';
+import { readNextFromLocation } from '@/lib/auth-redirect';
 import { useLocaleRouter, type Locale } from '@/lib/locale-navigation';
 import posthog from '@/lib/posthog-client';
 
@@ -106,8 +106,9 @@ export function useLoginForm(locale: Locale) {
       posthog.capture('user_logged_in', {
         login_method: mode,
       });
-      dispatch(fetchCart());
-      router.push('/');
+      // The cart is loaded by AuthSyncInitializer after it has merged the guest cart.
+      // A second fetchCart here raced with it and could overwrite the merged cart.
+      router.push(readNextFromLocation());
     }
   }, [mode, identifier, password, isRTL, dispatch, router]);
 

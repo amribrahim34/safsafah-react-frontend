@@ -91,7 +91,7 @@ export default function WishlistButton({
         onClick={handleToggle}
         disabled={isLoading}
         aria-label={ariaLabel}
-        className="absolute top-2 start-2 bg-white rounded-full p-1.5 shadow transition-opacity hover:opacity-80 disabled:opacity-50"
+        className="absolute top-2 start-2 bg-white rounded-full p-1.5 shadow transition-opacity hover:opacity-80 disabled:opacity-50 before:absolute before:-inset-2 before:content-['']"
       >
         <Heart
           className={`w-4 h-4 ${

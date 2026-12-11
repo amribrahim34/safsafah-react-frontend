@@ -3,6 +3,7 @@ import BottomTabs from '@/components/appchrome/BottomTabs';
 import Footer from '@/components/footer/Footer';
 import { BRAND } from '@/content/brand';
 import PromoBar from '@/components/header/PromoBar';
+import PromoParamCapture from '@/components/promo/PromoParamCapture';
 import Header from '@/components/header/Header';
 import { getSettingsServer } from '@/lib/api/server';
 import { buildOrganizationJsonLd } from '@/lib/seo';
@@ -56,6 +57,7 @@ export default async function LocaleLayout({ children }: LayoutProps) {
           __html: JSON.stringify(organizationJsonLd).replace(/</g, '\\u003c'),
         }}
       />
+      <PromoParamCapture />
       <PromoBar  />
       <Header brand={BRAND} />
       {children}

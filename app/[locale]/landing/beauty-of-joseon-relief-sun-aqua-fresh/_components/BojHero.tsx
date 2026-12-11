@@ -199,8 +199,8 @@ export const BojHero: React.FC<BojHeroProps> = ({
                 <Lock className="w-3.5 h-3.5 text-teal-700" />
                 <span>
                   {isAr
-                    ? 'شحن سريع خلال 72 ساعة والدفع عند الاستلام في جميع المحافظات'
-                    : 'Fast 72h Shipping & Cash on Delivery Available Across Egypt'}
+                    ? 'توصيل خلال 3 إلى 7 أيام والدفع عند الاستلام في جميع المحافظات'
+                    : 'Delivery in 3–7 Days & Cash on Delivery Available Across Egypt'}
                 </span>
               </div>
               <BojCountdown lang={lang} />
@@ -285,13 +285,13 @@ export const BojHero: React.FC<BojHeroProps> = ({
               <div className="flex items-center gap-1.5 text-neutral-600">
                 <Truck className="w-3.5 h-3.5 text-teal-700 flex-shrink-0" />
                 <span className="text-[11px] font-medium leading-tight">
-                  {isAr ? 'توصيل خلال 72 ساعة' : '72h Express Delivery'}
+                  {isAr ? 'توصيل خلال 3 إلى 7 أيام' : 'Delivery in 3–7 Days'}
                 </span>
               </div>
               <div className="flex items-center gap-1.5 text-neutral-600">
                 <Lock className="w-3.5 h-3.5 text-teal-700 flex-shrink-0" />
                 <span className="text-[11px] font-medium leading-tight">
-                  {isAr ? 'معاينة قبل الدفع' : 'Inspect Before Paying'}
+                  {isAr ? 'إرجاع خلال 14 يومًا' : '14-Day Returns'}
                 </span>
               </div>
               <div className="flex items-center gap-1.5 text-neutral-600">

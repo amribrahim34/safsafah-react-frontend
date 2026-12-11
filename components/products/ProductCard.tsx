@@ -223,12 +223,12 @@ export default function ProductCard({
               {!isAuthenticated && (
                 <button
                   onClick={() => setGuestModalOpen(true)}
-                  aria-label={lang === "ar" ? "اطلب كضيف" : "Order as guest"}
-                  className="rounded text-white px-2 py-1 md:px-2.5 md:py-1.5 hover:opacity-90 transition-opacity bg-brand-terracotta text-xs font-semibold whitespace-nowrap shrink-0"
+                  aria-label={lang === "ar" ? "اطلب الآن بدون تسجيل" : "Order now without an account"}
+                  className="min-h-11 rounded-lg text-white px-3 hover:opacity-90 transition-opacity bg-brand-terracotta text-xs font-semibold whitespace-nowrap shrink-0"
                 >
                   {/* <CreditCard className="w-4 h-4" /> */}
                   {/* <ShoppingBag className="w-4 h-4" /> */}
-                  {lang === "ar" ? "شراء" : "buy"}
+                  {lang === "ar" ? "اطلب الآن" : "Order now"}
                 </button>
               )}
 
@@ -246,6 +246,8 @@ export default function ProductCard({
       {guestModalOpen && (
         <GuestOrderModal
           productId={id}
+          productName={lang === "ar" ? nameAr : nameEn}
+          unitPrice={displayPrice}
           lang={lang}
           brand={brand}
           onClose={() => setGuestModalOpen(false)}

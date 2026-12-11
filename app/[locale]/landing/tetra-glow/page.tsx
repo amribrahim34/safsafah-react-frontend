@@ -32,8 +32,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     : `${product.nameEn} | Safsafah`;
 
   const description = isAr
-    ? `تسوقي الآن ${product.nameAr} من صفصافة بأفضل سعر في مصر — ${product.price} جنيه فقط (بدلاً من ${product.originalPrice} جنيه). تركيبة رباعية الفعالية لتفتيح وتوحيد لون المناطق الحساسة والبكيني والإبطين بأمان ونعومة فائقة. شحن وتوصيل خلال 72 ساعة والدفع عند الاستلام في جميع محافظات مصر.`
-    : `Shop ${product.nameEn} at Safsafah Egypt — only ${product.price} EGP (was ${product.originalPrice} EGP). Quad-action dermatological formula to safely brighten and unify delicate intimate zones and underarms. Fast 72-hour delivery & Cash on Delivery across all Egypt governorates.`;
+    ? `تسوقي الآن ${product.nameAr} من صفصافة بأفضل سعر في مصر — ${product.price} جنيه فقط (بدلاً من ${product.originalPrice} جنيه). تركيبة رباعية الفعالية لتفتيح وتوحيد لون المناطق الحساسة والبكيني والإبطين بأمان ونعومة فائقة. توصيل خلال 3 إلى 7 أيام والدفع عند الاستلام في جميع محافظات مصر.`
+    : `Shop ${product.nameEn} at Safsafah Egypt — only ${product.price} EGP (was ${product.originalPrice} EGP). Quad-action dermatological formula to safely brighten and unify delicate intimate zones and underarms. Delivery in 3-7 days & Cash on Delivery across all Egypt governorates.`;
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://safsafah.com';
   const canonicalUrl = `${siteUrl}/${locale}/landing/tetra-glow`;

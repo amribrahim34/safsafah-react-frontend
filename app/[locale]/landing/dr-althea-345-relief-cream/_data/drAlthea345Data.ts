@@ -335,9 +335,9 @@ export const DR_ALTHEA_345_DATA: DrAlthea345ProductData = {
       questionAr: 'هل المنتج أصلي في صفصافة؟ وما هي تفاصيل الشحن والدفع؟',
       questionEn: 'Is it 100% authentic at Safsafah? How do shipping and COD work?',
       answerAr:
-        'نعم، جميع منتجات دكتور ألثيا في صفصافة أصلية 100٪ مع ضمان المعاينة قبل الدفع. الشحن متاح لجميع محافظات مصر خلال 72 ساعة والدفع عند الاستلام.',
+        'نعم، جميع منتجات دكتور ألثيا في صفصافة أصلية 100٪ مع ضمان الأصالة. الشحن متاح لجميع محافظات مصر خلال 3 إلى 7 أيام والدفع عند الاستلام.',
       answerEn:
-        'Yes, Safsafah guarantees 100% authentic Korean Dr. Althea products with inspect-before-paying assurance, 72-hour delivery across Egypt, and Cash on Delivery.',
+        'Yes, Safsafah guarantees 100% authentic Korean Dr. Althea products with delivery across Egypt in 3 to 7 days and Cash on Delivery.',
       category: 'shipping',
     },
   ],

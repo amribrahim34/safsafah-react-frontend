@@ -6,6 +6,7 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { clearError } from '@/store/slices/authSlice';
 import { useLocale, useLocaleRouter, getOppositeLocale, getLocalizedPath } from '@/lib/locale-navigation';
 import { useDir } from '@/hooks/useDir';
+import { readNextFromLocation } from '@/lib/auth-redirect';
 import { BRAND } from '@/content/brand';
 import AuthHeroPanel from '@/components/auth/AuthHeroPanel';
 import LoginModePills from './_components/LoginModePills';
@@ -53,7 +54,7 @@ export default function LoginPage() {
   } = useLoginForm(locale);
 
   useEffect(() => {
-    if (isAuthenticated) router.push('/');
+    if (isAuthenticated) router.push(readNextFromLocation());
   }, [isAuthenticated, router]);
 
   useEffect(() => {
@@ -164,7 +165,19 @@ export default function LoginPage() {
 
               <div className=" mt-4">
                 {isRTL ? 'لا تملك حسابًا؟' : "Don't have an account?"}{' '}
-                <Link href={getLocalizedPath('/signup', locale)} className="font-bold" style={{ color: BRAND.primary }}>
+                <Link
+                  href={getLocalizedPath('/signup', locale)}
+                  onClick={(e) => {
+                    // Keep the page the shopper was heading to (set by the cart / checkout).
+                    const next = new URLSearchParams(window.location.search).get('next');
+                    if (next) {
+                      e.preventDefault();
+                      router.push(`/signup?next=${encodeURIComponent(next)}`);
+                    }
+                  }}
+                  className="font-bold"
+                  style={{ color: BRAND.primary }}
+                >
                   {isRTL ? 'إنشاء حساب' : 'Create one'}
                 </Link>
               </div>

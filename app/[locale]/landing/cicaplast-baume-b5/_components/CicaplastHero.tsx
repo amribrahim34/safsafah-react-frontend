@@ -280,7 +280,7 @@ export const CicaplastHero: React.FC<CicaplastHeroProps> = ({
               <div className="flex items-center gap-1.5 text-neutral-600">
                 <Truck className="w-3.5 h-3.5 text-teal-700 flex-shrink-0" />
                 <span className="text-[11px] font-medium leading-tight">
-                  {isAr ? 'توصيل خلال 72 ساعة' : '72h Express Delivery'}
+                  {isAr ? 'توصيل خلال 3 إلى 7 أيام' : 'Delivery in 3–7 Days'}
                 </span>
               </div>
               <div className="flex items-center gap-1.5 text-neutral-600">

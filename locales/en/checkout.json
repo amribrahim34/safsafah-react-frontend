@@ -32,5 +32,17 @@
   "messages": {
     "orderSuccess": "Order placed successfully 🎉",
     "orderFailed": "Failed to create order. Please try again"
-  }
+  },
+  "confirmation": {
+    "title": "We have received your order 🎉",
+    "orderNumber": "Order number",
+    "total": "Total on delivery",
+    "callNotice": "Safsafah will call you on {{mobile}} to confirm the order and delivery time.",
+    "continue": "Continue shopping",
+    "myOrders": "My orders"
+  },
+  "errorSummary": "Please check the fields marked in red, then tap Checkout again.",
+  "guestNotice": "No account needed. Complete your order and pay on delivery.",
+  "promoNotice": "Promo code {{code}} will not be applied to a guest order. Sign in from the cart to get the discount.",
+  "promoLogin": "Sign in to apply the code"
 }

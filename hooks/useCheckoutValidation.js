@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { isValidEgyptianMobile } from "@/lib/phone";
 
 /**
  * Custom hook for checkout form validation
@@ -10,16 +11,8 @@ export function useCheckoutValidation(lang) {
     address: "",
   });
 
-  // Improved Egyptian mobile validation
-  const validateEgyptianMobile = (number) => {
-    // Remove any spaces or special characters
-    const cleaned = number.replace(/[\s\-\(\)]/g, "");
-
-    // Egyptian mobile format: starts with 010, 011, 012, or 015, followed by 8 digits (total 11 digits)
-    const egyptianMobileRegex = /^(010|011|012|015)\d{8}$/;
-
-    return egyptianMobileRegex.test(cleaned);
-  };
+  // Accepts 01XXXXXXXXX as well as Arabic digits and +20 / 0020 forms (see lib/phone.ts).
+  const validateEgyptianMobile = (number) => isValidEgyptianMobile(number);
 
   // Validate individual fields
   const validateField = (field, value) => {

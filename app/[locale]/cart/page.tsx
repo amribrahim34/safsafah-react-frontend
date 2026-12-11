@@ -1,8 +1,9 @@
 'use client';
 
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import type { Language, Product } from "@/types";
+import type { Language } from "@/types";
 import posthog from "@/lib/posthog-client";
 import { initiateCheckout as fbInitiateCheckout } from "@/lib/fbpixel";
 import { BRAND } from "@/content/brand";
@@ -18,7 +19,15 @@ import {
   removeLocalCartItem,
 } from "@/store/slices/cartsSlice";
 import { localStorageManager } from "@/lib/localStorageManager";
-import { productsService } from "@/lib/api/services/products.service";
+import { useGuestProducts } from "@/hooks/useGuestProducts";
+import { buildAuthUrl } from "@/lib/auth-redirect";
+import {
+  clearPendingPromo,
+  getPendingPromo,
+  normalizePromoCode,
+  promoErrorKind,
+  setPendingPromo,
+} from "@/lib/pending-promo";
 
 import FloatingCart from "@/components/appchrome/FloatingCart";
 
@@ -42,28 +51,27 @@ export default function CartPage() {
   useDir();
 
   const [promo, setPromo] = useState("");
-  const [guestProducts, setGuestProducts] = useState<Product[]>([]);
-  const [guestLoading, setGuestLoading] = useState(false);
+  const [promoStatus, setPromoStatus] = useState<
+    { tone: "error" | "success" | "info"; text: string } | null
+  >(null);
+  // A code picked up from a promoter link (?promo=CODE) or typed in as a guest.
+  const [pendingCode, setPendingCode] = useState<string | null>(null);
+  const autoApplyTried = useRef(false);
+
+  const { products: guestProducts, loading: guestLoading } = useGuestProducts(
+    localItems,
+    !isAuthenticated,
+  );
 
   useEffect(() => {
     if (isAuthenticated) dispatch(fetchCart());
   }, [dispatch, isAuthenticated]);
 
   useEffect(() => {
-    if (isAuthenticated || localItems.length === 0) {
-      setGuestProducts([]);
-      return;
-    }
-    setGuestLoading(true);
-    Promise.allSettled(localItems.map((li) => productsService.getProduct(li.productId)))
-      .then((results) => {
-        const successful = results
-          .filter((r): r is PromiseFulfilledResult<Product> => r.status === 'fulfilled')
-          .map((r) => r.value);
-        setGuestProducts(successful);
-      })
-      .finally(() => setGuestLoading(false));
-  }, [isAuthenticated, localItems]);
+    const saved = getPendingPromo();
+    setPendingCode(saved);
+    if (saved) setPromo((current) => current || saved);
+  }, []);
 
   const items = useMemo(() => {
     if (isAuthenticated) {
@@ -134,21 +142,6 @@ export default function CartPage() {
     }
   };
 
-  const handleApplyPromo = async (): Promise<void> => {
-    if (promo.trim()) {
-      try {
-        await dispatch(applyPromoCode(promo.trim())).unwrap();
-        posthog.capture('promo_code_applied', {
-          promo_code: promo.trim(),
-          cart_total: subtotal,
-        });
-      } catch (error) {
-        posthog.captureException(error);
-        console.error('Failed to apply promo code:', error);
-      }
-    }
-  };
-
   const freeShippingThreshold = 2000;
   const subtotal = isAuthenticated
     ? (cart?.items?.reduce((sum, item) => sum + item.productPrice * item.quantity, 0) || cart?.totalPrice || 0)
@@ -161,6 +154,70 @@ export default function CartPage() {
     : 0;
   const shipping = (subtotal - discount) >= freeShippingThreshold ? 0 : 50;
   const total = Math.max(0, subtotal - discount + shipping);
+
+  const applyCode = async (rawCode: string): Promise<void> => {
+    const code = normalizePromoCode(rawCode);
+    if (!code) {
+      setPromoStatus({ tone: "error", text: t("promo_invalid") });
+      return;
+    }
+
+    // The server applies codes to the signed-in account's cart, so a guest cannot apply one
+    // yet. Keep the code and say so, instead of sending them to the login page unannounced.
+    if (!isAuthenticated) {
+      setPendingPromo(code);
+      setPendingCode(code);
+      setPromoStatus({ tone: "info", text: t("promo_needs_account", { code }) });
+      posthog.capture("promo_code_saved_for_login", { promo_code: code, cart_total: subtotal });
+      return;
+    }
+
+    setPromoStatus({ tone: "info", text: t("promo_applying", { code }) });
+    try {
+      await dispatch(applyPromoCode(code)).unwrap();
+      clearPendingPromo();
+      setPendingCode(null);
+      setPromoStatus({ tone: "success", text: t("promo_applied", { code }) });
+      posthog.capture("promo_code_applied", { promo_code: code, cart_total: subtotal });
+    } catch (error) {
+      const kind = promoErrorKind(error instanceof Error ? error.message : String(error), lang);
+      const text =
+        kind.kind === "server" ? kind.text : kind.kind === "network" ? t("promo_error") : t("promo_invalid");
+      setPromoStatus({ tone: "error", text });
+      posthog.capture("promo_code_failed", {
+        promo_code: code,
+        reason: kind.kind,
+        cart_total: subtotal,
+      });
+    }
+  };
+
+  const handleApplyPromo = async (): Promise<void> => {
+    if (promo.trim()) await applyCode(promo);
+  };
+
+  // A saved code (promoter link, or typed as a guest) is applied once the shopper is signed in
+  // and their guest items have been merged into the server cart.
+  useEffect(() => {
+    if (!isAuthenticated || !pendingCode || autoApplyTried.current) return;
+    if (!cart || cart.items.length === 0) return;
+    autoApplyTried.current = true;
+    if ((cart.discountAmount ?? 0) > 0) {
+      clearPendingPromo();
+      setPendingCode(null);
+      return;
+    }
+    void applyCode(pendingCode);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthenticated, pendingCode, cart]);
+
+
+  // A guest who arrived with a code is told why it is not applied yet, without waiting for a tap.
+  const shownPromoStatus =
+    promoStatus ??
+    (!isAuthenticated && pendingCode
+      ? { tone: "info" as const, text: t("promo_needs_account", { code: pendingCode }) }
+      : null);
 
   const showLoading = isLoading || guestLoading;
 
@@ -202,7 +259,27 @@ export default function CartPage() {
                   onChange={setPromo}
                   onApply={handleApplyPromo}
                   hint={t('promo_hint')}
-                />
+                  status={shownPromoStatus}
+                >
+                  {!isAuthenticated && pendingCode && (
+                    <span className="mt-2 flex flex-wrap gap-2">
+                      <Link
+                        href={buildAuthUrl("login", lang, "/cart")}
+                        className="inline-flex min-h-11 items-center rounded-xl px-4 font-semibold text-white"
+                        style={{ background: BRAND.primary }}
+                      >
+                        {t("promo_login")}
+                      </Link>
+                      <Link
+                        href={buildAuthUrl("signup", lang, "/cart")}
+                        className="inline-flex min-h-11 items-center rounded-xl border px-4 font-semibold"
+                        style={{ borderColor: BRAND.primary, color: BRAND.primary }}
+                      >
+                        {t("promo_signup")}
+                      </Link>
+                    </span>
+                  )}
+                </PromoCode>
               </section>
 
               <aside className="self-start">

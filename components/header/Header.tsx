@@ -256,7 +256,11 @@ export default function Header({ brand }: HeaderProps) {
           </div>
         </div>
 
-        {/* Mobile Search */}
+      </header>
+
+      {/* Mobile search sits below the sticky header, not inside it: pinned, it permanently
+          took a second row of the small screen. It is still the first thing under the logo. */}
+      <div className="bg-white md:hidden">
         <SearchBar
           value={searchQuery}
           onChange={setSearchQuery}
@@ -266,7 +270,7 @@ export default function Header({ brand }: HeaderProps) {
           isRTL={isRTL}
           isMobile
         />
-      </header>
+      </div>
     </>
   );
 }

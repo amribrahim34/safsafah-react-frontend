@@ -54,6 +54,9 @@ export default function CheckoutForm({
         onChange={(e: React.ChangeEvent<HTMLInputElement>) => onFieldChange("fullName", e.target.value)}
         onBlur={(e: React.ChangeEvent<HTMLInputElement>) => onFieldBlur("fullName", e.target.value)}
         error={fieldErrors.fullName}
+        id="checkout-fullName"
+        name="name"
+        autoComplete="name"
         inputMode={undefined}
         placeholder={t('form.namePlaceholder')}
       />
@@ -64,6 +67,10 @@ export default function CheckoutForm({
         onChange={(e: React.ChangeEvent<HTMLInputElement>) => onFieldChange("mobile", e.target.value)}
         onBlur={(e: React.ChangeEvent<HTMLInputElement>) => onFieldBlur("mobile", e.target.value)}
         error={fieldErrors.mobile}
+        id="checkout-mobile"
+        name="tel"
+        autoComplete="tel"
+        dir="ltr"
         inputMode="tel"
         placeholder={t('form.mobilePlaceholder')}
       />
@@ -147,6 +154,9 @@ export default function CheckoutForm({
           onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => onFieldChange("address", e.target.value)}
           onBlur={(e: React.ChangeEvent<HTMLTextAreaElement>) => onFieldBlur("address", e.target.value)}
           error={fieldErrors.address}
+          id="checkout-address"
+          name="street-address"
+          autoComplete="street-address"
           placeholder={t('form.addressPlaceholder')}
         />
       )}

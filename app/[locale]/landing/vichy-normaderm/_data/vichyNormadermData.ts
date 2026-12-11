@@ -302,9 +302,9 @@ export const VICHY_NORMADERM_DATA: VichyNormadermProductData = {
       questionAr: 'كيف يتم التوصيل في مصر وما هي خيارات الدفع؟',
       questionEn: 'How does delivery work in Egypt and what payment methods are available?',
       answerAr:
-        'نوفر شحناً سريعاً لجميع محافظات مصر مع التوصيل خلال 48 إلى 72 ساعة، مع توفر خيار الدفع عند الاستلام (COD) ومعاينة الطلب عند الاستلام مع ضمان الأصالة بنسبة 100٪ من متجر صفصافة.',
+        'نوفر التوصيل لجميع محافظات مصر خلال 3 إلى 7 أيام، مع توفر خيار الدفع عند الاستلام (COD) مع ضمان الأصالة بنسبة 100٪ من متجر صفصافة.',
       answerEn:
-        'We provide express delivery across all Egyptian governorates within 48 to 72 hours, with Cash on Delivery (COD) available and 100% genuine product guarantee from Safsafah.',
+        'We provide delivery across all Egyptian governorates within 3 to 7 days, with Cash on Delivery (COD) available and 100% genuine product guarantee from Safsafah.',
       category: 'shipping',
     },
   ],

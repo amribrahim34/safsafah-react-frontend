@@ -36,8 +36,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     : 'Dr. Althea 345 Relief Cream 50ml — Barrier & Post-Acne Care | Safsafah Egypt';
 
   const description = isAr
-    ? `تسوقي الآن ${product.nameAr} الأصلي من صفصافة بسعر ${product.price} جنيه فقط (بدلاً من ${product.originalPrice} جنيه بخصم ${product.discountPercentage}٪). مرطب كوري خفيف لا يسد المسام بتركيبة 3-4-5 الرسمية بالريسفيراترول والنياسيناميد والسيراميد NP ومياه شجرة الشاي والسنتيلا والـ PDRN. توصيل خلال 72 ساعة والدفع عند الاستلام.`
-    : `Shop 100% authentic ${product.nameEn} at Safsafah Egypt — only ${product.price} EGP (was ${product.originalPrice} EGP, save ${product.discountPercentage}%). Clinically tested non-comedogenic 3-4-5 moisturizer with Resveratrol, Niacinamide, Ceramide NP, PDRN & Tea Tree/Centella waters. Fast 72h delivery & Cash on Delivery.`;
+    ? `تسوقي الآن ${product.nameAr} الأصلي من صفصافة بسعر ${product.price} جنيه فقط (بدلاً من ${product.originalPrice} جنيه بخصم ${product.discountPercentage}٪). مرطب كوري خفيف لا يسد المسام بتركيبة 3-4-5 الرسمية بالريسفيراترول والنياسيناميد والسيراميد NP ومياه شجرة الشاي والسنتيلا والـ PDRN. توصيل خلال 3 إلى 7 أيام والدفع عند الاستلام.`
+    : `Shop 100% authentic ${product.nameEn} at Safsafah Egypt — only ${product.price} EGP (was ${product.originalPrice} EGP, save ${product.discountPercentage}%). Clinically tested non-comedogenic 3-4-5 moisturizer with Resveratrol, Niacinamide, Ceramide NP, PDRN & Tea Tree/Centella waters. Delivery in 3-7 days & Cash on Delivery.`;
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://safsafah.com';
   const canonicalUrl = `${siteUrl}/${locale}${LANDING_PATH}`;

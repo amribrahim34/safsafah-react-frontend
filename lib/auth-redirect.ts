@@ -1,0 +1,62 @@
+/**
+ * Where to send people after they sign in, and when a 401 should bounce them to login.
+ *
+ * Until now every 401 cleared the session and sent the browser to /login with no way back, so
+ * a guest who tapped "checkout" or "apply promo code" lost their place and had to find the
+ * cart again. These helpers keep the destination in a `next` query parameter.
+ */
+
+const LOCALE_PREFIX = /^\/(ar|en)(?=\/|$)/;
+
+/**
+ * Returns a safe in-site path (without the locale prefix) from a `next` value, or null.
+ * Only plain same-site paths are allowed, so the login page can never be used as an open
+ * redirect to another website.
+ */
+export function safeNextPath(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  let value = raw.trim();
+  try {
+    value = decodeURIComponent(value);
+  } catch {
+    return null;
+  }
+  if (!value.startsWith('/')) return null;
+  // "//evil.com", "/\evil.com" and anything with a scheme or control characters.
+  if (value.startsWith('//') || value.includes('\\') || /[\u0000-\u001f]/.test(value)) return null;
+  if (/^\/[a-z][a-z0-9+.-]*:/i.test(value)) return null;
+
+  const withoutLocale = value.replace(LOCALE_PREFIX, '');
+  return withoutLocale === '' ? '/' : withoutLocale;
+}
+
+/** `/login?next=/cart` style URL, with the locale prefix. */
+export function buildAuthUrl(
+  page: 'login' | 'signup',
+  locale: 'ar' | 'en',
+  next?: string | null,
+): string {
+  const safe = safeNextPath(next ?? null);
+  const base = `/${locale}/${page}`;
+  return safe && safe !== '/' ? `${base}?next=${encodeURIComponent(safe)}` : base;
+}
+
+/**
+ * A 401 from a guest (no token sent) on a cart call just means "you are not signed in".
+ * It is not an expired session, so it must not wipe anything or navigate away: the page
+ * decides what to tell the shopper. Everything else keeps the old behaviour.
+ */
+export function shouldRedirectToLoginOn401(args: {
+  hadToken: boolean;
+  url: string | undefined;
+}): boolean {
+  if (args.hadToken) return true;
+  const path = (args.url ?? '').split('?')[0];
+  return !/^\/?cart(\/|$)/.test(path);
+}
+
+/** Where to go after signing in: the `next` query parameter of the current page, else home. */
+export function readNextFromLocation(): string {
+  if (typeof window === 'undefined') return '/';
+  return safeNextPath(new URLSearchParams(window.location.search).get('next')) ?? '/';
+}

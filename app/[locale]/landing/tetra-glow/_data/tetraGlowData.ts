@@ -253,8 +253,8 @@ export const TETRA_GLOW_DATA: TetraGlowProductData = {
       id: 'faq-5',
       questionAr: 'كيف يتم الشحن والتوصيل، وهل يوجد دفع عند الاستلام؟',
       questionEn: 'How does shipping work, and is Cash on Delivery available?',
-      answerAr: 'نعم! نوفر خدمة الدفع عند الاستلام في جميع محافظات مصر، والتوصيل سريع خلال 72 ساعة في تغليف سري ومحكم تماماً للحفاظ على خصوصيتك.',
-      answerEn: 'Yes! Cash on Delivery is available across all governorates of Egypt. Express delivery takes up to 72 hours in completely discreet, secure packaging to guarantee your privacy.',
+      answerAr: 'نعم! نوفر خدمة الدفع عند الاستلام في جميع محافظات مصر، والتوصيل خلال 3 إلى 7 أيام في تغليف سري ومحكم تماماً للحفاظ على خصوصيتك.',
+      answerEn: 'Yes! Cash on Delivery is available across all governorates of Egypt. Delivery takes 3 to 7 days in completely discreet, secure packaging to guarantee your privacy.',
       category: 'shipping'
     }
   ]

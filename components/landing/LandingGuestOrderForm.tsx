@@ -631,7 +631,7 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
             <div className="flex items-center justify-center gap-6 text-xs text-neutral-500 pt-1 flex-wrap">
               <span className="inline-flex items-center gap-1">
                 <Truck className="w-4 h-4 text-teal-600" />
-                {isAr ? 'توصيل خلال 72 ساعة' : 'Delivery within 72 Hours'}
+                {isAr ? 'توصيل خلال 3 إلى 7 أيام' : 'Delivery in 3–7 Days'}
               </span>
               <span className="inline-flex items-center gap-1">
                 <Lock className="w-4 h-4 text-teal-600" />
@@ -639,7 +639,7 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
               </span>
               <span className="inline-flex items-center gap-1">
                 <ShieldCheck className="w-4 h-4 text-teal-600" />
-                {isAr ? 'معاينة قبل الدفع' : 'Inspect Before Paying'}
+                {isAr ? 'إرجاع خلال 14 يومًا' : '14-Day Returns'}
               </span>
             </div>
 

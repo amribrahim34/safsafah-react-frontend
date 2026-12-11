@@ -8,6 +8,7 @@
 import axios, { AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { env } from '@/config';
 import type { ApiResponse, ApiError } from '@/types';
+import { buildAuthUrl, shouldRedirectToLoginOn401 } from '@/lib/auth-redirect';
 
 
 /**
@@ -180,23 +181,33 @@ function createApiClient(): AxiosInstance {
 
       // Handle authentication errors
       if (error.response?.status === 401) {
-        // Clear tokens on authentication failure
-        tokenManager.clearTokens();
+        const hadToken = Boolean(error.config?.headers?.Authorization);
 
-        // Clear Redux auth state if store is available
-        const store = getStoreInstance();
-        if (store) {
-          // Dynamically import to avoid circular dependency
-          import('@/store/slices/authSlice').then((module) => {
-            store.dispatch(module.clearAuthState());
-          });
-        }
+        // A guest (no token sent) getting 401 on a cart call only means "not signed in".
+        // Leave the page where it is so it can explain, instead of bouncing to /login.
+        if (shouldRedirectToLoginOn401({ hadToken, url: error.config?.url })) {
+          // Clear tokens on authentication failure
+          tokenManager.clearTokens();
 
-        // Redirect to login page only if not already there
-        if (typeof window !== 'undefined' && !window.location.pathname.includes('/login')) {
-          const seg = window.location.pathname.split('/')[1];
-          const localePrefix = (seg === 'en' || seg === 'ar') ? `/${seg}` : '/ar';
-          window.location.href = `${localePrefix}/login`;
+          // Clear Redux auth state if store is available
+          const store = getStoreInstance();
+          if (store) {
+            // Dynamically import to avoid circular dependency
+            import('@/store/slices/authSlice').then((module) => {
+              store.dispatch(module.clearAuthState());
+            });
+          }
+
+          // Redirect to login page only if not already there, remembering where they were
+          if (typeof window !== 'undefined' && !window.location.pathname.includes('/login')) {
+            const seg = window.location.pathname.split('/')[1];
+            const locale = seg === 'en' ? 'en' : 'ar';
+            window.location.href = buildAuthUrl(
+              'login',
+              locale,
+              window.location.pathname + window.location.search,
+            );
+          }
         }
       }
 

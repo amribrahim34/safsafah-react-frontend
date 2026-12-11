@@ -34,3 +34,14 @@ test('a missing pathname keeps the tab bar', () => {
   assert.equal(shouldHideBottomTabs(null), false);
   assert.equal(shouldHideBottomTabs(undefined), false);
 });
+
+const { isLandingPath } = await loadTs('../lib/bottom-tabs.ts', import.meta.url);
+
+test('isLandingPath only matches the ad landing pages', () => {
+  assert.equal(isLandingPath('/ar/landing/vichy-normaderm'), true);
+  assert.equal(isLandingPath('/en/landing/tetra-glow'), true);
+  assert.equal(isLandingPath('/ar'), false);
+  assert.equal(isLandingPath('/ar/catalog'), false);
+  assert.equal(isLandingPath('/ar/product/landing-cream'), false);
+  assert.equal(isLandingPath(null), false);
+});

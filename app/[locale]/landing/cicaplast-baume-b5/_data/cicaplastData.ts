@@ -241,8 +241,8 @@ export const CICAPLAST_DATA: CicaplastProductData = {
       id: 'faq-5',
       questionAr: 'كيف يتم الشحن والتوصيل وهل الدفع عند الاستلام متاح؟',
       questionEn: 'How does shipping work and is Cash on Delivery available?',
-      answerAr: 'نوفر خدمة التوصيل السريع لجميع محافظات مصر خلال 48 إلى 72 ساعة، مع توفر خيار الدفع عند الاستلام (COD) وحق معاينة المنتج للتأكد من أصالته الفرنسية قبل الدفع.',
-      answerEn: 'We provide express shipping across all Egyptian governorates within 48 to 72 hours, with Cash on Delivery (COD) and right to inspect the product upon delivery with 100% authenticity guarantee.',
+      answerAr: 'نوفر خدمة التوصيل لجميع محافظات مصر خلال 3 إلى 7 أيام، مع توفر خيار الدفع عند الاستلام (COD) وإمكانية الإرجاع خلال 14 يومًا للمنتجات غير المفتوحة.',
+      answerEn: 'We provide delivery across all Egyptian governorates within 3 to 7 days, with Cash on Delivery (COD) and 14-day returns on unopened products.',
       category: 'shipping'
     }
   ]

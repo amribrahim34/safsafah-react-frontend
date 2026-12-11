@@ -15,3 +15,10 @@ export function shouldHideBottomTabs(pathname: string | null | undefined): boole
   const section = LOCALES.has(first) ? second : first;
   return HIDDEN_SECTIONS.has(section);
 }
+
+/** True on the standalone ad landing pages (/ar/landing/<product>). */
+export function isLandingPath(pathname: string | null | undefined): boolean {
+  if (!pathname) return false;
+  const [, first, second] = pathname.split('/');
+  return (LOCALES.has(first) ? second : first) === 'landing';
+}

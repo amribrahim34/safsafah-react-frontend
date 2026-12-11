@@ -2,11 +2,14 @@
 
 import { useEffect, useState } from 'react';
 import Marquee from 'react-fast-marquee';
+import { usePathname } from 'next/navigation';
 import { useLocale } from '@/lib/locale-navigation';
+import { isLandingPath } from '@/lib/bottom-tabs';
 import { getFixedT } from '@/lib/i18n-helpers';
 
 export default function PromoBar() {
   const lang = useLocale();
+  const pathname = usePathname();
   const tHome = getFixedT(lang, 'home');
   const promoText = tHome('promo');
   const [mounted, setMounted] = useState(false);
@@ -14,6 +17,10 @@ export default function PromoBar() {
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  // The landing-page order form has no promo-code field, so advertising a code there only
+  // sends shoppers looking for somewhere to enter it.
+  if (isLandingPath(pathname)) return null;
 
   return (
     <div className="w-full h-9 overflow-hidden text-white text-sm bg-brand">
