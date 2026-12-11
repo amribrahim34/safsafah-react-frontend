@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import ProductThumb from '@/components/ui/ProductThumb';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getLocalizedPath } from '@/lib/locale-navigation';
@@ -75,11 +76,11 @@ export default function OrdersList({ brand, lang, t }: OrdersListProps) {
 
               <div className="flex items-center gap-2 mt-2">
                 {order.items?.slice(0, 4).map((item, i) => (
-                  <div key={i} className="w-10 h-10 rounded-lg overflow-hidden border">
-                    <img
-                      src={item.product?.image || '/placeholder.png'}
-                      alt={isRTL ? item.product?.nameAr : item.product?.nameEn}
-                      className="w-full h-full object-cover"
+                  <div key={i} className="relative w-10 h-10 rounded-lg overflow-hidden border">
+                    <ProductThumb
+                      src={item.product?.image}
+                      alt={(isRTL ? item.product?.nameAr : item.product?.nameEn) ?? ''}
+                      sizes="40px"
                     />
                   </div>
                 ))}

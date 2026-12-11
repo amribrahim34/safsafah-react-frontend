@@ -23,11 +23,11 @@ import { useGuestProducts } from "@/hooks/useGuestProducts";
 import { buildAuthUrl } from "@/lib/auth-redirect";
 import {
   clearPendingPromo,
-  getPendingPromo,
   normalizePromoCode,
   promoErrorKind,
   setPendingPromo,
 } from "@/lib/pending-promo";
+import { usePendingPromo } from "@/hooks/usePendingPromo";
 
 import FloatingCart from "@/components/appchrome/FloatingCart";
 
@@ -50,12 +50,14 @@ export default function CartPage() {
   const t = getFixedT(lang, 'cart');
   useDir();
 
-  const [promo, setPromo] = useState("");
+  // `null` until the shopper types; then their text wins over the saved code.
+  const [promoDraft, setPromoDraft] = useState<string | null>(null);
   const [promoStatus, setPromoStatus] = useState<
     { tone: "error" | "success" | "info"; text: string } | null
   >(null);
   // A code picked up from a promoter link (?promo=CODE) or typed in as a guest.
-  const [pendingCode, setPendingCode] = useState<string | null>(null);
+  const pendingCode = usePendingPromo();
+  const promo = promoDraft ?? pendingCode ?? "";
   const autoApplyTried = useRef(false);
 
   const { products: guestProducts, loading: guestLoading } = useGuestProducts(
@@ -66,12 +68,6 @@ export default function CartPage() {
   useEffect(() => {
     if (isAuthenticated) dispatch(fetchCart());
   }, [dispatch, isAuthenticated]);
-
-  useEffect(() => {
-    const saved = getPendingPromo();
-    setPendingCode(saved);
-    if (saved) setPromo((current) => current || saved);
-  }, []);
 
   const items = useMemo(() => {
     if (isAuthenticated) {
@@ -166,7 +162,6 @@ export default function CartPage() {
     // yet. Keep the code and say so, instead of sending them to the login page unannounced.
     if (!isAuthenticated) {
       setPendingPromo(code);
-      setPendingCode(code);
       setPromoStatus({ tone: "info", text: t("promo_needs_account", { code }) });
       posthog.capture("promo_code_saved_for_login", { promo_code: code, cart_total: subtotal });
       return;
@@ -176,7 +171,6 @@ export default function CartPage() {
     try {
       await dispatch(applyPromoCode(code)).unwrap();
       clearPendingPromo();
-      setPendingCode(null);
       setPromoStatus({ tone: "success", text: t("promo_applied", { code }) });
       posthog.capture("promo_code_applied", { promo_code: code, cart_total: subtotal });
     } catch (error) {
@@ -204,9 +198,11 @@ export default function CartPage() {
     autoApplyTried.current = true;
     if ((cart.discountAmount ?? 0) > 0) {
       clearPendingPromo();
-      setPendingCode(null);
       return;
     }
+    // Applying a code is a request to the server, so it belongs here: it runs once, when the
+    // signed-in cart is ready. Its first state update only announces that it has started.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void applyCode(pendingCode);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAuthenticated, pendingCode, cart]);
@@ -256,7 +252,7 @@ export default function CartPage() {
                 <PromoCode
                   brand={BRAND}
                   value={promo}
-                  onChange={setPromo}
+                  onChange={setPromoDraft}
                   onApply={handleApplyPromo}
                   hint={t('promo_hint')}
                   status={shownPromoStatus}

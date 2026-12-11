@@ -5,7 +5,6 @@ import { useRouter, useSearchParams, useParams } from "next/navigation";
 import { getFixedT } from "@/lib/i18n-helpers";
 import { BRAND } from "@/content/brand";
 import PromoBar from "@/components/header/PromoBar";
-import Header from "@/components/header/Header";
 import FloatingCart from "@/components/appchrome/FloatingCart";
 import { settingsService, type SiteSettings } from '@/lib/api/services';
 import type { Language } from '@/types/models/common';

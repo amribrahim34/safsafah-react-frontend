@@ -1,27 +1,5 @@
+import type { CatalogFilterLists, FilterOption, FilterPill } from '@/types/api/catalog-filters.types';
 import { DEFAULT_PRICE_RANGE, type BaseFilters } from './catalogUrl';
-
-/** A filter option as the API returns it; some lists use snake_case names. */
-interface FilterOption {
-  id: number;
-  nameAr?: string;
-  nameEn?: string;
-  name_ar?: string;
-  name_en?: string;
-  children?: FilterOption[];
-}
-
-export interface CatalogFilterLists {
-  categories: FilterOption[];
-  brands: FilterOption[];
-  skinTypes?: FilterOption[];
-  skinConcerns?: FilterOption[];
-}
-
-export interface FilterPill {
-  key: string;
-  label: string;
-  value: unknown;
-}
 
 function optionName(option: FilterOption, isAr: boolean): string | undefined {
   return isAr ? option.nameAr || option.name_ar : option.nameEn || option.name_en;
@@ -52,7 +30,7 @@ function listPill(
 /** The removable chips shown above the product grid, one for each active filter. */
 export function buildFilterPills(
   filters: BaseFilters,
-  lists: CatalogFilterLists,
+  lists: Pick<CatalogFilterLists, 'categories' | 'brands'> & Partial<CatalogFilterLists>,
   lang: 'ar' | 'en',
 ): FilterPill[] {
   const isAr = lang === 'ar';

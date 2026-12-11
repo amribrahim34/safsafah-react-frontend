@@ -6,6 +6,7 @@
  */
 
 import { get, post, put, patch, del, apiClient } from '../client';
+import type { ApiUserProfile } from '@/types/models/user';
 import type {
   User,
   Address,
@@ -30,8 +31,8 @@ export const usersService = {
    * Fetches the current user's profile from /profile endpoint
    * @returns User profile data
    */
-  async getProfileMe(): Promise<any> {
-    const response = await apiClient.get('/profile');
+  async getProfileMe(): Promise<ApiUserProfile> {
+    const response = await apiClient.get<{ data?: ApiUserProfile } & ApiUserProfile>('/profile');
     // Backend UserResource wraps the user object in { data: ... }
     return response.data?.data ?? response.data;
   },
@@ -62,7 +63,7 @@ export const usersService = {
   async getAddresses(): Promise<AddressResponse[]> {
     const response = await get<AddressResponse[]>('/profile/addresses');
     // Backend returns addresses array directly, not wrapped in ApiResponse
-    return response as any;
+    return response as unknown as AddressResponse[];
   },
 
   /**

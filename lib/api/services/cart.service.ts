@@ -5,7 +5,7 @@
  * updating quantities, and applying promo codes.
  */
 
-import { get, post, patch, del , put } from '../client';
+import { get, post, del, put } from '../client';
 import type {
   CartResponse,
   AddToCartRequest,

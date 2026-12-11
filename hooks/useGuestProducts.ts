@@ -10,33 +10,33 @@ import { productsService } from '@/lib/api/services/products.service';
  * Shared by the cart and the checkout so both price the cart the same way.
  */
 export function useGuestProducts(localItems: LocalCartItem[], enabled: boolean) {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(false);
+  const active = enabled && localItems.length > 0;
+  // Remember which cart the products were fetched for, so "loading" can be derived from it.
+  const [result, setResult] = useState<{ source: LocalCartItem[]; products: Product[] } | null>(null);
 
   useEffect(() => {
-    if (!enabled || localItems.length === 0) {
-      setProducts([]);
-      setLoading(false);
-      return;
-    }
+    if (!active) return;
     let cancelled = false;
-    setLoading(true);
-    Promise.allSettled(localItems.map((li) => productsService.getProduct(li.productId)))
-      .then((results) => {
+    Promise.allSettled(localItems.map((li) => productsService.getProduct(li.productId))).then(
+      (results) => {
         if (cancelled) return;
-        setProducts(
-          results
+        setResult({
+          source: localItems,
+          products: results
             .filter((r): r is PromiseFulfilledResult<Product> => r.status === 'fulfilled')
             .map((r) => r.value),
-        );
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
+        });
+      },
+    );
     return () => {
       cancelled = true;
     };
-  }, [enabled, localItems]);
+  }, [active, localItems]);
 
-  return { products, loading };
+  return {
+    products: active ? (result?.products ?? EMPTY_PRODUCTS) : EMPTY_PRODUCTS,
+    loading: active && result?.source !== localItems,
+  };
 }
+
+const EMPTY_PRODUCTS: Product[] = [];

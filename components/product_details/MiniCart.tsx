@@ -1,27 +1,32 @@
 'use client';
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import type { BrandColors } from "@/types/models/brand";
 
-export default function MiniCart({ open: controlledOpen = undefined, onClose: controlledOnClose = undefined, brand, lang }) {
-  const [open, setOpen] = useState(controlledOpen ?? false);
+interface MiniCartProps {
+  /** Set to control the panel from outside; otherwise it opens on the `open-mini-cart` event. */
+  open?: boolean;
+  onClose?: () => void;
+  brand: BrandColors;
+  lang: string;
+}
+
+export default function MiniCart({ open: controlledOpen, onClose, brand, lang }: MiniCartProps) {
+  const [openedByEvent, setOpenedByEvent] = useState(false);
+  const isOpen = controlledOpen ?? openedByEvent;
 
   useEffect(() => {
-    const handler = () => setOpen(true);
+    const handler = () => setOpenedByEvent(true);
     document.addEventListener('open-mini-cart', handler);
     return () => document.removeEventListener('open-mini-cart', handler);
   }, []);
 
-  // Keep in sync if parent controls open externally
-  useEffect(() => {
-    if (controlledOpen !== undefined) setOpen(controlledOpen);
-  }, [controlledOpen]);
-
   const handleClose = () => {
-    setOpen(false);
-    controlledOnClose?.();
+    setOpenedByEvent(false);
+    onClose?.();
   };
 
-  if (!open) return null;
+  if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-50">

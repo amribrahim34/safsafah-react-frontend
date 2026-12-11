@@ -1,6 +1,7 @@
 'use client';
 
 import { Menu, ShoppingBag } from 'lucide-react';
+import { useIsClient } from '@/hooks/useIsClient';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
@@ -51,7 +52,7 @@ export default function Header({ brand }: HeaderProps) {
   const cart = useAppSelector((state) => state.cart.cart);
   const localItems = useAppSelector((state) => state.cart.localItems);
 
-  const [mounted, setMounted] = useState(false);
+  const mounted = useIsClient();
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -68,8 +69,6 @@ export default function Header({ brand }: HeaderProps) {
   const totalItems = isAuthenticated
     ? (cart?.totalItems ?? 0)
     : localItems.reduce((sum, li) => sum + li.quantity, 0);
-
-  useEffect(() => { setMounted(true); }, []);
 
   // Close profile dropdown when clicking outside
   useEffect(() => {

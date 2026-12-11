@@ -13,78 +13,10 @@ import type {
   OrderFilters,
   OrderSearchResult,
 } from '@/types';
+import type { PaginatedOrderItem, PaginatedOrdersResponse } from '@/types/models/order';
 
-/**
- * Paginated order item from API
- */
-export interface PaginatedOrderItem {
-  id: number;
-  userId: number;
-  total: number;
-  subtotal: number;
-  tax: number;
-  shipping: number;
-  discount: number;
-  status: string;
-  createdAt: string;
-  updatedAt: string;
-  address: {
-    id: number;
-    user_id: number;
-    name: string | null;
-    latitude: number;
-    longitude: number;
-    details: string;
-    notes: string | null;
-    created_at: string;
-    updated_at: string;
-  };
-  items: Array<{
-    id: number;
-    orderId: number;
-    quantity: number;
-    unitPrice: number;
-    total: number;
-    product: {
-      id: number;
-      nameAr: string;
-      nameEn: string;
-      descriptionAr: string;
-      descriptionEn: string;
-      categoryId: number;
-      brandId: number;
-      price: number;
-      sku: string;
-      createdAt: string;
-      updatedAt: string;
-      image: string;
-    };
-    createdAt: string;
-    updatedAt: string;
-  }>;
-}
-
-/**
- * Paginated orders response (Laravel paginator format)
- */
-export interface PaginatedOrdersResponse {
-  data: PaginatedOrderItem[];
-  links: {
-    first: string | null;
-    last: string | null;
-    prev: string | null;
-    next: string | null;
-  };
-  meta: {
-    current_page: number;
-    from: number | null;
-    last_page: number;
-    path: string;
-    per_page: number;
-    to: number | null;
-    total: number;
-  };
-}
+// Re-exported so existing imports from the slice keep working.
+export type { PaginatedOrderItem, PaginatedOrdersResponse };
 
 /**
  * Orders state interface

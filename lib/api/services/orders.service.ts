@@ -6,9 +6,9 @@
  */
 
 import { get, post, patch } from '../client';
+import type { PaginatedOrdersResponse } from '@/types/models/order';
 import type {
   Order,
-  CreateOrderRequest,
   CreateOrderApiRequest,
   GuestOrderRequest,
   GuestOrderResponse,
@@ -47,13 +47,12 @@ export const ordersService = {
    * @param status - Optional order status filter
    * @returns Paginated order list with metadata
    */
-  async getPaginatedOrders(page: number = 0, size: number = 10, status?: string): Promise<any> {
-    const params: any = { page, size };
+  async getPaginatedOrders(page: number = 0, size: number = 10, status?: string): Promise<PaginatedOrdersResponse> {
+    const params: Record<string, unknown> = { page, size };
     if (status) params.status = status;
-    const response = await get<any>('/orders/paginated', params);
-    // The get() function already returns response.data from axios
-    // Your API returns the full object: { status, orders, pagination, message }
-    return response;
+    // The endpoint returns the paginator itself, not the usual ApiResponse wrapper.
+    const response = await get<PaginatedOrdersResponse>('/orders/paginated', params);
+    return response as unknown as PaginatedOrdersResponse;
   },
 
   /**

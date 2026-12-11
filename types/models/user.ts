@@ -39,13 +39,13 @@ export interface UserRewards {
   totalSpent: number;
   tier: UserTier;
   nextTierPoints: number;
-  history?: any[];
+  history?: unknown[];
 }
 
 export interface UserWallet {
   balance: number;
   currency: string;
-  transactions?: any[];
+  transactions?: unknown[];
   isActive: boolean;
 }
 
@@ -126,4 +126,14 @@ export interface PasswordResetConfirm {
   token: string;
   newPassword: string;
   confirmPassword: string;
+}
+
+/** The user object the API returns from `/profile` and when a guest order is placed. */
+export interface ApiUserProfile {
+  id: number;
+  name: string;
+  email: string;
+  mobile: string;
+  points: number;
+  addresses: AddressResponse[];
 }

@@ -3,6 +3,8 @@
 import React from "react";
 import { Trash2 } from "lucide-react";
 import { useProductCart } from "@/hooks/useProductCart";
+import type { Product } from "@/types/models/product";
+import type { BrandColors } from "@/types/models/brand";
 
 /**
  * CartButton
@@ -11,12 +13,16 @@ import { useProductCart } from "@/hooks/useProductCart";
  * or a quantity stepper (–  n  +) when it is.
  * Mirrors the behaviour of AddToCartControls on the product page.
  *
- * @param {Object}   product
- * @param {Object}   brand
- * @param {string}   lang       - "ar" | "en"
- * @param {Function} onSuccess  - optional callback after adding to cart
  */
-export default function CartButton({ product, brand, lang, onSuccess }) {
+interface CartButtonProps {
+  product: Product;
+  brand: Pick<BrandColors, "primary">;
+  lang: string;
+  /** Called after the product has been added to the cart. */
+  onSuccess?: () => void;
+}
+
+export default function CartButton({ product, brand, lang, onSuccess }: CartButtonProps) {
   const isRTL = lang === "ar";
 
   const {

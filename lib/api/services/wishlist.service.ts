@@ -18,7 +18,7 @@ export const wishlistService = {
   async addToWishlist(productId: string | number): Promise<WishlistItemResponse> {
     const response = await post<WishlistItemResponse>(`/wishlist/${productId}`);
     // Backend returns wishlist item data directly
-    return response as any;
+    return response as unknown as WishlistItemResponse;
   },
 
   /**

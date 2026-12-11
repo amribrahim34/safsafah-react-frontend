@@ -1,6 +1,13 @@
-import React from "react";
+export interface QuickFAQTranslations {
+  heading: string;
+  items: Array<{ q: string; a: string }>;
+}
 
-export default function QuickFAQ({  t }) {
+interface QuickFAQProps {
+  t: QuickFAQTranslations;
+}
+
+export default function QuickFAQ({ t }: QuickFAQProps) {
   return (
     <section className="py-8 md:py-10">
       <h3 className="text-xl md:text-2xl font-extrabold mb-4">{t.heading}</h3>

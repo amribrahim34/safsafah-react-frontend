@@ -144,7 +144,7 @@ function resolveInlineCategoryChain(
 
   let bestChain: ProductCategory[] = [];
   for (const category of candidates) {
-    let chain: ProductCategory[] = [];
+    const chain: ProductCategory[] = [];
     if (Array.isArray(category.ancestors) && category.ancestors.length > 0) {
       const seen = new Set<number>();
       for (const node of [...category.ancestors, category]) {

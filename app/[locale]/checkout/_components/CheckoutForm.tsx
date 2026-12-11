@@ -2,7 +2,6 @@ import React from "react";
 import { getFixedT } from "@/lib/i18n-helpers";
 import FormInput from "@/components/forms/FormInput";
 import FormTextarea from "@/components/forms/FormTextarea";
-import MapPicker from "./MapPicker";
 import { Language, AddressResponse } from "@/types/models/common";
 import { BrandColors } from "@/types/models/brand";
 
@@ -40,7 +39,6 @@ export default function CheckoutForm({
 }: CheckoutFormProps) {
   const t = getFixedT(lang, 'checkout');
   const { fullName, mobile, address, notes } = formData;
-  const isRTL = lang === "ar";
 
   return (
     <div className="rounded-3xl border border-neutral-200 p-4 bg-white">

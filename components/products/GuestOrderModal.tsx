@@ -73,7 +73,6 @@ export default function GuestOrderModal({
   productName,
   unitPrice,
   lang,
-  brand,
   onClose,
 }: GuestOrderModalProps) {
   const dispatch = useDispatch<AppDispatch>();

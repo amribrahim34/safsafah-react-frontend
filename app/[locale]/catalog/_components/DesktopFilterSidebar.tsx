@@ -2,11 +2,12 @@
 
 import Filters from '@/components/catalog/filters/Filters';
 import type { FilterState } from '@/components/catalog/filters/Filters';
+import type { CatalogFilterLists } from '@/types/api/catalog-filters.types';
 
 interface DesktopFilterSidebarProps {
   lang: string;
   brand: { primary: string; dark: string; light: string };
-  catalogFilters: { categories: any[]; brands: any[]; skinTypes: any[]; skinConcerns: any[] };
+  catalogFilters: CatalogFilterLists;
   filterState: FilterState;
   onApply: () => void;
 }

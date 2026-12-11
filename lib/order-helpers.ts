@@ -7,7 +7,7 @@ import {
   type PurchaseItem,
 } from '@/lib/gtmPurchase';
 import type { User } from '@/types';
-import type { GuestOrderResponse } from '@/types/models/order';
+import type { ApiUserProfile } from '@/types/models/user';
 
 /** The order fields the tracking code reads; the API returns more. */
 export interface TrackableOrder {
@@ -18,7 +18,7 @@ export interface TrackableOrder {
 }
 
 /** Turns the user returned with a guest order into the app's signed-in user shape. */
-export function toAuthUser(apiUser: GuestOrderResponse['user']): User {
+export function toAuthUser(apiUser: ApiUserProfile): User {
   return {
     id: apiUser.id.toString(),
     name: apiUser.name,

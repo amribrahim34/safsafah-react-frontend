@@ -119,7 +119,7 @@ export default function ContactForm({ brand, t, siteSettings, lang }: ContactFor
       if (!res.ok) throw new Error('Bad status');
       setStatus({ type: 'success', msg: t.success });
       resetForm();
-    } catch (_) {
+    } catch {
       const email = siteSettings?.email ?? '';
       const subject = encodeURIComponent(
         (lang === 'ar' ? 'رسالة من الموقع' : 'Website Message') + ` — ${form.name}`

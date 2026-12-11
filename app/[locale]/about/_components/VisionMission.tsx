@@ -1,6 +1,11 @@
-import React from "react";
+export interface VisionMissionTranslations {
+  visionLabel: string;
+  visionText: string;
+  missionLabel: string;
+  missionText: string;
+}
 
-export default function VisionMission({ brand, t }) {
+export default function VisionMission({ t }: { t: VisionMissionTranslations }) {
   return (
     <section className="py-6 md:py-10 grid md:grid-cols-2 gap-4">
       <div className="rounded-3xl border border-neutral-200 p-5 md:p-6 bg-neutral-50">

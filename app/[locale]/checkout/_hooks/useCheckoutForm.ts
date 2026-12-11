@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import posthog from '@/lib/posthog-client';
 import { useCheckoutValidation } from '@/hooks/useCheckoutValidation';
 import type { User } from '@/types';
@@ -28,33 +28,28 @@ export function useCheckoutForm({ lang, user, isGuest, onInvalid }: UseCheckoutF
   const [payment, setPayment] = useState<PaymentMethod>("cod");
   const [selectedAddressId, setSelectedAddressId] = useState<number | "new" | null>(null);
 
-  useEffect(() => {
-    if (user) {
+  // When the signed-in user loads (or changes), prefill their details and first saved address.
+  // Done while rendering rather than in an effect, so the form never flashes empty.
+  const [prefilledFor, setPrefilledFor] = useState<User | null>(null);
+  if (user && user !== prefilledFor) {
+    setPrefilledFor(user);
+    setFormData((prev) => ({ ...prev, fullName: user.name || "", mobile: user.phone || "" }));
+
+    // A saved address with no text would be sent without an address and rejected by the
+    // server, and its text box is hidden. Offer the new-address form in that case.
+    const firstAddress = user.addresses?.[0];
+    if (firstAddress && (firstAddress.details || "").trim()) {
+      setSelectedAddressId(firstAddress.id);
       setFormData((prev) => ({
         ...prev,
-        fullName: user.name || "",
-        mobile: user.phone || "",
+        address: firstAddress.details || "",
+        notes: firstAddress.notes || "",
+        coords: { lat: firstAddress.latitude, lng: firstAddress.longitude },
       }));
-
-      // A saved address with no text would be sent without an address and rejected by the
-      // server, and its text box is hidden. Offer the new-address form in that case.
-      const firstAddress = user.addresses?.[0];
-      if (firstAddress && (firstAddress.details || "").trim()) {
-        setSelectedAddressId(firstAddress.id);
-        setFormData((prev) => ({
-          ...prev,
-          address: firstAddress.details || "",
-          notes: firstAddress.notes || "",
-          coords: {
-            lat: firstAddress.latitude,
-            lng: firstAddress.longitude,
-          },
-        }));
-      } else {
-        setSelectedAddressId("new");
-      }
+    } else {
+      setSelectedAddressId("new");
     }
-  }, [user]);
+  }
 
   const handleAddressSelect = (address: AddressResponse | "new") => {
     if (address === "new" || !(address.details || "").trim()) {

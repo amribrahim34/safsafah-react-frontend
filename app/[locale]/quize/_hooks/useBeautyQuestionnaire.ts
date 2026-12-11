@@ -74,9 +74,8 @@ export function useBeautyProfile() {
 
   const fetchProfile = useCallback(async () => {
     try {
-      setLoading(true);
-      setError(null);
       const data = await beautyProfileService.getBeautyProfile();
+      setError(null);
       setProfile(data);
     } catch (err) {
       if ((err as { statusCode?: number }).statusCode === 404) {
@@ -90,9 +89,18 @@ export function useBeautyProfile() {
     }
   }, []);
 
+  // `loading` starts true, so the first load needs no extra state update here.
   useEffect(() => {
+    // Loading a remote profile on mount is what effects are for; every state update in
+    // fetchProfile happens after the request resolves.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchProfile();
   }, [fetchProfile]);
 
-  return { profile, loading, error, refetch: fetchProfile };
+  const refetch = useCallback(() => {
+    setLoading(true);
+    return fetchProfile();
+  }, [fetchProfile]);
+
+  return { profile, loading, error, refetch };
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useIsClient } from '@/hooks/useIsClient';
 import Marquee from 'react-fast-marquee';
 import { usePathname } from 'next/navigation';
 import { useLocale } from '@/lib/locale-navigation';
@@ -12,11 +12,7 @@ export default function PromoBar() {
   const pathname = usePathname();
   const tHome = getFixedT(lang, 'home');
   const promoText = tHome('promo');
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useIsClient();
 
   // The landing-page order form has no promo-code field, so advertising a code there only
   // sends shoppers looking for somewhere to enter it.

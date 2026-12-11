@@ -50,12 +50,12 @@ export interface FormField {
   type: 'text' | 'email' | 'password' | 'select' | 'textarea' | 'checkbox' | 'radio' | 'file';
   label: string;
   placeholder?: string;
-  value: any;
+  value: unknown;
   required?: boolean;
   disabled?: boolean;
   error?: string;
-  validation?: Record<string, any>;
-  options?: Array<{ value: any; label: string }>;
+  validation?: Record<string, unknown>;
+  options?: Array<{ value: unknown; label: string }>;
   helpText?: string;
   icon?: string;
 }
@@ -64,11 +64,11 @@ export interface Form {
   id: string;
   title?: string;
   fields: FormField[];
-  values: Record<string, any>;
+  values: Record<string, unknown>;
   errors: Record<string, string>;
   isValid: boolean;
   isSubmitting: boolean;
-  onSubmit: (values: Record<string, any>) => void;
+  onSubmit: (values: Record<string, unknown>) => void;
   onReset?: () => void;
   submitText?: string;
   resetText?: string;
@@ -89,10 +89,10 @@ export interface Filter {
   id: string;
   label: string;
   type: 'select' | 'range' | 'checkbox' | 'radio';
-  options: Array<{ value: any; label: string }>;
-  value: any;
-  defaultValue?: any;
-  onChange: (value: any) => void;
+  options: Array<{ value: unknown; label: string }>;
+  value: unknown;
+  defaultValue?: unknown;
+  onChange: (value: unknown) => void;
   isActive?: boolean;
 }
 
@@ -111,15 +111,15 @@ export interface TableColumn {
   filterable?: boolean;
   width?: string;
   align?: 'left' | 'center' | 'right';
-  render?: (value: any, row: any) => React.ReactNode;
+  render?: (value: unknown, row: Record<string, unknown>) => React.ReactNode;
   onSort?: (field: string) => void;
-  onFilter?: (field: string, value: any) => void;
+  onFilter?: (field: string, value: unknown) => void;
 }
 
 export interface Table {
   id: string;
   columns: TableColumn[];
-  data: any[];
+  data: Record<string, unknown>[];
   pagination?: Pagination;
   sort?: Sort;
   filters?: Filter[];
@@ -127,7 +127,7 @@ export interface Table {
   selectable?: boolean;
   selectedRows?: string[];
   onRowSelect?: (rowId: string, selected: boolean) => void;
-  onRowClick?: (row: any) => void;
+  onRowClick?: (row: Record<string, unknown>) => void;
 }
 
 export interface Button {
@@ -144,24 +144,24 @@ export interface Button {
 }
 
 export interface DropdownOption {
-  value: any;
+  value: unknown;
   label: string;
   icon?: string;
   disabled?: boolean;
   selected?: boolean;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
 }
 
 export interface Dropdown {
   id: string;
   label?: string;
   options: DropdownOption[];
-  value: any;
-  defaultValue?: any;
+  value: unknown;
+  defaultValue?: unknown;
   multiple?: boolean;
   searchable?: boolean;
   disabled?: boolean;
-  onChange: (value: any) => void;
+  onChange: (value: unknown) => void;
   onSearch?: (query: string) => void;
   placeholder?: string;
   noOptionsText?: string;
@@ -170,12 +170,12 @@ export interface Dropdown {
 export interface UITheme {
   name: string;
   colors: Record<string, string>;
-  typography?: Record<string, any>;
+  typography?: Record<string, unknown>;
   spacing?: Record<string, string>;
   breakpoints?: Record<string, string>;
   borderRadius?: Record<string, string>;
   shadows?: Record<string, string>;
-  animations?: Record<string, any>;
+  animations?: Record<string, unknown>;
 }
 
 export interface Layout {

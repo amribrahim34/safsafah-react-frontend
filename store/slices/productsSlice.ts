@@ -7,7 +7,8 @@
 
 import { createSlice, createAsyncThunk, type PayloadAction } from '@reduxjs/toolkit';
 import { productsService } from '@/lib/api';
-import type { Product, ProductFilters, ProductSearchResult } from '@/types';
+import type { Product, ProductFilters, ProductSearchResult, CatalogFiltersResponse } from '@/types';
+import type { CatalogFilterLists, FilterOption } from '@/types/api/catalog-filters.types';
 
 /**
  * Products state interface
@@ -18,18 +19,13 @@ export interface ProductsState {
   total: number;
   page: number;
   limit: number;
-  catalogFilters: {
-    categories: any[];
-    brands: any[];
-    skinTypes: any[];
-    skinConcerns: any[];
-  };
+  catalogFilters: CatalogFilterLists;
   // Individual filter lists
-  categories: any[];
-  brands: any[];
-  skinTypes: any[];
-  skinConcerns: any[];
-  activeIngredients: any[];
+  categories: FilterOption[];
+  brands: FilterOption[];
+  skinTypes: FilterOption[];
+  skinConcerns: FilterOption[];
+  activeIngredients: FilterOption[];
   filters: ProductFilters;
   isLoading: boolean;
   isLoadingProduct: boolean;
@@ -139,7 +135,7 @@ export const silentFetchProductById = createAsyncThunk<
  * Async thunk for fetching catalog filter options
  */
 export const fetchCatalogFilters = createAsyncThunk<
-  any,
+  CatalogFiltersResponse,
   void,
   { rejectValue: string }
 >('products/fetchCatalogFilters', async (_, { rejectWithValue }) => {
@@ -156,11 +152,11 @@ export const fetchCatalogFilters = createAsyncThunk<
  */
 export const fetchAllFilters = createAsyncThunk<
   {
-    activeIngredients: any[];
-    brands: any[];
-    categories: any[];
-    skinConcerns: any[];
-    skinTypes: any[];
+    activeIngredients: FilterOption[];
+    brands: FilterOption[];
+    categories: FilterOption[];
+    skinConcerns: FilterOption[];
+    skinTypes: FilterOption[];
   },
   void,
   { rejectValue: string }

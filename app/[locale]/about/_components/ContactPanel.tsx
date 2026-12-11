@@ -1,7 +1,22 @@
-import React from "react";
 import { MessageCircle, Phone, Mail } from "lucide-react";
+import type { SiteSettings } from "@/lib/api/services/settings.service";
+import type { BrandColors } from "@/types/models/brand";
 
-export default function ContactPanel({ brand, siteSettings, t }) {
+export interface ContactPanelTranslations {
+  heading: string;
+  body: string;
+  whatsapp: string;
+  phone: string;
+  email: string;
+}
+
+interface ContactPanelProps {
+  brand: Pick<BrandColors, "primary">;
+  siteSettings: SiteSettings | null;
+  t: ContactPanelTranslations;
+}
+
+export default function ContactPanel({ brand, siteSettings, t }: ContactPanelProps) {
   const whatsapp = siteSettings?.whatsapp?.replace(/\D/g, '') ?? "";
   const mobile = siteSettings?.mobile ?? "";
   const email = siteSettings?.email ?? "";

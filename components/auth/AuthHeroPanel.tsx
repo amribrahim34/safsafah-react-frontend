@@ -1,5 +1,7 @@
 'use client';
 
+import Image from 'next/image';
+
 interface AuthHeroPanelProps {
   imageSrc: string;
   subtitle: string;
@@ -8,10 +10,12 @@ interface AuthHeroPanelProps {
 export default function AuthHeroPanel({ imageSrc, subtitle }: AuthHeroPanelProps) {
   return (
     <aside className="relative hidden md:block">
-      <img
+      <Image
         src={imageSrc}
         alt="Shop skincare &amp; beauty products"
-        className="absolute inset-0 w-full h-full object-cover"
+        fill
+        sizes="50vw"
+        className="object-cover"
       />
       <div
         className="absolute inset-0"

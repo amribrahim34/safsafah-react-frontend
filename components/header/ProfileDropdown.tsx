@@ -17,7 +17,6 @@ interface ProfileDropdownProps {
 
 export default function ProfileDropdown({
   isRTL,
-  brandPrimary,
   lang,
   isOpen,
   onToggle,

@@ -1,10 +1,5 @@
 import React from "react";
-
-interface FilterPill {
-  key: string;
-  label: string;
-  value: any;
-}
+import type { FilterPill } from "@/types/api/catalog-filters.types";
 
 interface BrandTokens {
   primary: string;

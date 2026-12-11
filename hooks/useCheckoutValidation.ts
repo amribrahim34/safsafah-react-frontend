@@ -4,18 +4,20 @@ import { isValidEgyptianMobile } from "@/lib/phone";
 /**
  * Custom hook for checkout form validation
  */
-export function useCheckoutValidation(lang) {
-  const [fieldErrors, setFieldErrors] = useState({
+type CheckoutField = "fullName" | "mobile" | "address";
+
+export function useCheckoutValidation(lang: string) {
+  const [fieldErrors, setFieldErrors] = useState<Record<CheckoutField, string>>({
     fullName: "",
     mobile: "",
     address: "",
   });
 
   // Accepts 01XXXXXXXXX as well as Arabic digits and +20 / 0020 forms (see lib/phone.ts).
-  const validateEgyptianMobile = (number) => isValidEgyptianMobile(number);
+  const validateEgyptianMobile = (number: string) => isValidEgyptianMobile(number);
 
   // Validate individual fields
-  const validateField = (field, value) => {
+  const validateField = (field: string, value: string): string => {
     switch (field) {
       case "fullName":
         if (!value.trim()) {
@@ -57,7 +59,7 @@ export function useCheckoutValidation(lang) {
     }
   };
 
-  const getValidationError = (fullName, mobile, address) => {
+  const getValidationError = (fullName: string, mobile: string, address: string): string => {
     const fullNameError = validateField("fullName", fullName);
     if (fullNameError) return fullNameError;
 
@@ -70,7 +72,7 @@ export function useCheckoutValidation(lang) {
     return "";
   };
 
-  const isFormValid = (fullName, mobile, address) => {
+  const isFormValid = (fullName: string, mobile: string, address: string): boolean => {
     return (
       fullName.trim().length >= 2 &&
       validateEgyptianMobile(mobile) &&
@@ -78,11 +80,11 @@ export function useCheckoutValidation(lang) {
     );
   };
 
-  const clearFieldError = (field) => {
+  const clearFieldError = (field: string) => {
     setFieldErrors((prev) => ({ ...prev, [field]: "" }));
   };
 
-  const setFieldError = (field, error) => {
+  const setFieldError = (field: string, error: string) => {
     setFieldErrors((prev) => ({ ...prev, [field]: error }));
   };
 

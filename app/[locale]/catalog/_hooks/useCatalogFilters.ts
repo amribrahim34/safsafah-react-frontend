@@ -6,7 +6,8 @@ import type { Product, ProductFilters } from '@/types';
 import type { Locale } from '@/lib/locale-navigation';
 import type { FilterState } from '@/components/catalog/filters/Filters';
 import { buildCatalogQuery, parseCatalogUrl } from '../_lib/catalogUrl';
-import { buildFilterPills, type FilterPill } from '../_lib/filterPills';
+import type { FilterPill } from '@/types/api/catalog-filters.types';
+import { buildFilterPills } from '../_lib/filterPills';
 
 const PAGE_SIZE = 12;
 
@@ -64,8 +65,11 @@ export function useCatalogFilters(lang: Locale) {
   // ── Products: replaced on every filter change, appended on scroll ─────────
   const [accumulatedProducts, setAccumulatedProducts] = useState<Product[]>([]);
 
-  const isInitialLoading = isLoading && infinitePageRef.current === 1;
-  const isLoadingMore = isLoading && infinitePageRef.current > 1;
+  // True while a page after the first is being fetched. State, not the page ref, so it can be
+  // read while rendering.
+  const [isFetchingNextPage, setIsFetchingNextPage] = useState(false);
+  const isInitialLoading = isLoading && !isFetchingNextPage;
+  const isLoadingMore = isLoading && isFetchingNextPage;
   const hasMore = total > 0 && accumulatedProducts.length < total;
 
   useEffect(() => {
@@ -96,6 +100,7 @@ export function useCatalogFilters(lang: Locale) {
     const generation = filterGenerationRef.current;
 
     infinitePageRef.current = nextPage;
+    setIsFetchingNextPage(true);
     dispatch(fetchProducts({ ...baseFilters, page: nextPage, limit: PAGE_SIZE }))
       .unwrap()
       .then((result) => {
@@ -107,7 +112,8 @@ export function useCatalogFilters(lang: Locale) {
       })
       .catch(() => {
         infinitePageRef.current = nextPage - 1;
-      });
+      })
+      .finally(() => setIsFetchingNextPage(false));
   }, [isLoading, accumulatedProducts.length, total, baseFilters, dispatch]);
 
   // ── Actions that change the URL ───────────────────────────────────────────

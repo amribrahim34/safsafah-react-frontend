@@ -1,6 +1,6 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useIsClient } from '@/hooks/useIsClient';
 import { useLocale } from '@/lib/locale-navigation';
 import type { SiteSettings } from '@/lib/api/services/settings.service';
 import { useAppSelector } from '@/store/hooks';
@@ -25,13 +25,10 @@ interface FooterProps {
   settings: SiteSettings;
 }
 
-// True in the browser, false while rendering on the server and hydrating.
-const subscribeToNothing = () => () => {};
-
 export default function Footer({ brand, settings }: FooterProps) {
   const locale = useLocale();
   const { isAuthenticated } = useAppSelector((state) => state.auth);
-  const isClient = useSyncExternalStore(subscribeToNothing, () => true, () => false);
+  const isClient = useIsClient();
 
   // The server cannot know who is signed in, so signed-in links stay hidden until hydration.
   const showAccountLinks = isClient && isAuthenticated;

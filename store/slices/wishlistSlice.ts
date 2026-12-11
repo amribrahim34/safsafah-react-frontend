@@ -1,6 +1,5 @@
 import { createSlice, createAsyncThunk, type PayloadAction } from '@reduxjs/toolkit';
 import { wishlistService } from '@/lib/api';
-import type { WishlistItemResponse } from '@/types';
 
 /**
  * Wishlist state interface

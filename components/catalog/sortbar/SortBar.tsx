@@ -1,6 +1,13 @@
-import React from "react";
+import type { BrandColors } from "@/types/models/brand";
 
-export default function SortBar({ lang, sort, onChange, brand }) {
+interface SortBarProps {
+  lang: string;
+  sort: string;
+  onChange: (value: string) => void;
+  brand: Pick<BrandColors, "primary">;
+}
+
+export default function SortBar({ lang, sort, onChange, brand }: SortBarProps) {
   const t = {
     sort: lang === "ar" ? "ترتيب" : "Sort",
     relevance: lang === "ar" ? "الصلة" : "Relevance",

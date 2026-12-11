@@ -68,7 +68,7 @@ export default function OrderSummary({ brand, fmt, subtotal, discount, shipping,
       )}
 
       <div className="mt-4">
-        <DeliveryETA brand={brand} lang={lang} />
+        <DeliveryETA lang={lang} />
       </div>
     </div>
   );

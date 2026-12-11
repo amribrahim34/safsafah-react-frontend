@@ -58,7 +58,6 @@ export default function ProductCard({
   brandNameEn,
   price,
   originalPrice,
-  discount,
   discountPercentage,
   finalPrice,
   rating = 0,

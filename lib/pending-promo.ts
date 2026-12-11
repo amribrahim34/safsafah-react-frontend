@@ -5,6 +5,20 @@
  * applies it.
  */
 const KEY = 'pending_promo';
+
+// Lets React components follow the stored code (see hooks/usePendingPromo).
+const listeners = new Set<() => void>();
+const notify = () => listeners.forEach((listener) => listener());
+
+export function subscribePendingPromo(listener: () => void): () => void {
+  listeners.add(listener);
+  window.addEventListener('storage', listener); // another tab changed it
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener('storage', listener);
+  };
+}
+
 const CODE_PATTERN = /^[A-Za-z0-9_-]{2,32}$/;
 
 /** Normalises a code, or returns null when it could not be a real code. */
@@ -30,6 +44,7 @@ export function setPendingPromo(raw: string): string | null {
   } catch {
     /* private mode: the code just will not survive a reload */
   }
+  notify();
   return code;
 }
 
@@ -40,6 +55,7 @@ export function clearPendingPromo(): void {
   } catch {
     /* ignore */
   }
+  notify();
 }
 
 /**

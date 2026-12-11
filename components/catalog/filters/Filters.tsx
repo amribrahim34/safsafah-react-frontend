@@ -5,35 +5,7 @@ import FilterGroup from "./FilterGroup";
 import PriceRangeSlider from "./PriceRangeSlider";
 import SkinTypeFilter from "./SkinTypeFilter";
 import SkinConcernFilter from "./SkinConcernFilter";
-
-interface CatalogBrand {
-  id: number;
-  nameAr: string;
-  nameEn: string;
-}
-
-interface CatalogCategory {
-  id: number;
-  nameAr: string;
-  nameEn: string;
-  children: CatalogCategory[];
-}
-
-interface CatalogSkinType {
-  id: number;
-  nameAr?: string;
-  nameEn?: string;
-  name_ar?: string;  // Laravel API snake_case
-  name_en?: string;  // Laravel API snake_case
-}
-
-interface CatalogSkinConcern {
-  id: number;
-  nameAr?: string;
-  nameEn?: string;
-  name_ar?: string;  // Laravel API snake_case
-  name_en?: string;  // Laravel API snake_case
-}
+import type { CatalogFilterLists, FilterOption } from '@/types/api/catalog-filters.types';
 
 export interface FilterState {
   q: string;
@@ -56,13 +28,6 @@ export interface FilterState {
   setRecommended: (recommended: boolean) => void;
 }
 
-interface CatalogFilters {
-  categories: CatalogCategory[];
-  brands: CatalogBrand[];
-  skinTypes: CatalogSkinType[];
-  skinConcerns: CatalogSkinConcern[];
-}
-
 interface BrandTokens {
   primary: string;
   dark: string;
@@ -74,7 +39,7 @@ interface FiltersProps {
   brandTokens: BrandTokens;
   priceMin: number;
   priceMax: number;
-  catalogFilters: CatalogFilters;
+  catalogFilters: CatalogFilterLists;
   state: FilterState;
 }
 
@@ -85,7 +50,6 @@ export default function Filters({ lang, brandTokens, priceMin, priceMax, catalog
     categoryIds, setCategoryIds,
     onSale, setOnSale,
     price, setPrice,
-    tags, setTags,
     skinTypeIds, setSkinTypeIds,
     skinConcernIds, setSkinConcernIds,
     recommended, setRecommended,
@@ -115,12 +79,10 @@ export default function Filters({ lang, brandTokens, priceMin, priceMax, catalog
   const addOrRemove = (arr: number[], v: number, setter: (arr: number[]) => void) =>
     setter(arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v]);
 
-  const addOrRemoveString = (arr: string[], v: string, setter: (arr: string[]) => void) =>
-    setter(arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v]);
 
   // Flatten categories for display (parent + children)
-  const getAllCategories = (categories: CatalogCategory[]): { cat: CatalogCategory; isChild: boolean; parentName?: string }[] => {
-    const result: { cat: CatalogCategory; isChild: boolean; parentName?: string }[] = [];
+  const getAllCategories = (categories: FilterOption[]): { cat: FilterOption; isChild: boolean; parentName?: string }[] => {
+    const result: { cat: FilterOption; isChild: boolean; parentName?: string }[] = [];
     categories.forEach(cat => {
       result.push({ cat, isChild: false });
       if (cat.children && cat.children.length > 0) {

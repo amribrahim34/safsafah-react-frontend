@@ -6,15 +6,16 @@ import { useDir } from '@/hooks/useDir';
 import { getFixedT } from '@/lib/i18n-helpers';
 import Image from 'next/image';
 import { BRAND } from '@/content/brand';
-import VisionMission from './_components/VisionMission';
+import VisionMission, { type VisionMissionTranslations } from './_components/VisionMission';
 import SourcingSection from './_components/SourcingSection';
-import QuickFAQ from '@/components/QuickFAQ';
-import ContactPanel from './_components/ContactPanel';
+import QuickFAQ, { type QuickFAQTranslations } from '@/components/QuickFAQ';
+import type { SiteSettings } from '@/lib/api/services/settings.service';
+import ContactPanel, { type ContactPanelTranslations } from './_components/ContactPanel';
 
 export default function AboutPage() {
   const lang = useLocale();
   const t = getFixedT(lang, 'about');
-  const [siteSettings, setSiteSettings] = useState(null);
+  const [siteSettings, setSiteSettings] = useState<SiteSettings | null>(null);
 
   useDir();
 
@@ -48,12 +49,12 @@ export default function AboutPage() {
 
         <SourcingSection brand={BRAND} lang={lang} />
 
-        <VisionMission brand={BRAND} t={t('visionMission', { returnObjects: true })} />
+        <VisionMission t={t('visionMission', { returnObjects: true }) as VisionMissionTranslations} />
 
 
-        <QuickFAQ  t={t('faq', { returnObjects: true })} />
+        <QuickFAQ t={t('faq', { returnObjects: true }) as QuickFAQTranslations} />
 
-        <ContactPanel brand={BRAND} siteSettings={siteSettings} t={t('contact', { returnObjects: true })} />
+        <ContactPanel brand={BRAND} siteSettings={siteSettings} t={t('contact', { returnObjects: true }) as ContactPanelTranslations} />
       </main>
 
     </div>

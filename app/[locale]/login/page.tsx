@@ -190,15 +190,6 @@ export default function LoginPage() {
           </div>
         </main>
 
-        {/* Mobile hero strip */}
-        {/* <div className="md:hidden relative h-48">
-          <img
-            src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=2000&auto=format&fit=crop"
-            alt="Skincare"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-black/25" />
-        </div> */}
       </div>
     </div>
   );

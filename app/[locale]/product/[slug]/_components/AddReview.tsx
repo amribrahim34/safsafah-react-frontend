@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Star } from "lucide-react";
 import { productsService } from "@/lib/api/services/products.service";
@@ -38,14 +38,15 @@ export default function AddReview({ product, brand, lang, userReview, onSuccess 
 
   const isEditing = Boolean(userReview);
 
-  // Populate form with existing review when editing
-  useEffect(() => {
-    if (userReview) {
-      setRating(userReview.rating ?? 0);
-      setComment(userReview.comment ?? "");
-      setShowForm(true);
-    }
-  }, [userReview]);
+  // Populate the form with the shopper's existing review when it loads. Done while rendering
+  // rather than in an effect, so the form never flashes empty first.
+  const [prefilledFrom, setPrefilledFrom] = useState<UserReview | null | undefined>(undefined);
+  if (userReview && userReview !== prefilledFrom) {
+    setPrefilledFrom(userReview);
+    setRating(userReview.rating ?? 0);
+    setComment(userReview.comment ?? "");
+    setShowForm(true);
+  }
 
   // Show unless the backend explicitly says the user cannot rate (e.g. not a buyer)
   if (product?.canAddRating === false) return null;

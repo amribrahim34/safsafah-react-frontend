@@ -1,11 +1,16 @@
-import React from "react";
 import Link from "next/link";
 import { BadgeCheck, ChevronRight } from "lucide-react";
 import { getLocalizedPath } from "@/lib/localized-path";
 import { SOURCING_PATH, getTrustCopy } from "@/lib/trust";
+import type { BrandColors } from "@/types/models/brand";
 
 /** "How we choose our suppliers" summary for the About page, linking to the full page. */
-export default function SourcingSection({ brand, lang }) {
+interface SourcingSectionProps {
+  brand: Pick<BrandColors, "primary">;
+  lang: "ar" | "en";
+}
+
+export default function SourcingSection({ brand, lang }: SourcingSectionProps) {
   const { sourcing: t } = getTrustCopy(lang);
 
   return (

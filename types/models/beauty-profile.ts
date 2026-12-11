@@ -75,4 +75,4 @@ export interface CreateBeautyProfileRequest {
 /**
  * Beauty Profile Update Request
  */
-export interface UpdateBeautyProfileRequest extends Partial<CreateBeautyProfileRequest> {}
+export type UpdateBeautyProfileRequest = Partial<CreateBeautyProfileRequest>;

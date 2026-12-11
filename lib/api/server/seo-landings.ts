@@ -15,7 +15,9 @@ import type {
   SeoLandingRoutineStep,
   SeoLandingSummary,
 } from '@/types/api/seo-landing.types';
+import type { LaravelPaginatedProducts } from '@/types/api/collection.types';
 import type { Product } from '@/types/models/product';
+import { field, isRecord, records, text, textOrNull, type RawRecord } from '@/lib/api/raw';
 
 export const SEO_LANDING_PRODUCT_LIMIT = 100;
 
@@ -58,12 +60,6 @@ async function fetchSeoApiJson<T>(
   }
 }
 
-function asStringOrNull(val: unknown): string | null {
-  if (typeof val !== 'string') return null;
-  const trimmed = val.trim();
-  return trimmed.length > 0 ? trimmed : null;
-}
-
 function normalizeFaqs(rawList: unknown): NormalizedSeoFaq[] {
   if (!Array.isArray(rawList)) return [];
   return rawList
@@ -87,111 +83,104 @@ function normalizeFaqs(rawList: unknown): NormalizedSeoFaq[] {
     .filter((item) => item.question.length > 0 && item.answer.length > 0);
 }
 
-function normalizeLinkedIngredient(raw: any): SeoLandingLinkedIngredient | null {
-  if (!raw || typeof raw !== 'object') return null;
+function normalizeLinkedIngredient(raw: unknown): SeoLandingLinkedIngredient | null {
+  if (!isRecord(raw)) return null;
   return {
     id: Number(raw.id),
-    slugEn: asStringOrNull(raw.slugEn ?? raw.slug_en),
-    slugAr: asStringOrNull(raw.slugAr ?? raw.slug_ar),
-    nameEn: String(raw.nameEn ?? raw.name_en ?? ''),
-    nameAr: String(raw.nameAr ?? raw.name_ar ?? ''),
-    isIndexable: Boolean(raw.isIndexable ?? raw.is_indexable),
+    slugEn: textOrNull(field(raw, 'slugEn')),
+    slugAr: textOrNull(field(raw, 'slugAr')),
+    nameEn: text(field(raw, 'nameEn')),
+    nameAr: text(field(raw, 'nameAr')),
+    isIndexable: Boolean(field(raw, 'isIndexable')),
   };
 }
 
-function normalizeSummaryItem(raw: any): SeoLandingSummary | null {
-  if (!raw || typeof raw !== 'object') return null;
+function normalizeSummaryItem(raw: unknown): SeoLandingSummary | null {
+  if (!isRecord(raw)) return null;
   return {
     id: Number(raw.id),
-    nameAr: String(raw.nameAr ?? raw.name_ar ?? ''),
-    nameEn: String(raw.nameEn ?? raw.name_en ?? ''),
-    slugAr: asStringOrNull(raw.slugAr ?? raw.slug_ar),
-    slugEn: asStringOrNull(raw.slugEn ?? raw.slug_en),
-    productsCount: Number(raw.productsCount ?? raw.products_count ?? 0),
-    isIndexable: Boolean(raw.isIndexable ?? raw.is_indexable),
-    updatedAt: asStringOrNull(raw.updatedAt ?? raw.updated_at),
+    nameAr: text(field(raw, 'nameAr')),
+    nameEn: text(field(raw, 'nameEn')),
+    slugAr: textOrNull(field(raw, 'slugAr')),
+    slugEn: textOrNull(field(raw, 'slugEn')),
+    productsCount: Number(field(raw, 'productsCount') ?? 0),
+    isIndexable: Boolean(field(raw, 'isIndexable')),
+    updatedAt: textOrNull(field(raw, 'updatedAt')),
   };
 }
 
-function normalizeSeoLandingDetail(raw: any): SeoLandingDetail {
-  const featuredRaw = Array.isArray(raw?.featuredProducts ?? raw?.featured_products)
-    ? (raw.featuredProducts ?? raw.featured_products)
-    : [];
-  const routineRaw = Array.isArray(raw?.routineSteps ?? raw?.routine_steps)
-    ? (raw.routineSteps ?? raw.routine_steps)
-    : [];
-  const pairsRaw = Array.isArray(raw?.pairsWellWith ?? raw?.pairs_well_with)
-    ? (raw.pairsWellWith ?? raw.pairs_well_with)
-    : [];
-  const avoidRaw = Array.isArray(raw?.avoidMixingWith ?? raw?.avoid_mixing_with)
-    ? (raw.avoidMixingWith ?? raw.avoid_mixing_with)
-    : [];
+/** Only entries that carry a product are meaningful for the featured and routine lists. */
+function recordsWithProduct(value: unknown): RawRecord[] {
+  return records(value).filter((item) => Boolean(item.product));
+}
 
-  const featuredProducts: SeoLandingFeaturedProduct[] = featuredRaw
-    .filter((item: any) => Boolean(item?.product))
-    .map((item: any) => ({
-      badgeEn: String(item.badgeEn ?? item.badge_en ?? ''),
-      badgeAr: String(item.badgeAr ?? item.badge_ar ?? ''),
-      product: item.product as Product,
-    }));
+function normalizeSeoLandingDetail(raw: unknown): SeoLandingDetail {
+  const featuredProducts: SeoLandingFeaturedProduct[] = recordsWithProduct(
+    field(raw, 'featuredProducts'),
+  ).map((item) => ({
+    badgeEn: text(field(item, 'badgeEn')),
+    badgeAr: text(field(item, 'badgeAr')),
+    product: item.product as Product,
+  }));
 
-  const routineSteps: SeoLandingRoutineStep[] = routineRaw
-    .filter((item: any) => Boolean(item?.product))
-    .map((item: any) => ({
-      stepNumber: Number(item.stepNumber ?? item.step_number ?? 1),
-      stepLabelEn: String(item.stepLabelEn ?? item.step_label_en ?? ''),
-      stepLabelAr: String(item.stepLabelAr ?? item.step_label_ar ?? ''),
+  const routineSteps: SeoLandingRoutineStep[] = recordsWithProduct(field(raw, 'routineSteps'))
+    .map((item) => ({
+      stepNumber: Number(field(item, 'stepNumber') ?? 1),
+      stepLabelEn: text(field(item, 'stepLabelEn')),
+      stepLabelAr: text(field(item, 'stepLabelAr')),
       product: item.product as Product,
     }))
-    .sort((a: SeoLandingRoutineStep, b: SeoLandingRoutineStep) => a.stepNumber - b.stepNumber);
+    .sort((a, b) => a.stepNumber - b.stepNumber);
 
-  const pairsWellWith: SeoLandingPairItem[] = pairsRaw.map((item: any) => ({
-    ingredientId: Number(item.ingredientId ?? item.ingredient_id ?? item.ingredient?.id ?? 0),
-    reasonEn: String(item.reasonEn ?? item.reason_en ?? ''),
-    reasonAr: String(item.reasonAr ?? item.reason_ar ?? ''),
+  const pairsWellWith: SeoLandingPairItem[] = records(field(raw, 'pairsWellWith')).map((item) => ({
+    ingredientId: Number(
+      field(item, 'ingredientId') ?? (isRecord(item.ingredient) ? item.ingredient.id : undefined) ?? 0,
+    ),
+    reasonEn: text(field(item, 'reasonEn')),
+    reasonAr: text(field(item, 'reasonAr')),
     ingredient: normalizeLinkedIngredient(item.ingredient),
   }));
 
-  const avoidMixingWith: SeoLandingAvoidItem[] = avoidRaw.map((item: any) => ({
-    ingredientId:
-      item.ingredientId != null || item.ingredient_id != null
-        ? Number(item.ingredientId ?? item.ingredient_id)
-        : null,
-    nameEn: String(item.nameEn ?? item.name_en ?? item.ingredient?.nameEn ?? item.ingredient?.name_en ?? ''),
-    nameAr: String(item.nameAr ?? item.name_ar ?? item.ingredient?.nameAr ?? item.ingredient?.name_ar ?? ''),
-    reasonEn: String(item.reasonEn ?? item.reason_en ?? ''),
-    reasonAr: String(item.reasonAr ?? item.reason_ar ?? ''),
-    ingredient: normalizeLinkedIngredient(item.ingredient),
-  }));
+  const avoidMixingWith: SeoLandingAvoidItem[] = records(field(raw, 'avoidMixingWith')).map((item) => {
+    const ingredientId = field(item, 'ingredientId');
+    return {
+      ingredientId: ingredientId != null ? Number(ingredientId) : null,
+      nameEn: text(field(item, 'nameEn') ?? field(item.ingredient, 'nameEn')),
+      nameAr: text(field(item, 'nameAr') ?? field(item.ingredient, 'nameAr')),
+      reasonEn: text(field(item, 'reasonEn')),
+      reasonAr: text(field(item, 'reasonAr')),
+      ingredient: normalizeLinkedIngredient(item.ingredient),
+    };
+  });
 
-  const isActiveRaw = raw?.isActive ?? raw?.is_active;
+  const isActiveRaw = field(raw, 'isActive');
 
   return {
-    id: Number(raw?.id ?? 0),
-    slugEn: asStringOrNull(raw?.slugEn ?? raw?.slug_en),
-    slugAr: asStringOrNull(raw?.slugAr ?? raw?.slug_ar),
-    nameEn: String(raw?.nameEn ?? raw?.name_en ?? ''),
-    nameAr: String(raw?.nameAr ?? raw?.name_ar ?? ''),
-    seoTitleEn: asStringOrNull(raw?.seoTitleEn ?? raw?.seo_title_en),
-    seoTitleAr: asStringOrNull(raw?.seoTitleAr ?? raw?.seo_title_ar),
-    metaDescriptionEn: asStringOrNull(raw?.metaDescriptionEn ?? raw?.meta_description_en),
-    metaDescriptionAr: asStringOrNull(raw?.metaDescriptionAr ?? raw?.meta_description_ar),
-    heroIntroEn: asStringOrNull(raw?.heroIntroEn ?? raw?.hero_intro_en),
-    heroIntroAr: asStringOrNull(raw?.heroIntroAr ?? raw?.hero_intro_ar),
-    howItWorksEn: asStringOrNull(raw?.howItWorksEn ?? raw?.how_it_works_en),
-    howItWorksAr: asStringOrNull(raw?.howItWorksAr ?? raw?.how_it_works_ar),
-    usageTipsEn: asStringOrNull(raw?.usageTipsEn ?? raw?.usage_tips_en),
-    usageTipsAr: asStringOrNull(raw?.usageTipsAr ?? raw?.usage_tips_ar),
-    faqsEn: normalizeFaqs(raw?.faqsEn ?? raw?.faqs_en),
-    faqsAr: normalizeFaqs(raw?.faqsAr ?? raw?.faqs_ar),
+    id: Number(field(raw, 'id') ?? 0),
+    slugEn: textOrNull(field(raw, 'slugEn')),
+    slugAr: textOrNull(field(raw, 'slugAr')),
+    nameEn: text(field(raw, 'nameEn')),
+    nameAr: text(field(raw, 'nameAr')),
+    seoTitleEn: textOrNull(field(raw, 'seoTitleEn')),
+    seoTitleAr: textOrNull(field(raw, 'seoTitleAr')),
+    metaDescriptionEn: textOrNull(field(raw, 'metaDescriptionEn')),
+    metaDescriptionAr: textOrNull(field(raw, 'metaDescriptionAr')),
+    heroIntroEn: textOrNull(field(raw, 'heroIntroEn')),
+    heroIntroAr: textOrNull(field(raw, 'heroIntroAr')),
+    howItWorksEn: textOrNull(field(raw, 'howItWorksEn')),
+    howItWorksAr: textOrNull(field(raw, 'howItWorksAr')),
+    usageTipsEn: textOrNull(field(raw, 'usageTipsEn')),
+    usageTipsAr: textOrNull(field(raw, 'usageTipsAr')),
+    faqsEn: normalizeFaqs(field(raw, 'faqsEn')),
+    faqsAr: normalizeFaqs(field(raw, 'faqsAr')),
     isActive: isActiveRaw === undefined || isActiveRaw === null ? true : Boolean(isActiveRaw),
-    productsCount: Number(raw?.productsCount ?? raw?.products_count ?? 0),
-    isIndexable: Boolean(raw?.isIndexable ?? raw?.is_indexable),
+    productsCount: Number(field(raw, 'productsCount') ?? 0),
+    isIndexable: Boolean(field(raw, 'isIndexable')),
     featuredProducts,
     routineSteps,
     pairsWellWith,
     avoidMixingWith,
-    updatedAt: asStringOrNull(raw?.updatedAt ?? raw?.updated_at),
+    updatedAt: textOrNull(field(raw, 'updatedAt')),
   };
 }
 
@@ -206,13 +195,13 @@ async function fetchSeoLandingDetail(
       ? `/active-ingredients/${safeSlug}?limit=${limit}`
       : `/skin-concerns/${safeSlug}?limit=${limit}`;
 
-  const res = await fetchSeoApiJson<any>(endpoint, { cache: 'no-store' });
+  const res = await fetchSeoApiJson<RawRecord>(endpoint, { cache: 'no-store' });
   if (res.status !== 'ok') return res;
 
   const rawEntity =
     kind === 'ingredient'
-      ? (res.data?.activeIngredient ?? res.data?.active_ingredient ?? res.data?.ingredient ?? res.data)
-      : (res.data?.skinConcern ?? res.data?.skin_concern ?? res.data?.concern ?? res.data);
+      ? (field(res.data, 'activeIngredient') ?? res.data?.ingredient ?? res.data)
+      : (field(res.data, 'skinConcern') ?? res.data?.concern ?? res.data);
 
   if (!rawEntity || typeof rawEntity !== 'object') {
     return { status: 'not_found' };
@@ -223,13 +212,15 @@ async function fetchSeoLandingDetail(
     return { status: 'not_found' };
   }
 
-  const paginated = res.data?.products;
-  const products: Product[] = Array.isArray(paginated?.data)
-    ? paginated.data
-    : Array.isArray(paginated)
-      ? paginated
+  const paginated = res.data?.products as Product[] | LaravelPaginatedProducts | undefined;
+  const products: Product[] = Array.isArray(paginated)
+    ? paginated
+    : Array.isArray(paginated?.data)
+      ? paginated.data
       : [];
-  const total = Number(res.data?.total ?? paginated?.meta?.total ?? products.length);
+  const total = Number(
+    res.data?.total ?? (Array.isArray(paginated) ? undefined : paginated?.meta?.total) ?? products.length,
+  );
 
   return {
     status: 'ok',
@@ -256,7 +247,7 @@ export const getActiveIngredientsListServer = cache(
   async (options: FetchApiOptions = { revalidate: 900, tags: ['active-ingredients'] }): Promise<
     FetchDetailResult<SeoLandingSummary[]>
   > => {
-    const res = await fetchSeoApiJson<any[]>('/active-ingredients', options);
+    const res = await fetchSeoApiJson<unknown[]>('/active-ingredients', options);
     if (res.status !== 'ok') return res;
     const list = Array.isArray(res.data) ? res.data : [];
     return {
@@ -270,7 +261,7 @@ export const getSkinConcernsListServer = cache(
   async (options: FetchApiOptions = { revalidate: 900, tags: ['skin-concerns'] }): Promise<
     FetchDetailResult<SeoLandingSummary[]>
   > => {
-    const res = await fetchSeoApiJson<any[]>('/skin-concerns', options);
+    const res = await fetchSeoApiJson<unknown[]>('/skin-concerns', options);
     if (res.status !== 'ok') return res;
     const list = Array.isArray(res.data) ? res.data : [];
     return {

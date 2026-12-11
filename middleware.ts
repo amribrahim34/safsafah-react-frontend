@@ -6,7 +6,7 @@ const locales = ['ar', 'en'];
 const defaultLocale = 'ar';
 
 export function middleware(request: NextRequest) {
-  const { pathname, searchParams } = request.nextUrl;
+  const { pathname } = request.nextUrl;
 
   // Skip middleware for API routes, static files, Next.js internals,
   // and PostHog proxy paths (/ingest/*) so rewrites in next.config.ts work correctly.
@@ -47,7 +47,7 @@ export function middleware(request: NextRequest) {
 
     // ── Add X-Robots-Tag header for non-SEO / utility noindex pages ──
     const pathAfterLocale = pathname.slice(`/${locale}`.length) || '/';
-    if (shouldNoIndex(pathAfterLocale, searchParams.toString().length > 0)) {
+    if (shouldNoIndex(pathAfterLocale)) {
       response.headers.set('X-Robots-Tag', 'noindex, follow');
     }
 

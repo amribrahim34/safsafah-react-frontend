@@ -32,7 +32,7 @@ export const NOINDEX_PATHS = new Set([
  *
  * Matches any route whose first path segment is listed in `NOINDEX_PATHS`.
  */
-export function shouldNoIndex(pathnameWithoutLocale: string, _hasSearchParams = false): boolean {
+export function shouldNoIndex(pathnameWithoutLocale: string): boolean {
   const clean = pathnameWithoutLocale.replace(/\/+$/, '') || '/';
   const firstSegment = clean.split('/')[1] || '';
   return firstSegment !== '' && NOINDEX_PATHS.has(`/${firstSegment}`);

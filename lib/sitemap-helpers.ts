@@ -1,4 +1,5 @@
 import { unstable_cache } from 'next/cache';
+import { field, isRecord, textOrNull } from '@/lib/api/raw';
 
 export const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
@@ -177,11 +178,11 @@ const staticRoutes: {
 
 // ─── Fetchers with production fallback ────────────────────────────────────────
 
-function mapProduct(p: any): ProductSlug {
+function mapProduct(p: unknown): ProductSlug {
   return {
-    slugEn: typeof p?.slugEn === 'string' && p.slugEn.trim() ? p.slugEn.trim() : undefined,
-    slugAr: typeof p?.slugAr === 'string' && p.slugAr.trim() ? p.slugAr.trim() : undefined,
-    updatedAt: toIsoLastModified(p?.updated_at ?? p?.updatedAt),
+    slugEn: textOrNull(field(p, 'slugEn')) ?? undefined,
+    slugAr: textOrNull(field(p, 'slugAr')) ?? undefined,
+    updatedAt: toIsoLastModified(field(p, 'updated_at') ?? field(p, 'updatedAt')),
   };
 }
 
@@ -196,7 +197,7 @@ async function fetchProductsFromApi(baseUrl: string): Promise<ProductSlug[]> {
   }
 
   const firstData = await firstRes.json();
-  const rawFirstList: any[] = firstData.data ?? [];
+  const rawFirstList: unknown[] = firstData.data ?? [];
   const products: ProductSlug[] = rawFirstList.map(mapProduct);
   const lastPage: number = Number(firstData.meta?.last_page) || 1;
 
@@ -249,30 +250,30 @@ const getCachedProductSlugs = unstable_cache(
   { revalidate: 3600 },
 );
 
-function mapCollectionEntry(item: any): CollectionSlugEntry | null {
-  const slug = typeof item?.slug === 'string' && item.slug.trim() ? item.slug.trim() : null;
+function mapCollectionEntry(item: unknown): CollectionSlugEntry | null {
+  const slug = textOrNull(field(item, 'slug'));
   if (!slug) return null;
-  const isIndexable = (item?.isIndexable ?? item?.is_indexable) !== false;
   return {
     slug,
-    productsCount: Number(item?.productsCount ?? item?.products_count ?? 0),
-    isIndexable,
-    updatedAt: toIsoLastModified(item?.updated_at ?? item?.updatedAt),
+    productsCount: Number(field(item, 'productsCount') ?? 0),
+    isIndexable: field(item, 'isIndexable') !== false,
+    updatedAt: toIsoLastModified(field(item, 'updated_at') ?? field(item, 'updatedAt')),
   };
 }
 
-function flattenCategoryEntries(nodes: any[]): CollectionSlugEntry[] {
+function flattenCategoryEntries(nodes: unknown[]): CollectionSlugEntry[] {
   const result: CollectionSlugEntry[] = [];
   const seen = new Set<string>();
-  const walk = (list: any[]) => {
+  const walk = (list: unknown[]) => {
     for (const node of list) {
       const mapped = mapCollectionEntry(node);
       if (mapped && !seen.has(mapped.slug)) {
         seen.add(mapped.slug);
         result.push(mapped);
       }
-      if (Array.isArray(node?.children) && node.children.length > 0) {
-        walk(node.children);
+      const children = isRecord(node) ? node.children : undefined;
+      if (Array.isArray(children) && children.length > 0) {
+        walk(children);
       }
     }
   };
@@ -282,7 +283,7 @@ function flattenCategoryEntries(nodes: any[]): CollectionSlugEntry[] {
 
 async function fetchListWithFallback<T>(
   endpoint: string,
-  transform: (items: any[]) => T[],
+  transform: (items: unknown[]) => T[],
 ): Promise<T[]> {
   const primaryApi = normalizeApiUrl(process.env.NEXT_PUBLIC_API_BASE_URL);
   const attempt = async (baseUrl: string): Promise<T[]> => {
@@ -323,21 +324,18 @@ const getCachedBrandSlugs = unstable_cache(
   { revalidate: 3600 },
 );
 
-function mapBlogEntry(raw: any): BlogSlugEntry | null {
-  const slug = typeof raw?.slug === 'string' && raw.slug.trim() ? raw.slug.trim() : null;
+function mapBlogEntry(raw: unknown): BlogSlugEntry | null {
+  const slug = textOrNull(field(raw, 'slug'));
   if (!slug) return null;
 
-  const titleAr = typeof (raw?.titleAr ?? raw?.title_ar) === 'string' ? (raw.titleAr ?? raw.title_ar).trim() : '';
-  const titleEn = typeof (raw?.titleEn ?? raw?.title_en) === 'string' ? (raw.titleEn ?? raw.title_en).trim() : '';
-  const contentAr = typeof (raw?.contentAr ?? raw?.content_ar) === 'string' ? (raw.contentAr ?? raw.content_ar).trim() : '';
-  const contentEn = typeof (raw?.contentEn ?? raw?.content_en) === 'string' ? (raw.contentEn ?? raw.content_en).trim() : '';
+  const has = (key: string) => textOrNull(field(raw, key)) !== null;
 
   return {
     slug,
-    hasAr: Boolean(titleAr && contentAr),
-    hasEn: Boolean(titleEn && contentEn),
+    hasAr: has('titleAr') && has('contentAr'),
+    hasEn: has('titleEn') && has('contentEn'),
     updatedAt: toIsoLastModified(
-      raw?.updated_at ?? raw?.updatedAt ?? raw?.published_at ?? raw?.publishedAt,
+      field(raw, 'updated_at') ?? field(raw, 'updatedAt') ?? field(raw, 'published_at') ?? field(raw, 'publishedAt'),
     ),
   };
 }
@@ -352,7 +350,7 @@ async function fetchBlogsFromApi(baseUrl: string): Promise<BlogSlugEntry[]> {
   }
 
   const firstData = await firstRes.json();
-  const rawFirstList: any[] = firstData.data ?? [];
+  const rawFirstList: unknown[] = firstData.data ?? [];
   const blogs: BlogSlugEntry[] = rawFirstList
     .map(mapBlogEntry)
     .filter((b): b is BlogSlugEntry => b !== null);
@@ -405,14 +403,12 @@ const getCachedBlogSlugs = unstable_cache(
   { revalidate: 300 },
 );
 
-function mapSeoLandingSitemapItem(raw: any): SeoLandingSitemapItem {
-  const slugEnRaw = raw?.slugEn ?? raw?.slug_en;
-  const slugArRaw = raw?.slugAr ?? raw?.slug_ar;
+function mapSeoLandingSitemapItem(raw: unknown): SeoLandingSitemapItem {
   return {
-    slugEn: typeof slugEnRaw === 'string' && slugEnRaw.trim() ? slugEnRaw.trim() : undefined,
-    slugAr: typeof slugArRaw === 'string' && slugArRaw.trim() ? slugArRaw.trim() : undefined,
-    isIndexable: (raw?.isIndexable ?? raw?.is_indexable) === true,
-    updatedAt: toIsoLastModified(raw?.updated_at ?? raw?.updatedAt),
+    slugEn: textOrNull(field(raw, 'slugEn')) ?? undefined,
+    slugAr: textOrNull(field(raw, 'slugAr')) ?? undefined,
+    isIndexable: field(raw, 'isIndexable') === true,
+    updatedAt: toIsoLastModified(field(raw, 'updated_at') ?? field(raw, 'updatedAt')),
   };
 }
 

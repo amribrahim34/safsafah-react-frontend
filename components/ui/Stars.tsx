@@ -1,15 +1,22 @@
 import { Star } from "lucide-react";
 
-export default function Stars({ rating = 0, size = "sm" }) {
+type StarSize = "sm" | "md" | "lg";
+
+interface StarsProps {
+  rating?: number | string | null;
+  size?: StarSize;
+}
+
+export default function Stars({ rating = 0, size = "sm" }: StarsProps) {
   const safeRating = Number(rating) || 0;
   const fullStars = Math.floor(safeRating);
   const hasHalfStar = safeRating % 1 !== 0;
   const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
 
-  const sizeClasses = {
+  const sizeClasses: Record<StarSize, string> = {
     sm: "w-4 h-4",
     md: "w-5 h-5",
-    lg: "w-6 h-6"
+    lg: "w-6 h-6",
   };
 
   return (

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import ProductThumb from '@/components/ui/ProductThumb';
 import { productsService } from '@/lib/api/services/products.service';
 import CartButtonJs from '@/components/products/CartButton';
 import WishlistButtonJs from '@/components/products/WishlistButton';
@@ -85,14 +86,12 @@ export default function WishlistGrid({ brand, lang, t }: WishlistGridProps) {
               key={product?.id}
               className="rounded-2xl border border-neutral-200 overflow-hidden"
             >
-              <div className="h-36 md:h-48 overflow-hidden">
-                <img
-                  src={product?.image ?? '/placeholder-product.png'}
-                  alt={isRTL ? product?.nameAr : product?.nameEn}
-                  className="w-full h-full object-cover"
-                  onError={(e) => {
-                    e.currentTarget.src = '/placeholder-product.png';
-                  }}
+              <div className="relative h-36 md:h-48 overflow-hidden">
+                <ProductThumb
+                  src={product?.image}
+                  alt={(isRTL ? product?.nameAr : product?.nameEn) ?? ''}
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                  fallback="/placeholder-product.png"
                 />
               </div>
 

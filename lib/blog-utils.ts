@@ -1,4 +1,5 @@
 import type { BlogCategory, BlogPost } from '@/types/models/blog';
+import { field, isRecord, text, textOrNull } from '@/lib/api/raw';
 
 export const DEFAULT_SITE_URL = 'https://safsafah.com';
 
@@ -33,105 +34,84 @@ function estimateReadTime(html: string): number {
   return Math.max(1, Math.ceil(words / 150));
 }
 
-export function normalizeBlogCategory(raw: any): BlogCategory {
+export function normalizeBlogCategory(raw: unknown): BlogCategory {
+  const postCount = field(raw, 'postCount');
   return {
-    id: Number(raw?.id ?? 0),
-    nameAr: String(raw?.nameAr ?? raw?.name_ar ?? ''),
-    nameEn: String(raw?.nameEn ?? raw?.name_en ?? ''),
-    slug: String(raw?.slug ?? ''),
-    ...(raw?.postCount != null || raw?.post_count != null
-      ? { postCount: Number(raw.postCount ?? raw.post_count) }
-      : {}),
+    id: Number(field(raw, 'id') ?? 0),
+    nameAr: text(field(raw, 'nameAr')),
+    nameEn: text(field(raw, 'nameEn')),
+    slug: text(field(raw, 'slug')),
+    ...(postCount != null ? { postCount: Number(postCount) } : {}),
   };
 }
 
-export function normalizeBlogPost(raw: any): BlogPost {
-  const rawCategories = Array.isArray(raw?.categories)
-    ? raw.categories
-    : raw?.category
-      ? [raw.category]
+/** A tag arrives either as a plain string or as an object with a name or slug. */
+function normalizeTag(tag: unknown): string {
+  if (typeof tag === 'string') return tag.trim();
+  if (isRecord(tag)) {
+    return text(tag.name ?? tag.nameEn ?? tag.nameAr ?? tag.slug).trim();
+  }
+  return '';
+}
+
+export function normalizeBlogPost(raw: unknown): BlogPost {
+  const rawCategory = field(raw, 'category');
+  const rawCategories = Array.isArray(field(raw, 'categories'))
+    ? (field(raw, 'categories') as unknown[])
+    : rawCategory
+      ? [rawCategory]
       : [];
 
-  const titleAr = typeof (raw?.titleAr ?? raw?.title_ar) === 'string'
-    ? (raw.titleAr ?? raw.title_ar).trim()
-    : '';
-  const titleEn = typeof (raw?.titleEn ?? raw?.title_en) === 'string'
-    ? (raw.titleEn ?? raw.title_en).trim()
-    : '';
-  const contentAr = typeof (raw?.contentAr ?? raw?.content_ar) === 'string'
-    ? (raw.contentAr ?? raw.content_ar)
-    : '';
-  const contentEn = typeof (raw?.contentEn ?? raw?.content_en) === 'string'
-    ? (raw.contentEn ?? raw.content_en)
-    : '';
+  const titleAr = textOrNull(field(raw, 'titleAr')) ?? '';
+  const titleEn = textOrNull(field(raw, 'titleEn')) ?? '';
+  // Content keeps its original whitespace; only its type is checked.
+  const rawContentAr = field(raw, 'contentAr');
+  const rawContentEn = field(raw, 'contentEn');
+  const contentAr = typeof rawContentAr === 'string' ? rawContentAr : '';
+  const contentEn = typeof rawContentEn === 'string' ? rawContentEn : '';
 
-  const featuredImageUrl =
-    raw?.featuredImageUrl ?? raw?.featured_image_url ?? raw?.image ?? null;
-  const ogImageUrl =
-    raw?.ogImageUrl ?? raw?.og_image_url ?? featuredImageUrl ?? null;
+  const featuredImageUrl = field(raw, 'featuredImageUrl') ?? field(raw, 'image') ?? null;
+  const ogImageUrl = field(raw, 'ogImageUrl') ?? featuredImageUrl ?? null;
 
-  const createdAt = String(raw?.createdAt ?? raw?.created_at ?? raw?.publishedAt ?? raw?.published_at ?? '');
-  const publishedAt = String(raw?.publishedAt ?? raw?.published_at ?? createdAt ?? '');
-  const updatedAt = String(raw?.updatedAt ?? raw?.updated_at ?? publishedAt ?? createdAt ?? '');
+  const createdAt = text(field(raw, 'createdAt') ?? field(raw, 'publishedAt'));
+  const publishedAt = text(field(raw, 'publishedAt') ?? createdAt);
+  const updatedAt = text(field(raw, 'updatedAt') ?? publishedAt);
 
   const estimatedReadTime = estimateReadTime(contentAr || contentEn);
-  const rawReadTime = Number(raw?.readTime ?? raw?.read_time);
+  const rawReadTime = Number(field(raw, 'readTime'));
   const readTime =
     Number.isFinite(rawReadTime) &&
     (rawReadTime > 1 || (rawReadTime === 1 && estimatedReadTime <= 1))
       ? rawReadTime
       : estimatedReadTime;
 
-  const rawTags = Array.isArray(raw?.tags) ? raw.tags : [];
-  const tags: string[] = rawTags
-    .map((tag: any) => {
-      if (typeof tag === 'string') return tag.trim();
-      if (tag && typeof tag === 'object') {
-        return String(tag.name ?? tag.nameEn ?? tag.nameAr ?? tag.slug ?? '').trim();
-      }
-      return '';
-    })
-    .filter(Boolean);
-
-  const authorRaw = raw?.authorName ?? raw?.author_name;
-  const authorName =
-    typeof authorRaw === 'string' && authorRaw.trim() ? authorRaw.trim() : 'Safsafah';
-
-  const rawSeoTitle = raw?.seoTitle ?? raw?.seo_title;
-  const rawMetaDescription = raw?.metaDescription ?? raw?.meta_description;
+  const rawTags = field(raw, 'tags');
+  const tags: string[] = (Array.isArray(rawTags) ? rawTags : []).map(normalizeTag).filter(Boolean);
 
   return {
-    id: Number(raw?.id ?? 0),
-    slug: String(raw?.slug ?? raw?.id ?? '').trim(),
+    id: Number(field(raw, 'id') ?? 0),
+    slug: text(field(raw, 'slug') ?? field(raw, 'id')).trim(),
     titleAr,
     titleEn,
     contentAr,
     contentEn,
-    seoTitle: typeof rawSeoTitle === 'string' && rawSeoTitle.trim() ? rawSeoTitle.trim() : null,
-    metaDescription:
-      typeof rawMetaDescription === 'string' && rawMetaDescription.trim()
-        ? rawMetaDescription.trim()
-        : null,
-    authorName,
-    featuredImageUrl:
-      typeof featuredImageUrl === 'string' && featuredImageUrl.trim()
-        ? featuredImageUrl.trim()
-        : null,
-    ogImageUrl:
-      typeof ogImageUrl === 'string' && ogImageUrl.trim() ? ogImageUrl.trim() : null,
-    image:
-      typeof featuredImageUrl === 'string' && featuredImageUrl.trim()
-        ? featuredImageUrl.trim()
-        : null,
+    seoTitle: textOrNull(field(raw, 'seoTitle')),
+    metaDescription: textOrNull(field(raw, 'metaDescription')),
+    authorName: textOrNull(field(raw, 'authorName')) ?? 'Safsafah',
+    featuredImageUrl: textOrNull(featuredImageUrl),
+    ogImageUrl: textOrNull(ogImageUrl),
+    image: textOrNull(featuredImageUrl),
     readTime,
     publishedAt,
     createdAt,
     updatedAt,
-    categories: rawCategories.map(normalizeBlogCategory).filter((c: BlogCategory) => c.id > 0 || c.slug),
+    categories: rawCategories
+      .map(normalizeBlogCategory)
+      .filter((c: BlogCategory) => c.id > 0 || c.slug),
     ...(tags.length > 0 ? { tags } : {}),
-    excerptAr: raw?.excerptAr ?? raw?.excerpt_ar ?? null,
-    excerptEn: raw?.excerptEn ?? raw?.excerpt_en ?? null,
-    featured: Boolean(raw?.featured),
+    excerptAr: (field(raw, 'excerptAr') as string | null | undefined) ?? null,
+    excerptEn: (field(raw, 'excerptEn') as string | null | undefined) ?? null,
+    featured: Boolean(isRecord(raw) && raw.featured),
   };
 }
 

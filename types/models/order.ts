@@ -1,6 +1,7 @@
 // Order and payment related types based on actual usage
 import { LocalizedText, Address } from './common';
 import { AppliedPromoCode } from './cart';
+import type { ApiUserProfile } from './user';
 
 export type OrderStatus = 'Placed' | 'Confirmed' | 'Processing' | 'Shipped' | 'Out for Delivery' | 'Delivered' | 'Returned' | 'Canceled' | 'Refunded';
 
@@ -65,7 +66,7 @@ export interface OrderPayment {
   gatewayTransactionId?: string;
   processedAt?: string;
   failureReason?: string;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
 }
 
 export interface OrderRefund {
@@ -151,14 +152,7 @@ export interface GuestOrderRequest {
 }
 
 export interface GuestOrderResponse {
-  user: {
-    id: number;
-    name: string;
-    email: string;
-    mobile: string;
-    points: number;
-    addresses: any[];
-  };
+  user: ApiUserProfile;
   order: Order;
   token: string;
 }
@@ -203,4 +197,76 @@ export interface OrderStatistics {
   statusBreakdown: Record<string, number>;
   monthlyRevenue: Record<string, number>;
   topProducts: Array<{ productId: string; count: number; revenue: number }>;
+}
+
+/**
+ * Paginated order item from API
+ */
+export interface PaginatedOrderItem {
+  id: number;
+  userId: number;
+  total: number;
+  subtotal: number;
+  tax: number;
+  shipping: number;
+  discount: number;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+  address: {
+    id: number;
+    user_id: number;
+    name: string | null;
+    latitude: number;
+    longitude: number;
+    details: string;
+    notes: string | null;
+    created_at: string;
+    updated_at: string;
+  };
+  items: Array<{
+    id: number;
+    orderId: number;
+    quantity: number;
+    unitPrice: number;
+    total: number;
+    product: {
+      id: number;
+      nameAr: string;
+      nameEn: string;
+      descriptionAr: string;
+      descriptionEn: string;
+      categoryId: number;
+      brandId: number;
+      price: number;
+      sku: string;
+      createdAt: string;
+      updatedAt: string;
+      image: string;
+    };
+    createdAt: string;
+    updatedAt: string;
+  }>;
+}
+
+/**
+ * Paginated orders response (Laravel paginator format)
+ */
+export interface PaginatedOrdersResponse {
+  data: PaginatedOrderItem[];
+  links: {
+    first: string | null;
+    last: string | null;
+    prev: string | null;
+    next: string | null;
+  };
+  meta: {
+    current_page: number;
+    from: number | null;
+    last_page: number;
+    path: string;
+    per_page: number;
+    to: number | null;
+    total: number;
+  };
 }

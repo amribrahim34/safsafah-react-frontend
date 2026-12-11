@@ -31,3 +31,33 @@ export interface CatalogFiltersResponse {
   categories: CatalogFilterCategory[];
   brands: CatalogFilterBrand[];
 }
+
+/**
+ * A selectable option in any filter list (brand, category, skin type, skin concern, ingredient).
+ * Some endpoints also send snake_case names, so both spellings are optional.
+ */
+export interface FilterOption {
+  id: number;
+  nameAr: string;
+  nameEn: string;
+  name_ar?: string;
+  name_en?: string;
+  slugAr?: string | null;
+  slugEn?: string | null;
+  children?: FilterOption[];
+}
+
+/** Every filter list the catalog offers, as held in the store. */
+export interface CatalogFilterLists {
+  categories: FilterOption[];
+  brands: FilterOption[];
+  skinTypes: FilterOption[];
+  skinConcerns: FilterOption[];
+}
+
+/** A removable chip describing one active catalog filter. */
+export interface FilterPill {
+  key: string;
+  label: string;
+  value: unknown;
+}

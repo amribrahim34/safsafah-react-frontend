@@ -44,7 +44,7 @@ export const beautyProfileService = {
 
     // Handle different response structures
     if ('data' in response && response.data) {
-      return (response as any).data;
+      return (response as unknown as { data: BeautyQuestionnaireOptions }).data;
     }
 
     // If the API returns data directly wrapped

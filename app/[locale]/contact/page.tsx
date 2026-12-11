@@ -7,7 +7,7 @@ import { getFixedT } from '@/lib/i18n-helpers';
 import { BRAND } from '@/content/brand';
 import { settingsService, type SiteSettings } from '@/lib/api/services';
 
-import QuickFAQ from '@/components/QuickFAQ';
+import QuickFAQ, { type QuickFAQTranslations } from '@/components/QuickFAQ';
 import ContactCards from './_components/ContactCards';
 import ContactForm, { type ContactFormTranslations } from './_components/ContactForm';
 import ResponseHoursPanel from './_components/ResponseHoursPanel';
@@ -62,7 +62,7 @@ export default function ContactPage() {
         </section>
 
         <section className="px-4 pb-10">
-          <QuickFAQ  t={t('faq', { returnObjects: true })} />
+          <QuickFAQ t={t('faq', { returnObjects: true }) as QuickFAQTranslations} />
         </section>
       </main>
 

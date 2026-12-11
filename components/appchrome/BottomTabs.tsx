@@ -1,10 +1,11 @@
 'use client';
 
 import { useAppSelector } from "@/store/hooks";
-import { Home, Grid2X2, ShoppingCart, User2 } from "lucide-react";
+import { Home, Grid2X2, ShoppingCart, User2, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useParams } from "next/navigation";
-import { useState, useEffect } from "react";
+import type { MouseEvent } from "react";
+import { useIsClient } from "@/hooks/useIsClient";
 import { BRAND } from "@/content/brand";
 import { shouldHideBottomTabs } from "@/lib/bottom-tabs";
 
@@ -14,8 +15,7 @@ export default function BottomTabs() {
   const { isAuthenticated } = useAppSelector((state) => state.auth);
   const cart = useAppSelector((state) => state.cart.cart);
   const localItems = useAppSelector((state) => state.cart.localItems);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useIsClient();
   const authState = mounted ? isAuthenticated : false;
 
   // Pages with their own fixed bottom bar (sticky add-to-cart, cart/checkout totals, landing
@@ -39,7 +39,7 @@ export default function BottomTabs() {
     account: isAr ? "حسابي"   : "Account",
   };
 
-  const tabs = [
+  const tabs: Array<{ path: string; icon: LucideIcon; label: string; auth: boolean; badge?: number }> = [
     { path: `/${locale}`,         icon: Home,         label: labels.home,    auth: false },
     { path: `/${locale}/catalog`, icon: Grid2X2,      label: labels.cats,    auth: false },
     // Guests have a cart too (it lives in localStorage), so the cart tab is never auth-gated.
@@ -49,7 +49,7 @@ export default function BottomTabs() {
 
   // Tapping the tab you are already on does nothing useful, and people tap it again and
   // again. Scrolling back to the top at least answers the tap.
-  const handleTabClick = (event, isActive) => {
+  const handleTabClick = (event: MouseEvent, isActive: boolean) => {
     if (!isActive) return;
     event.preventDefault();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -75,7 +75,7 @@ export default function BottomTabs() {
             >
               <span className="relative">
                 <Icon className="w-5 h-5" />
-                {tab.badge > 0 && (
+                {tab.badge !== undefined && tab.badge > 0 && (
                   <span
                     className="absolute -top-1.5 -end-2 min-w-[16px] h-4 px-1 rounded-full text-[10px] leading-4 text-center text-white font-bold"
                     style={{ background: BRAND.primary }}

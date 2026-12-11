@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
+import Image from 'next/image';
 import { Camera, ShoppingBag, Heart, Gift, LucideIcon } from 'lucide-react';
 import type { User } from '@/types/models/user';
 import type { BrandConfig, OverviewHeaderTranslations } from './_types';
@@ -40,7 +41,7 @@ function QuickAction({ icon: Icon, label, href, brand }: QuickActionProps) {
   );
 }
 
-export default function OverviewHeader({ brand, lang, user, t }: OverviewHeaderProps) {
+export default function OverviewHeader({ brand, user, t }: OverviewHeaderProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const greeting = t.greeting.replace('{{name}}', first(user?.name || ''));
 
@@ -49,7 +50,7 @@ export default function OverviewHeader({ brand, lang, user, t }: OverviewHeaderP
       <div className="flex items-center gap-4">
         <div className="relative w-16 h-16 rounded-full overflow-hidden border border-neutral-300 bg-white flex items-center justify-center text-lg font-bold">
           {user?.avatar ? (
-            <img src={user.avatar} alt="avatar" className="w-full h-full object-cover" />
+            <Image src={user.avatar} alt="avatar" fill sizes="64px" className="object-cover" />
           ) : (
             initials(user?.name || '')
           )}

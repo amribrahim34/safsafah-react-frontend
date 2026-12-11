@@ -7,6 +7,7 @@
 
 import { createSlice, createAsyncThunk, type PayloadAction } from '@reduxjs/toolkit';
 import { authService, tokenManager, usersService } from '@/lib/api';
+import type { ApiUserProfile } from '@/types/models/user';
 import type {
   User,
   LoginRequest,
@@ -84,7 +85,7 @@ export const logout = createAsyncThunk<void, void, { rejectValue: string }>(
 /**
  * Async thunk for fetching user profile
  */
-export const fetchUserProfile = createAsyncThunk<any, void, { rejectValue: string }>(
+export const fetchUserProfile = createAsyncThunk<ApiUserProfile, void, { rejectValue: string }>(
   'auth/fetchUserProfile',
   async (_, { rejectWithValue }) => {
     try {

@@ -1,6 +1,7 @@
 import { cache } from 'react';
 import { env } from '@/config';
 import { encodeSlugSegment, stripHtmlAndDecodeEntities } from '@/lib/seo';
+import { field, isRecord, text } from '@/lib/api/raw';
 import type {
   BrandSeoItem,
   CategoryDetailApiData,
@@ -205,16 +206,15 @@ export const getAllBrandsServer = cache(async (): Promise<BrandSeoItem[]> => {
   return res.data;
 });
 
-function normalizeFilterOption(raw: any): FilterOptionItem {
+function normalizeFilterOption(raw: unknown): FilterOptionItem {
+  const r = isRecord(raw) ? raw : {};
   return {
-    id: Number(raw.id),
-    nameAr: String(raw.nameAr ?? raw.name_ar ?? ''),
-    nameEn: String(raw.nameEn ?? raw.name_en ?? ''),
-    slug: raw.slug ?? null,
-    productsCount: typeof raw.productsCount === 'number' ? raw.productsCount : undefined,
-    children: Array.isArray(raw.children)
-      ? raw.children.map(normalizeFilterOption)
-      : undefined,
+    id: Number(r.id),
+    nameAr: text(field(r, 'nameAr')),
+    nameEn: text(field(r, 'nameEn')),
+    slug: (r.slug as string | null | undefined) ?? null,
+    productsCount: typeof r.productsCount === 'number' ? r.productsCount : undefined,
+    children: Array.isArray(r.children) ? r.children.map(normalizeFilterOption) : undefined,
   };
 }
 
@@ -263,10 +263,10 @@ function dedupeCategoryFilterTree(items: FilterOptionItem[]): FilterOptionItem[]
 export const getCollectionFilterOptionsServer = cache(
   async (): Promise<CollectionFilterOptions> => {
     const [brandsRes, categoriesRes, skinTypesRes, skinConcernsRes] = await Promise.all([
-      fetchApiJson<any[]>('/filters/brands', { revalidate: 3600, tags: ['brands'] }),
-      fetchApiJson<any[]>('/filters/categories', { revalidate: 3600, tags: ['categories'] }),
-      fetchApiJson<any[]>('/filters/skin-types', { revalidate: 3600 }),
-      fetchApiJson<any[]>('/filters/skin-concerns', { revalidate: 3600 }),
+      fetchApiJson<unknown[]>('/filters/brands', { revalidate: 3600, tags: ['brands'] }),
+      fetchApiJson<unknown[]>('/filters/categories', { revalidate: 3600, tags: ['categories'] }),
+      fetchApiJson<unknown[]>('/filters/skin-types', { revalidate: 3600 }),
+      fetchApiJson<unknown[]>('/filters/skin-concerns', { revalidate: 3600 }),
     ]);
 
     return {
@@ -675,7 +675,7 @@ export const getRelatedBrandsByConcernServer = cache(
 
     const frequency = new Map<number, number>();
     for (const p of concernProducts.products) {
-      const bId = p.brand?.id ?? (p as any).brandId;
+      const bId = p.brand?.id ?? (p as { brandId?: unknown }).brandId;
       if (typeof bId === 'number' && bId !== brandId) {
         frequency.set(bId, (frequency.get(bId) ?? 0) + 1);
       }

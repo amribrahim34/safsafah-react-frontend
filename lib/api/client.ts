@@ -5,7 +5,7 @@
  * and response transformation.
  */
 
-import axios, { AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'axios';
+import axios, { AxiosHeaders, AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { env } from '@/config';
 import type { ApiResponse, ApiError } from '@/types';
 import { buildAuthUrl, shouldRedirectToLoginOn401 } from '@/lib/auth-redirect';
@@ -110,7 +110,7 @@ function createApiClient(): AxiosInstance {
 
       // Ensure headers object exists
       if (!config.headers) {
-        config.headers = {} as any;
+        config.headers = new AxiosHeaders();
       }
 
       // Always set Content-Type and Accept for requests
@@ -241,9 +241,14 @@ export const apiClient = createApiClient();
  * Setup function to inject store into API client for auth state management
  * This allows the API client to dispatch Redux actions on 401 errors
  */
-let storeInstance: any = null;
+/** The only part of the Redux store the client needs. Avoids importing the store (circular). */
+interface DispatchingStore {
+  dispatch: (action: { type: string }) => unknown;
+}
 
-export const setupApiInterceptors = (store: any) => {
+let storeInstance: DispatchingStore | null = null;
+
+export const setupApiInterceptors = (store: DispatchingStore) => {
   storeInstance = store;
 };
 

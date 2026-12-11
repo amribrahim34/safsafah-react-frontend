@@ -17,6 +17,21 @@ import type {
   ApiResponse,
   CatalogFiltersResponse,
 } from '@/types';
+import type { FilterOption } from '@/types/api/catalog-filters.types';
+
+/**
+ * Some endpoints wrap their payload as `{ data: ... }` and some return it bare. Handles both.
+ */
+function unwrapData<T>(response: unknown): T {
+  const wrapped = response as { data?: T };
+  return (wrapped.data ?? response) as T;
+}
+
+/** A paginated Laravel response, as returned by `/products`. */
+interface PaginatedProductsResponse {
+  data: Product[];
+  meta: { current_page: number; per_page: number; total: number };
+}
 
 export const productsService = {
   /**
@@ -34,14 +49,7 @@ export const productsService = {
     if (typeof params.sale === 'boolean') {
       params.sale = params.sale ? 1 : 0;
     }
-    const response = await get<Product[]>('/products', params) as any as {
-      data: Product[];
-      meta: {
-        current_page: number;
-        per_page: number;
-        total: number;
-      };
-    };
+    const response = (await get<Product[]>('/products', params)) as unknown as PaginatedProductsResponse;
 
     return {
       products: response.data,
@@ -58,9 +66,7 @@ export const productsService = {
    * @note Backend returns Product directly (not wrapped in ApiResponse)
    */
   async getProduct(productId: string | number): Promise<Product> {
-    const response = await get<any>(`/products/${productId}`);
-    // API returns { data: Product } — unwrap it
-    return (response.data ?? response) as unknown as Product;
+    return unwrapData<Product>(await get<Product>(`/products/${productId}`));
   },
 
   /**
@@ -69,8 +75,7 @@ export const productsService = {
    * @returns Product details
    */
   async getProductBySlug(slug: string): Promise<Product> {
-    const response = await get<any>(`/products/${encodeSlugSegment(slug)}`);
-    return (response.data ?? response) as unknown as Product;
+    return unwrapData<Product>(await get<Product>(`/products/${encodeSlugSegment(slug)}`));
   },
 
   /**
@@ -144,13 +149,13 @@ export const productsService = {
     productId: string | number,
     rating: number,
     comment: string
-  ): Promise<any> {
-    const response = await post<any>('/reviews', {
+  ): Promise<ProductReview> {
+    const response = await post<ProductReview>('/reviews', {
       product_id: productId,
       rating,
       comment,
     });
-    return response as any;
+    return response as unknown as ProductReview;
   },
 
   /**
@@ -164,12 +169,12 @@ export const productsService = {
     reviewId: string | number,
     rating: number,
     comment: string
-  ): Promise<any> {
-    const response = await put<any>(`/reviews/${reviewId}/update`, {
+  ): Promise<ProductReview> {
+    const response = await put<ProductReview>(`/reviews/${reviewId}/update`, {
       rating,
       comment,
     });
-    return response as any;
+    return response as unknown as ProductReview;
   },
 
   /**
@@ -241,52 +246,46 @@ export const productsService = {
    * @note Backend returns CatalogFiltersResponse directly (not wrapped in ApiResponse)
    */
   async getCatalogFilters(): Promise<CatalogFiltersResponse> {
-    const response = await get<any>('/catalog-filters');
-    return response as unknown as CatalogFiltersResponse;
+    return (await get<CatalogFiltersResponse>('/catalog-filters')) as unknown as CatalogFiltersResponse;
   },
 
   /**
    * Fetches active ingredients for filter
    * @returns List of active ingredients
    */
-  async getActiveIngredients(): Promise<any[]> {
-    const response = await get<any>('/filters/active-ingredients');
-    return response.data || response;
+  async getActiveIngredients(): Promise<FilterOption[]> {
+    return unwrapData<FilterOption[]>(await get<FilterOption[]>('/filters/active-ingredients'));
   },
 
   /**
    * Fetches brands for filter
    * @returns List of brands
    */
-  async getBrands(): Promise<any[]> {
-    const response = await get<any>('/filters/brands');
-    return response.data || response;
+  async getBrands(): Promise<FilterOption[]> {
+    return unwrapData<FilterOption[]>(await get<FilterOption[]>('/filters/brands'));
   },
 
   /**
    * Fetches categories for filter
    * @returns List of categories
    */
-  async getCategories(): Promise<any[]> {
-    const response = await get<any>('/filters/categories');
-    return response.data || response;
+  async getCategories(): Promise<FilterOption[]> {
+    return unwrapData<FilterOption[]>(await get<FilterOption[]>('/filters/categories'));
   },
 
   /**
    * Fetches skin concerns for filter
    * @returns List of skin concerns
    */
-  async getSkinConcerns(): Promise<any[]> {
-    const response = await get<any>('/filters/skin-concerns');
-    return response.data || response;
+  async getSkinConcerns(): Promise<FilterOption[]> {
+    return unwrapData<FilterOption[]>(await get<FilterOption[]>('/filters/skin-concerns'));
   },
 
   /**
    * Fetches skin types for filter
    * @returns List of skin types
    */
-  async getSkinTypes(): Promise<any[]> {
-    const response = await get<any>('/filters/skin-types');
-    return response.data || response;
+  async getSkinTypes(): Promise<FilterOption[]> {
+    return unwrapData<FilterOption[]>(await get<FilterOption[]>('/filters/skin-types'));
   },
 };

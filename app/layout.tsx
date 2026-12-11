@@ -58,6 +58,8 @@ export default async function RootLayout({
 
         {process.env.NEXT_PUBLIC_FB_PIXEL_ID && (
           <noscript>
+            {/* A tracking pixel for visitors without JavaScript; next/image needs JavaScript. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               height="1"
               width="1"

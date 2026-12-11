@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import ProductThumb from '@/components/ui/ProductThumb';
 import Link from 'next/link';
 import { X, MapPin, Calendar, Package } from 'lucide-react';
 import { getLocalizedPath } from '@/lib/locale-navigation';
@@ -116,12 +117,8 @@ export default function OrderDetailsModal({
                 const lineTotal = item.total ?? item.unitPrice * item.quantity;
                 return (
                   <div key={item.id} className="flex items-center gap-3 p-3 bg-white">
-                    <div className="w-12 h-12 rounded-xl overflow-hidden border border-neutral-200 shrink-0 bg-neutral-50">
-                      <img
-                        src={item.product?.image || '/placeholder.png'}
-                        alt={name || ''}
-                        className="w-full h-full object-cover"
-                      />
+                    <div className="relative w-12 h-12 rounded-xl overflow-hidden border border-neutral-200 shrink-0 bg-neutral-50">
+                      <ProductThumb src={item.product?.image} alt={name || ''} sizes="48px" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="text-sm font-semibold text-neutral-900 truncate">

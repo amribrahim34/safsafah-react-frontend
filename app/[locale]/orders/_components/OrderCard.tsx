@@ -27,6 +27,8 @@ interface RenderActionsParams {
   fmt: (n: number) => string;
 }
 
+const STAGES = ['Placed', 'Confirmed', 'Shipped', 'Delivered'];
+
 export default function OrderCard({ lang = 'ar', brand, order, onCancel }: OrderCardProps) {
   const isRTL = lang === 'ar';
   const [settings, setSettings] = useState<Settings | null>(null);
@@ -43,7 +45,6 @@ export default function OrderCard({ lang = 'ar', brand, order, onCancel }: Order
       maximumFractionDigits: 0,
     }).format(n);
 
-  const STAGES = ['Placed', 'Confirmed', 'Shipped', 'Delivered'];
   const reached = Math.min(order.stages.length, STAGES.length);
   const progressPct = Math.min(100, (reached / STAGES.length) * 100);
 
