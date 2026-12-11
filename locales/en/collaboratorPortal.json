@@ -1,0 +1,150 @@
+{
+  "apply": {
+    "metaTitle": "Apply to the collaboration program | Safsafah",
+    "title": "Apply to the collaboration program",
+    "intro": "Tell us where your audience follows you and which code you would like. We review every application and reply once we have decided.",
+    "signedInAs": "Applying as {{name}}",
+    "linksTitle": "Where can we find you?",
+    "linksHint": "Add at least one link to your profile or page.",
+    "instagram": "Instagram link",
+    "tiktok": "TikTok link",
+    "facebook": "Facebook link",
+    "youtube": "YouTube link",
+    "linkPlaceholder": "https://",
+    "codeTitle": "Your code",
+    "codeLabel": "Code you would like",
+    "codeHint": "Letters and numbers only, for example NOUR10. We confirm the final code and your commission when we approve you.",
+    "codePlaceholder": "NOUR10",
+    "payoutTitle": "Where should we send your earnings?",
+    "payoutHint": "Optional. You can add or change this later from your dashboard.",
+    "payoutMethod": "Method",
+    "payoutMethodPlaceholder": "Vodafone Cash, Instapay, bank transfer",
+    "payoutDetails": "Number or account",
+    "submit": "Send application",
+    "submitting": "Sending…",
+    "errors": {
+      "linkRequired": "Add at least one link where your audience can find you.",
+      "invalidUrl": "Enter a full link that starts with https://",
+      "codeFormat": "Use 3 to 30 letters or numbers, with no spaces.",
+      "generic": "We could not send your application. Please try again.",
+      "codeTaken": "This code is not available. Please try another one."
+    },
+    "success": {
+      "title": "We received your application",
+      "body": "We will review it and set up your code and commission if you are approved. You can follow the status from your collaborator dashboard.",
+      "cta": "Open my dashboard"
+    },
+    "loading": "Loading…"
+  },
+  "dashboard": {
+    "metaTitle": "Collaborator dashboard | Safsafah",
+    "title": "Collaborator dashboard",
+    "hello": "Hello, {{name}}",
+    "loading": "Loading your dashboard…",
+    "loadError": "We could not load your dashboard.",
+    "retry": "Try again",
+    "notApplied": {
+      "title": "You have not applied yet",
+      "body": "Join the collaboration program to get your own promo code and earn on every delivered order.",
+      "cta": "Apply now"
+    },
+    "status": {
+      "PENDING": {
+        "title": "Your application is under review",
+        "body": "Once you are approved, your code and commission appear here. We will contact you if we need anything else."
+      },
+      "REJECTED": {
+        "title": "We could not approve your application",
+        "body": "You are welcome to apply again with updated links.",
+        "cta": "Apply again"
+      },
+      "SUSPENDED": {
+        "title": "Your account is paused",
+        "body": "New orders do not earn commission while it is paused. Earnings you already have are not affected. Contact us if you would like to know more."
+      }
+    },
+    "code": {
+      "title": "Your promo code",
+      "copy": "Copy code",
+      "copied": "Copied",
+      "followersGet": "Your followers get {{value}}",
+      "percentOff": "{{value}}% off",
+      "amountOff": "{{value}} EGP off",
+      "inactive": "Not active",
+      "none": "Your code is not ready yet. It will appear here as soon as we set it up.",
+      "used": "Used {{count}} times"
+    },
+    "rate": {
+      "title": "Your commission",
+      "body": "{{rate}}% of each delivered order, calculated after the discount and without shipping."
+    },
+    "month": {
+      "label": "Month",
+      "hint": "Orders are counted in the month they were delivered."
+    },
+    "stats": {
+      "delivered": "Delivered orders",
+      "earned": "Earned this month",
+      "waiting": "Waiting to be paid",
+      "paid": "Paid to you so far"
+    },
+    "onTheWay": "{{count}} orders are on their way. They are not counted until they are delivered.",
+    "currency": "EGP",
+    "orders": {
+      "title": "Your orders",
+      "tabs": {
+        "delivered": "Delivered",
+        "pending": "On the way",
+        "canceled": "Canceled"
+      },
+      "columns": {
+        "order": "Order",
+        "date": "Placed",
+        "amount": "Amount counted",
+        "commission": "Your commission",
+        "status": "Status"
+      },
+      "badge": {
+        "PAID": "Paid",
+        "APPROVED": "Waiting to be paid",
+        "PENDING": "On the way",
+        "CANCELLED": "Canceled"
+      },
+      "empty": {
+        "delivered": "No delivered orders in this month yet.",
+        "pending": "No orders are on their way.",
+        "canceled": "No canceled orders."
+      },
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{page}} of {{total}}"
+    },
+    "payouts": {
+      "title": "Payments to you",
+      "empty": "No payments yet. Delivered orders are paid to you by transfer.",
+      "columns": {
+        "date": "Date",
+        "amount": "Amount",
+        "method": "Method",
+        "reference": "Reference"
+      }
+    },
+    "payoutDetails": {
+      "title": "Where we send your earnings",
+      "hint": "Add the wallet or account number we should transfer to.",
+      "method": "Method",
+      "details": "Number or account",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved",
+      "error": "We could not save your details. Please try again.",
+      "empty": "Not set yet"
+    },
+    "explainer": "How it works: an order counts once it is delivered. Canceled or refunded orders earn nothing."
+  },
+  "accountLink": {
+    "title": "Collaborator dashboard",
+    "body": "Your code, your commission and the orders you brought in.",
+    "cta": "Open dashboard"
+  }
+}

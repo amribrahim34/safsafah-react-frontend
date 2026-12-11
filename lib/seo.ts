@@ -24,6 +24,7 @@ export const NOINDEX_PATHS = new Set([
   '/catalog',
   '/contact',
   '/about',
+  '/collaborator',
 ]);
 
 /**

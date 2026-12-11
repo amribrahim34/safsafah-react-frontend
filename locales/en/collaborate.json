@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "title": "Safsafah collaboration program: earn on every order",
+    "description": "Join the Safsafah collaboration program. Get your own promo code, share it with your community, and earn a commission on every order placed with it.",
+    "siteName": "Safsafah"
+  },
+  "hero": {
+    "title": "Share what you love. Earn on every order.",
+    "body": "Join the Safsafah collaboration program. You get a personal promo code to share with your followers. They save on their order, and you earn a commission on every order placed with your code.",
+    "apply": "Apply to join",
+    "howItWorks": "See how it works",
+    "imageAlt": "A woman in warm evening light with the Giza pyramids behind her",
+    "ticket": {
+      "label": "Your personal code",
+      "code": "YOURNAME",
+      "followers": "Your followers save on their order",
+      "you": "You earn on every completed order"
+    },
+    "dashboard": "Already a collaborator? Open your dashboard"
+  },
+  "how": {
+    "title": "How it works",
+    "intro": "Four steps from applying to getting paid.",
+    "steps": [
+      {
+        "title": "Apply",
+        "body": "Log in to your Safsafah account and fill in a short application: where your audience follows you and the code you would like."
+      },
+      {
+        "title": "Get your code",
+        "body": "Once we approve you, we create your personal promo code and agree your commission rate with you. Both appear in your dashboard."
+      },
+      {
+        "title": "Share it",
+        "body": "Post it in your videos, stories and bio. Anyone who enters it at checkout gets the discount, and the order is linked to you."
+      },
+      {
+        "title": "Earn and get paid",
+        "body": "When an order is delivered, your commission is added to your balance. Canceled and refunded orders earn nothing. We transfer your balance to the account you chose and mark each order as paid."
+      }
+    ]
+  },
+  "benefits": {
+    "title": "What you get",
+    "imageAlt": "A serum bottle and its box on warm desert sand",
+    "items": [
+      {
+        "title": "A code with your name on it",
+        "body": "Your followers get a real discount, so recommending Safsafah is easy to say yes to."
+      },
+      {
+        "title": "Commission on every completed order",
+        "body": "You earn a percentage of the order value after the discount, with shipping excluded. Your rate is agreed with you and fixed on every order when it is placed."
+      },
+      {
+        "title": "A dashboard that shows everything",
+        "body": "Log in to see the orders made with your code, what you earned this month, and which orders have already been paid to you."
+      },
+      {
+        "title": "Products you can stand behind",
+        "body": "We buy every brand from its official distributor in Egypt, and customers can pay cash on delivery and return unopened products within 14 days."
+      }
+    ]
+  },
+  "dashboard": {
+    "title": "Always know where you stand",
+    "body": "Your collaborator account shows each order, its status and your commission, so you never have to ask what you are owed.",
+    "example": "Example",
+    "currency": "EGP",
+    "stats": {
+      "orders": "Orders this month",
+      "earned": "Commission earned",
+      "paid": "Paid to you",
+      "waiting": "Waiting to be paid"
+    },
+    "columns": {
+      "order": "Order",
+      "status": "Order status",
+      "commission": "Commission",
+      "payment": "Payment"
+    },
+    "orderStatus": {
+      "completed": "Completed",
+      "shipped": "Shipped",
+      "canceled": "Canceled"
+    },
+    "payment": {
+      "paid": "Paid",
+      "waiting": "Waiting",
+      "pending": "After delivery",
+      "none": "No commission"
+    }
+  },
+  "who": {
+    "title": "Who it's for",
+    "items": [
+      {
+        "title": "Creators and bloggers",
+        "body": "You already talk about skincare or beauty and your audience trusts your picks."
+      },
+      {
+        "title": "Beauty professionals",
+        "body": "You advise clients on their skin and want to point them to products you trust."
+      },
+      {
+        "title": "Community owners",
+        "body": "You run a group, a page or a channel where people ask what to buy."
+      }
+    ],
+    "promiseTitle": "What we ask in return",
+    "promiseBody": "Recommend products honestly and tell your audience what you really think. Please do not promise medical results or present a cosmetic product as a treatment."
+  },
+  "faq": {
+    "title": "Questions you may have",
+    "items": [
+      {
+        "q": "Does it cost anything to join?",
+        "a": "No. Joining is free, and there is no minimum number of orders you need to reach."
+      },
+      {
+        "q": "How much will I earn?",
+        "a": "You earn a percentage of each order's value after the promo discount, not counting shipping. We agree the rate with you when we approve your application."
+      },
+      {
+        "q": "When does an order count?",
+        "a": "Your commission counts once the order has been delivered. Orders that are still on their way show in your dashboard, but they are not added to your balance until delivery. Canceled, refunded or failed orders earn no commission."
+      },
+      {
+        "q": "How do I get paid?",
+        "a": "We transfer your earnings to the account you gave us, such as a mobile wallet or a bank account. Each transfer is recorded and every order it covers is marked as paid in your dashboard."
+      },
+      {
+        "q": "Can I have more than one code?",
+        "a": "Yes. We can create several codes for you, for example one per platform, and all of them count towards the same balance."
+      },
+      {
+        "q": "Do I need to have an account on Safsafah?",
+        "a": "Yes. Your collaborator profile is attached to your Safsafah account, which is also where you see your orders and earnings."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Ready to earn with Safsafah?",
+    "body": "Applying takes a few minutes. We review every application and reply once we have decided.",
+    "apply": "Apply to join",
+    "email": "Email",
+    "phone": "Phone",
+    "imageAlt": "A hand holding a serum bottle in front of white flowers",
+    "whatsappMessage": "Hello Safsafah, I have a question about the collaboration program.",
+    "question": "Ask a question on WhatsApp"
+  }
+}

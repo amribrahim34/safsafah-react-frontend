@@ -1,3 +1,4 @@
+import { COLLABORATE_PATH } from '@/lib/collaborate';
 import { SOURCING_PATH } from '@/lib/trust';
 
 type Bilingual = { ar: string; en: string };
@@ -31,6 +32,7 @@ export const QUICK_LINKS: FooterLink[] = [
   { path: '/quize', label: { ar: 'اختبار البشرة', en: 'Skin Quiz' }, authOnly: true },
   { path: '/about', label: { ar: 'من نحن', en: 'About Us' } },
   { path: SOURCING_PATH, label: { ar: 'كيف نختار مورّدينا', en: 'How we choose our suppliers' } },
+  { path: COLLABORATE_PATH, label: { ar: 'برنامج التعاون', en: 'Collaborate with us' } },
   { path: '/contact', label: { ar: 'تواصل معنا', en: 'Contact Us' } },
 ];
 

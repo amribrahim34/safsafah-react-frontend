@@ -11,6 +11,7 @@ import WishlistGrid from './_components/WishlistGrid';
 import BeautyProfileCard from './_components/BeautyProfileCard';
 import AddressesPayments from './_components/AddressesPayments';
 import SupportLinks from './_components/SupportLinks';
+import CollaboratorLink from './_components/CollaboratorLink';
 
 import type {
   OverviewHeaderTranslations,
@@ -82,6 +83,7 @@ export default function ProfilePage() {
 
           <aside className="space-y-6 lg:sticky lg:top-24">
             {/* <RewardsWallet brand={BRAND} lang={lang} user={user} t={rewardsT} /> */}
+            <CollaboratorLink lang={lang} />
             <AddressesPayments brand={BRAND} lang={lang} t={addressesT} />
             {/* <SettingsPanel brand={BRAND} lang={lang} user={user} t={settingsT} /> */}
             <SupportLinks brand={BRAND} lang={lang} t={supportT} />
