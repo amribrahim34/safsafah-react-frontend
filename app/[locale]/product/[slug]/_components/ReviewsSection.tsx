@@ -5,6 +5,7 @@ import RatingBreakdown from "./RatingBreakdown";
 import Reviews from "./Reviews";
 import type { Product } from '@/types/models/product';
 import type { BrandColors, LocalReview } from '../types';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface ReviewsSectionProps {
   brand: BrandColors;
@@ -27,6 +28,7 @@ export default function ReviewsSection({
   isLoadingReviews = false,
   defaultOpen = false,
 }: ReviewsSectionProps) {
+  const t = getFixedT(lang, 'productUi');
   const [open, setOpen] = useState(defaultOpen);
 
   const rating = product.averageRating ?? 0;
@@ -41,7 +43,7 @@ export default function ReviewsSection({
         {/* Header toggle */}
         <div className="flex items-center justify-between">
           <div className="font-bold text-lg">
-            {lang === "ar" ? "آراء العملاء" : "Customer reviews"}
+            {t('reviewsSection.customerReviews')}
             {reviewCount > 0 && (
               <span className="ms-2 text-sm font-normal text-neutral-500">
                 ({reviewCount})
@@ -50,8 +52,8 @@ export default function ReviewsSection({
           </div>
           <button onClick={() => setOpen((v) => !v)} className="text-sm underline">
             {open
-              ? lang === "ar" ? "إخفاء" : "Hide"
-              : lang === "ar" ? "عرض المراجعات" : "Show reviews"}
+              ? t('reviewsSection.hide')
+              : t('reviewsSection.showReviews')}
           </button>
         </div>
 
@@ -70,7 +72,7 @@ export default function ReviewsSection({
             <div className="md:col-span-2">
               {isLoadingReviews ? (
                 <div className="text-neutral-500 animate-pulse py-4">
-                  {lang === "ar" ? "جاري تحميل المراجعات..." : "Loading reviews..."}
+                  {t('reviewsSection.loadingReviews')}
                 </div>
               ) : (
                 <Reviews brand={brand} lang={lang} reviews={reviews} />

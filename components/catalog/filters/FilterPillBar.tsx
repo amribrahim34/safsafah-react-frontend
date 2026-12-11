@@ -1,5 +1,6 @@
 import React from "react";
 import type { FilterPill } from "@/types/api/catalog-filters.types";
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface BrandTokens {
   primary: string;
@@ -16,6 +17,7 @@ interface FilterPillBarProps {
 }
 
 export default function FilterPillBar({ pills, onClear, onClearAll, brand, lang }: FilterPillBarProps) {
+  const t = getFixedT(lang, 'catalog');
   if (!pills.length) return null;
 
   return (
@@ -38,7 +40,7 @@ export default function FilterPillBar({ pills, onClear, onClearAll, brand, lang 
         style={{ borderColor: brand.primary, color: brand.primary, background: "white" }}
         type="button"
       >
-        {lang === "ar" ? "مسح الكل" : "Clear all"}
+        {t('filterPillBar.clearAll')}
       </button>
     </div>
   );

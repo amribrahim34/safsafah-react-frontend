@@ -1,5 +1,6 @@
 import { BookOpen, Sparkles } from 'lucide-react';
 import { stripHtmlAndDecodeEntities } from '@/lib/seo';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface EditorialBuyingGuideProps {
   entityName: string;
@@ -24,6 +25,7 @@ export default function EditorialBuyingGuide({
   locale,
 }: EditorialBuyingGuideProps) {
   const isAr = locale === 'ar';
+  const t = getFixedT(locale, 'seoLanding');
   const cleanHowItWorks = cleanPreservingLines(howItWorks);
   const cleanUsageTips = cleanPreservingLines(usageTips);
 
@@ -53,7 +55,7 @@ export default function EditorialBuyingGuide({
                 <BookOpen className="h-5 w-5" aria-hidden="true" />
               </span>
               <h3 className="text-base sm:text-lg font-bold text-[#2C2C2C]">
-                {isAr ? 'كيف يعمل على البشرة' : 'How It Works'}
+                {t('editorialBuyingGuide.howItWorks')}
               </h3>
             </div>
             <p className="whitespace-pre-line text-sm sm:text-base leading-relaxed text-[#2C2C2C]/85">
@@ -69,7 +71,7 @@ export default function EditorialBuyingGuide({
                 <Sparkles className="h-5 w-5" aria-hidden="true" />
               </span>
               <h3 className="text-base sm:text-lg font-bold text-[#2C2C2C]">
-                {isAr ? 'نصائح الاستخدام والدمج' : 'Usage Tips & Best Practices'}
+                {t('editorialBuyingGuide.usageTipsBestPractices')}
               </h3>
             </div>
             <p className="whitespace-pre-line text-sm sm:text-base leading-relaxed text-[#2C2C2C]/85">

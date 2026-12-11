@@ -3,8 +3,8 @@
     "freeShipping": "شحن مجاني"
   },
   "landingCountdown": {
-    "n10FlashOfferEndsToday": "ينتهي عرض الخصم 10٪ اليوم خلال:",
-    "n10FlashOfferEndsIn": "ينتهي عرض الخصم 10٪ خلال:"
+    "flashOfferEndsToday": "ينتهي عرض الخصم 10٪ اليوم خلال:",
+    "flashOfferEndsIn": "ينتهي عرض الخصم 10٪ خلال:"
   },
   "landingGallery": {
     "zoomImage": "تكبير الصورة",
@@ -13,8 +13,8 @@
   },
   "landingGuestOrderForm": {
     "expressCheckoutNoLoginNeeded": "طلب سريع بدون تسجيل دخول",
-    "n1ChooseYourPreferredOffer": "١. اختاري العرض المناسب لكِ:",
-    "n2ContactDeliveryDetails": "٢. بيانات التواصل والتوصيل:",
+    "stepChooseOffer": "١. اختاري العرض المناسب لكِ:",
+    "stepContactDelivery": "٢. بيانات التواصل والتوصيل:",
     "contactDeliveryDetails": "بيانات التواصل والتوصيل:",
     "fullName": "الاسم بالكامل *",
     "eGSarahMohamed": "مثال: سارة محمد",
@@ -26,8 +26,8 @@
     "confirmingYourOrder": "جاري تأكيد طلبك...",
     "confirmOrderCashOnDelivery": "تأكيد الطلب (الدفع عند الاستلام)",
     "deliveryIn37Days": "توصيل خلال 3 إلى 7 أيام",
-    "n100DiscreetPackage": "تغليف سري محكم",
-    "n14DayReturns": "إرجاع خلال 14 يومًا"
+    "discreetPackage": "تغليف سري محكم",
+    "fourteenDayReturns": "إرجاع خلال 14 يومًا"
   },
   "landingHeroCtas": {
     "orderNowCashOnDelivery": "اطلبي الآن (دفع عند الاستلام)",
@@ -40,8 +40,8 @@
   },
   "landingReassuranceRow": {
     "deliveryIn37Days": "توصيل خلال 3 إلى 7 أيام",
-    "n100Genuine": "أصلي 100٪ ومضمون",
-    "n14DaysReturn": "استرجاع 14 يوم"
+    "genuine": "أصلي 100٪ ومضمون",
+    "fourteenDaysReturn": "استرجاع 14 يوم"
   },
   "landingStickyCta": {
     "confirmOrderCod": "تأكيد الطلب · دفع عند الاستلام",

@@ -4,6 +4,7 @@ import { getProductMedia } from "@/lib/product-media";
 import { parseProductVideoUrl } from "@/lib/product-video";
 import type { Product, ProductCategory, ProductMedia } from "@/types/models/product";
 import type { LocalReview } from "../types";
+import { getFixedT } from '@/lib/i18n-helpers';
 
 const MAX_JSONLD_IMAGES = 10;
 
@@ -224,6 +225,7 @@ export function buildProductJsonLd({
   reviews = [],
   categoryTrail,
 }: BuildProductJsonLdOptions): Record<string, unknown> {
+  const t = getFixedT(locale, 'productUi');
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://safsafah.com").replace(/\/+$/, "");
   const productUrl = `${siteUrl}/${locale}/product/${slug}`;
 
@@ -270,7 +272,7 @@ export function buildProductJsonLd({
     },
     author: {
       "@type": "Person",
-      name: r.userName?.trim() || (locale === "ar" ? "عميل" : "Customer"),
+      name: r.userName?.trim() || (t('buildProductJsonLd.customer')),
     },
     ...(r.createdAt ? { datePublished: r.createdAt } : {}),
     ...(r.comment?.trim() ? { reviewBody: r.comment.trim() } : {}),
@@ -306,7 +308,7 @@ export function buildProductJsonLd({
       {
         "@type": "ListItem",
         position: 1,
-        name: locale === "ar" ? "الرئيسية" : "Home",
+        name: t('buildProductJsonLd.home'),
         item: `${siteUrl}/${locale}`,
       },
       ...categoryBreadcrumbItems,
@@ -349,7 +351,7 @@ export function buildProductJsonLd({
           itemCondition: "https://schema.org/NewCondition",
           seller: {
             "@type": "OnlineStore",
-            name: locale === "ar" ? "صفصافة" : "Safsafah",
+            name: t('buildProductJsonLd.safsafah'),
             url: siteUrl,
           },
           hasMerchantReturnPolicy: buildReturnPolicy(),

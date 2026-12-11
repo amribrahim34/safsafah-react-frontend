@@ -6,6 +6,7 @@ import { buildAlternates, INDEX_ROBOTS } from '@/lib/seo';
 import { SOURCING_PATH, getTrustCopy } from '@/lib/trust';
 import TrustSignals from '@/components/trust/TrustSignals';
 import { dirFor, ogLocaleFor } from '@/lib/locale-codes';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
@@ -13,6 +14,7 @@ const BASE_URL =
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const lang = locale === 'en' ? 'en' : 'ar';
+  const t = getFixedT(lang, 'common');
   const { sourcing } = getTrustCopy(lang);
   const title = sourcing.title;
   const description = sourcing.metaDescription;
@@ -27,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       title,
       description,
       url: `${BASE_URL}/${lang}${SOURCING_PATH}`,
-      siteName: lang === 'ar' ? 'Safsafah | صفصافة' : 'Safsafah',
+      siteName: t('howwechoosesuppliersPage.siteName'),
       locale: ogLocaleFor(lang === 'ar'),
     },
   };

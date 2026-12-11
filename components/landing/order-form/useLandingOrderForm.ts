@@ -17,6 +17,7 @@ import { calculateShipping, type LandingBundle, type LandingLang, type LandingPr
 import { LANDING_ORDER_FORM_ID, useOrderSectionInView } from '../useOrderSectionInView';
 import { validateOrderFields, type OrderFieldErrors } from './validateOrderFields';
 import { showOrderConfirmation } from './showOrderConfirmation';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 /** Analytics `source` property shared by every event this form sends. */
 const FORM_SOURCE = 'landing_express_form';
@@ -33,6 +34,7 @@ interface UseLandingOrderFormParams {
 /** State, validation, analytics and submission of the express cash-on-delivery order form. */
 export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderFormParams) {
   const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'landingShared');
   const dispatch = useAppDispatch();
 
   const [selectedBundle, setSelectedBundle] = useState<BundleKey>(1);
@@ -208,10 +210,8 @@ export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderF
       resetForm();
     } catch (err) {
       const message = getOrderErrorMessage(err, {
-        offline: isAr
-          ? 'تعذّر الاتصال بالخادم. تأكدي من اتصال الإنترنت ثم اضغطي تأكيد الطلب مرة أخرى.'
-          : 'Could not reach the server. Check your connection and tap Confirm Order again.',
-        fallback: isAr ? 'يرجى المحاولة مرة أخرى' : 'Please try again',
+        offline: t('useLandingOrderForm.offline'),
+        fallback: t('useLandingOrderForm.fallback'),
       });
 
       // Without this a failed order would be invisible to analytics.

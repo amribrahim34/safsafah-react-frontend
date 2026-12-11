@@ -218,9 +218,7 @@ export function usePlaceOrder({
       const noAnswer = error instanceof ApiException && !error.statusCode;
       onError(
         noAnswer
-          ? lang === 'ar'
-            ? 'تعذّر الاتصال بالخادم. تأكدي من اتصال الإنترنت ثم حاولي مرة أخرى.'
-            : 'Could not reach the server. Check your connection and try again.'
+          ? t('messages.serverUnreachable')
           : t('messages.orderFailed'),
       );
     } finally {

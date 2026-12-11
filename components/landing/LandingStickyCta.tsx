@@ -7,6 +7,7 @@ import {
   LANDING_ORDER_SECTION_ID,
   useOrderSectionInView,
 } from './useOrderSectionInView';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface LandingStickyCtaProps {
   lang: LandingLang;
@@ -22,13 +23,13 @@ interface LandingStickyCtaProps {
  * submit button instead.
  */
 export const LandingStickyCta: React.FC<LandingStickyCtaProps> = ({ lang, className }) => {
-  const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'landingShared');
   const formInView = useOrderSectionInView();
 
   if (formInView) {
     return (
       <button type="submit" form={LANDING_ORDER_FORM_ID} className={className}>
-        {isAr ? 'تأكيد الطلب · دفع عند الاستلام' : 'Confirm Order · COD'}
+        {t('landingStickyCta.confirmOrderCod')}
       </button>
     );
   }
@@ -43,7 +44,7 @@ export const LandingStickyCta: React.FC<LandingStickyCtaProps> = ({ lang, classN
       }
       className={className}
     >
-      {isAr ? 'اطلبي الآن · دفع عند الاستلام' : 'Order Now · COD'}
+      {t('landingStickyCta.orderNowCod')}
     </button>
   );
 };

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getSettingsServer } from '@/lib/api/server';
 import { buildAlternates, INDEX_ROBOTS } from '@/lib/seo';
 import { dirFor, ogLocaleFor } from '@/lib/locale-codes';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
@@ -11,10 +12,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const lang = locale === 'en' ? 'en' : 'ar';
   const isAr = lang === 'ar';
-  const title = isAr ? 'سياسة الاسترجاع' : 'Refund Policy';
-  const description = isAr
-    ? 'تعرفي على سياسة الاسترجاع والاستبدال في صفصافة.'
-    : "Learn about Safsafah's return and refund policy.";
+  const t = getFixedT(lang, 'common');
+  const title = t('refundpolicyPage.refundPolicy');
+  const description = t('refundpolicyPage.learnAboutSafsafahSReturn');
 
   return {
     title,
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       title,
       description,
       url: `${BASE_URL}/${lang}/refund-policy`,
-      siteName: isAr ? 'Safsafah | صفصافة' : 'Safsafah',
+      siteName: t('refundpolicyPage.siteName'),
       locale: ogLocaleFor(isAr),
     },
   };

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getSiteUrl, hasEnglishBlogContent, resolveBlogTitle } from '@/lib/blog-utils';
 import { buildBlogIndexHref, type BlogQuery } from './blog-query';
 import { ogLocaleFor } from '@/lib/locale-codes';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 type Translate = (key: string) => string;
 type BlogPostSummary = {
@@ -19,6 +20,7 @@ export function buildBlogIndexMetadata(
 ): Metadata {
   const { page, categorySlug, categoryId } = query;
   const isAr = locale === 'ar';
+  const t = getFixedT(locale, 'common');
   const siteUrl = getSiteUrl();
 
   const pageSuffixAr = page > 1 ? ` – صفحة ${page}` : '';
@@ -76,7 +78,7 @@ export function buildBlogIndexMetadata(
       title,
       description,
       url: canonicalUrl,
-      siteName: isAr ? 'صفصافة | Safsafah' : 'Safsafah',
+      siteName: t('blogseo.siteName'),
       locale: ogLocaleFor(isAr),
       images: [{ url: ogImage, alt: title }],
     },

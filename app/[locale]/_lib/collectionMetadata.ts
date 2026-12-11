@@ -6,6 +6,7 @@ import type { BrandSeoItem, CategorySeoItem } from '@/types/api/collection.types
 import type { Product } from '@/types/models/product';
 import { stripHtmlTags } from '@/lib/api/server/collections';
 import { intlLocaleFor, ogLocaleFor } from '@/lib/locale-codes';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
@@ -170,6 +171,7 @@ function buildCategoryTitle(
   locale: string,
 ): { title: string; isCustom: boolean } {
   const isAr = locale === 'ar';
+  const t = getFixedT(locale, 'catalog');
   const customMeta = getLocalizedSeoText(category, locale, 'metaTitle');
   if (customMeta) {
     return { title: customMeta, isCustom: true };
@@ -177,8 +179,8 @@ function buildCategoryTitle(
 
   const name = (isAr ? category.nameAr : category.nameEn)?.trim() || category.nameEn || category.nameAr;
   const keywords = extractCategoryKeywords(products, name, locale);
-  const sep = isAr ? '، ' : ', ';
-  const suffix = isAr ? '| صفصافة' : '| Safsafah';
+  const sep = t('collectionMetadata.listSeparator');
+  const suffix = t('collectionMetadata.safsafah');
 
   const candidates: string[] = [];
   for (let count = Math.min(3, keywords.length); count >= 1; count--) {
@@ -472,6 +474,7 @@ export function buildCollectionMetadata({
 }): Metadata {
   const lang = locale === 'en' ? 'en' : 'ar';
   const isAr = lang === 'ar';
+  const t = getFixedT(locale, 'catalog');
   const routePath = pagePath(mode === 'category' ? `/category/${slug}` : `/brand/${slug}`, page);
   const canonicalUrl = `${BASE_URL}/${lang}${routePath}`;
 
@@ -526,7 +529,7 @@ export function buildCollectionMetadata({
       title: rawTitle,
       description,
       url: canonicalUrl,
-      siteName: isAr ? 'Safsafah | صفصافة' : 'Safsafah',
+      siteName: t('collectionMetadata.siteName'),
       locale: ogLocaleFor(isAr),
       images: imageUrl ? [{ url: imageUrl, alt: displayName }] : [],
     },

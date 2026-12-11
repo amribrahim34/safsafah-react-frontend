@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Product } from '@/types/models/product';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface ProductBadgesProps {
   product: Product;
@@ -44,6 +45,7 @@ function resolveItemSlug(
 export default function ProductBadges({ product, lang }: ProductBadgesProps) {
   const { activeIngredients, skinConcerns, skinTypes } = product;
   const locale: 'ar' | 'en' = lang === 'en' ? 'en' : 'ar';
+  const t = getFixedT(locale, 'productUi');
 
   const hasActiveIngredients = activeIngredients && activeIngredients.length > 0;
   const hasSkinConcerns = skinConcerns && skinConcerns.length > 0;
@@ -56,7 +58,7 @@ export default function ProductBadges({ product, lang }: ProductBadgesProps) {
       {/* Active Ingredients */}
       {hasActiveIngredients && (
         <BadgeSection
-          label={locale === 'ar' ? 'المكونات النشطة' : 'Active Ingredients'}
+          label={t('productBadges.activeIngredients')}
         >
           {activeIngredients!.map((ingredient) => {
             const label = locale === 'ar' ? ingredient.nameAr : ingredient.nameEn;
@@ -93,7 +95,7 @@ export default function ProductBadges({ product, lang }: ProductBadgesProps) {
       {/* Skin Concerns */}
       {hasSkinConcerns && (
         <BadgeSection
-          label={locale === 'ar' ? 'مشاكل البشرة' : 'Skin Concerns'}
+          label={t('productBadges.skinConcerns')}
         >
           {skinConcerns!.map((concern, index) => {
             if (typeof concern === 'string') {
@@ -142,7 +144,7 @@ export default function ProductBadges({ product, lang }: ProductBadgesProps) {
       {/* Skin Types */}
       {hasSkinTypes && (
         <BadgeSection
-          label={locale === 'ar' ? 'مثالي لـ' : 'Ideal For'}
+          label={t('productBadges.idealFor')}
         >
           {skinTypes!.map((skinType) => (
             <span

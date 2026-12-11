@@ -3,6 +3,7 @@
 import React, { useSyncExternalStore } from 'react';
 import { Clock } from 'lucide-react';
 import type { LandingLang } from './types';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 function getSecondsUntilEndOfDay(): number {
   const now = new Date();
@@ -20,7 +21,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 /** Countdown to the end of the day, shown under the price. */
 export function LandingCountdown({ lang }: { lang: LandingLang }) {
-  const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'landingShared');
   // `null` on the server and during hydration, so the clock never mismatches.
   const secondsLeft = useSyncExternalStore(subscribeToEverySecond, getSecondsUntilEndOfDay, () => null);
 
@@ -29,7 +30,7 @@ export function LandingCountdown({ lang }: { lang: LandingLang }) {
       <div className="mt-3 pt-3 border-t border-teal-100/80 flex items-center justify-between gap-2 text-xs text-neutral-500">
         <span className="inline-flex items-center gap-1.5 font-semibold text-red-600">
           <Clock className="w-3.5 h-3.5" />
-          {isAr ? 'ينتهي عرض الخصم 10٪ اليوم خلال:' : '10% Flash Offer Ends Today In:'}
+          {t('landingCountdown.flashOfferEndsToday')}
         </span>
         <span className="font-mono font-bold text-neutral-700">--:--:--</span>
       </div>
@@ -44,7 +45,7 @@ export function LandingCountdown({ lang }: { lang: LandingLang }) {
     <div className="mt-3 pt-3 border-t border-teal-100/80 flex items-center justify-between gap-2 flex-wrap">
       <div className="inline-flex items-center gap-1.5 text-xs font-bold text-red-600">
         <Clock className="w-3.5 h-3.5 animate-pulse" />
-        <span>{isAr ? 'ينتهي عرض الخصم 10٪ خلال:' : '10% Flash Offer Ends In:'}</span>
+        <span>{t('landingCountdown.flashOfferEndsIn')}</span>
       </div>
 
       <div className="flex items-center gap-1.5 tabular-nums" dir="ltr">

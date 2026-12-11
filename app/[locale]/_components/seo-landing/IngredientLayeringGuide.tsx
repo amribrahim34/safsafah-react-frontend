@@ -5,6 +5,7 @@ import type {
   SeoLandingAvoidItem,
   SeoLandingPairItem,
 } from '@/types/api/seo-landing.types';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface IngredientLayeringGuideProps {
   pairsWellWith: SeoLandingPairItem[];
@@ -22,6 +23,7 @@ export default function IngredientLayeringGuide({
   }
 
   const isAr = locale === 'ar';
+  const t = getFixedT(locale, 'seoLanding');
 
   return (
     <section
@@ -32,7 +34,7 @@ export default function IngredientLayeringGuide({
         id="layering-guide-heading"
         className="text-xl sm:text-2xl font-extrabold text-[#2C2C2C] mb-4"
       >
-        {isAr ? 'دليل الدمج والطبقات (Layering Guide)' : 'Ingredient Pairing & Layering Guide'}
+        {t('ingredientLayeringGuide.ingredientPairingLayeringGuide')}
       </h2>
 
       <div
@@ -46,7 +48,7 @@ export default function IngredientLayeringGuide({
             <div className="flex items-center gap-2 mb-4">
               <CheckCircle2 className="h-5 w-5 text-[#007F75]" aria-hidden="true" />
               <h3 className="text-base sm:text-lg font-bold text-[#2C2C2C]">
-                {isAr ? 'يتناغم بشكل ممتاز مع' : 'Pairs Well With'}
+                {t('ingredientLayeringGuide.pairsWellWith')}
               </h3>
             </div>
 
@@ -97,7 +99,7 @@ export default function IngredientLayeringGuide({
             <div className="flex items-center gap-2 mb-4">
               <AlertTriangle className="h-5 w-5 text-amber-700" aria-hidden="true" />
               <h3 className="text-base sm:text-lg font-bold text-[#2C2C2C]">
-                {isAr ? 'تجنبي دمجه في نفس الوقت مع' : 'Avoid Mixing With'}
+                {t('ingredientLayeringGuide.avoidMixingWith')}
               </h3>
             </div>
 

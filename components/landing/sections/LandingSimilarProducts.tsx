@@ -8,6 +8,7 @@ import { BRAND } from '@/content/brand';
 import type { Product } from '@/types/models/product';
 import { pick } from '../pick';
 import type { Bilingual, LandingLang } from '../types';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface LandingSimilarProductsProps {
   lang: LandingLang;
@@ -48,6 +49,7 @@ export async function LandingSimilarProducts({
   subtitle,
 }: LandingSimilarProductsProps) {
   const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'landingShared');
 
   let products: Product[];
   try {
@@ -79,7 +81,7 @@ export async function LandingSimilarProducts({
             href={`/${lang}/catalog`}
             className="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:text-teal-900 transition-colors flex-shrink-0"
           >
-            {isAr ? 'تصفحي الكتالوج كاملاً' : 'Browse Full Catalog'}
+            {t('landingSimilarProducts.browseFullCatalog')}
             <ArrowIcon className="w-4 h-4" />
           </Link>
         </div>

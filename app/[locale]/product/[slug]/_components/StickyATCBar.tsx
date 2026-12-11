@@ -6,6 +6,7 @@ import { useProductCart } from "@/hooks/useProductCart";
 import type { Product } from "@/types/models/product";
 import type { BrandColors } from '../types';
 import { intlLocaleFor } from '@/lib/locale-codes';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 const SCROLL_THRESHOLD = 500;
 
@@ -16,6 +17,7 @@ interface StickyATCBarProps {
 }
 
 export default function StickyATCBar({ product, brand, lang }: StickyATCBarProps) {
+  const t = getFixedT(lang, 'productUi');
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -61,7 +63,7 @@ export default function StickyATCBar({ product, brand, lang }: StickyATCBarProps
               onClick={handleDecrement}
               disabled={isLoading}
               style={{ color: cartItem.quantity <= 1 ? "#ef4444" : brand.primary }}
-              aria-label={lang === "ar" ? "تقليل الكمية" : "Decrease quantity"}
+              aria-label={t('stickyATCBar.decreaseQuantity')}
             >
               {cartItem.quantity <= 1 ? <Trash2 className="w-4 h-4" /> : "–"}
             </button>
@@ -79,7 +81,7 @@ export default function StickyATCBar({ product, brand, lang }: StickyATCBarProps
               onClick={handleIncrement}
               disabled={isLoading}
               style={{ color: brand.primary }}
-              aria-label={lang === "ar" ? "زيادة الكمية" : "Increase quantity"}
+              aria-label={t('stickyATCBar.increaseQuantity')}
             >
               +
             </button>
@@ -92,8 +94,8 @@ export default function StickyATCBar({ product, brand, lang }: StickyATCBarProps
             style={{ background: brand.primary }}
           >
             {isLoading
-              ? lang === "ar" ? "جاري الإضافة..." : "Adding..."
-              : lang === "ar" ? "أضِف إلى السلة" : "Add to cart"}
+              ? t('stickyATCBar.adding')
+              : t('stickyATCBar.addToCart')}
           </button>
         )}
       </div>

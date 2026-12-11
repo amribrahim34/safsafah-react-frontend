@@ -34,7 +34,8 @@
       "fileCount": "Max 5 attachments"
     },
     "success": "Message sent successfully ✅",
-    "mailtoFallback": "Opened your email client (attachments not supported via mailto)."
+    "mailtoFallback": "Opened your email client (attachments not supported via mailto).",
+    "websiteMessage": "Website Message"
   },
   "responseHours": {
     "title": "Response Hours",

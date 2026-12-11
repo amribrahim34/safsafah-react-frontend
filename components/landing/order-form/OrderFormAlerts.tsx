@@ -1,6 +1,7 @@
 import React from 'react';
 import { AlertCircle } from 'lucide-react';
 import type { LandingLang } from '../types';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface OrderFormAlertsProps {
   lang: LandingLang;
@@ -13,7 +14,7 @@ interface OrderFormAlertsProps {
 
 /** Messages above the submit button, where the shopper just tapped. */
 export function OrderFormAlerts({ lang, hasFieldErrors, submitError, alertRef }: OrderFormAlertsProps) {
-  const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'landingShared');
 
   return (
     <>
@@ -24,9 +25,7 @@ export function OrderFormAlerts({ lang, hasFieldErrors, submitError, alertRef }:
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
-            {isAr
-              ? 'لم نستطع إرسال الطلب بعد. راجعي الحقول المميزة باللون الأحمر أعلاه.'
-              : 'We could not send your order yet. Please check the fields marked in red above.'}
+            {t('orderFormAlerts.weCouldNotSendYour')}
           </span>
         </div>
       )}
@@ -38,12 +37,10 @@ export function OrderFormAlerts({ lang, hasFieldErrors, submitError, alertRef }:
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <div>
-            <p className="font-bold">{isAr ? 'لم يتم تأكيد طلبك' : 'Your order was not placed'}</p>
+            <p className="font-bold">{t('orderFormAlerts.yourOrderWasNotPlaced')}</p>
             <p className="mt-0.5 whitespace-pre-line">{submitError}</p>
             <p className="mt-1 text-xs text-red-600">
-              {isAr
-                ? 'لم يتم خصم أي مبلغ. يمكنك المحاولة مرة أخرى.'
-                : 'You have not been charged. Please try again.'}
+              {t('orderFormAlerts.youHaveNotBeenCharged')}
             </p>
           </div>
         </div>

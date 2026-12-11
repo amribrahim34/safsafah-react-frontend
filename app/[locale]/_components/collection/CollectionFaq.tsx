@@ -3,6 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import type { NormalizedFaqEntry } from '@/types/api/collection.types';
 import type { Product } from '@/types/models/product';
 import { stripHtmlTags } from '@/lib/api/server/collections';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface CollectionFaqProps {
   faq: NormalizedFaqEntry[];
@@ -86,13 +87,13 @@ export default function CollectionFaq({
   locale,
 }: CollectionFaqProps) {
   if (faq.length === 0) return null;
-  const isAr = locale === 'ar';
+  const t = getFixedT(locale, 'catalog');
   const mentions = buildProductMentions(products, locale);
 
   return (
     <section className="mt-12 border-t border-neutral-200 pt-8" aria-labelledby="collection-faq-heading">
       <h2 id="collection-faq-heading" className="text-xl md:text-2xl font-extrabold text-neutral-900 mb-4">
-        {isAr ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}
+        {t('collectionFaq.frequentlyAskedQuestions')}
       </h2>
       <div className="space-y-3">
         {faq.map((item, idx) => (

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { getSettingsServer } from '@/lib/api/server';
 import { buildAlternates, INDEX_ROBOTS } from '@/lib/seo';
 import { dirFor, ogLocaleFor } from '@/lib/locale-codes';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
@@ -12,10 +13,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const lang = locale === 'en' ? 'en' : 'ar';
   const isAr = lang === 'ar';
-  const title = isAr ? 'سياسة الشحن' : 'Shipping Policy';
-  const description = isAr
-    ? 'تعرفي على مناطق التوصيل ومواعيده وتكلفة الشحن في صفصافة. نوصل لكل أنحاء مصر خلال 3 إلى 7 أيام.'
-    : 'Delivery areas, times and shipping costs at Safsafah. We deliver across Egypt in 3 to 7 days.';
+  const t = getFixedT(lang, 'common');
+  const title = t('shippingpolicyPage.shippingPolicy');
+  const description = t('shippingpolicyPage.deliveryAreasTimesAndShipping');
 
   return {
     title,
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       title,
       description,
       url: `${BASE_URL}/${lang}/shipping-policy`,
-      siteName: isAr ? 'Safsafah | صفصافة' : 'Safsafah',
+      siteName: t('shippingpolicyPage.siteName'),
       locale: ogLocaleFor(isAr),
     },
   };
@@ -38,6 +38,7 @@ export default async function ShippingPolicy({ params }: { params: Promise<{ loc
   const { locale } = await params;
   const lang = locale === 'en' ? 'en' : 'ar';
   const dir = dirFor(lang === 'ar');
+  const t = getFixedT(lang, 'common');
 
   const siteSettings = await getSettingsServer();
 
@@ -201,7 +202,7 @@ export default async function ShippingPolicy({ params }: { params: Promise<{ loc
               {s.id === "receiving" && (
                 <p className="mt-3 text-sm">
                   <Link href={`/${lang}/refund-policy`} className="font-semibold text-[#007F75] hover:underline">
-                    {lang === 'ar' ? 'عرض سياسة الاسترجاع والاسترداد ←' : 'Read our Return & Refund Policy →'}
+                    {t('shippingpolicyPage.readOurReturnRefundPolicy')}
                   </Link>
                 </p>
               )}

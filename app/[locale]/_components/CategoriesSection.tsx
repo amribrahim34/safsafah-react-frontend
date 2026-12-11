@@ -4,8 +4,10 @@ import { getHomeCategoriesServer } from "@/lib/api/server/home";
 import SectionHeader from "./SectionHeader";
 import { env } from "@/config/env";
 import { getLocalizedPath } from '@/lib/localized-path';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 export default async function CategoriesSection({ lang }: { lang: 'ar' | 'en' }) {
+  const t = getFixedT(lang, 'common');
   const categories = await getHomeCategoriesServer();
 
   const getImageUrl = (imageUrl: string | null | undefined) => {
@@ -23,7 +25,7 @@ export default async function CategoriesSection({ lang }: { lang: 'ar' | 'en' })
 
   return (
     <section className="mx-auto px-4 py-4">
-      <SectionHeader title={lang === "ar" ? "تسوق حسب الفئة" : "Shop by category"} titleSize="base" viewAllHref={getLocalizedPath('/catalog', lang)} viewAllText={lang === "ar" ? "الكل" : "View all"} />
+      <SectionHeader title={t('categoriesSection.shopByCategory')} titleSize="base" viewAllHref={getLocalizedPath('/catalog', lang)} viewAllText={t('categoriesSection.viewAll')} />
       <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
         {categories.map((category) => {
           const categoryName = lang === "ar" ? category.nameAr : category.nameEn;
@@ -49,7 +51,7 @@ export default async function CategoriesSection({ lang }: { lang: 'ar' | 'en' })
               ) : (
                 <div className="w-full h-44 bg-neutral-200 flex items-center justify-center">
                   <span className="text-neutral-400">
-                    {lang === "ar" ? "لا توجد صورة" : "No image"}
+                    {t('categoriesSection.noImage')}
                   </span>
                 </div>
               )}

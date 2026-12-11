@@ -40,5 +40,7 @@
   "recommendedProducts": "المنتجات الموصى بها",
   "backToBlog": "العودة إلى المدونة",
   "articleNotFound": "المقال غير موجود",
-  "articleNotFoundHint": "ربما تمت إزالة هذا المقال أو تغيير رابطه."
+  "articleNotFoundHint": "ربما تمت إزالة هذا المقال أو تغيير رابطه.",
+  "breadcrumbAriaLabel": "مسار التنقل",
+  "curatedForYou": "مختارة لكِ"
 }

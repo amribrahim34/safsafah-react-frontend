@@ -62,7 +62,7 @@
   "miniCart": {
     "yourBag": "Your bag",
     "closeCart": "Close cart",
-    "n1ItemAddedFreeShipping": "1 item added. Free shipping over 500 EGP.",
+    "itemAddedFreeShipping": "1 item added. Free shipping over 500 EGP.",
     "checkout": "Checkout",
     "oneStepCloserToGlowing": "One step closer to glowing skin ✨"
   },

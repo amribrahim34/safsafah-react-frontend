@@ -4,8 +4,10 @@ import { getBrandsServer } from "@/lib/api/server/brands";
 import SectionHeader from "./SectionHeader";
 import { env } from "@/config/env";
 import { getLocalizedPath } from '@/lib/localized-path';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 export default async function BrandsSection({ lang }: { lang: 'ar' | 'en' }) {
+  const t = getFixedT(lang, 'common');
   const brands = await getBrandsServer();
 
   const getImageUrl = (imageUrl: string | null | undefined) => {
@@ -23,7 +25,7 @@ export default async function BrandsSection({ lang }: { lang: 'ar' | 'en' }) {
 
   return (
     <section className=" mx-auto px-4 py-6">
-      <SectionHeader title={lang === "ar" ? "تسوق حسب العلامة التجارية" : "Shop by brand"} viewAllHref={getLocalizedPath('/brands', lang)} viewAllText={lang === "ar" ? "الكل" : "View all"} titleSize="base" />
+      <SectionHeader title={t('brandsSection.shopByBrand')} viewAllHref={getLocalizedPath('/brands', lang)} viewAllText={t('brandsSection.viewAll')} titleSize="base" />
       <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
         {brands.map((brand) => {
           const brandName = lang === "ar" ? brand.nameAr : brand.nameEn;

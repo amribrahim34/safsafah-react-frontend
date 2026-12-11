@@ -16,6 +16,7 @@ import BrandsSection from "./_components/BrandsSection";
 import HomeProductSection from "./_components/HomeProductSection";
 import TrustSignals from "@/components/trust/TrustSignals";
 import SourcingCallout from "@/components/trust/SourcingCallout";
+import { getFixedT } from '@/lib/i18n-helpers';
 
 
 type PageProps = {
@@ -26,14 +27,10 @@ type PageProps = {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const isAr = locale !== 'en';
+  const t = getFixedT(locale, 'common');
   return {
-    title: isAr
-      ? 'صفصافة | مستحضرات تجميل ومنتجات عناية بالبشرة أصلية في مصر'
-      : 'Safsafah | Premium Cosmetics & Skincare',
-    description: isAr
-      ? 'اكتشفي صفصافة – وجهتك المثالية لأفضل مستحضرات التجميل والعناية بالبشرة. تسوّقي من أشهر الماركات، وروتينات العناية المختارة بعناية، وأحدث منتجات الجمال. استمتعي بتوصيل سريع وعروض حصرية يومية.'
-      : 'Discover Safsafah – your destination for premium cosmetics and skincare products. Shop trusted brands, expert-curated routines, and the latest beauty essentials. Enjoy fast delivery and exclusive deals every day.',
+    title: t('homePage.safsafahPremiumCosmeticsSkincare'),
+    description: t('homePage.discoverSafsafahYourDestinationFor'),
     alternates: buildAlternates(locale, ''),
     robots: {
       index: true,
@@ -45,6 +42,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function Home({ params }: PageProps) {
   const { locale } = await params;
   const lang = (locale === 'en' || locale === 'ar') ? locale : 'ar';
+  const t = getFixedT(lang, 'common');
 
   // "View all" links go to the indexable /brand and /category pages, so the homepage passes
   // link equity to them. They fall back to the noindex /catalog filter only if no slug is known.
@@ -57,9 +55,7 @@ export default async function Home({ params }: PageProps) {
     <ClientWrapper lang={lang} className="">
       <section className="mx-2 lg:mx-10">
         <h1 className="sr-only">
-          {lang === 'ar' 
-            ? 'صفصافة - أفضل منتجات العناية بالبشرة والتجميل' 
-            : 'Safsafah - Premium Skincare & Cosmetics'}
+          {t('homePage.safsafahPremiumSkincareCosmetics')}
         </h1>
         {/* Reassurance for first-time buyers: official distributors, cash on delivery, returns, delivery time */}
         <TrustSignals variant="strip" lang={lang} className="mt-4 mb-2" />
@@ -94,9 +90,7 @@ export default async function Home({ params }: PageProps) {
         mobileSrc="/banners/skin-concerns-mobile.jpg"
         desktopSrc="/banners/skin-concerns-desktop.jpg"
         alt={
-          lang === 'ar'
-            ? 'بشرتكِ فيها مشكلة؟ عندنا الحل - حب الشباب، الجفاف، التصبغات، المسامات - اكتشفي حل مشكلتكِ'
-            : 'Have a skin concern? We have the solution - Acne, Dryness, Pigmentation, Pores'
+          t('homePage.haveASkinConcernWe')
         }
       />
       <section className="mx-2 lg:mx-10">
@@ -119,9 +113,7 @@ export default async function Home({ params }: PageProps) {
         mobileSrc="/banners/routine-banner-mobile.jpg"
         desktopSrc="/banners/routine-banner-desktop.jpg"
         alt={
-          lang === 'ar'
-            ? 'روتينك الكامل في ٣ خطوات - غسول، سيروم، واقي شمس مختارين بعناية - شوفي الروتينات'
-            : 'Your complete routine in 3 steps - Cleanser, serum, sunscreen carefully selected - View routines'
+          t('homePage.yourCompleteRoutineIn3')
         }
       />
       <section className="mx-2 lg:mx-10">

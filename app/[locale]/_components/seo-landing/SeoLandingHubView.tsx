@@ -8,6 +8,7 @@ import type { SiteSettings } from '@/lib/api/services/settings.service';
 import type { SeoLandingKind, SeoLandingSummary } from '@/types/api/seo-landing.types';
 import { buildSeoLandingHubJsonLd } from '@/app/[locale]/_lib/buildSeoLandingJsonLd';
 import { dirFor, intlLocaleFor } from '@/lib/locale-codes';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface SeoLandingHubViewProps {
   kind: SeoLandingKind;
@@ -23,30 +24,23 @@ export default function SeoLandingHubView({
   settings,
 }: SeoLandingHubViewProps) {
   const isAr = locale === 'ar';
+  const t = getFixedT(locale, 'seoLanding');
   const dir = dirFor(isAr);
   const routePath = kind === 'ingredient' ? '/ingredients' : '/concerns';
   const segment = kind === 'ingredient' ? 'ingredient' : 'concern';
 
   const heading =
     kind === 'ingredient'
-      ? isAr
-        ? 'دليل المكونات الفعالة'
-        : 'Active Skincare Ingredients'
-      : isAr
-        ? 'دليل مشاكل البشرة'
-        : 'Skin Concerns Directory';
+      ? t('seoLandingHubView.activeSkincareIngredients')
+      : t('seoLandingHubView.skinConcernsDirectory');
 
   const intro =
     kind === 'ingredient'
-      ? isAr
-        ? 'استكشفي المكونات الفعالة في منتجات العناية بالبشرة المتوفرة في صفصافة مصر. اختاري أي مكون للتعرف على فوائده، وطريقة استخدامه، وأفضل المنتجات الأصلية التي تحتوي عليه.'
-        : 'Browse active skincare ingredients curated at Safsafah Egypt. Select an ingredient to explore how it works, layering compatibility, and authentic formulas available with fast delivery.'
-      : isAr
-        ? 'اختاري مشكلة البشرة التي تودين معالجتها لاستعراض المنتجات الموصى بها، والنصائح العلمية، والروتين المتكامل المتاح في صفصافة مصر.'
-        : 'Find targeted skincare routines and dermatologist-backed formulas by skin concern at Safsafah Egypt, with fast nationwide shipping and cash on delivery.';
+      ? t('seoLandingHubView.browseActiveSkincareIngredientsCurated')
+      : t('seoLandingHubView.findTargetedSkincareRoutinesAnd');
 
   const breadcrumbs: BreadcrumbItem[] = [
-    { label: isAr ? 'الرئيسية' : 'Home', href: `/${locale}` },
+    { label: t('seoLandingHubView.home'), href: `/${locale}` },
     { label: heading },
   ];
 
@@ -85,7 +79,7 @@ export default function SeoLandingHubView({
       <Breadcrumbs
         items={breadcrumbs}
         locale={locale}
-        ariaLabel={isAr ? 'مسار التنقل' : 'Breadcrumb'}
+        ariaLabel={t('seoLandingHubView.breadcrumb')}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-14">
@@ -94,12 +88,8 @@ export default function SeoLandingHubView({
             <BadgeIcon className="h-4 w-4" aria-hidden="true" />
             <span>
               {kind === 'ingredient'
-                ? isAr
-                  ? 'موسوعة المكونات'
-                  : 'Ingredient Library'
-                : isAr
-                  ? 'حلول مخصصة'
-                  : 'Targeted Skincare'}
+                ? t('seoLandingHubView.ingredientLibrary')
+                : t('seoLandingHubView.targetedSkincare')}
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-[#2C2C2C]">
@@ -138,7 +128,7 @@ export default function SeoLandingHubView({
                       </span>
                       <span className="rounded-full bg-[#8DA78A]/20 px-2.5 py-0.5 text-xs font-bold text-[#2C2C2C]">
                         {item.productsCount.toLocaleString(intlLocaleFor(isAr))}{' '}
-                        {isAr ? 'منتج' : 'products'}
+                        {t('seoLandingHubView.products')}
                       </span>
                     </div>
 
@@ -153,7 +143,7 @@ export default function SeoLandingHubView({
                   </div>
 
                   <div className="mt-4 flex items-center gap-1.5 text-xs font-bold text-[#007F75]">
-                    <span>{isAr ? 'تصفح المنتجات والدليل' : 'Explore guide & products'}</span>
+                    <span>{t('seoLandingHubView.exploreGuideProducts')}</span>
                     <ArrowIcon
                       className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
                       aria-hidden="true"
@@ -166,12 +156,8 @@ export default function SeoLandingHubView({
         ) : (
           <div className="mt-8 rounded-2xl border border-neutral-200 bg-[#FAF7F2] py-12 px-4 text-center text-neutral-600">
             {kind === 'ingredient'
-              ? isAr
-                ? 'لا توجد صفحات مكونات متاحة حاليًا.'
-                : 'No ingredient guides available right now.'
-              : isAr
-                ? 'لا توجد صفحات مشاكل بشرة متاحة حاليًا.'
-                : 'No skin concern guides available right now.'}
+              ? t('seoLandingHubView.noIngredientGuidesAvailableRight')
+              : t('seoLandingHubView.noSkinConcernGuidesAvailable')}
           </div>
         )}
       </div>

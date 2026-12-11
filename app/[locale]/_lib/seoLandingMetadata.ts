@@ -7,6 +7,7 @@ import {
 import type { SeoLandingDetail, SeoLandingKind } from '@/types/api/seo-landing.types';
 import type { Product } from '@/types/models/product';
 import { ogLocaleFor } from '@/lib/locale-codes';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
@@ -54,6 +55,7 @@ export function buildSeoLandingMetadata({
 }): Metadata {
   const lang: 'ar' | 'en' = locale === 'en' ? 'en' : 'ar';
   const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'seoLanding');
   const segment = kind === 'ingredient' ? 'ingredient' : 'concern';
 
   const displayName =
@@ -107,7 +109,7 @@ export function buildSeoLandingMetadata({
       title: rawTitle,
       description,
       url: canonicalUrl,
-      siteName: isAr ? 'Safsafah | صفصافة' : 'Safsafah',
+      siteName: t('seoLandingMetadata.siteName'),
       locale: ogLocaleFor(isAr),
       images: firstImage ? [{ url: firstImage, alt: displayName }] : [],
     },
@@ -131,26 +133,19 @@ export function buildSeoLandingHubMetadata({
 }): Metadata {
   const lang: 'ar' | 'en' = locale === 'en' ? 'en' : 'ar';
   const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'seoLanding');
   const routePath = kind === 'ingredient' ? '/ingredients' : '/concerns';
   const canonicalUrl = `${BASE_URL}/${lang}${routePath}`;
 
   const rawTitle =
     kind === 'ingredient'
-      ? isAr
-        ? 'دليل المكونات الفعالة للعناية بالبشرة في مصر | صفصافة'
-        : 'Active Skincare Ingredients Guide in Egypt | Safsafah'
-      : isAr
-        ? 'دليل مشاكل البشرة وحلولها في مصر | صفصافة'
-        : 'Skin Concerns & Targeted Solutions in Egypt | Safsafah';
+      ? t('seoLandingMetadata.activeSkincareIngredientsGuideIn')
+      : t('seoLandingMetadata.skinConcernsTargetedSolutionsIn');
 
   const description =
     kind === 'ingredient'
-      ? isAr
-        ? 'تصفحي دليل المكونات الفعالة في صفصافة مصر مثل النياسيناميد والريتينول وحمض الهيالورونيك، واكتشفي المنتجات الأصلية المناسبة لبشرتك.'
-        : 'Explore Safsafah Egypt’s directory of active skincare ingredients including niacinamide, hyaluronic acid, retinol, and more with curated routines.'
-      : isAr
-        ? 'اكتشفي حلول مشاكل البشرة في مصر عبر صفصافة مثل حب الشباب والتصبغات والجفاف والحساسية مع منتجات أصلية وروتين عناية متكامل.'
-        : 'Browse targeted skincare solutions by skin concern at Safsafah Egypt, from acne and hyperpigmentation to dryness and barrier repair.';
+      ? t('seoLandingMetadata.exploreSafsafahEgyptSDirectory')
+      : t('seoLandingMetadata.browseTargetedSkincareSolutionsBy');
 
   return {
     title: { absolute: rawTitle },
@@ -169,7 +164,7 @@ export function buildSeoLandingHubMetadata({
       title: rawTitle,
       description,
       url: canonicalUrl,
-      siteName: isAr ? 'Safsafah | صفصافة' : 'Safsafah',
+      siteName: t('seoLandingMetadata.siteName'),
       locale: ogLocaleFor(isAr),
     },
     twitter: {

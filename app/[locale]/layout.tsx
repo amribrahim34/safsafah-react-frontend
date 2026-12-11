@@ -7,6 +7,7 @@ import PromoParamCapture from '@/components/promo/PromoParamCapture';
 import Header from '@/components/header/Header';
 import { getSettingsServer } from '@/lib/api/server';
 import { buildOrganizationJsonLd } from '@/lib/seo';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
 
@@ -25,8 +26,9 @@ const metadataByLocale: Record<string, { title: string; description: string }> =
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
+  const t = getFixedT(locale, 'common');
   const meta = metadataByLocale[locale] ?? metadataByLocale['en'];
-  const brandSuffix = locale === 'ar' ? 'صفصافة' : 'Safsafah';
+  const brandSuffix = t('homeLayout.safsafah');
 
   return {
     metadataBase: new URL(BASE_URL),

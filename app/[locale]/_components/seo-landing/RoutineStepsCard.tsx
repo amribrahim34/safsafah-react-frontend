@@ -11,6 +11,7 @@ import { pushAddToCart } from '@/lib/gtmPurchase';
 import { showProductToast } from '@/lib/swal';
 import type { SeoLandingRoutineStep } from '@/types/api/seo-landing.types';
 import { intlLocaleFor } from '@/lib/locale-codes';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface RoutineStepsCardProps {
   steps: SeoLandingRoutineStep[];
@@ -33,6 +34,7 @@ export default function RoutineStepsCard({
   if (orderedSteps.length === 0) return null;
 
   const isAr = locale === 'ar';
+  const t = getFixedT(locale, 'seoLanding');
   const fmt = new Intl.NumberFormat(intlLocaleFor(isAr), {
     style: 'currency',
     currency: 'EGP',
@@ -81,7 +83,7 @@ export default function RoutineStepsCard({
       }
 
       showProductToast(
-        isAr ? 'تمت إضافة الروتين الكامل إلى السلة' : 'Full routine added to cart',
+        t('routineStepsCard.fullRoutineAddedToCart'),
         isAr,
       );
     } catch {
@@ -102,7 +104,7 @@ export default function RoutineStepsCard({
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#007F75]/10 px-3 py-1 text-xs font-bold text-[#007F75] mb-2">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{isAr ? 'روتين متكامل مقترح' : 'Curated 3-Step Routine'}</span>
+            <span>{t('routineStepsCard.curated3StepRoutine')}</span>
           </span>
           <h2
             id="routine-steps-heading"
@@ -114,7 +116,7 @@ export default function RoutineStepsCard({
 
         <div className="rounded-2xl border border-[#8DA78A]/40 bg-white px-4 py-2.5 text-start">
           <div className="text-[11px] font-semibold text-neutral-500">
-            {isAr ? 'إجمالي سعر الروتين' : 'Total Routine Price'}
+            {t('routineStepsCard.totalRoutinePrice')}
           </div>
           <div className="text-lg sm:text-xl font-black text-[#007F75]">
             {fmt.format(totalBundlePrice)}
@@ -210,7 +212,7 @@ export default function RoutineStepsCard({
           >
             <Check className="h-5 w-5" aria-hidden="true" />
             <span>
-              {isAr ? 'الروتين في السلة — عرض السلة' : 'Routine in Cart — View Cart'}
+              {t('routineStepsCard.routineInCartViewCart')}
             </span>
           </Link>
         ) : (
@@ -223,9 +225,7 @@ export default function RoutineStepsCard({
             <ShoppingBag className="h-5 w-5" aria-hidden="true" />
             <span>
               {isAddingAll
-                ? isAr
-                  ? 'جاري إضافة الروتين...'
-                  : 'Adding Full Routine...'
+                ? t('routineStepsCard.addingFullRoutine')
                 : isAr
                   ? `أضيفي الروتين الكامل للسلة (${fmt.format(totalBundlePrice)})`
                   : `Add Full Routine to Cart (${fmt.format(totalBundlePrice)})`}
@@ -239,9 +239,7 @@ export default function RoutineStepsCard({
         >
           <Sparkles className="h-4 w-4" aria-hidden="true" />
           <span>
-            {isAr
-              ? 'خذي اختبار البشرة لروتين مخصص'
-              : 'Take the Skin Quiz for a Custom Routine'}
+            {t('routineStepsCard.takeTheSkinQuizFor')}
           </span>
         </Link>
       </div>

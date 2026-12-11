@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Star, User } from "lucide-react";
 import type { BrandColors, LocalReview } from '../types';
 import { intlLocaleFor } from '@/lib/locale-codes';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface StarRowProps {
   rating: number;
@@ -34,6 +35,7 @@ interface ReviewCardProps {
  * ReviewCard – a single review item.
  */
 function ReviewCard({ review, lang }: ReviewCardProps) {
+  const t = getFixedT(lang, 'productUi');
   const [expanded, setExpanded] = useState(false);
   const date = new Date(review.createdAt).toLocaleDateString(
     intlLocaleFor(lang === "ar"),
@@ -67,8 +69,8 @@ function ReviewCard({ review, lang }: ReviewCardProps) {
           type="button"
         >
           {expanded
-            ? lang === "ar" ? "عرض أقل" : "Show less"
-            : lang === "ar" ? "اقرأ المزيد" : "Read more"}
+            ? t('reviews.showLess')
+            : t('reviews.readMore')}
         </button>
       )}
     </article>
@@ -86,10 +88,11 @@ interface ReviewsProps {
  * Horizontally-scrollable list of customer reviews.
  */
 export default function Reviews({ lang, reviews = [] }: ReviewsProps) {
+  const t = getFixedT(lang, 'productUi');
   if (!reviews.length) {
     return (
       <div className="text-center py-8 text-neutral-500">
-        {lang === "ar" ? "لا توجد مراجعات بعد" : "No reviews yet"}
+        {t('reviews.noReviewsYet')}
       </div>
     );
   }

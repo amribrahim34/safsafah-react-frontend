@@ -5,6 +5,7 @@ import type { BreadcrumbItem } from '@/components/ui/Breadcrumbs';
 import type { NormalizedSeoFaq } from '@/types/api/seo-landing.types';
 import type { Product } from '@/types/models/product';
 import { intlLocaleFor } from '@/lib/locale-codes';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
@@ -37,6 +38,7 @@ export function buildSeoLandingJsonLd({
 }): Record<string, unknown> {
   const lang = locale === 'en' ? 'en' : 'ar';
   const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'seoLanding');
   const cleanPath = pathWithoutLocale.replace(/\/+$/, '');
   const pageUrl = `${BASE_URL}/${lang}${cleanPath}`;
   const websiteId = `${BASE_URL}#website`;
@@ -108,7 +110,7 @@ export function buildSeoLandingJsonLd({
       '@type': 'WebSite',
       '@id': websiteId,
       url: BASE_URL,
-      name: isAr ? 'صفصافة' : 'Safsafah',
+      name: t('buildSeoLandingJsonLd.safsafah'),
       inLanguage: intlLocaleFor(isAr),
       publisher: { '@id': organizationId },
     },
@@ -166,6 +168,7 @@ export function buildSeoLandingHubJsonLd({
 }): Record<string, unknown> {
   const lang = locale === 'en' ? 'en' : 'ar';
   const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'seoLanding');
   const pageUrl = `${BASE_URL}/${lang}${routePath}`;
   const websiteId = `${BASE_URL}#website`;
   const breadcrumbId = `${pageUrl}#breadcrumb`;
@@ -179,7 +182,7 @@ export function buildSeoLandingHubJsonLd({
         '@type': 'WebSite',
         '@id': websiteId,
         url: BASE_URL,
-        name: isAr ? 'صفصافة' : 'Safsafah',
+        name: t('buildSeoLandingJsonLd.safsafah'),
         inLanguage: intlLocaleFor(isAr),
         publisher: { '@id': organizationId },
       },

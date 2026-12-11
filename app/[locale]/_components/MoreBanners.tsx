@@ -3,13 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale, getLocalizedPath } from "@/lib/locale-navigation";
+import { getFixedT } from '@/lib/i18n-helpers';
 
 export default function MoreBanners() {
   const lang = useLocale();
-  const isAr = lang !== 'en';
-  const altText = isAr
-    ? 'اعرفي المنتجات المناسبة لبشرتك في دقيقة - جاوبي 5 أسئلة وهنرشحلك روتين مناسب ليكي - ابدئي الاختبار'
-    : 'Find the right products for your skin in a minute - Answer 5 questions for a personalized routine - Start the quiz';
+  const t = getFixedT(lang, 'common');
+  const altText = t('moreBanners.findTheRightProductsFor');
 
   return (
     <section className="w-full py-4">

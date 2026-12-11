@@ -4,6 +4,7 @@ import type { NormalizedFaqEntry } from '@/types/api/collection.types';
 import type { Product } from '@/types/models/product';
 import { stripHtmlTags } from '@/lib/api/server/collections';
 import { intlLocaleFor } from '@/lib/locale-codes';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
@@ -41,6 +42,7 @@ export function buildCollectionJsonLd({
 }: BuildCollectionJsonLdOptions): Record<string, unknown> {
   const lang = locale === 'en' ? 'en' : 'ar';
   const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'catalog');
   const cleanPath = pathWithoutLocale.replace(/\/+$/, '');
   const pageUrl = `${BASE_URL}/${lang}${cleanPath}`;
   const websiteId = `${BASE_URL}#website`;
@@ -96,7 +98,7 @@ export function buildCollectionJsonLd({
       '@type': 'WebSite',
       '@id': websiteId,
       url: BASE_URL,
-      name: isAr ? 'صفصافة' : 'Safsafah',
+      name: t('buildCollectionJsonLd.safsafah'),
       inLanguage: intlLocaleFor(isAr),
       publisher: { '@id': organizationId },
     },

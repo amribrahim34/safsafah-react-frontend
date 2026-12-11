@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { BrandColors } from "@/types/models/brand";
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface MiniCartProps {
   /** Set to control the panel from outside; otherwise it opens on the `open-mini-cart` event. */
@@ -12,6 +13,7 @@ interface MiniCartProps {
 }
 
 export default function MiniCart({ open: controlledOpen, onClose, brand, lang }: MiniCartProps) {
+  const t = getFixedT(lang, 'productUi');
   const [openedByEvent, setOpenedByEvent] = useState(false);
   const isOpen = controlledOpen ?? openedByEvent;
 
@@ -33,18 +35,18 @@ export default function MiniCart({ open: controlledOpen, onClose, brand, lang }:
       <div className="absolute inset-0 bg-black/30" onClick={handleClose} />
       <div className="absolute right-0 top-0 h-full w-[92%] md:w-[420px] bg-white shadow-xl p-4">
         <div className="flex items-center justify-between">
-          <div className="font-bold">{lang === "ar" ? "سلة المشتريات" : "Your bag"}</div>
+          <div className="font-bold">{t('miniCart.yourBag')}</div>
           <button
             type="button"
             onClick={handleClose}
-            aria-label={lang === "ar" ? "إغلاق السلة" : "Close cart"}
+            aria-label={t('miniCart.closeCart')}
             className="text-neutral-600"
           >
             <span aria-hidden="true">✕</span>
           </button>
         </div>
         <div className="mt-3 text-sm text-neutral-700">
-          {lang === "ar" ? "منتج واحد مضاف. شحن مجاني فوق 500 جنيه." : "1 item added. Free shipping over 500 EGP."}
+          {t('miniCart.itemAddedFreeShipping')}
         </div>
         <div className="mt-4">
           <button
@@ -52,10 +54,10 @@ export default function MiniCart({ open: controlledOpen, onClose, brand, lang }:
             className="w-full px-5 py-3 rounded-2xl text-white font-semibold"
             style={{ background: brand.primary }}
           >
-            {lang === "ar" ? "إتمام الشراء" : "Checkout"}
+            {t('miniCart.checkout')}
           </button>
           <div className="text-xs text-neutral-500 mt-2">
-            {lang === "ar" ? "خطوة واحدة أقرب لبشرة متوهجة ✨" : "One step closer to glowing skin ✨"}
+            {t('miniCart.oneStepCloserToGlowing')}
           </div>
         </div>
       </div>

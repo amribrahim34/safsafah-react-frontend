@@ -2,6 +2,7 @@ import React from 'react';
 import { Lock, RotateCcw, ShieldCheck, Truck } from 'lucide-react';
 import { pick } from './pick';
 import type { Bilingual, LandingLang } from './types';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface LandingReassuranceRowProps {
   lang: LandingLang;
@@ -11,12 +12,12 @@ interface LandingReassuranceRowProps {
 
 /** Four short promises under the hero buttons: delivery, packaging, authenticity, returns. */
 export function LandingReassuranceRow({ lang, packaging }: LandingReassuranceRowProps) {
-  const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'landingShared');
   const items = [
-    { Icon: Truck, label: isAr ? 'توصيل خلال 3 إلى 7 أيام' : 'Delivery in 3–7 Days' },
+    { Icon: Truck, label: t('landingReassuranceRow.deliveryIn37Days') },
     { Icon: Lock, label: pick(lang, packaging) },
-    { Icon: ShieldCheck, label: isAr ? 'أصلي 100٪ ومضمون' : '100% Genuine' },
-    { Icon: RotateCcw, label: isAr ? 'استرجاع 14 يوم' : '14 Days Return' },
+    { Icon: ShieldCheck, label: t('landingReassuranceRow.genuine') },
+    { Icon: RotateCcw, label: t('landingReassuranceRow.fourteenDaysReturn') },
   ];
 
   return (

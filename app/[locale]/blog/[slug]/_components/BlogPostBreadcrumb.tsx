@@ -20,7 +20,7 @@ export default function BlogPostBreadcrumb({ post, locale, t }: Props) {
     <Breadcrumbs
       items={items}
       locale={locale}
-      ariaLabel={locale === 'ar' ? 'مسار التنقل' : 'Breadcrumb'}
+      ariaLabel={t('breadcrumbAriaLabel')}
     />
   );
 }

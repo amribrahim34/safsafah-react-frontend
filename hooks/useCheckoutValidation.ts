@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { isValidEgyptianMobile } from "@/lib/phone";
+import { getFixedT } from '@/lib/i18n-helpers';
 
 /**
  * Custom hook for checkout form validation
@@ -7,6 +8,7 @@ import { isValidEgyptianMobile } from "@/lib/phone";
 type CheckoutField = "fullName" | "mobile" | "address";
 
 export function useCheckoutValidation(lang: string) {
+  const t = getFixedT(lang, 'common');
   const [fieldErrors, setFieldErrors] = useState<Record<CheckoutField, string>>({
     fullName: "",
     mobile: "",
@@ -21,36 +23,28 @@ export function useCheckoutValidation(lang: string) {
     switch (field) {
       case "fullName":
         if (!value.trim()) {
-          return lang === "ar" ? "يجب إدخال الاسم" : "Name is required";
+          return t('useCheckoutValidation.nameIsRequired');
         }
         if (value.trim().length < 2) {
-          return lang === "ar"
-            ? "الاسم يجب أن يكون حرفين على الأقل"
-            : "Name must be at least 2 characters";
+          return t('useCheckoutValidation.nameMustBeAtLeast');
         }
         return "";
 
       case "mobile":
         if (!value.trim()) {
-          return lang === "ar"
-            ? "يجب إدخال رقم الموبايل"
-            : "Mobile number is required";
+          return t('useCheckoutValidation.mobileNumberIsRequired');
         }
         if (!validateEgyptianMobile(value)) {
-          return lang === "ar"
-            ? "رقم الموبايل غير صحيح. يجب أن يبدأ بـ 010 أو 011 أو 012 أو 015 ويتكون من 11 رقم"
-            : "Invalid mobile number. Must start with 010, 011, 012, or 015 and be 11 digits";
+          return t('useCheckoutValidation.invalidMobileNumberMustStart');
         }
         return "";
 
       case "address":
         if (!value.trim()) {
-          return lang === "ar" ? "يجب إدخال العنوان" : "Address is required";
+          return t('useCheckoutValidation.addressIsRequired');
         }
         if (value.trim().length < 8) {
-          return lang === "ar"
-            ? "العنوان قصير جداً. يرجى إدخال عنوان تفصيلي (8 أحرف على الأقل)"
-            : "Address too short. Please enter a detailed address (at least 8 characters)";
+          return t('useCheckoutValidation.addressTooShortPleaseEnter');
         }
         return "";
 

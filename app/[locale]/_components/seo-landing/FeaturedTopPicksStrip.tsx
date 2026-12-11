@@ -5,6 +5,7 @@ import AddToCartButton from '@/components/products/AddToCartButton';
 import { BRAND } from '@/content/brand';
 import type { SeoLandingFeaturedProduct } from '@/types/api/seo-landing.types';
 import { intlLocaleFor } from '@/lib/locale-codes';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface FeaturedTopPicksStripProps {
   items: SeoLandingFeaturedProduct[];
@@ -19,6 +20,7 @@ export default function FeaturedTopPicksStrip({
   if (topPicks.length === 0) return null;
 
   const isAr = locale === 'ar';
+  const t = getFixedT(locale, 'seoLanding');
   const fmt = new Intl.NumberFormat(intlLocaleFor(isAr), {
     style: 'currency',
     currency: 'EGP',
@@ -36,7 +38,7 @@ export default function FeaturedTopPicksStrip({
           id="editors-top-picks-heading"
           className="text-base sm:text-lg font-extrabold text-[#2C2C2C]"
         >
-          {isAr ? 'اختيارات الخبراء الأبرز' : "Editor's Top Picks"}
+          {t('featuredTopPicksStrip.editorSTopPicks')}
         </h2>
       </div>
 

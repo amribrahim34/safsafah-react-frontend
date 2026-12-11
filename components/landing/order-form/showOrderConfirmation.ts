@@ -1,6 +1,7 @@
 import { escapeHtml } from '@/lib/escape-html';
 import { formatEgp } from '@/lib/format-price';
 import type { LandingLang, LandingProductMeta } from '../types';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface OrderConfirmation {
   lang: LandingLang;
@@ -17,32 +18,31 @@ interface OrderConfirmation {
 export async function showOrderConfirmation(order: OrderConfirmation) {
   const { lang, product, units, subtotal, shipping, total } = order;
   const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'landingShared');
   const money = (value: number) => formatEgp(value, lang);
   const { default: Swal } = await import('sweetalert2');
 
   Swal.fire({
     icon: 'success',
-    title: isAr ? 'تم تأكيد طلبك بنجاح! 🎉' : 'Order Confirmed Successfully! 🎉',
+    title: t('showOrderConfirmation.orderConfirmedSuccessfully'),
     html: `
       <div style="font-size:14px;text-align:${isAr ? 'right' : 'left'};line-height:1.8;">
-        <p><strong>${isAr ? 'الاسم:' : 'Name:'}</strong> ${escapeHtml(order.customerName)}</p>
-        <p><strong>${isAr ? 'رقم الهاتف:' : 'Phone:'}</strong> ${escapeHtml(order.mobile)}</p>
-        <p><strong>${isAr ? 'المنتج:' : 'Product:'}</strong> ${escapeHtml(isAr ? product.nameAr : product.nameEn)}</p>
-        <p><strong>${isAr ? 'الكمية:' : 'Qty:'}</strong> ${units} ${escapeHtml(isAr ? product.unitLabelAr : product.unitLabelEn)}</p>
-        <p><strong>${isAr ? 'سعر المنتج:' : 'Product Price:'}</strong> ${money(subtotal)}</p>
-        <p><strong>${isAr ? 'الشحن:' : 'Shipping:'}</strong> ${shipping === 0 ? (isAr ? 'مجاني 🎉' : 'Free 🎉') : money(shipping)}</p>
-        <p><strong>${isAr ? 'الإجمالي عند الاستلام:' : 'COD Total:'}</strong> ${money(total)}</p>
+        <p><strong>${t('showOrderConfirmation.name')}</strong> ${escapeHtml(order.customerName)}</p>
+        <p><strong>${t('showOrderConfirmation.phone')}</strong> ${escapeHtml(order.mobile)}</p>
+        <p><strong>${t('showOrderConfirmation.product')}</strong> ${escapeHtml(isAr ? product.nameAr : product.nameEn)}</p>
+        <p><strong>${t('showOrderConfirmation.qty')}</strong> ${units} ${escapeHtml(isAr ? product.unitLabelAr : product.unitLabelEn)}</p>
+        <p><strong>${t('showOrderConfirmation.productPrice')}</strong> ${money(subtotal)}</p>
+        <p><strong>${t('showOrderConfirmation.shipping')}</strong> ${shipping === 0 ? (t('showOrderConfirmation.free')) : money(shipping)}</p>
+        <p><strong>${t('showOrderConfirmation.codTotal')}</strong> ${money(total)}</p>
         <hr style="margin:10px 0;border:none;border-top:1px solid #e5e5e5;" />
         <p style="color:#047857;font-weight:bold;">
           ${
-            isAr
-              ? 'سيصلك اتصال من فريق خدمة عملاء صفصافة لتأكيد موعد التسليم.'
-              : 'Our team will contact you shortly to confirm delivery.'
+            t('showOrderConfirmation.ourTeamWillContactYou')
           }
         </p>
       </div>
     `,
-    confirmButtonText: isAr ? 'تم، شكراً' : 'Great, Thank you',
+    confirmButtonText: t('showOrderConfirmation.confirmButtonText'),
     confirmButtonColor: '#237971',
   });
 }

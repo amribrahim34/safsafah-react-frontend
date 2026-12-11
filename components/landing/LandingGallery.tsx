@@ -6,6 +6,7 @@ import dynamic from 'next/dynamic';
 import { ChevronLeft, ChevronRight, Maximize2, ShieldCheck, Sparkles } from 'lucide-react';
 import { pick } from './pick';
 import type { Bilingual, LandingGalleryImage, LandingLang } from './types';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 // The viewer and its stylesheet are only needed once a shopper taps an image.
 const LandingGalleryLightbox = dynamic(() => import('./LandingGalleryLightbox'), { ssr: false });
@@ -30,6 +31,7 @@ export function LandingGallery({ images, lang, badges }: LandingGalleryProps) {
   const [lightboxRequested, setLightboxRequested] = useState(false);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'landingShared');
 
   const currentImage = images[activeIndex] || images[0];
 
@@ -101,7 +103,7 @@ export function LandingGallery({ images, lang, badges }: LandingGalleryProps) {
           type="button"
           onClick={openLightbox}
           className="absolute top-2.5 end-2.5 sm:top-3.5 sm:end-3.5 z-10 p-1.5 sm:p-2.5 rounded-full bg-white/90 backdrop-blur-md text-neutral-700 hover:text-teal-700 hover:bg-white shadow-sm transition-transform duration-200 hover:scale-105 active:scale-95"
-          aria-label={isAr ? 'تكبير الصورة' : 'Zoom Image'}
+          aria-label={t('landingGallery.zoomImage')}
         >
           <Maximize2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
         </button>
@@ -140,7 +142,7 @@ export function LandingGallery({ images, lang, badges }: LandingGalleryProps) {
                 handlePrev();
               }}
               className="absolute start-1.5 sm:start-3 top-1/2 -translate-y-1/2 z-10 p-1.5 sm:p-2 rounded-full bg-white/85 backdrop-blur-md text-neutral-700 hover:bg-white hover:text-teal-700 shadow-md transition-all active:scale-90"
-              aria-label={isAr ? 'الصورة السابقة' : 'Previous Image'}
+              aria-label={t('landingGallery.previousImage')}
             >
               {isAr ? <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" /> : <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />}
             </button>
@@ -151,7 +153,7 @@ export function LandingGallery({ images, lang, badges }: LandingGalleryProps) {
                 handleNext();
               }}
               className="absolute end-1.5 sm:end-3 top-1/2 -translate-y-1/2 z-10 p-1.5 sm:p-2 rounded-full bg-white/85 backdrop-blur-md text-neutral-700 hover:bg-white hover:text-teal-700 shadow-md transition-all active:scale-90"
-              aria-label={isAr ? 'الصورة التالية' : 'Next Image'}
+              aria-label={t('landingGallery.nextImage')}
             >
               {isAr ? <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" /> : <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />}
             </button>

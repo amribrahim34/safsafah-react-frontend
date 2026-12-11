@@ -2,6 +2,7 @@ import React from 'react';
 import { Truck } from 'lucide-react';
 import { formatEgp } from '@/lib/format-price';
 import type { LandingLang, LandingProductMeta } from '../types';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface OrderPriceSummaryProps {
   product: LandingProductMeta;
@@ -22,6 +23,7 @@ export function OrderPriceSummary({
   totalPrice,
 }: OrderPriceSummaryProps) {
   const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'landingShared');
   const money = (value: number) => formatEgp(value, lang);
 
   return (
@@ -44,12 +46,12 @@ export function OrderPriceSummary({
       <div className="flex items-center justify-between text-xs sm:text-sm text-neutral-600">
         <span className="flex items-center gap-1.5">
           <Truck className="w-4 h-4 text-teal-600" />
-          <span>{isAr ? 'الشحن والتوصيل:' : 'Shipping & Delivery:'}</span>
+          <span>{t('orderPriceSummary.shippingDelivery')}</span>
         </span>
         <span className="font-bold">
           {shipping === 0 ? (
             <span className="text-emerald-700 font-extrabold">
-              {isAr ? 'شحن مجاني 🎉' : 'Free Shipping 🎉'}
+              {t('orderPriceSummary.freeShipping')}
             </span>
           ) : (
             <span>{money(shipping)}</span>
@@ -59,7 +61,7 @@ export function OrderPriceSummary({
 
       <div className="pt-2 border-t border-teal-100 flex items-center justify-between">
         <span className="font-bold text-neutral-800 text-sm sm:text-base">
-          {isAr ? 'الإجمالي عند الاستلام:' : 'Total COD:'}
+          {t('orderPriceSummary.totalCod')}
         </span>
         <span className="text-xl sm:text-2xl font-black text-teal-800">{money(totalPrice)}</span>
       </div>

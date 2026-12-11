@@ -7,6 +7,7 @@ import {
   resolveBlogMetaDescription,
   resolveBlogTitle,
 } from '@/lib/blog-utils';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface Options {
   post: BlogPost;
@@ -17,6 +18,7 @@ interface Options {
 export function buildBlogJsonLd({ post, locale, slug }: Options) {
   const siteUrl = getSiteUrl();
   const isAr = locale !== 'en';
+  const t = getFixedT(locale, 'common');
   const articleUrl = `${siteUrl}/${locale}/blog/${slug}`;
   const title = resolveBlogTitle(post, locale);
   const description = resolveBlogMetaDescription(post, locale);
@@ -76,13 +78,13 @@ export function buildBlogJsonLd({ post, locale, slug }: Options) {
           {
             '@type': 'ListItem',
             position: 1,
-            name: isAr ? 'الرئيسية' : 'Home',
+            name: t('buildBlogJsonLd.home'),
             item: `${siteUrl}/${locale}`,
           },
           {
             '@type': 'ListItem',
             position: 2,
-            name: isAr ? 'المدونة' : 'Blog',
+            name: t('buildBlogJsonLd.blog'),
             item: `${siteUrl}/${locale}/blog`,
           },
           {

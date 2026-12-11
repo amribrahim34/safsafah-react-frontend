@@ -11,6 +11,7 @@ import { addToCart as fbAddToCart, initiateCheckout as fbInitiateCheckout } from
 import { pushAddToCart } from '@/lib/gtmPurchase';
 import { LANDING_ORDER_SECTION_ID } from './useOrderSectionInView';
 import type { LandingLang, LandingProductBase } from './types';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 type CartProduct = Pick<LandingProductBase, 'id' | 'nameAr' | 'nameEn' | 'price'>;
 
@@ -26,6 +27,7 @@ export function useLandingCartActions(product: CartProduct, lang: LandingLang) {
   const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
   const [isAdding, setIsAdding] = useState(false);
   const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'landingShared');
 
   const addToCartAndTrack = async (quantity: number): Promise<boolean> => {
     try {
@@ -69,7 +71,7 @@ export function useLandingCartActions(product: CartProduct, lang: LandingLang) {
     try {
       if (await addToCartAndTrack(1)) {
         showProductToast(
-          isAr ? 'تمت إضافة المنتج إلى السلة بنجاح' : 'Added to cart successfully',
+          t('useLandingCartActions.addedToCartSuccessfully'),
           isAr,
         );
       }

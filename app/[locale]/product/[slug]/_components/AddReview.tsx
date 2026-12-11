@@ -7,6 +7,7 @@ import { Star } from "lucide-react";
 import { productsService } from "@/lib/api/services/products.service";
 import type { Product } from '@/types/models/product';
 import type { BrandColors } from '../types';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface UserReview {
   id: string | number;
@@ -28,6 +29,7 @@ interface AddReviewProps {
  * Only renders if `product.canAddRating` is true (set by the backend).
  */
 export default function AddReview({ product, brand, lang, userReview, onSuccess }: AddReviewProps) {
+  const t = getFixedT(lang, 'productUi');
   const router = useRouter();
   const [rating, setRating] = useState(0);
   const [hoveredRating, setHoveredRating] = useState(0);
@@ -58,11 +60,11 @@ export default function AddReview({ product, brand, lang, userReview, onSuccess 
     setSuccess(null);
 
     if (rating === 0) {
-      setError(lang === "ar" ? "الرجاء اختيار تقييم" : "Please select a rating");
+      setError(t('addReview.pleaseSelectARating'));
       return;
     }
     if (!comment.trim()) {
-      setError(lang === "ar" ? "الرجاء كتابة مراجعتك" : "Please enter your review");
+      setError(t('addReview.pleaseEnterYourReview'));
       return;
     }
 
@@ -132,7 +134,7 @@ export default function AddReview({ product, brand, lang, userReview, onSuccess 
         {/* Star rating */}
         <div className="mb-4">
           <label className="block text-sm font-semibold mb-2">
-            {lang === "ar" ? "التقييم" : "Rating"}
+            {t('addReview.rating')}
             <span className="text-red-500 ms-1">*</span>
           </label>
           <div className="flex items-center gap-1">
@@ -157,7 +159,7 @@ export default function AddReview({ product, brand, lang, userReview, onSuccess 
             ))}
             {rating > 0 && (
               <span className="ms-2 text-sm text-neutral-600">
-                {rating} {lang === "ar" ? "نجوم" : "stars"}
+                {rating} {t('addReview.stars')}
               </span>
             )}
           </div>
@@ -166,16 +168,14 @@ export default function AddReview({ product, brand, lang, userReview, onSuccess 
         {/* Comment textarea */}
         <div className="mb-4">
           <label className="block text-sm font-semibold mb-2">
-            {lang === "ar" ? "المراجعة" : "Your Review"}
+            {t('addReview.yourReview')}
             <span className="text-red-500 ms-1">*</span>
           </label>
           <textarea
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder={
-              lang === "ar"
-                ? "شارك تجربتك مع هذا المنتج..."
-                : "Share your experience with this product..."
+              t('addReview.shareYourExperienceWithThis')
             }
             className="w-full px-4 py-3 border border-neutral-300 rounded-xl focus:outline-none focus:ring-2 resize-none"
             rows={4}
@@ -217,7 +217,7 @@ export default function AddReview({ product, brand, lang, userReview, onSuccess 
             disabled={isSubmitting}
             className="px-6 py-3 rounded-2xl border border-neutral-300 font-semibold hover:bg-neutral-50 disabled:opacity-50"
           >
-            {lang === "ar" ? "إلغاء" : "Cancel"}
+            {t('addReview.cancel')}
           </button>
         </div>
       </form>

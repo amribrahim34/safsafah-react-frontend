@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { stripHtmlAndDecodeEntities } from '@/lib/seo';
 import type { NormalizedSeoFaq } from '@/types/api/seo-landing.types';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface SeoLandingFaqProps {
   faqs: NormalizedSeoFaq[];
@@ -14,7 +15,7 @@ export default function SeoLandingFaq({ faqs, locale }: SeoLandingFaqProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   if (faqs.length === 0) return null;
-  const isAr = locale === 'ar';
+  const t = getFixedT(locale, 'seoLanding');
 
   return (
     <section
@@ -25,7 +26,7 @@ export default function SeoLandingFaq({ faqs, locale }: SeoLandingFaqProps) {
         id="seo-landing-faq-heading"
         className="text-xl sm:text-2xl font-extrabold text-[#2C2C2C] mb-4"
       >
-        {isAr ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}
+        {t('seoLandingFaq.frequentlyAskedQuestions')}
       </h2>
 
       <div className="space-y-3">

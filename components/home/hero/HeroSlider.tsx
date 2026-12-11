@@ -3,13 +3,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useLocale, getLocalizedPath } from "@/lib/locale-navigation";
+import { getFixedT } from '@/lib/i18n-helpers';
 
 export default function HeroSlider() {
   const lang = useLocale();
-  const isAr = lang !== 'en';
-  const altText = isAr
-    ? 'بشرتك تستاهل الأفضل - منتجات كورية وعالمية - توصيل لحد بابك - تسوقي الآن'
-    : 'Your skin deserves the best - Korean & international skincare - Shop now';
+  const t = getFixedT(lang, 'common');
+  const altText = t('heroSlider.yourSkinDeservesTheBest');
 
   return (
     <section className="relative w-full overflow-hidden">

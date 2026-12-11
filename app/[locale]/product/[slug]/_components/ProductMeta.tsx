@@ -5,6 +5,7 @@ import ShowReviewsButton from "./ShowReviewsButton";
 import type { Product } from '@/types/models/product';
 import type { BrandColors, LocalReview } from '../types';
 import { intlLocaleFor } from '@/lib/locale-codes';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface ProductMetaProps {
   product: Product;
@@ -14,6 +15,7 @@ interface ProductMetaProps {
 }
 
 export default function ProductMeta({ product, brand, lang, reviews = [] }: ProductMetaProps) {
+  const t = getFixedT(lang, 'productUi');
   const title     = lang === "ar" ? product.nameAr     : product.nameEn;
   const brandName = lang === "ar" ? product.brand?.nameAr : product.brand?.nameEn;
   const price     = typeof product.price === "number" ? product.price : 0;
@@ -67,7 +69,7 @@ export default function ProductMeta({ product, brand, lang, reviews = [] }: Prod
           <Stars rating={rating} />
 
           <span className="text-sm text-neutral-600">
-            {rating.toFixed(1)} · {reviewCount} {lang === "ar" ? "تقييم" : "ratings"}
+            {rating.toFixed(1)} · {reviewCount} {t('productMeta.ratings')}
           </span>
 
           <ShowReviewsButton lang={lang} reviewCount={reviewCount} />
@@ -96,7 +98,7 @@ export default function ProductMeta({ product, brand, lang, reviews = [] }: Prod
 
       {sku && (
         <div className="mt-2 text-xs text-neutral-500">
-          {lang === "ar" ? "رمز المنتج: " : "SKU: "}{sku}
+          {t('productMeta.sku')}{sku}
         </div>
       )}
 

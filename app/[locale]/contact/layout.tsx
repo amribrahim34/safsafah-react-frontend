@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
 import { buildAlternates, NOINDEX_ROBOTS } from '@/lib/seo';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const isAr = locale === 'ar';
+  const t = getFixedT(locale, 'common');
   return {
-    title: isAr ? 'تواصلي معنا' : 'Contact Us',
-    description: isAr
-      ? 'تواصلي مع فريق صفصافة. نحن هنا لمساعدتك في أي استفسار.'
-      : "Get in touch with the Safsafah team. We're here to help with any questions.",
+    title: t('contactLayout.contactUs'),
+    description: t('contactLayout.getInTouchWithThe'),
     alternates: buildAlternates(locale, '/contact'),
     robots: NOINDEX_ROBOTS,
   };

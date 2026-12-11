@@ -14,6 +14,7 @@ import IngredientLayeringGuide from './IngredientLayeringGuide';
 import RoutineStepsCard from './RoutineStepsCard';
 import SeoLandingFaq from './SeoLandingFaq';
 import { dirFor, intlLocaleFor } from '@/lib/locale-codes';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface SeoLandingPageViewProps {
   kind: SeoLandingKind;
@@ -52,6 +53,7 @@ export default function SeoLandingPageView({
   settings,
 }: SeoLandingPageViewProps) {
   const isAr = locale === 'ar';
+  const t = getFixedT(locale, 'seoLanding');
   const dir = dirFor(isAr);
   const segment = kind === 'ingredient' ? 'ingredient' : 'concern';
   const hubPath = kind === 'ingredient' ? `/${locale}/ingredients` : `/${locale}/concerns`;
@@ -81,16 +83,12 @@ export default function SeoLandingPageView({
   const faqs = isAr ? entity.faqsAr : entity.faqsEn;
 
   const breadcrumbs: BreadcrumbItem[] = [
-    { label: isAr ? 'الرئيسية' : 'Home', href: `/${locale}` },
+    { label: t('seoLandingPageView.home'), href: `/${locale}` },
     {
       label:
         kind === 'ingredient'
-          ? isAr
-            ? 'المكونات الفعالة'
-            : 'Ingredients'
-          : isAr
-            ? 'مشاكل البشرة'
-            : 'Skin Concerns',
+          ? t('seoLandingPageView.ingredients')
+          : t('seoLandingPageView.skinConcerns'),
       href: hubPath,
     },
     { label: displayName },
@@ -119,7 +117,7 @@ export default function SeoLandingPageView({
       <Breadcrumbs
         items={breadcrumbs}
         locale={locale}
-        ariaLabel={isAr ? 'مسار التنقل' : 'Breadcrumb'}
+        ariaLabel={t('seoLandingPageView.breadcrumb')}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-14">

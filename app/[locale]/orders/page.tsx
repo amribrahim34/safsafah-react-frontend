@@ -12,6 +12,7 @@ import type { UIOrder, UIOrderStatus, UIStage, TabCounts } from './_components/_
 
 import OrdersTabs from './_components/OrdersTabs';
 import OrderCard from './_components/OrderCard';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 const mapStatusToUI = (apiStatus: string): UIOrderStatus => {
   const statusMap: Record<string, UIOrderStatus> = {
@@ -28,6 +29,7 @@ const mapStatusToUI = (apiStatus: string): UIOrderStatus => {
 };
 
 const mapApiOrderToUI = (apiOrder: PaginatedOrderItem, lang: string): UIOrder => {
+  const t = getFixedT(lang, 'common');
   const status = mapStatusToUI(apiOrder.status);
 
   let stages: UIStage[] = ['Placed'];
@@ -47,7 +49,7 @@ const mapApiOrderToUI = (apiOrder: PaginatedOrderItem, lang: string): UIOrder =>
     id: `EG-${apiOrder.id}`,
     rawId: apiOrder.id,
     date: new Date(apiOrder.createdAt).toISOString().split('T')[0],
-    addrShort: apiOrder.address?.details || (lang === 'ar' ? 'العنوان غير متوفر' : 'Address unavailable'),
+    addrShort: apiOrder.address?.details || (t('ordersPage.addressUnavailable')),
     payment: 'COD',
     stages,
     eta: null,

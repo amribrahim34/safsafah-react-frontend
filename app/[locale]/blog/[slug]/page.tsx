@@ -32,6 +32,7 @@ import BlogPostShareButtons from './_components/BlogPostShareButtons';
 import BlogPostRelatedPosts from './_components/BlogPostRelatedPosts';
 import { redirectToCanonicalSlug } from '@/lib/redirect-canonical';
 import { ogLocaleFor } from '@/lib/locale-codes';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 type PageParams = Promise<{ slug: string; locale: string }>;
 
@@ -47,6 +48,7 @@ export async function generateMetadata({ params }: { params: PageParams }): Prom
   }
 
   const isAr = locale === 'ar';
+  const t = getFixedT(locale, 'common');
   const result = await getBlogPostBySlugServer(slug);
 
   if (result.status === 'not_found') {
@@ -115,7 +117,7 @@ export async function generateMetadata({ params }: { params: PageParams }): Prom
       title: rawTitle,
       description,
       url: articleUrl,
-      siteName: isAr ? 'صفصافة | Safsafah' : 'Safsafah',
+      siteName: t('slugPage.siteName'),
       locale: ogLocaleFor(isAr),
       images: [{ url: ogImage, width: 1200, height: 630, alt: articleTitle }],
       ...(publishedTime ? { publishedTime } : {}),

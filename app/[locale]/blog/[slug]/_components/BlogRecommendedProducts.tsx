@@ -4,11 +4,10 @@ import ProductCard from '@/components/products/ProductCard';
 
 interface Props {
   products: Product[];
-  locale: string;
   t: (key: string) => string;
 }
 
-export default function BlogRecommendedProducts({ products, locale, t }: Props) {
+export default function BlogRecommendedProducts({ products, t }: Props) {
   if (products.length === 0) return null;
 
   const visibleProducts = products.slice(0, 4);
@@ -32,7 +31,7 @@ export default function BlogRecommendedProducts({ products, locale, t }: Props) 
           className="inline-block text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full text-white mb-3"
           style={{ backgroundColor: BRAND.primary }}
         >
-          {locale === 'ar' ? 'مختارة لكِ' : 'Curated for you'}
+          {t('curatedForYou')}
         </span>
         <h2 className="text-xl sm:text-2xl font-bold text-neutral-800">
           {t('recommendedProducts')}

@@ -93,7 +93,7 @@
     "safsafah": "Safsafah"
   },
   "collectionMetadata": {
-    "text": ", ",
+    "listSeparator": ", ",
     "safsafah": "| Safsafah",
     "siteName": "Safsafah"
   },

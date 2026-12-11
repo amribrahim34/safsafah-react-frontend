@@ -62,7 +62,7 @@
   "miniCart": {
     "yourBag": "سلة المشتريات",
     "closeCart": "إغلاق السلة",
-    "n1ItemAddedFreeShipping": "منتج واحد مضاف. شحن مجاني فوق 500 جنيه.",
+    "itemAddedFreeShipping": "منتج واحد مضاف. شحن مجاني فوق 500 جنيه.",
     "checkout": "إتمام الشراء",
     "oneStepCloserToGlowing": "خطوة واحدة أقرب لبشرة متوهجة ✨"
   },

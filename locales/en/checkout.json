@@ -31,7 +31,8 @@
   },
   "messages": {
     "orderSuccess": "Order placed successfully 🎉",
-    "orderFailed": "Failed to create order. Please try again"
+    "orderFailed": "Failed to create order. Please try again",
+    "serverUnreachable": "Could not reach the server. Check your connection and try again."
   },
   "confirmation": {
     "title": "We have received your order 🎉",

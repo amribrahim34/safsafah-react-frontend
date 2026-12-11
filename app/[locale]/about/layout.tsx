@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
 import { buildAlternates, NOINDEX_ROBOTS } from '@/lib/seo';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const isAr = locale === 'ar';
+  const t = getFixedT(locale, 'common');
   return {
-    title: isAr ? 'عن صفصافة' : 'About Safsafah',
-    description: isAr
-      ? 'تعرفي على قصة صفصافة وكيف نختار أفضل منتجات العناية والجمال في مصر.'
-      : 'Learn about Safsafah and how we curate the best beauty and skincare products in Egypt.',
+    title: t('aboutLayout.aboutSafsafah'),
+    description: t('aboutLayout.learnAboutSafsafahAndHow'),
     alternates: buildAlternates(locale, '/about'),
     robots: NOINDEX_ROBOTS,
   };

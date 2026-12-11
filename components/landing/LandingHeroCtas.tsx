@@ -5,6 +5,7 @@ import { ShoppingCart, Zap } from 'lucide-react';
 import { AnimatedCtaRing } from './AnimatedCtaRing';
 import { LandingPriceNote } from './LandingPriceNote';
 import type { LandingLang } from './types';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface LandingHeroCtasProps {
   lang: LandingLang;
@@ -25,8 +26,8 @@ export function LandingHeroCtas({
   onJumpToOrderForm,
   highlightBuyNow = false,
 }: LandingHeroCtasProps) {
-  const isAr = lang === 'ar';
-  const buyLabel = isAr ? 'اطلبي الآن (دفع عند الاستلام)' : 'Order Now (Cash on Delivery)';
+  const t = getFixedT(lang, 'landingShared');
+  const buyLabel = t('landingHeroCtas.orderNowCashOnDelivery');
 
   return (
     <div className="space-y-3 pt-2">
@@ -69,12 +70,8 @@ export function LandingHeroCtas({
         <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5 text-teal-700" />
         <span>
           {isAdding
-            ? isAr
-              ? 'جاري الإضافة...'
-              : 'Adding to cart...'
-            : isAr
-              ? 'أضف إلى السلة'
-              : 'Add to Cart'}
+            ? t('landingHeroCtas.addingToCart')
+            : t('landingHeroCtas.addToCart')}
         </span>
       </button>
 
@@ -84,9 +81,7 @@ export function LandingHeroCtas({
           onClick={onJumpToOrderForm}
           className="text-xs sm:text-sm font-semibold text-neutral-600 hover:text-teal-700 underline transition-colors"
         >
-          {isAr
-            ? 'أو اطلبي بالدفع عند الاستلام السريع من هذه الصفحة مباشرة ↓'
-            : 'Or order directly with Express Cash on Delivery below ↓'}
+          {t('landingHeroCtas.orOrderDirectlyWithExpress')}
         </button>
       </div>
     </div>

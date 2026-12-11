@@ -3,6 +3,7 @@
 import React from 'react';
 import { AlertCircle } from 'lucide-react';
 import type { LandingBundle, LandingLang } from './types';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface BundleSelectorProps {
   bundles: Record<1 | 2 | 3, LandingBundle>;
@@ -24,6 +25,7 @@ export const BundleSelector: React.FC<BundleSelectorProps> = ({
   priceFmt,
 }) => {
   const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'landingShared');
 
   const unitLabels: Record<1 | 2 | 3, { ar: string; en: string }> = {
     1: { ar: 'عبوة واحدة (50 جم)', en: '1 Unit (50g)' },
@@ -77,7 +79,7 @@ export const BundleSelector: React.FC<BundleSelectorProps> = ({
               <div className="mt-2 text-[11px] font-medium text-neutral-600">
                 {item.shipping === 0 ? (
                   <span className="text-emerald-700 font-bold">
-                    {isAr ? 'شحن مجاني' : 'Free Shipping'}
+                    {t('bundleSelector.freeShipping')}
                   </span>
                 ) : (
                   <span>

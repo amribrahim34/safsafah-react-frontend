@@ -8,6 +8,7 @@ import type { MouseEvent } from "react";
 import { useIsClient } from "@/hooks/useIsClient";
 import { BRAND } from "@/content/brand";
 import { shouldHideBottomTabs } from "@/lib/bottom-tabs";
+import { getFixedT } from '@/lib/i18n-helpers';
 
 export default function BottomTabs() {
   const pathname = usePathname();
@@ -31,12 +32,12 @@ export default function BottomTabs() {
       ? (cart?.totalItems ?? 0)
       : localItems.reduce((sum, li) => sum + li.quantity, 0);
 
-  const isAr = locale === 'ar';
+  const t = getFixedT(typeof locale === 'string' ? locale : null, 'common');
   const labels = {
-    home:    isAr ? "الرئيسية" : "Home",
-    cats:    isAr ? "المنتجات" : "Catalog",
-    cart:    isAr ? "السلة"    : "Cart",
-    account: isAr ? "حسابي"   : "Account",
+    home:    t('bottomTabs.home'),
+    cats:    t('bottomTabs.cats'),
+    cart:    t('bottomTabs.cart'),
+    account: t('bottomTabs.account'),
   };
 
   const tabs: Array<{ path: string; icon: LucideIcon; label: string; auth: boolean; badge?: number }> = [

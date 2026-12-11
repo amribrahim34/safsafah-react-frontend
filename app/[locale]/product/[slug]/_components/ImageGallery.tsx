@@ -8,6 +8,7 @@ import { GallerySlides } from "./gallery/GallerySlides";
 import { GalleryThumbnails } from "./gallery/GalleryThumbnails";
 import { useGalleryCarousel } from "./gallery/useGalleryCarousel";
 import type { GalleryMediaItem } from "./gallery/mediaUtils";
+import { getFixedT } from '@/lib/i18n-helpers';
 
 export type { GalleryMediaItem } from "./gallery/mediaUtils";
 
@@ -24,13 +25,14 @@ interface ImageGalleryProps {
 /** Product photo and video carousel with thumbnails, drag-to-scroll and a zoomable lightbox. */
 export default function ImageGallery({ media, lang = "ar", productId }: ImageGalleryProps) {
   const isAr = lang === "ar";
+  const t = getFixedT(lang, 'productUi');
   const carousel = useGalleryCarousel(media, productId);
 
   if (media.length === 0) {
     return (
       <div
         role="img"
-        aria-label={isAr ? "لا توجد صورة للمنتج" : "No product image"}
+        aria-label={t('imageGallery.noProductImage')}
         className="w-full aspect-square max-h-[56vh] md:max-h-[64vh] rounded-3xl bg-neutral-50 border border-neutral-100 flex items-center justify-center text-neutral-300"
       >
         <ImageOff className="w-12 h-12" aria-hidden="true" />
@@ -46,7 +48,7 @@ export default function ImageGallery({ media, lang = "ar", productId }: ImageGal
       <div
         role="region"
         aria-roledescription="carousel"
-        aria-label={isAr ? "معرض صور وفيديو المنتج" : "Product media gallery"}
+        aria-label={t('imageGallery.productMediaGallery')}
         className="relative rounded-3xl overflow-hidden"
       >
         <GallerySlides

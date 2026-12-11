@@ -12,6 +12,7 @@ import AddToCartButton from "./AddToCartButton";
 import WishlistButton from "./WishlistButton";
 import type { RootState } from "@/store";
 import { intlLocaleFor } from '@/lib/locale-codes';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 const GuestOrderModal = dynamic(() => import("./GuestOrderModal"), {
   ssr: false,
@@ -75,6 +76,7 @@ export default function ProductCard({
   const params = useParams();
   const locale = params?.locale as string | undefined;
   const lang = (locale === "en" || locale === "ar") ? locale : "ar";
+  const t = getFixedT(lang, 'productUi');
 
   const isAuthenticated = useSelector((s: RootState) => s.auth.isAuthenticated);
   const [guestModalOpen, setGuestModalOpen] = useState(false);
@@ -129,7 +131,7 @@ export default function ProductCard({
             style={{ backgroundColor: brand.primary }}
           >
             <Sparkles className="w-3 h-3" />
-            <span>{lang === "ar" ? "موصى به" : "Recommended"}</span>
+            <span>{t('productCard.recommended')}</span>
           </div>
         )}
 
@@ -201,8 +203,8 @@ export default function ProductCard({
                   }`}
                 >
                   {outOfStock
-                    ? lang === "ar" ? "غير متوفر" : "Out of Stock"
-                    : lang === "ar" ? "متوفر" : "In Stock"}
+                    ? t('productCard.outOfStock')
+                    : t('productCard.inStock')}
                 </span>
               );
             })()}
@@ -223,12 +225,12 @@ export default function ProductCard({
               {!isAuthenticated && (
                 <button
                   onClick={() => setGuestModalOpen(true)}
-                  aria-label={lang === "ar" ? "اطلب الآن بدون تسجيل" : "Order now without an account"}
+                  aria-label={t('productCard.orderNowWithoutAnAccount')}
                   className="min-h-11 rounded-lg text-white px-3 hover:opacity-90 transition-opacity bg-brand-terracotta text-xs font-semibold whitespace-nowrap shrink-0"
                 >
                   {/* <CreditCard className="w-4 h-4" /> */}
                   {/* <ShoppingBag className="w-4 h-4" /> */}
-                  {lang === "ar" ? "اطلب الآن" : "Order now"}
+                  {t('productCard.orderNow')}
                 </button>
               )}
 

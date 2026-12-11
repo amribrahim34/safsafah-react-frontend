@@ -3,6 +3,7 @@ import type { LandingLang, Bilingual, LandingProductBase } from '@/components/la
 import { buildOfferShippingDetails } from '@/lib/seo';
 import { buildReturnPolicy } from '@/lib/return-policy';
 import { ogLocaleFor } from '@/lib/locale-codes';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 /**
  * Everything the SEO layer needs to know about one landing page. Each landing page declares
@@ -60,6 +61,7 @@ export async function buildLandingMetadata(
 ): Promise<Metadata> {
   const { locale } = await params;
   const isAr = locale === 'ar';
+  const t = getFixedT(locale, 'landingShared');
   const { product, path, seo } = config;
 
   const title = seo.title(isAr);
@@ -85,7 +87,7 @@ export async function buildLandingMetadata(
       url: canonicalUrl,
       title,
       description,
-      siteName: isAr ? 'صفصافة | Safsafah' : 'Safsafah',
+      siteName: t('landingseo.siteName'),
       locale: ogLocaleFor(isAr),
       images: [
         {
@@ -124,6 +126,7 @@ export async function buildLandingMetadata(
 /** Product, BreadcrumbList and FAQPage structured data for one landing page. */
 export function buildLandingJsonLd(config: LandingPageConfig, lang: LandingLang) {
   const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'landingShared');
   const { product, path, schema, breadcrumb } = config;
   const base = siteUrl();
   const pageUrl = `${base}/${lang}${path}`;
@@ -177,7 +180,7 @@ export function buildLandingJsonLd(config: LandingPageConfig, lang: LandingLang)
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: isAr ? 'الرئيسية' : 'Home', item: `${base}/${lang}` },
+      { '@type': 'ListItem', position: 1, name: t('landingseo.home'), item: `${base}/${lang}` },
       { '@type': 'ListItem', position: 2, name: pick(breadcrumb.category), item: `${base}/${lang}/catalog` },
       { '@type': 'ListItem', position: 3, name: pick(breadcrumb.schemaLabel), item: pageUrl },
     ],

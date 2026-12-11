@@ -3,8 +3,8 @@
     "freeShipping": "Free Shipping"
   },
   "landingCountdown": {
-    "n10FlashOfferEndsToday": "10% Flash Offer Ends Today In:",
-    "n10FlashOfferEndsIn": "10% Flash Offer Ends In:"
+    "flashOfferEndsToday": "10% Flash Offer Ends Today In:",
+    "flashOfferEndsIn": "10% Flash Offer Ends In:"
   },
   "landingGallery": {
     "zoomImage": "Zoom Image",
@@ -13,8 +13,8 @@
   },
   "landingGuestOrderForm": {
     "expressCheckoutNoLoginNeeded": "Express Checkout — No Login Needed",
-    "n1ChooseYourPreferredOffer": "1. Choose Your Preferred Offer:",
-    "n2ContactDeliveryDetails": "2. Contact & Delivery Details:",
+    "stepChooseOffer": "1. Choose Your Preferred Offer:",
+    "stepContactDelivery": "2. Contact & Delivery Details:",
     "contactDeliveryDetails": "Contact & Delivery Details:",
     "fullName": "Full Name *",
     "eGSarahMohamed": "e.g. Sarah Mohamed",
@@ -26,8 +26,8 @@
     "confirmingYourOrder": "Confirming your order...",
     "confirmOrderCashOnDelivery": "Confirm Order (Cash on Delivery)",
     "deliveryIn37Days": "Delivery in 3–7 Days",
-    "n100DiscreetPackage": "100% Discreet Package",
-    "n14DayReturns": "14-Day Returns"
+    "discreetPackage": "100% Discreet Package",
+    "fourteenDayReturns": "14-Day Returns"
   },
   "landingHeroCtas": {
     "orderNowCashOnDelivery": "Order Now (Cash on Delivery)",
@@ -40,8 +40,8 @@
   },
   "landingReassuranceRow": {
     "deliveryIn37Days": "Delivery in 3–7 Days",
-    "n100Genuine": "100% Genuine",
-    "n14DaysReturn": "14 Days Return"
+    "genuine": "100% Genuine",
+    "fourteenDaysReturn": "14 Days Return"
   },
   "landingStickyCta": {
     "confirmOrderCod": "Confirm Order · COD",

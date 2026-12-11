@@ -3,6 +3,7 @@
 import React from "react";
 import { Star } from "lucide-react";
 import type { BrandColors } from '../types';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface RatingBarProps {
   label: number;
@@ -50,6 +51,7 @@ export default function RatingBreakdown({
   count,
   ratingDistribution = {},
 }: RatingBreakdownProps) {
+  const t = getFixedT(lang, 'productUi');
   return (
     <div>
       {/* Big number + stars */}
@@ -65,7 +67,7 @@ export default function RatingBreakdown({
             ))}
           </div>
           <div className="text-xs text-neutral-500 mt-0.5">
-            {count} {lang === "ar" ? "تقييم" : "ratings"}
+            {count} {t('ratingBreakdown.ratings')}
           </div>
         </div>
       </div>

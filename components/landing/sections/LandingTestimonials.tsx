@@ -3,6 +3,7 @@ import { CheckCircle, Quote } from 'lucide-react';
 import Stars from '@/components/ui/Stars';
 import { LandingSectionHeader } from './LandingSectionHeader';
 import type { Bilingual, LandingLang, LandingReview } from '../types';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 export interface LandingTestimonialsContent {
   eyebrow: Bilingual;
@@ -21,8 +22,10 @@ interface LandingTestimonialsProps {
   content: LandingTestimonialsContent;
 }
 
-function VerifiedLabel({ review, isAr }: { review: LandingReview; isAr: boolean }) {
-  if (!review.sourceAr) return <>{isAr ? 'شراء مؤكد' : 'Verified Buyer'}</>;
+function VerifiedLabel({ review, lang }: { review: LandingReview; lang: LandingLang }) {
+  const t = getFixedT(lang, 'landingShared');
+  const isAr = lang === 'ar';
+  if (!review.sourceAr) return <>{t('landingTestimonials.verifiedBuyer')}</>;
   return <>{isAr ? `شراء مؤكد · ${review.sourceAr}` : `Verified · ${review.sourceEn}`}</>;
 }
 
@@ -128,7 +131,7 @@ export function LandingTestimonials({
                   </div>
                 </div>
                 <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md shrink-0">
-                  <VerifiedLabel review={review} isAr={isAr} />
+                  <VerifiedLabel review={review} lang={lang} />
                 </span>
               </div>
             </div>

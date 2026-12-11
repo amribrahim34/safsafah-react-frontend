@@ -35,6 +35,7 @@ export interface ContactFormTranslations {
   errors: FormErrorTranslations;
   success: string;
   mailtoFallback: string;
+  websiteMessage: string;
 }
 
 interface ContactFormProps {
@@ -123,7 +124,7 @@ export default function ContactForm({ brand, t, siteSettings, lang }: ContactFor
     } catch {
       const email = siteSettings?.email ?? '';
       const subject = encodeURIComponent(
-        (lang === 'ar' ? 'رسالة من الموقع' : 'Website Message') + ` — ${form.name}`
+        `${t.websiteMessage} — ${form.name}`
       );
       const body = encodeURIComponent(
         `Name: ${form.name}\nMobile: ${form.phone}\n\nMessage (EN):\n${form.message}\n\n` +

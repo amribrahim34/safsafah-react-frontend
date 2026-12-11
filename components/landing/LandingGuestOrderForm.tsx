@@ -9,6 +9,7 @@ import { OrderFormField } from './order-form/OrderFormField';
 import { OrderPriceSummary } from './order-form/OrderPriceSummary';
 import { useLandingOrderForm } from './order-form/useLandingOrderForm';
 import type { LandingBundle, LandingLang, LandingProductMeta } from './types';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 export interface LandingGuestOrderFormProps {
   /** Product metadata used for the API call and confirmation copy */
@@ -40,6 +41,7 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
   subtitleEn = 'Fill in your details below; our courier will deliver in 100% discreet packaging right to your door.',
 }) => {
   const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'landingShared');
   const form = useLandingOrderForm({ product, bundles, lang });
   const { values, fieldErrors, pricing } = form;
 
@@ -50,7 +52,7 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
           <div className="text-center max-w-xl mx-auto mb-8">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-100 text-teal-800 mb-2">
               <Sparkles className="w-3.5 h-3.5" />
-              {isAr ? 'طلب سريع بدون تسجيل دخول' : 'Express Checkout — No Login Needed'}
+              {t('landingGuestOrderForm.expressCheckoutNoLoginNeeded')}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900">
               {isAr ? titleAr : titleEn}
@@ -62,7 +64,7 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
             {bundles && (
               <div>
                 <label className="block text-xs sm:text-sm font-bold text-neutral-800 mb-3">
-                  {isAr ? '١. اختاري العرض المناسب لكِ:' : '1. Choose Your Preferred Offer:'}
+                  {t('landingGuestOrderForm.stepChooseOffer')}
                 </label>
                 <BundleSelector
                   bundles={bundles}
@@ -77,29 +79,25 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
             <div className="space-y-4 pt-1">
               <label className="block text-xs sm:text-sm font-bold text-neutral-800">
                 {bundles
-                  ? isAr
-                    ? '٢. بيانات التواصل والتوصيل:'
-                    : '2. Contact & Delivery Details:'
-                  : isAr
-                    ? 'بيانات التواصل والتوصيل:'
-                    : 'Contact & Delivery Details:'}
+                  ? t('landingGuestOrderForm.stepContactDelivery')
+                  : t('landingGuestOrderForm.contactDeliveryDetails')}
               </label>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <OrderFormField
                   name="name"
-                  label={isAr ? 'الاسم بالكامل *' : 'Full Name *'}
+                  label={t('landingGuestOrderForm.fullName')}
                   value={values.name}
                   onChange={(value) => form.setField('name', value)}
                   error={fieldErrors.name}
-                  placeholder={isAr ? 'مثال: سارة محمد' : 'e.g. Sarah Mohamed'}
+                  placeholder={t('landingGuestOrderForm.eGSarahMohamed')}
                   autoComplete="name"
                 />
                 <OrderFormField
                   name="phone"
                   type="tel"
                   phone
-                  label={isAr ? 'رقم الهاتف (واتساب) *' : 'Phone Number (WhatsApp) *'}
+                  label={t('landingGuestOrderForm.phoneNumberWhatsapp')}
                   value={values.phone}
                   onChange={(value) => form.setField('phone', value)}
                   error={fieldErrors.phone}
@@ -111,29 +109,27 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
               <OrderFormField
                 name="address"
                 label={
-                  isAr ? 'عنوان التوصيل (المنطقة، الشارع، رقم المبنى) *' : 'Delivery Address *'
+                  t('landingGuestOrderForm.deliveryAddress')
                 }
                 value={values.address}
                 onChange={(value) => form.setField('address', value)}
                 error={fieldErrors.address}
                 placeholder={
-                  isAr
-                    ? 'مثال: القاهرة، المعادي، شارع النصر، عمارة 12'
-                    : 'e.g. Cairo, Maadi, Street 9, Bldg 12'
+                  t('landingGuestOrderForm.eGCairoMaadiStreet')
                 }
                 autoComplete="street-address"
               />
 
               <div>
                 <label className="block text-xs font-semibold text-neutral-700 mb-1">
-                  {isAr ? 'ملاحظات للتوصيل (اختياري)' : 'Delivery Notes (Optional)'}
+                  {t('landingGuestOrderForm.deliveryNotesOptional')}
                 </label>
                 <input
                   type="text"
                   value={values.notes}
                   onChange={(e) => form.setField('notes', e.target.value)}
                   placeholder={
-                    isAr ? 'مثال: التوصيل بعد الساعة 3 عصراً' : 'e.g. Please deliver after 3 PM'
+                    t('landingGuestOrderForm.eGPleaseDeliverAfter')
                   }
                   className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 text-sm outline-none bg-white"
                 />
@@ -157,27 +153,23 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
               <Send className="w-5 h-5" />
               <span>
                 {form.isSubmitting
-                  ? isAr
-                    ? 'جاري تأكيد طلبك...'
-                    : 'Confirming your order...'
-                  : isAr
-                    ? 'تأكيد الطلب (الدفع عند الاستلام)'
-                    : 'Confirm Order (Cash on Delivery)'}
+                  ? t('landingGuestOrderForm.confirmingYourOrder')
+                  : t('landingGuestOrderForm.confirmOrderCashOnDelivery')}
               </span>
             </button>
 
             <div className="flex items-center justify-center gap-6 text-xs text-neutral-500 pt-1 flex-wrap">
               <span className="inline-flex items-center gap-1">
                 <Truck className="w-4 h-4 text-teal-600" />
-                {isAr ? 'توصيل خلال 3 إلى 7 أيام' : 'Delivery in 3–7 Days'}
+                {t('landingGuestOrderForm.deliveryIn37Days')}
               </span>
               <span className="inline-flex items-center gap-1">
                 <Lock className="w-4 h-4 text-teal-600" />
-                {isAr ? 'تغليف سري محكم' : '100% Discreet Package'}
+                {t('landingGuestOrderForm.discreetPackage')}
               </span>
               <span className="inline-flex items-center gap-1">
                 <ShieldCheck className="w-4 h-4 text-teal-600" />
-                {isAr ? 'إرجاع خلال 14 يومًا' : '14-Day Returns'}
+                {t('landingGuestOrderForm.fourteenDayReturns')}
               </span>
             </div>
           </form>

@@ -40,5 +40,7 @@
   "recommendedProducts": "Recommended Products",
   "backToBlog": "Back to Blog",
   "articleNotFound": "Article not found",
-  "articleNotFoundHint": "The article you are looking for may have been removed or renamed."
+  "articleNotFoundHint": "The article you are looking for may have been removed or renamed.",
+  "breadcrumbAriaLabel": "Breadcrumb",
+  "curatedForYou": "Curated for you"
 }

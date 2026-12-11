@@ -4,6 +4,7 @@ import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import { BRAND } from '@/content/brand';
 import { buildLandingJsonLd, type LandingPageConfig } from '@/lib/landing-seo';
 import type { LandingLang } from './types';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface LandingPageShellProps {
   config: LandingPageConfig;
@@ -15,10 +16,11 @@ interface LandingPageShellProps {
 /** Structured data, breadcrumbs and the floating cart that wrap every landing page. */
 export function LandingPageShell({ config, lang, children }: LandingPageShellProps) {
   const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'landingShared');
   const { breadcrumb, path } = config;
 
   const breadcrumbItems = [
-    { label: isAr ? 'الرئيسية' : 'Home', href: `/${lang}` },
+    { label: t('landingPageShell.home'), href: `/${lang}` },
     { label: isAr ? breadcrumb.category.ar : breadcrumb.category.en, href: `/${lang}/catalog` },
     { label: isAr ? breadcrumb.label.ar : breadcrumb.label.en, href: `/${lang}${path}` },
   ];

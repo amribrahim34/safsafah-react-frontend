@@ -1,4 +1,5 @@
 import { parseProductVideoUrl } from "@/lib/product-video";
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface ProductVideoProps {
   videoUrl?: string | null;
@@ -12,10 +13,11 @@ interface ProductVideoProps {
  * direct video files. Renders nothing when `videoUrl` is empty or invalid.
  */
 const ProductVideo = ({ videoUrl, title, lang }: ProductVideoProps) => {
+  const t = getFixedT(lang, 'productUi');
   const parsed = parseProductVideoUrl(videoUrl);
   if (!parsed) return null;
 
-  const fallbackTitle = lang === "ar" ? "فيديو المنتج" : "Product video";
+  const fallbackTitle = t('productVideo.productVideo');
   const videoTitle = title?.trim() || fallbackTitle;
 
   if (parsed.kind === "youtube") {

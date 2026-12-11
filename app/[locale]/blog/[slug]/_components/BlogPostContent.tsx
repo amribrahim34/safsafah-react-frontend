@@ -61,7 +61,6 @@ export default function BlogPostContent({ html, locale, recommendedProducts, t }
           {idx < parts.length - 1 && recommendedProducts.length > 0 && (
             <BlogRecommendedProducts
               products={recommendedProducts}
-              locale={locale}
               t={t}
             />
           )}
