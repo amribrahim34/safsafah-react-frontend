@@ -2,6 +2,7 @@
 
 import { Search } from 'lucide-react';
 import { search as fbSearch } from '@/lib/fbpixel';
+import { trackTikTokSearch } from '@/lib/tiktok-pixel';
 
 interface SearchBarProps {
   value: string;
@@ -23,7 +24,10 @@ export default function SearchBar({
   isMobile = false,
 }: SearchBarProps) {
   const handleSearch = () => {
-    if (value.trim()) fbSearch(value.trim());
+    if (value.trim()) {
+      fbSearch(value.trim());
+      trackTikTokSearch(value.trim());
+    }
     onSearch();
   };
 

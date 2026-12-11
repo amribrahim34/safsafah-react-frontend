@@ -8,11 +8,14 @@ import { showProductToast } from '@/lib/swal';
 import { useTranslation } from 'react-i18next';
 import posthog from '@/lib/posthog-client';
 import { addToWishlist as fbAddToWishlist } from '@/lib/fbpixel';
+import { trackTikTokProduct } from '@/lib/tiktok-pixel';
+import type { TikTokProductData } from '@/lib/tiktok-pixel';
 
 export function useCardWishlist(
   productId: number,
   isInWishlistProp: boolean,
-  lang: 'ar' | 'en'
+  lang: 'ar' | 'en',
+  product?: TikTokProductData,
 ) {
   const { t } = useTranslation('products');
   const dispatch = useAppDispatch();
@@ -51,6 +54,7 @@ export function useCardWishlist(
           product_id: productId,
         });
         if (!isInWishlist) fbAddToWishlist({ id: productId });
+        if (!isInWishlist) trackTikTokProduct('AddToWishlist', product ?? { id: productId });
         setHasInteracted(true);
         setOptimistic(null);
       } catch (error) {
@@ -67,6 +71,7 @@ export function useCardWishlist(
       }
       localStorageManager.setWishlistItems(currentItems);
       dispatch(toggleLocalItem(productId));
+      if (next) trackTikTokProduct('AddToWishlist', product ?? { id: productId });
       setHasInteracted(true);
       setOptimistic(null);
       showProductToast(

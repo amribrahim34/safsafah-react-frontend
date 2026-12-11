@@ -5,6 +5,7 @@ import type { Product } from "@/types/models/product";
 import posthog from "@/lib/posthog-client";
 import { addToCart as fbAddToCart } from "@/lib/fbpixel";
 import { pushAddToCart } from "@/lib/gtmPurchase";
+import { trackTikTokProduct } from "@/lib/tiktok-pixel";
 
 export function useProductCart(product: Product | null | undefined) {
   const dispatch = useAppDispatch();
@@ -30,6 +31,7 @@ export function useProductCart(product: Product | null | undefined) {
       });
       fbAddToCart(product, 1);
       pushAddToCart(product, 1);
+      trackTikTokProduct('AddToCart', product, 1);
 
       onSuccess?.();
     } catch (error) {

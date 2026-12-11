@@ -12,6 +12,7 @@ import { useAppDispatch } from '@/store/hooks';
 import { fetchCart, clearLocalCart } from '@/store/slices/cartsSlice';
 import { createOrder } from '@/store/slices/ordersSlice';
 import { setAuthData } from '@/store/slices/authSlice';
+import { trackTikTokEvent } from '@/lib/tiktok-pixel';
 import type { CartResponse, Order } from '@/types';
 import type { CreateOrderApiRequest } from '@/types/models/order';
 import type { AddressResponse } from '@/types/models/common';
@@ -84,6 +85,10 @@ export function usePlaceOrder({
     if (submittingRef.current) return;
 
     if (!validateAll()) return;
+
+    if (payment !== 'cod') {
+      trackTikTokEvent('AddPaymentInfo');
+    }
 
     if (payment === "wallet") {
       const walletParams = new URLSearchParams({

@@ -8,6 +8,7 @@ import {
 } from "../store/slices/productsSlice";
 import type { Product } from "@/types/models/product";
 import posthog from "@/lib/posthog-client";
+import { trackTikTokProduct } from "@/lib/tiktok-pixel";
 
 /**
  * Manages wishlist state for a single product.
@@ -88,6 +89,9 @@ export function useWishlist(product: Product | null | undefined) {
           price: product.price,
         }
       );
+      if (!previousValue) {
+        trackTikTokProduct('AddToWishlist', product);
+      }
 
       onSuccess?.(previousValue ? "removed" : "added");
     } catch (error) {

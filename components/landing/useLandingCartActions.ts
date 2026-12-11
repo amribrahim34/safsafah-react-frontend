@@ -9,6 +9,7 @@ import { showProductToast } from '@/lib/swal';
 import posthog from '@/lib/posthog-client';
 import { addToCart as fbAddToCart, initiateCheckout as fbInitiateCheckout } from '@/lib/fbpixel';
 import { pushAddToCart } from '@/lib/gtmPurchase';
+import { trackTikTokProduct } from '@/lib/tiktok-pixel';
 import { LANDING_ORDER_SECTION_ID } from './useOrderSectionInView';
 import type { LandingLang, LandingProductBase } from './types';
 import { getFixedT } from '@/lib/i18n-helpers';
@@ -57,6 +58,7 @@ export function useLandingCartActions(product: CartProduct, lang: LandingLang) {
         quantity,
       );
       pushAddToCart(product, quantity);
+      trackTikTokProduct('AddToCart', product, quantity);
 
       document.dispatchEvent(new CustomEvent('open-mini-cart'));
       return true;

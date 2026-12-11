@@ -146,6 +146,7 @@ export default function ProductCard({
         <WishlistButton
           variant="card"
           productId={id}
+          analyticsProduct={{ id, nameAr, nameEn, price: displayPrice }}
           isInWishlist={isInWishlist}
           brand={brand}
           lang={lang}
@@ -235,6 +236,7 @@ export default function ProductCard({
               <AddToCartButton
                 variant="card"
                 productId={id}
+                analyticsProduct={{ id, nameAr, nameEn, price: displayPrice }}
                 outOfStock={isOutOfStock}
                 brand={brand}
                 lang={lang}

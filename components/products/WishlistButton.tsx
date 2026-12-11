@@ -7,6 +7,7 @@ import { useCardWishlist } from "@/hooks/useCardWishlist";
 import { useAppSelector } from "@/store/hooks";
 import type { Product } from "@/types/models/product";
 import type { BrandColors } from "@/types/models/brand";
+import type { TikTokProductData } from "@/lib/tiktok-pixel";
 
 type Variant = "card" | "detail";
 
@@ -15,6 +16,8 @@ interface WishlistButtonProps {
   productId: number;
   /** Full product — required by the `detail` variant for the auth-aware flow. */
   product?: Product | null;
+  /** Details for analytics when a card does not provide the full Product model. */
+  analyticsProduct?: TikTokProductData;
   /** SSR initial wishlist state, used as a fallback by the `card` variant. */
   isInWishlist?: boolean;
   brand: BrandColors;
@@ -35,6 +38,7 @@ interface WishlistButtonProps {
 export default function WishlistButton({
   productId,
   product,
+  analyticsProduct,
   isInWishlist: isInWishlistProp = false,
   brand,
   lang,
@@ -58,7 +62,7 @@ export default function WishlistButton({
     isInWishlist: cardInWishlist,
     isLoading: cardLoading,
     handleToggle: handleCardToggle,
-  } = useCardWishlist(productId, isInWishlistProp, langKey);
+  } = useCardWishlist(productId, isInWishlistProp, langKey, analyticsProduct ?? product ?? undefined);
 
   // The detail page uses the richer authenticated flow; everything else falls
   // back to the guest-aware card flow.

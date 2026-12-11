@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X, ShoppingBag } from "lucide-react";
 import { useDispatch } from "react-redux";
 import type { AppDispatch } from "@/store";
@@ -13,6 +13,7 @@ import { formatEgp } from "@/lib/format-price";
 import posthog from "@/lib/posthog-client";
 import { isValidEgyptianMobile, normalizeEgyptianMobile } from "@/lib/phone";
 import { calculateShipping } from "@/components/landing/types";
+import { trackTikTokItems } from "@/lib/tiktok-pixel";
 
 interface GuestOrderModalProps {
   productId: number;
@@ -90,6 +91,20 @@ export default function GuestOrderModal({
   const shipping = unitPrice !== undefined ? calculateShipping(unitPrice) : null;
   const total = unitPrice !== undefined && shipping !== null ? unitPrice + shipping : null;
   const money = (n: number) => formatEgp(n, lang);
+
+  useEffect(() => {
+    trackTikTokItems(
+      'InitiateCheckout',
+      [{
+        id: productId,
+        nameEn: productName,
+        nameAr: productName,
+        price: unitPrice,
+        quantity: 1,
+      }],
+      total ?? unitPrice,
+    );
+  }, [productId, productName, total, unitPrice]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();

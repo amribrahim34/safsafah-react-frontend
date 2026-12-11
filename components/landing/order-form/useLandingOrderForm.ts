@@ -11,6 +11,7 @@ import {
   initiateCheckout as fbInitiateCheckout,
 } from '@/lib/fbpixel';
 import { pushAddToCart, resolveMerchantItemId } from '@/lib/gtmPurchase';
+import { trackTikTokProduct, trackTikTokItems } from '@/lib/tiktok-pixel';
 import { normalizeEgyptianMobile } from '@/lib/phone';
 import { getOrderErrorMessage, toAuthUser, trackPurchase, type TrackableOrder } from '@/lib/order-helpers';
 import { calculateShipping, type LandingBundle, type LandingLang, type LandingProductMeta } from '../types';
@@ -116,6 +117,11 @@ export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderF
       },
       units,
     );
+    trackTikTokProduct(
+      'AddToCart',
+      { id: product.id, nameAr: product.nameAr, nameEn: product.nameEn, price: unitPrice },
+      units,
+    );
     posthog.capture('checkout_started', {
       product_id: product.id,
       cart_total: totalPrice,
@@ -123,6 +129,11 @@ export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderF
       source: FORM_SOURCE,
     });
     fbInitiateCheckout(totalPrice, units);
+    trackTikTokItems(
+      'InitiateCheckout',
+      [{ id: product.id, nameAr: product.nameAr, nameEn: product.nameEn, price: unitPrice, quantity: units }],
+      totalPrice,
+    );
   };
 
   const resetForm = () => {

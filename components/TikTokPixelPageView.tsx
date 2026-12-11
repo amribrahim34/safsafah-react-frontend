@@ -2,12 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
-
-type TikTokWindow = Window & {
-  ttq?: {
-    page: () => void;
-  };
-};
+import { trackTikTokPageView } from '@/lib/tiktok-pixel';
 
 export default function TikTokPixelPageView() {
   const pathname = usePathname();
@@ -20,7 +15,7 @@ export default function TikTokPixelPageView() {
       return;
     }
 
-    (window as TikTokWindow).ttq?.page();
+    trackTikTokPageView();
   }, [pathname, searchParams]);
 
   return null;

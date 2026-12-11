@@ -6,6 +6,7 @@ import { useParams, useRouter } from "next/navigation";
 import type { Language } from "@/types";
 import posthog from "@/lib/posthog-client";
 import { initiateCheckout as fbInitiateCheckout } from "@/lib/fbpixel";
+import { trackTikTokItems } from '@/lib/tiktok-pixel';
 import { BRAND } from "@/content/brand";
 import { useDir } from "@/hooks/useDir";
 import { getFixedT } from "@/lib/i18n-helpers";
@@ -216,6 +217,26 @@ export default function CartPage() {
       ? { tone: "info" as const, text: t("promo_needs_account", { code: pendingCode }) }
       : null);
 
+  const handleCheckout = () => {
+    posthog.capture('checkout_started', {
+      cart_total: total,
+      item_count: items.length,
+    });
+    fbInitiateCheckout(total, items.length);
+    trackTikTokItems(
+      'InitiateCheckout',
+      items.map((item) => ({
+        id: item.productId,
+        nameEn: item.name.en,
+        nameAr: item.name.ar,
+        price: item.price,
+        quantity: item.qty,
+      })),
+      total,
+    );
+    router.push(`/${locale}/checkout`);
+  };
+
   const showLoading = isLoading || guestLoading;
 
   return (
@@ -289,14 +310,7 @@ export default function CartPage() {
                   total={total}
                   checkoutButton={null}
                   trustItems={['distributor', 'cod', 'returns']}
-                  onCheckout={() => {
-                    posthog.capture('checkout_started', {
-                      cart_total: total,
-                      item_count: items.length,
-                    });
-                    fbInitiateCheckout(total, items.length);
-                    router.push(`/${locale}/checkout`);
-                  }}
+                  onCheckout={handleCheckout}
                 />
               </aside>
             </div>
@@ -318,14 +332,7 @@ export default function CartPage() {
               </div>
             </div>
             <button
-              onClick={() => {
-                posthog.capture('checkout_started', {
-                  cart_total: total,
-                  item_count: items.length,
-                });
-                fbInitiateCheckout(total, items.length);
-                router.push(`/${locale}/checkout`);
-              }}
+              onClick={handleCheckout}
               className="px-5 py-3 rounded-2xl text-white font-semibold"
               style={{ background: BRAND.primary }}
             >

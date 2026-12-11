@@ -8,8 +8,13 @@ import {
 import { localStorageManager } from '@/lib/localStorageManager';
 import { showProductToast } from '@/lib/swal';
 import { useTranslation } from 'react-i18next';
+import { trackTikTokProduct, type TikTokProductData } from '@/lib/tiktok-pixel';
 
-export function useCardCart(productId: number, lang: 'ar' | 'en') {
+export function useCardCart(
+  productId: number,
+  lang: 'ar' | 'en',
+  product?: TikTokProductData,
+) {
   const { t } = useTranslation('products');
   const dispatch = useAppDispatch();
   const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
@@ -32,6 +37,7 @@ export function useCardCart(productId: number, lang: 'ar' | 'en') {
     if (isAuthenticated) {
       try {
         await dispatch(addToCart({ productId, quantity: 1 })).unwrap();
+        trackTikTokProduct('AddToCart', product ?? { id: productId });
         showProductToast(t('added_to_cart'), isRtl);
       } catch {
         // error already captured in slice
@@ -46,6 +52,7 @@ export function useCardCart(productId: number, lang: 'ar' | 'en') {
       }
       localStorageManager.setCartItems(currentItems);
       dispatch(addLocalCartItem(productId));
+      trackTikTokProduct('AddToCart', product ?? { id: productId });
       showProductToast(t('added_to_cart'), isRtl);
     }
   };

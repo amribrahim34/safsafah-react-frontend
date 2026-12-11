@@ -9,6 +9,7 @@ import { useAppSelector } from "@/store/hooks";
 import { pushAddToCart } from "@/lib/gtmPurchase";
 import type { Product } from "@/types/models/product";
 import type { BrandColors } from "@/types/models/brand";
+import type { TikTokProductData } from "@/lib/tiktok-pixel";
 
 type Variant = "card" | "detail";
 
@@ -26,6 +27,8 @@ interface AddToCartButtonProps {
    * no stock left); pass it when only `productId` is known, as the card does.
    */
   outOfStock?: boolean;
+  /** Details for analytics when only the product ID is needed for cart behavior. */
+  analyticsProduct?: TikTokProductData;
   onSuccess?: () => void;
 }
 
@@ -42,6 +45,7 @@ export default function AddToCartButton({
   lang,
   variant,
   outOfStock,
+  analyticsProduct,
   onSuccess,
 }: AddToCartButtonProps) {
   const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
@@ -62,7 +66,7 @@ export default function AddToCartButton({
     isInCart: cardInCart,
     isLoading: cardLoading,
     handleAddToCart: handleCardAdd,
-  } = useCardCart(productId, langKey);
+  } = useCardCart(productId, langKey, analyticsProduct);
 
   const isOutOfStock =
     outOfStock ?? (product?.inStock === false || (product?.stock != null && product.stock < 1));
