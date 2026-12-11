@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  poweredByHeader: false,
   // Ensure <head> always contains canonical, hreflang, and robots tags in initial HTML
   // (instead of streaming metadata into <body>) for all crawlers and audit tools.
   htmlLimitedBots: /.*/,
@@ -24,6 +25,13 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        ],
+      },
       {
         source: '/llms.txt',
         headers: [
