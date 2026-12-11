@@ -2,10 +2,11 @@ import type { MouseEvent, MutableRefObject, RefObject } from "react";
 import Image from "next/image";
 import { Maximize2 } from "lucide-react";
 import type { GalleryMediaItem } from "./mediaUtils";
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface GallerySlidesProps {
   media: GalleryMediaItem[];
-  isAr: boolean;
+  lang: string;
   active: number;
   isDragging: boolean;
   firstImageIndex: number;
@@ -21,7 +22,7 @@ interface GallerySlidesProps {
 /** The scrolling strip of full-size images and videos. */
 export function GallerySlides({
   media,
-  isAr,
+  lang,
   active,
   isDragging,
   firstImageIndex,
@@ -33,6 +34,7 @@ export function GallerySlides({
   onMouseDown,
   onOpen,
 }: GallerySlidesProps) {
+  const t = getFixedT(lang, 'productUi');
   return (
     // Pointer drag-to-scroll enhancement; keyboard users navigate via the arrow/dot/thumbnail buttons.
     <div
@@ -72,7 +74,7 @@ export function GallerySlides({
                 onOpen(i);
               }}
               aria-label={
-                isAr ? `عرض الفيديو ${i + 1} بملء الشاشة` : `Open video ${i + 1} in fullscreen`
+                t('gallery.openVideoFullscreen', { n: i + 1 })
               }
               className="absolute top-3 end-3 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white backdrop-blur-xs flex items-center justify-center shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900"
             >
@@ -88,7 +90,7 @@ export function GallerySlides({
               onOpen(i);
             }}
             aria-label={
-              isAr ? `تكبير الصورة ${i + 1}: ${item.alt}` : `Zoom image ${i + 1}: ${item.alt}`
+              t('gallery.zoomImage', { n: i + 1, alt: item.alt })
             }
             className="w-full h-full shrink-0 snap-start relative block p-0 border-0 bg-transparent cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-neutral-900"
           >

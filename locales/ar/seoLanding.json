@@ -1,7 +1,8 @@
 {
   "editorialBuyingGuide": {
     "howItWorks": "كيف يعمل على البشرة",
-    "usageTipsBestPractices": "نصائح الاستخدام والدمج"
+    "usageTipsBestPractices": "نصائح الاستخدام والدمج",
+    "guideTitle": "دليل الاستخدام والفوائد: {{entityName}}"
   },
   "featuredTopPicksStrip": {
     "editorSTopPicks": "اختيارات الخبراء الأبرز"
@@ -17,7 +18,8 @@
     "totalRoutinePrice": "إجمالي سعر الروتين",
     "routineInCartViewCart": "الروتين في السلة — عرض السلة",
     "addingFullRoutine": "جاري إضافة الروتين...",
-    "takeTheSkinQuizFor": "خذي اختبار البشرة لروتين مخصص"
+    "takeTheSkinQuizFor": "خذي اختبار البشرة لروتين مخصص",
+    "routineTitle": "روتين {{entityName}} في ٣ خطوات"
   },
   "seoLandingFaq": {
     "frequentlyAskedQuestions": "الأسئلة الشائعة"

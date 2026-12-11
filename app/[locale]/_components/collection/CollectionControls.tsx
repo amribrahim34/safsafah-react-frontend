@@ -122,7 +122,7 @@ export default function CollectionControls({
     query,
     filterOptions,
     flatCategories: categoryOptions,
-    isAr,
+    lang: locale,
     apply: navigateWith,
   });
 

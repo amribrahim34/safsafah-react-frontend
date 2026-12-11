@@ -3,6 +3,7 @@ import type {
   CollectionQueryState,
   FilterOptionItem,
 } from '@/types/api/collection.types';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 export interface CheckboxOption {
   id: number;
@@ -86,7 +87,7 @@ interface BuildPillsParams {
   query: CollectionQueryState;
   filterOptions: CollectionFilterOptions;
   flatCategories: CheckboxOption[];
-  isAr: boolean;
+  lang: string;
   /** Applies a new filter state, e.g. by navigating to its URL. */
   apply: (next: CollectionQueryState) => void;
 }
@@ -97,9 +98,11 @@ export function buildActivePills({
   query,
   filterOptions,
   flatCategories,
-  isAr,
+  lang,
   apply,
 }: BuildPillsParams): ActiveFilterPill[] {
+  const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'catalog');
   const pills: ActiveFilterPill[] = [];
 
   const addIdPills = (
@@ -143,14 +146,14 @@ export function buildActivePills({
   if (query.minPrice !== undefined || query.maxPrice !== undefined) {
     pills.push({
       key: 'price',
-      label: `${query.minPrice ?? 0}–${query.maxPrice ?? '∞'} ${isAr ? 'ج.م' : 'EGP'}`,
+      label: `${query.minPrice ?? 0}–${query.maxPrice ?? '∞'} ${t('activePills.currencyEgp')}`,
       onRemove: () => apply({ ...query, minPrice: undefined, maxPrice: undefined }),
     });
   }
   if (query.sale) {
     pills.push({
       key: 'sale',
-      label: isAr ? 'عروض وتخفيضات' : 'On Sale',
+      label: t('activePills.onSale'),
       onRemove: () => apply({ ...query, sale: false }),
     });
   }

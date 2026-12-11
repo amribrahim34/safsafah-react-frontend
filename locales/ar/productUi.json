@@ -6,7 +6,11 @@
     "stars": "نجوم",
     "yourReview": "المراجعة",
     "shareYourExperienceWithThis": "شارك تجربتك مع هذا المنتج...",
-    "cancel": "إلغاء"
+    "cancel": "إلغاء",
+    "updating": "جاري التحديث...",
+    "submitting": "جاري الإرسال...",
+    "updateReview": "تحديث المراجعة",
+    "submitReview": "إرسال المراجعة"
   },
   "imageGallery": {
     "noProductImage": "لا توجد صورة للمنتج",
@@ -57,7 +61,8 @@
     "safsafah": "صفصافة"
   },
   "deliveryETA": {
-    "estimatedDelivery": "التسليم المتوقع"
+    "estimatedDelivery": "التسليم المتوقع",
+    "getItBy": "الوصول بحلول {{eta}} (القاهرة/الجيزة)"
   },
   "miniCart": {
     "yourBag": "سلة المشتريات",
@@ -72,5 +77,15 @@
     "inStock": "متوفر",
     "orderNowWithoutAnAccount": "اطلب الآن بدون تسجيل",
     "orderNow": "اطلب الآن"
+  },
+  "gallery": {
+    "previousMedia": "الوسائط السابقة",
+    "nextMedia": "الوسائط التالية",
+    "openVideoFullscreen": "عرض الفيديو {{n}} بملء الشاشة",
+    "zoomImage": "تكبير الصورة {{n}}: {{alt}}",
+    "goToMedia": "الانتقال إلى {{noun}} {{n}} من {{total}}",
+    "viewMedia": "عرض {{noun}} {{n}} من {{total}}",
+    "image": "الصورة",
+    "video": "الفيديو"
   }
 }

@@ -1,18 +1,21 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { GalleryMediaItem, MediaViewSource } from "./mediaUtils";
+import { getFixedT } from '@/lib/i18n-helpers';
 
 const ARROW_CLASS =
   "hidden md:flex items-center justify-center absolute top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-neutral-800 border border-neutral-200/70 shadow-md backdrop-blur-xs transition-all disabled:opacity-0 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900";
 
 interface GalleryControlsProps {
   media: GalleryMediaItem[];
-  isAr: boolean;
+  lang: string;
   active: number;
   goTo: (index: number, source?: MediaViewSource) => void;
 }
 
 /** Desktop previous/next arrows and the dot indicators laid over the main strip. */
-export function GalleryControls({ media, isAr, active, goTo }: GalleryControlsProps) {
+export function GalleryControls({ media, lang, active, goTo }: GalleryControlsProps) {
+  const t = getFixedT(lang, 'productUi');
+  const isAr = lang === "ar";
   const PrevIcon = isAr ? ChevronRight : ChevronLeft;
   const NextIcon = isAr ? ChevronLeft : ChevronRight;
 
@@ -26,7 +29,7 @@ export function GalleryControls({ media, isAr, active, goTo }: GalleryControlsPr
           e.stopPropagation();
           goTo(active - 1, "arrow");
         }}
-        aria-label={isAr ? "الوسائط السابقة" : "Previous media"}
+        aria-label={t('gallery.previousMedia')}
         className={`${ARROW_CLASS} start-3`}
       >
         <PrevIcon className="w-5 h-5" aria-hidden="true" />
@@ -40,7 +43,7 @@ export function GalleryControls({ media, isAr, active, goTo }: GalleryControlsPr
           e.stopPropagation();
           goTo(active + 1, "arrow");
         }}
-        aria-label={isAr ? "الوسائط التالية" : "Next media"}
+        aria-label={t('gallery.nextMedia')}
         className={`${ARROW_CLASS} end-3`}
       >
         <NextIcon className="w-5 h-5" aria-hidden="true" />
@@ -62,7 +65,7 @@ export function GalleryControls({ media, isAr, active, goTo }: GalleryControlsPr
                 e.stopPropagation();
                 goTo(i, "dot");
               }}
-              aria-label={mediaLabel(item, i, media.length, isAr, "go")}
+              aria-label={mediaLabel(item, i, media.length, lang, "go")}
               aria-current={i === active ? "true" : undefined}
               className={`w-2 h-2 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-1 focus-visible:ring-offset-black/40 ${
                 i === active ? "bg-white" : "bg-white/50 hover:bg-white/75"
@@ -80,17 +83,10 @@ export function mediaLabel(
   item: GalleryMediaItem,
   index: number,
   total: number,
-  isAr: boolean,
+  lang: string,
   action: "go" | "view",
 ): string {
-  const n = index + 1;
-  const isVideo = item.type === "video";
-  if (isAr) {
-    const noun = isVideo ? "الفيديو" : "الصورة";
-    return action === "go"
-      ? `الانتقال إلى ${noun} ${n} من ${total}`
-      : `عرض ${noun} ${n} من ${total}`;
-  }
-  const noun = isVideo ? "video" : "image";
-  return action === "go" ? `Go to ${noun} ${n} of ${total}` : `View ${noun} ${n} of ${total}`;
+  const t = getFixedT(lang, 'productUi');
+  const noun = t(item.type === "video" ? 'gallery.video' : 'gallery.image');
+  return t(action === "go" ? 'gallery.goToMedia' : 'gallery.viewMedia', { noun, n: index + 1, total });
 }

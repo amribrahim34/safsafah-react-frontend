@@ -95,9 +95,18 @@
   "collectionMetadata": {
     "listSeparator": ", ",
     "safsafah": "| Safsafah",
-    "siteName": "Safsafah"
+    "siteName": "Safsafah",
+    "nameInEgyptWithKeywords": "{{name}} in Egypt – {{keywords}} {{suffix}}",
+    "nameInEgypt": "{{name}} in Egypt {{suffix}}"
   },
   "filterPillBar": {
     "clearAll": "Clear all"
+  },
+  "resultsMeta": {
+    "showing": "Showing {{count}} of {{total}}"
+  },
+  "activePills": {
+    "currencyEgp": "EGP",
+    "onSale": "On Sale"
   }
 }

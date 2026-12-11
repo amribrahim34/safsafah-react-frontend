@@ -1,7 +1,8 @@
 {
   "editorialBuyingGuide": {
     "howItWorks": "How It Works",
-    "usageTipsBestPractices": "Usage Tips & Best Practices"
+    "usageTipsBestPractices": "Usage Tips & Best Practices",
+    "guideTitle": "{{entityName}}: How It Works & Usage Guide"
   },
   "featuredTopPicksStrip": {
     "editorSTopPicks": "Editor's Top Picks"
@@ -17,7 +18,8 @@
     "totalRoutinePrice": "Total Routine Price",
     "routineInCartViewCart": "Routine in Cart — View Cart",
     "addingFullRoutine": "Adding Full Routine...",
-    "takeTheSkinQuizFor": "Take the Skin Quiz for a Custom Routine"
+    "takeTheSkinQuizFor": "Take the Skin Quiz for a Custom Routine",
+    "routineTitle": "Recommended {{entityName}} Routine"
   },
   "seoLandingFaq": {
     "frequentlyAskedQuestions": "Frequently Asked Questions"

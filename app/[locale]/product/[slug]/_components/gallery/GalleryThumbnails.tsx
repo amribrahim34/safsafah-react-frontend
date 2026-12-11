@@ -6,7 +6,7 @@ import type { GalleryMediaItem, MediaViewSource } from "./mediaUtils";
 
 interface GalleryThumbnailsProps {
   media: GalleryMediaItem[];
-  isAr: boolean;
+  lang: string;
   active: number;
   containerRef: RefObject<HTMLDivElement | null>;
   thumbnailRefs: MutableRefObject<Array<HTMLButtonElement | null>>;
@@ -16,7 +16,7 @@ interface GalleryThumbnailsProps {
 /** Row of small previews under the main strip. */
 export function GalleryThumbnails({
   media,
-  isAr,
+  lang,
   active,
   containerRef,
   thumbnailRefs,
@@ -34,7 +34,7 @@ export function GalleryThumbnails({
             }}
             type="button"
             onClick={() => goTo(i, "thumbnail")}
-            aria-label={mediaLabel(item, i, media.length, isAr, "view")}
+            aria-label={mediaLabel(item, i, media.length, lang, "view")}
             aria-pressed={isSelected}
             className={`shrink-0 w-16 h-16 rounded-xl overflow-hidden border transition-colors relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-1 ${
               isSelected

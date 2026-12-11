@@ -6,6 +6,7 @@ import { ApiException } from "@/lib/api/client";
 import { getCategoriesTreeServer, resolveProductCategoryTrail } from "@/lib/api/server";
 import { getProductMedia } from "@/lib/product-media";
 import { stripHtmlAndDecodeEntities } from "@/lib/seo";
+import { getFixedT } from "@/lib/i18n-helpers";
 import { redirectToCanonicalSlug } from "@/lib/redirect-canonical";
 import { productsService } from "@/lib/api/services/products.service";
 import type { Language } from "@/types/models/common";
@@ -86,7 +87,7 @@ export async function generateMetadata({
         type: "website",
         title: title ?? undefined,
         description: description ?? undefined,
-        siteName: locale === "ar" ? "Safsafah | صفصافة" : "Safsafah",
+        siteName: getFixedT(locale, 'common')('productPage.siteName'),
         locale: ogLocaleFor(locale === "ar"),
         url: productUrl,
         images: imageUrl
@@ -118,6 +119,7 @@ export default async function ProductPage({
 }) {
   const { slug, locale } = await params;
   const lang = (locale === "en" ? "en" : "ar") as Language;
+  const t = getFixedT(lang, 'common');
 
   let product;
   try {
@@ -153,7 +155,7 @@ export default async function ProductPage({
   const productName = lang === "ar" ? product.nameAr : product.nameEn;
   const categoryTrail = resolveProductCategoryTrail(product, categoriesTree);
   const breadcrumbItems = [
-    { label: lang === "ar" ? "الرئيسية" : "Home", href: `/${locale}` },
+    { label: t('productPage.home'), href: `/${locale}` },
     ...categoryTrail.map((cat) => ({
       label: (lang === "ar" ? cat.nameAr : cat.nameEn)?.trim() || cat.nameEn || cat.nameAr || "",
       href: cat.slug
@@ -177,7 +179,7 @@ export default async function ProductPage({
       <Breadcrumbs
         items={breadcrumbItems}
         locale={locale}
-        ariaLabel={lang === "ar" ? "مسار التنقل" : "Breadcrumb"}
+        ariaLabel={t('productPage.breadcrumbLabel')}
       />
 
       {/* Server-rendered hero — h1, price, badges in initial HTML for SEO */}

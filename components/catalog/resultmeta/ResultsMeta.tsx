@@ -1,3 +1,5 @@
+import { getFixedT } from '@/lib/i18n-helpers';
+
 interface ResultsMetaProps {
   lang: string;
   count: number;
@@ -7,7 +9,7 @@ interface ResultsMetaProps {
 export default function ResultsMeta({ lang, count, total }: ResultsMetaProps) {
   return (
     <div className="mb-3 text-sm text-neutral-600">
-      {lang === "ar" ? `يُعرض ${count} من ${total}` : `Showing ${count} of ${total}`}
+      {getFixedT(lang, 'catalog')('resultsMeta.showing', { count, total })}
     </div>
   );
 }

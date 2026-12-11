@@ -78,7 +78,8 @@
     "browseFullCatalog": "Browse Full Catalog"
   },
   "landingTestimonials": {
-    "verifiedBuyer": "Verified Buyer"
+    "verifiedBuyer": "Verified Buyer",
+    "verifiedWithSource": "Verified · {{source}}"
   },
   "useLandingCartActions": {
     "addedToCartSuccessfully": "Added to cart successfully"
@@ -86,5 +87,13 @@
   "landingseo": {
     "siteName": "Safsafah",
     "home": "Home"
+  },
+  "validateOrderFields": {
+    "nameRequired": "Full name is required",
+    "nameTooShort": "Name must be at least 3 characters",
+    "phoneRequired": "Phone number is required",
+    "phoneInvalid": "Invalid number — enter 11 digits starting with 010, 011, 012, or 015",
+    "addressRequired": "Address is required",
+    "addressTooShort": "Please enter a more complete address"
   }
 }

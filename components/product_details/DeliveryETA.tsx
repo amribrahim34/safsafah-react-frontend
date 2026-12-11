@@ -22,7 +22,7 @@ export default function DeliveryETA({ lang }: DeliveryETAProps) {
     <div className="rounded-2xl border border-neutral-200 p-3 text-sm bg-white">
       <div className="font-semibold">{t('deliveryETA.estimatedDelivery')}</div>
       <div className="text-neutral-600">
-        {lang === "ar" ? `الوصول بحلول ${eta} (القاهرة/الجيزة)` : `Get it by ${eta} in Cairo/Giza`}
+        {t('deliveryETA.getItBy', { eta })}
       </div>
     </div>
   );

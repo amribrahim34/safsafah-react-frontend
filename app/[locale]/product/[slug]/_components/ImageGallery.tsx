@@ -53,7 +53,7 @@ export default function ImageGallery({ media, lang = "ar", productId }: ImageGal
       >
         <GallerySlides
           media={media}
-          isAr={isAr}
+          lang={lang}
           active={carousel.active}
           isDragging={carousel.isDragging}
           firstImageIndex={carousel.firstImageIndex}
@@ -66,14 +66,14 @@ export default function ImageGallery({ media, lang = "ar", productId }: ImageGal
           onOpen={carousel.openLightbox}
         />
         {hasMultiple && (
-          <GalleryControls media={media} isAr={isAr} active={carousel.active} goTo={carousel.goTo} />
+          <GalleryControls media={media} lang={lang} active={carousel.active} goTo={carousel.goTo} />
         )}
       </div>
 
       {hasMultiple && (
         <GalleryThumbnails
           media={media}
-          isAr={isAr}
+          lang={lang}
           active={carousel.active}
           containerRef={carousel.thumbnailsRef}
           thumbnailRefs={carousel.thumbnailRefs}

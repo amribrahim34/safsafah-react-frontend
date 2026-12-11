@@ -110,7 +110,7 @@ export default function RoutineStepsCard({
             id="routine-steps-heading"
             className="text-xl sm:text-2xl font-extrabold text-[#2C2C2C]"
           >
-            {isAr ? `روتين ${entityName} في ٣ خطوات` : `Recommended ${entityName} Routine`}
+            {t('routineStepsCard.routineTitle', { entityName })}
           </h2>
         </div>
 

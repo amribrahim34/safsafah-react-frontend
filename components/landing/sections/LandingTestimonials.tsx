@@ -26,7 +26,7 @@ function VerifiedLabel({ review, lang }: { review: LandingReview; lang: LandingL
   const t = getFixedT(lang, 'landingShared');
   const isAr = lang === 'ar';
   if (!review.sourceAr) return <>{t('landingTestimonials.verifiedBuyer')}</>;
-  return <>{isAr ? `شراء مؤكد · ${review.sourceAr}` : `Verified · ${review.sourceEn}`}</>;
+  return <>{t('landingTestimonials.verifiedWithSource', { source: isAr ? review.sourceAr : review.sourceEn })}</>;
 }
 
 /** Rating summary plus a strip of customer reviews. */

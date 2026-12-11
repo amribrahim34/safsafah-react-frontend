@@ -90,5 +90,10 @@
     "invalidMobileNumberMustStart": "Invalid mobile number. Must start with 010, 011, 012, or 015 and be 11 digits",
     "addressIsRequired": "Address is required",
     "addressTooShortPleaseEnter": "Address too short. Please enter a detailed address (at least 8 characters)"
+  },
+  "productPage": {
+    "siteName": "Safsafah",
+    "home": "Home",
+    "breadcrumbLabel": "Breadcrumb"
   }
 }

@@ -78,7 +78,8 @@
     "browseFullCatalog": "تصفحي الكتالوج كاملاً"
   },
   "landingTestimonials": {
-    "verifiedBuyer": "شراء مؤكد"
+    "verifiedBuyer": "شراء مؤكد",
+    "verifiedWithSource": "شراء مؤكد · {{source}}"
   },
   "useLandingCartActions": {
     "addedToCartSuccessfully": "تمت إضافة المنتج إلى السلة بنجاح"
@@ -86,5 +87,13 @@
   "landingseo": {
     "siteName": "صفصافة | Safsafah",
     "home": "الرئيسية"
+  },
+  "validateOrderFields": {
+    "nameRequired": "الاسم الكامل مطلوب",
+    "nameTooShort": "يرجى إدخال الاسم كاملاً (3 أحرف على الأقل)",
+    "phoneRequired": "رقم الهاتف مطلوب",
+    "phoneInvalid": "رقم الهاتف غير صحيح — اكتبي 11 رقمًا يبدأ بـ 010 أو 011 أو 012 أو 015",
+    "addressRequired": "العنوان مطلوب",
+    "addressTooShort": "يرجى كتابة عنوانك بشكل أوضح"
   }
 }

@@ -95,9 +95,18 @@
   "collectionMetadata": {
     "listSeparator": "، ",
     "safsafah": "| صفصافة",
-    "siteName": "Safsafah | صفصافة"
+    "siteName": "Safsafah | صفصافة",
+    "nameInEgyptWithKeywords": "{{name}} في مصر – {{keywords}} {{suffix}}",
+    "nameInEgypt": "{{name}} في مصر {{suffix}}"
   },
   "filterPillBar": {
     "clearAll": "مسح الكل"
+  },
+  "resultsMeta": {
+    "showing": "يُعرض {{count}} من {{total}}"
+  },
+  "activePills": {
+    "currencyEgp": "ج.م",
+    "onSale": "عروض وتخفيضات"
   }
 }

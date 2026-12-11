@@ -208,8 +208,8 @@ export default function AddReview({ product, brand, lang, userReview, onSuccess 
             style={{ background: brand.primary }}
           >
             {isSubmitting
-              ? lang === "ar" ? isEditing ? "جاري التحديث..." : "جاري الإرسال..." : isEditing ? "Updating..." : "Submitting..."
-              : lang === "ar" ? isEditing ? "تحديث المراجعة" : "إرسال المراجعة" : isEditing ? "Update Review" : "Submit Review"}
+              ? t(isEditing ? 'addReview.updating' : 'addReview.submitting')
+              : t(isEditing ? 'addReview.updateReview' : 'addReview.submitReview')}
           </button>
           <button
             type="button"

@@ -90,5 +90,10 @@
     "invalidMobileNumberMustStart": "رقم الموبايل غير صحيح. يجب أن يبدأ بـ 010 أو 011 أو 012 أو 015 ويتكون من 11 رقم",
     "addressIsRequired": "يجب إدخال العنوان",
     "addressTooShortPleaseEnter": "العنوان قصير جداً. يرجى إدخال عنوان تفصيلي (8 أحرف على الأقل)"
+  },
+  "productPage": {
+    "siteName": "Safsafah | صفصافة",
+    "home": "الرئيسية",
+    "breadcrumbLabel": "مسار التنقل"
   }
 }

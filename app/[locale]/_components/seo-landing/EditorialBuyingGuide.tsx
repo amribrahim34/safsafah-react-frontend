@@ -24,7 +24,6 @@ export default function EditorialBuyingGuide({
   usageTips,
   locale,
 }: EditorialBuyingGuideProps) {
-  const isAr = locale === 'ar';
   const t = getFixedT(locale, 'seoLanding');
   const cleanHowItWorks = cleanPreservingLines(howItWorks);
   const cleanUsageTips = cleanPreservingLines(usageTips);
@@ -40,7 +39,7 @@ export default function EditorialBuyingGuide({
         id="buying-guide-heading"
         className="text-xl sm:text-2xl font-extrabold text-[#2C2C2C] mb-4"
       >
-        {isAr ? `دليل الاستخدام والفوائد: ${entityName}` : `${entityName}: How It Works & Usage Guide`}
+        {t('editorialBuyingGuide.guideTitle', { entityName })}
       </h2>
 
       <div

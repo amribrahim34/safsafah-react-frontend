@@ -33,7 +33,6 @@ interface UseLandingOrderFormParams {
 
 /** State, validation, analytics and submission of the express cash-on-delivery order form. */
 export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderFormParams) {
-  const isAr = lang === 'ar';
   const t = getFixedT(lang, 'landingShared');
   const dispatch = useAppDispatch();
 
@@ -135,7 +134,7 @@ export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderF
     e.preventDefault();
     if (isSubmittingRef.current) return;
 
-    const errors = validateOrderFields(values, isAr);
+    const errors = validateOrderFields(values, lang);
     const errorFields = Object.keys(errors) as (keyof OrderFieldErrors)[];
     if (errorFields.length > 0) {
       setFieldErrors(errors);

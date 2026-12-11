@@ -185,13 +185,9 @@ function buildCategoryTitle(
   const candidates: string[] = [];
   for (let count = Math.min(3, keywords.length); count >= 1; count--) {
     const kwStr = keywords.slice(0, count).join(sep);
-    candidates.push(
-      isAr
-        ? `${name} في مصر – ${kwStr} ${suffix}`
-        : `${name} in Egypt – ${kwStr} ${suffix}`,
-    );
+    candidates.push(t('collectionMetadata.nameInEgyptWithKeywords', { name, keywords: kwStr, suffix }));
   }
-  candidates.push(isAr ? `${name} في مصر ${suffix}` : `${name} in Egypt ${suffix}`);
+  candidates.push(t('collectionMetadata.nameInEgypt', { name, suffix }));
   candidates.push(`${name} ${suffix}`);
 
   return { title: fitTitleUnder60(candidates), isCustom: false };

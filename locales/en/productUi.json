@@ -6,7 +6,11 @@
     "stars": "stars",
     "yourReview": "Your Review",
     "shareYourExperienceWithThis": "Share your experience with this product...",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "updating": "Updating...",
+    "submitting": "Submitting...",
+    "updateReview": "Update Review",
+    "submitReview": "Submit Review"
   },
   "imageGallery": {
     "noProductImage": "No product image",
@@ -57,7 +61,8 @@
     "safsafah": "Safsafah"
   },
   "deliveryETA": {
-    "estimatedDelivery": "Estimated delivery"
+    "estimatedDelivery": "Estimated delivery",
+    "getItBy": "Get it by {{eta}} in Cairo/Giza"
   },
   "miniCart": {
     "yourBag": "Your bag",
@@ -72,5 +77,15 @@
     "inStock": "In Stock",
     "orderNowWithoutAnAccount": "Order now without an account",
     "orderNow": "Order now"
+  },
+  "gallery": {
+    "previousMedia": "Previous media",
+    "nextMedia": "Next media",
+    "openVideoFullscreen": "Open video {{n}} in fullscreen",
+    "zoomImage": "Zoom image {{n}}: {{alt}}",
+    "goToMedia": "Go to {{noun}} {{n}} of {{total}}",
+    "viewMedia": "View {{noun}} {{n}} of {{total}}",
+    "image": "image",
+    "video": "video"
   }
 }
