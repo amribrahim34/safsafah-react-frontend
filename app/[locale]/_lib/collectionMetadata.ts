@@ -5,6 +5,7 @@ import type { SiteSettings } from '@/lib/api/services/settings.service';
 import type { BrandSeoItem, CategorySeoItem } from '@/types/api/collection.types';
 import type { Product } from '@/types/models/product';
 import { stripHtmlTags } from '@/lib/api/server/collections';
+import { intlLocaleFor, ogLocaleFor } from '@/lib/locale-codes';
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
@@ -412,7 +413,7 @@ export function buildCollectionIntro({
     ? settings.deliveryWindowAr?.trim() || '3-7 أيام'
     : settings.deliveryWindowEn?.trim() || '3-7 days';
   const returnDays = settings.returnWindowDays ?? 14;
-  const formattedCount = totalCount.toLocaleString(isAr ? 'ar-EG' : 'en-EG');
+  const formattedCount = totalCount.toLocaleString(intlLocaleFor(isAr));
 
   if (isAr) {
     const namesText = highlights.join(' و');
@@ -526,7 +527,7 @@ export function buildCollectionMetadata({
       description,
       url: canonicalUrl,
       siteName: isAr ? 'Safsafah | صفصافة' : 'Safsafah',
-      locale: isAr ? 'ar_EG' : 'en_US',
+      locale: ogLocaleFor(isAr),
       images: imageUrl ? [{ url: imageUrl, alt: displayName }] : [],
     },
     twitter: {

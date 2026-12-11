@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { intlLocaleFor } from '@/lib/locale-codes';
 
 export interface CollectionChipItem {
   id: number | string;
@@ -54,7 +55,7 @@ export default function CollectionChips({
               <span>{chip.name}</span>
               {typeof chip.count === 'number' && chip.count > 0 && (
                 <span className="text-xs text-neutral-500">
-                  ({chip.count.toLocaleString(isAr ? 'ar-EG' : 'en-EG')})
+                  ({chip.count.toLocaleString(intlLocaleFor(isAr))})
                 </span>
               )}
             </Link>

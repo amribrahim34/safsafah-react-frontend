@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getSettingsServer } from '@/lib/api/server';
 import { buildAlternates, INDEX_ROBOTS } from '@/lib/seo';
+import { dirFor, ogLocaleFor } from '@/lib/locale-codes';
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       description,
       url: `${BASE_URL}/${lang}/shipping-policy`,
       siteName: isAr ? 'Safsafah | صفصافة' : 'Safsafah',
-      locale: isAr ? 'ar_EG' : 'en_US',
+      locale: ogLocaleFor(isAr),
     },
   };
 }
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function ShippingPolicy({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const lang = locale === 'en' ? 'en' : 'ar';
-  const dir = lang === 'ar' ? 'rtl' : 'ltr';
+  const dir = dirFor(lang === 'ar');
 
   const siteSettings = await getSettingsServer();
 

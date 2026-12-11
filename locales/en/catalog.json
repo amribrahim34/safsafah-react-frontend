@@ -1,0 +1,103 @@
+{
+  "sortBar": {
+    "sort": "Sort",
+    "relevance": "Relevance",
+    "priceAsc": "Price ↑",
+    "priceDesc": "Price ↓",
+    "rating": "Rating"
+  },
+  "filters": {
+    "title": "Filters",
+    "search": "Search products",
+    "brand": "Brand",
+    "category": "Category",
+    "sub": "Subcategory",
+    "price": "Price",
+    "sale": "On sale",
+    "tags": "Attributes",
+    "skinType": "Skin Type",
+    "skinConcern": "Skin Concern",
+    "recommended": "Recommended",
+    "min": "Min",
+    "max": "Max",
+    "onlyDiscounted": "Only discounted",
+    "onlyRecommended": "Only recommended"
+  },
+  "filterPills": {
+    "search": "Search",
+    "categories": "Categories",
+    "brands": "Brands",
+    "skinType": "Skin Type",
+    "skinConcern": "Skin Concern",
+    "recommended": "Recommended",
+    "discountOnly": "Discount only",
+    "egp": "EGP"
+  },
+  "collectionControls": {
+    "filters": "Filters",
+    "clearAll": "Clear all",
+    "brand": "Brand",
+    "category": "Category",
+    "skinType": "Skin Type",
+    "skinConcern": "Skin Concern",
+    "priceEgp": "Price (EGP)",
+    "min": "Min",
+    "max": "Max",
+    "discountedItemsOnly": "Discounted items only",
+    "reset": "Reset",
+    "applyFilters": "Apply filters"
+  },
+  "collectionPage": {
+    "breadcrumb": "Breadcrumb",
+    "noProductsMatchTheSelected": "No products match the selected filters."
+  },
+  "collectionPagination": {
+    "pagination": "Pagination",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "collectionGrid": {
+    "loadingMoreProducts": "Loading more products...",
+    "retryLoadingMore": "Retry loading more",
+    "allProductsShown": "All products shown"
+  },
+  "brandsPage": {
+    "authenticSkincareBrandsInEgypt": "Authentic Skincare Brands in Egypt | Safsafah",
+    "browseAllAuthenticSkincareAnd": "Browse all authentic skincare and beauty brands at Safsafah Egypt with cash on delivery, fast 3-7 day nationwide shipping, and 14-day easy returns.",
+    "siteName": "Safsafah",
+    "brands": "Brands",
+    "home": "Home",
+    "safsafah": "Safsafah",
+    "breadcrumb": "Breadcrumb",
+    "exploreAllAuthenticSkincareAnd": "Explore all authentic skincare and beauty brands available at Safsafah Egypt. Choose a brand below to browse its full range with fast nationwide delivery and cash on delivery.",
+    "products": "products",
+    "noBrandsAvailableRightNow": "No brands available right now."
+  },
+  "brandPage": {
+    "home": "Home",
+    "brands": "Brands",
+    "otherBrandsForTheSame": "Other Brands for the Same Concern"
+  },
+  "categoryPage": {
+    "home": "Home",
+    "subcategoriesRelated": "Subcategories & Related"
+  },
+  "catalogPage": {
+    "shopAllProducts": "Shop All Products",
+    "browseAllSkincareAndBeauty": "Browse all skincare and beauty products at Safsafah. Advanced filters by category, brand, and skin type."
+  },
+  "collectionFaq": {
+    "frequentlyAskedQuestions": "Frequently Asked Questions"
+  },
+  "buildCollectionJsonLd": {
+    "safsafah": "Safsafah"
+  },
+  "collectionMetadata": {
+    "text": ", ",
+    "safsafah": "| Safsafah",
+    "siteName": "Safsafah"
+  },
+  "filterPillBar": {
+    "clearAll": "Clear all"
+  }
+}

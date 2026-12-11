@@ -6,6 +6,7 @@ import PriceRangeSlider from "./PriceRangeSlider";
 import SkinTypeFilter from "./SkinTypeFilter";
 import SkinConcernFilter from "./SkinConcernFilter";
 import type { CatalogFilterLists, FilterOption } from '@/types/api/catalog-filters.types';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 export interface FilterState {
   q: string;
@@ -60,21 +61,7 @@ export default function Filters({ lang, brandTokens, priceMin, priceMax, catalog
   });
   const toggle = (k: keyof typeof open) => setOpen(o => ({ ...o, [k]: !o[k] }));
 
-  const t = {
-    title: lang === "ar" ? "التصفية" : "Filters",
-    search: lang === "ar" ? "ابحث في المنتجات" : "Search products",
-    brand: lang === "ar" ? "الماركة" : "Brand",
-    category: lang === "ar" ? "الفئة" : "Category",
-    sub: lang === "ar" ? "فرعي" : "Subcategory",
-    price: lang === "ar" ? "السعر" : "Price",
-    sale: lang === "ar" ? "عروض" : "On sale",
-    tags: lang === "ar" ? "خصائص" : "Attributes",
-    skinType: lang === "ar" ? "نوع البشرة" : "Skin Type",
-    skinConcern: lang === "ar" ? "مشاكل البشرة" : "Skin Concern",
-    recommended: lang === "ar" ? "موصى به" : "Recommended",
-    min: lang === "ar" ? "الحد الأدنى" : "Min",
-    max: lang === "ar" ? "الحد الأقصى" : "Max",
-  };
+  const t = getFixedT(lang, 'catalog');
 
   const addOrRemove = (arr: number[], v: number, setter: (arr: number[]) => void) =>
     setter(arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v]);
@@ -100,7 +87,7 @@ export default function Filters({ lang, brandTokens, priceMin, priceMax, catalog
 
   return (
     <div className="rounded-2xl border border-neutral-200 p-3 bg-white">
-      <div className="font-bold text-lg mb-3">{t.title}</div>
+      <div className="font-bold text-lg mb-3">{t('filters.title')}</div>
 
       {/* Search */}
       <div className="mb-4">
@@ -108,13 +95,13 @@ export default function Filters({ lang, brandTokens, priceMin, priceMax, catalog
           value={q}
           onChange={e => setQ(e.target.value)}
           className="w-full rounded-xl border border-neutral-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-offset-0"
-          placeholder={t.search}
+          placeholder={t('filters.search')}
         />
       </div>
 
       {/* Brand */}
       {catalogFilters.brands.length > 0 && (
-        <FilterGroup title={t.brand} open={open.brand} onToggle={() => toggle("brand")}>
+        <FilterGroup title={t('filters.brand')} open={open.brand} onToggle={() => toggle("brand")}>
           <div className="space-y-2 max-h-48 overflow-y-auto">
             {catalogFilters.brands.map(brand => (
               <label key={brand.id} className="flex items-center gap-2 cursor-pointer hover:bg-neutral-50 p-1 rounded transition-colors">
@@ -134,7 +121,7 @@ export default function Filters({ lang, brandTokens, priceMin, priceMax, catalog
 
       {/* Categories - Checkboxes with multiselect */}
       {allCategories.length > 0 && (
-        <FilterGroup title={t.category} open={open.category} onToggle={() => toggle("category")}>
+        <FilterGroup title={t('filters.category')} open={open.category} onToggle={() => toggle("category")}>
           <div className="space-y-2 max-h-48 overflow-y-auto">
             {allCategories.map(({ cat, isChild, parentName }) => (
               <label 
@@ -159,7 +146,7 @@ export default function Filters({ lang, brandTokens, priceMin, priceMax, catalog
       )}
 
       {/* Price Range Slider */}
-      <FilterGroup title={t.price} open={open.price} onToggle={() => toggle("price")}>
+      <FilterGroup title={t('filters.price')} open={open.price} onToggle={() => toggle("price")}>
         <PriceRangeSlider
           value={price}
           min={priceMin}
@@ -171,7 +158,7 @@ export default function Filters({ lang, brandTokens, priceMin, priceMax, catalog
       </FilterGroup>
 
       {/* On sale */}
-      <FilterGroup title={t.sale} open={open.sale} onToggle={() => toggle("sale")}>
+      <FilterGroup title={t('filters.sale')} open={open.sale} onToggle={() => toggle("sale")}>
         <label className="flex items-center gap-2 cursor-pointer hover:bg-neutral-50 p-2 rounded transition-colors">
           <input
             type="checkbox"
@@ -180,12 +167,12 @@ export default function Filters({ lang, brandTokens, priceMin, priceMax, catalog
             className="rounded border-neutral-300 w-4 h-4 cursor-pointer"
             style={{ accentColor: brandTokens.primary }}
           />
-          <span className="text-sm">{lang === "ar" ? "خصومات فقط" : "Only discounted"}</span>
+          <span className="text-sm">{t('filters.onlyDiscounted')}</span>
         </label>
       </FilterGroup>
 
       {/* Recommended */}
-      <FilterGroup title={t.recommended} open={open.recommended} onToggle={() => toggle("recommended")}>
+      <FilterGroup title={t('filters.recommended')} open={open.recommended} onToggle={() => toggle("recommended")}>
         <label className="flex items-center gap-2 cursor-pointer hover:bg-neutral-50 p-2 rounded transition-colors">
           <input
             type="checkbox"
@@ -194,13 +181,13 @@ export default function Filters({ lang, brandTokens, priceMin, priceMax, catalog
             className="rounded border-neutral-300 w-4 h-4 cursor-pointer"
             style={{ accentColor: brandTokens.primary }}
           />
-          <span className="text-sm">{lang === "ar" ? "المنتجات الموصى بها فقط" : "Only recommended"}</span>
+          <span className="text-sm">{t('filters.onlyRecommended')}</span>
         </label>
       </FilterGroup>
 
       {/* Skin Type */}
       {catalogFilters.skinTypes && catalogFilters.skinTypes.length > 0 && (
-        <FilterGroup title={t.skinType} open={open.skinType} onToggle={() => toggle("skinType")}>
+        <FilterGroup title={t('filters.skinType')} open={open.skinType} onToggle={() => toggle("skinType")}>
           <SkinTypeFilter
             skinTypes={catalogFilters.skinTypes}
             selectedIds={skinTypeIds}
@@ -213,7 +200,7 @@ export default function Filters({ lang, brandTokens, priceMin, priceMax, catalog
 
       {/* Skin Concern */}
       {catalogFilters.skinConcerns && catalogFilters.skinConcerns.length > 0 && (
-        <FilterGroup title={t.skinConcern} open={open.skinConcern} onToggle={() => toggle("skinConcern")}>
+        <FilterGroup title={t('filters.skinConcern')} open={open.skinConcern} onToggle={() => toggle("skinConcern")}>
           <SkinConcernFilter
             skinConcerns={catalogFilters.skinConcerns}
             selectedIds={skinConcernIds}

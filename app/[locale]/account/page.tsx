@@ -20,6 +20,7 @@ import type {
   AddressesTranslations,
   SupportTranslations,
 } from './_components/_types';
+import { dirFor } from '@/lib/locale-codes';
 
 export default function ProfilePage() {
   const params = useParams();
@@ -44,7 +45,7 @@ export default function ProfilePage() {
     return (
       <div
         className="min-h-screen bg-white text-neutral-900"
-        dir={lang === 'ar' ? 'rtl' : 'ltr'}
+        dir={dirFor(lang === 'ar')}
       >
         <main className="max-w-7xl mx-auto px-4 py-6">
           <div className="flex items-center justify-center min-h-[400px]">
@@ -64,7 +65,7 @@ export default function ProfilePage() {
   return (
     <div
       className="min-h-screen bg-white text-neutral-900"
-      dir={lang === 'ar' ? 'rtl' : 'ltr'}
+      dir={dirFor(lang === 'ar')}
     >
 
       <main className="max-w-7xl mx-auto px-4 py-6">

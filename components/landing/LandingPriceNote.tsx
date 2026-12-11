@@ -5,6 +5,7 @@ import {
   STANDARD_SHIPPING_COST,
   type LandingLang,
 } from './types';
+import { intlLocaleFor } from '@/lib/locale-codes';
 
 interface LandingPriceNoteProps {
   lang: LandingLang;
@@ -21,7 +22,7 @@ interface LandingPriceNoteProps {
 export const LandingPriceNote: React.FC<LandingPriceNoteProps> = ({ lang }) => {
   const isAr = lang === 'ar';
   const fmt = (n: number) =>
-    new Intl.NumberFormat(isAr ? 'ar-EG' : 'en-EG', {
+    new Intl.NumberFormat(intlLocaleFor(isAr), {
       style: 'currency',
       currency: 'EGP',
       maximumFractionDigits: 0,

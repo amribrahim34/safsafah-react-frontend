@@ -1,4 +1,5 @@
 import type { Language } from '@/types/models/common';
+import { dirFor } from '@/lib/locale-codes';
 
 interface ProductDescriptionProps {
   descriptionAr?: string;
@@ -40,13 +41,13 @@ export default function ProductDescription({
         {isRichText ? (
           <div
             className="prose prose-p:my-0 [&_p:empty]:h-[1.5em]  prose-strong:font-bold prose-strong:text-neutral-900 max-w-none w-full break-words "
-            dir={lang === 'ar' ? 'rtl' : 'ltr'}
+            dir={dirFor(lang === 'ar')}
             dangerouslySetInnerHTML={{ __html: description }}
           />
         ) : (
           <p
             className="w-full text-neutral-700 leading-relaxed text-base whitespace-pre-line"
-            dir={lang === 'ar' ? 'rtl' : 'ltr'}
+            dir={dirFor(lang === 'ar')}
           >
             {description}
           </p>

@@ -8,6 +8,7 @@ import { LandingReassuranceRow } from '@/components/landing/LandingReassuranceRo
 import { useLandingCartActions } from '@/components/landing/useLandingCartActions';
 import type { LandingLang } from '@/components/landing/types';
 import type { TetraGlowProductData } from '../_types';
+import { intlLocaleFor } from '@/lib/locale-codes';
 
 interface TetraGlowHeroProps {
   product: TetraGlowProductData;
@@ -25,7 +26,7 @@ export const TetraGlowHero: React.FC<TetraGlowHeroProps> = ({
   const isAr = lang === 'ar';
 
   const priceFmt = (val: number) =>
-    new Intl.NumberFormat(isAr ? 'ar-EG' : 'en-EG', {
+    new Intl.NumberFormat(intlLocaleFor(isAr), {
       style: 'currency',
       currency: 'EGP',
       maximumFractionDigits: 0,

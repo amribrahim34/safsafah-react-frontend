@@ -4,6 +4,7 @@ import ProductBadges from "./ProductBadges";
 import ShowReviewsButton from "./ShowReviewsButton";
 import type { Product } from '@/types/models/product';
 import type { BrandColors, LocalReview } from '../types';
+import { intlLocaleFor } from '@/lib/locale-codes';
 
 interface ProductMetaProps {
   product: Product;
@@ -37,7 +38,7 @@ export default function ProductMeta({ product, brand, lang, reviews = [] }: Prod
   const sku = product.sku?.trim();
 
   const priceFmt = new Intl.NumberFormat(
-    lang === "ar" ? "ar-EG" : "en-EG",
+    intlLocaleFor(lang === "ar"),
     { style: "currency", currency: "EGP", maximumFractionDigits: 0 }
   ).format;
 

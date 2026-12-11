@@ -1,0 +1,103 @@
+{
+  "sortBar": {
+    "sort": "ترتيب",
+    "relevance": "الصلة",
+    "priceAsc": "السعر ↑",
+    "priceDesc": "السعر ↓",
+    "rating": "التقييم"
+  },
+  "filters": {
+    "title": "التصفية",
+    "search": "ابحث في المنتجات",
+    "brand": "الماركة",
+    "category": "الفئة",
+    "sub": "فرعي",
+    "price": "السعر",
+    "sale": "عروض",
+    "tags": "خصائص",
+    "skinType": "نوع البشرة",
+    "skinConcern": "مشاكل البشرة",
+    "recommended": "موصى به",
+    "min": "الحد الأدنى",
+    "max": "الحد الأقصى",
+    "onlyDiscounted": "خصومات فقط",
+    "onlyRecommended": "المنتجات الموصى بها فقط"
+  },
+  "filterPills": {
+    "search": "بحث",
+    "categories": "الفئات",
+    "brands": "العلامات التجارية",
+    "skinType": "نوع البشرة",
+    "skinConcern": "مشاكل البشرة",
+    "recommended": "موصى به",
+    "discountOnly": "خصومات فقط",
+    "egp": "ج.م"
+  },
+  "collectionControls": {
+    "filters": "تصفية المنتجات",
+    "clearAll": "مسح الكل",
+    "brand": "العلامة التجارية",
+    "category": "الفئة",
+    "skinType": "نوع البشرة",
+    "skinConcern": "مشاكل البشرة",
+    "priceEgp": "السعر (ج.م)",
+    "min": "من",
+    "max": "إلى",
+    "discountedItemsOnly": "عروض وتخفيضات فقط",
+    "reset": "إعادة ضبط",
+    "applyFilters": "تطبيق الفلاتر"
+  },
+  "collectionPage": {
+    "breadcrumb": "مسار التنقل",
+    "noProductsMatchTheSelected": "لا توجد منتجات مطابقة للتصفية الحالية."
+  },
+  "collectionPagination": {
+    "pagination": "التنقل بين الصفحات",
+    "previous": "السابق",
+    "next": "التالي"
+  },
+  "collectionGrid": {
+    "loadingMoreProducts": "جاري تحميل المزيد...",
+    "retryLoadingMore": "إعادة المحاولة لتحميل المزيد",
+    "allProductsShown": "تم عرض جميع المنتجات"
+  },
+  "brandsPage": {
+    "authenticSkincareBrandsInEgypt": "العلامات التجارية الأصلية في مصر | صفصافة",
+    "browseAllAuthenticSkincareAnd": "تصفحي جميع العلامات التجارية الأصلية للعناية بالبشرة والشعر في متجر صفصافة مصر مع الدفع عند الاستلام وتوصيل سريع 3-7 أيام وإرجاع خلال 14 يومًا.",
+    "siteName": "Safsafah | صفصافة",
+    "brands": "العلامات التجارية",
+    "home": "الرئيسية",
+    "safsafah": "صفصافة",
+    "breadcrumb": "مسار التنقل",
+    "exploreAllAuthenticSkincareAnd": "تصفحي دليل العلامات التجارية الأصلية المتوفرة في صفصافة مصر. اختاري ماركتك المفضلة لاستعراض جميع منتجاتها الأصلية بأسعار واضحة وتوصيل سريع والدفع عند الاستلام.",
+    "products": "منتج",
+    "noBrandsAvailableRightNow": "لا توجد علامات تجارية متاحة حاليًا."
+  },
+  "brandPage": {
+    "home": "الرئيسية",
+    "brands": "العلامات التجارية",
+    "otherBrandsForTheSame": "علامات تجارية أخرى لنفس احتياج البشرة"
+  },
+  "categoryPage": {
+    "home": "الرئيسية",
+    "subcategoriesRelated": "الفئات الفرعية والمشابهة"
+  },
+  "catalogPage": {
+    "shopAllProducts": "تسوقي جميع المنتجات",
+    "browseAllSkincareAndBeauty": "تصفحي جميع منتجات العناية بالبشرة والتجميل من صفصافة. فلاتر متقدمة حسب النوع، الماركة، ونوع البشرة."
+  },
+  "collectionFaq": {
+    "frequentlyAskedQuestions": "الأسئلة الشائعة"
+  },
+  "buildCollectionJsonLd": {
+    "safsafah": "صفصافة"
+  },
+  "collectionMetadata": {
+    "text": "، ",
+    "safsafah": "| صفصافة",
+    "siteName": "Safsafah | صفصافة"
+  },
+  "filterPillBar": {
+    "clearAll": "مسح الكل"
+  }
+}

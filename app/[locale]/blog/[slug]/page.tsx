@@ -31,6 +31,7 @@ import BlogPostTocClient from './_components/BlogPostTocClient';
 import BlogPostShareButtons from './_components/BlogPostShareButtons';
 import BlogPostRelatedPosts from './_components/BlogPostRelatedPosts';
 import { redirectToCanonicalSlug } from '@/lib/redirect-canonical';
+import { ogLocaleFor } from '@/lib/locale-codes';
 
 type PageParams = Promise<{ slug: string; locale: string }>;
 
@@ -115,7 +116,7 @@ export async function generateMetadata({ params }: { params: PageParams }): Prom
       description,
       url: articleUrl,
       siteName: isAr ? 'صفصافة | Safsafah' : 'Safsafah',
-      locale: isAr ? 'ar_EG' : 'en_US',
+      locale: ogLocaleFor(isAr),
       images: [{ url: ogImage, width: 1200, height: 630, alt: articleTitle }],
       ...(publishedTime ? { publishedTime } : {}),
       ...(modifiedTime ? { modifiedTime } : {}),

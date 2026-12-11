@@ -1,0 +1,77 @@
+{
+  "editorialBuyingGuide": {
+    "howItWorks": "كيف يعمل على البشرة",
+    "usageTipsBestPractices": "نصائح الاستخدام والدمج"
+  },
+  "featuredTopPicksStrip": {
+    "editorSTopPicks": "اختيارات الخبراء الأبرز"
+  },
+  "ingredientLayeringGuide": {
+    "ingredientPairingLayeringGuide": "دليل الدمج والطبقات (Layering Guide)",
+    "pairsWellWith": "يتناغم بشكل ممتاز مع",
+    "avoidMixingWith": "تجنبي دمجه في نفس الوقت مع"
+  },
+  "routineStepsCard": {
+    "fullRoutineAddedToCart": "تمت إضافة الروتين الكامل إلى السلة",
+    "curated3StepRoutine": "روتين متكامل مقترح",
+    "totalRoutinePrice": "إجمالي سعر الروتين",
+    "routineInCartViewCart": "الروتين في السلة — عرض السلة",
+    "addingFullRoutine": "جاري إضافة الروتين...",
+    "takeTheSkinQuizFor": "خذي اختبار البشرة لروتين مخصص"
+  },
+  "seoLandingFaq": {
+    "frequentlyAskedQuestions": "الأسئلة الشائعة"
+  },
+  "seoLandingHubView": {
+    "activeSkincareIngredients": "دليل المكونات الفعالة",
+    "skinConcernsDirectory": "دليل مشاكل البشرة",
+    "browseActiveSkincareIngredientsCurated": "استكشفي المكونات الفعالة في منتجات العناية بالبشرة المتوفرة في صفصافة مصر. اختاري أي مكون للتعرف على فوائده، وطريقة استخدامه، وأفضل المنتجات الأصلية التي تحتوي عليه.",
+    "findTargetedSkincareRoutinesAnd": "اختاري مشكلة البشرة التي تودين معالجتها لاستعراض المنتجات الموصى بها، والنصائح العلمية، والروتين المتكامل المتاح في صفصافة مصر.",
+    "home": "الرئيسية",
+    "breadcrumb": "مسار التنقل",
+    "ingredientLibrary": "موسوعة المكونات",
+    "targetedSkincare": "حلول مخصصة",
+    "products": "منتج",
+    "exploreGuideProducts": "تصفح المنتجات والدليل",
+    "noIngredientGuidesAvailableRight": "لا توجد صفحات مكونات متاحة حاليًا.",
+    "noSkinConcernGuidesAvailable": "لا توجد صفحات مشاكل بشرة متاحة حاليًا."
+  },
+  "seoLandingPageView": {
+    "home": "الرئيسية",
+    "ingredients": "المكونات الفعالة",
+    "skinConcerns": "مشاكل البشرة",
+    "breadcrumb": "مسار التنقل"
+  },
+  "seoLandingProductBrowser": {
+    "sort": "الترتيب",
+    "featured": "المميزة أولاً",
+    "priceLowToHigh": "السعر: من الأقل للأعلى",
+    "priceHighToLow": "السعر: من الأعلى للأقل",
+    "reset": "إعادة ضبط",
+    "productCategory": "الفئة",
+    "allCategories": "كل الفئات",
+    "skinType": "نوع البشرة",
+    "allSkinTypes": "كل أنواع البشرة",
+    "priceRangeEgp": "نطاق السعر (ج.م)",
+    "all": "الكل",
+    "n300": "أقل من ٣٠٠",
+    "n300600": "٣٠٠ – ٦٠٠",
+    "n600": "+٦٠٠",
+    "minPriceEgp": "الحد الأدنى للسعر",
+    "min": "من",
+    "maxPriceEgp": "الحد الأقصى للسعر",
+    "max": "إلى",
+    "noProductsMatchTheSelected": "لا توجد منتجات مطابقة للفلاتر المختارة حاليًا.",
+    "showAllProducts": "عرض جميع المنتجات"
+  },
+  "buildSeoLandingJsonLd": {
+    "safsafah": "صفصافة"
+  },
+  "seoLandingMetadata": {
+    "siteName": "Safsafah | صفصافة",
+    "activeSkincareIngredientsGuideIn": "دليل المكونات الفعالة للعناية بالبشرة في مصر | صفصافة",
+    "skinConcernsTargetedSolutionsIn": "دليل مشاكل البشرة وحلولها في مصر | صفصافة",
+    "exploreSafsafahEgyptSDirectory": "تصفحي دليل المكونات الفعالة في صفصافة مصر مثل النياسيناميد والريتينول وحمض الهيالورونيك، واكتشفي المنتجات الأصلية المناسبة لبشرتك.",
+    "browseTargetedSkincareSolutionsBy": "اكتشفي حلول مشاكل البشرة في مصر عبر صفصافة مثل حب الشباب والتصبغات والجفاف والحساسية مع منتجات أصلية وروتين عناية متكامل."
+  }
+}

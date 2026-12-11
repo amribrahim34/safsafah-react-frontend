@@ -6,6 +6,8 @@ import FloatingCart from '@/components/appchrome/FloatingCart';
 import { BRAND } from '@/content/brand';
 import { buildAlternates, buildOrganizationJsonLd } from '@/lib/seo';
 import { getAllBrandsResultServer, getSettingsServer } from '@/lib/api/server';
+import { dirFor, intlLocaleFor, ogLocaleFor } from '@/lib/locale-codes';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
@@ -18,14 +20,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { locale } = await params;
   const lang = locale === 'en' ? 'en' : 'ar';
   const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'catalog');
 
-  const rawTitle = isAr
-    ? 'العلامات التجارية الأصلية في مصر | صفصافة'
-    : 'Authentic Skincare Brands in Egypt | Safsafah';
+  const rawTitle =t('brandsPage.authenticSkincareBrandsInEgypt');
 
-  const description = isAr
-    ? 'تصفحي جميع العلامات التجارية الأصلية للعناية بالبشرة والشعر في متجر صفصافة مصر مع الدفع عند الاستلام وتوصيل سريع 3-7 أيام وإرجاع خلال 14 يومًا.'
-    : 'Browse all authentic skincare and beauty brands at Safsafah Egypt with cash on delivery, fast 3-7 day nationwide shipping, and 14-day easy returns.';
+  const description =t('brandsPage.browseAllAuthenticSkincareAnd');
 
   const canonicalUrl = `${BASE_URL}/${lang}/brands`;
 
@@ -49,8 +48,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: rawTitle,
       description,
       url: canonicalUrl,
-      siteName: isAr ? 'Safsafah | صفصافة' : 'Safsafah',
-      locale: isAr ? 'ar_EG' : 'en_US',
+      siteName: t('brandsPage.siteName'),
+      locale: ogLocaleFor(isAr),
     },
   };
 }
@@ -59,7 +58,8 @@ export default async function BrandsHubPage({ params }: PageProps) {
   const { locale } = await params;
   const lang = locale === 'en' ? 'en' : 'ar';
   const isAr = lang === 'ar';
-  const dir = isAr ? 'rtl' : 'ltr';
+  const t = getFixedT(lang, 'catalog');
+  const dir = dirFor(isAr);
 
   const [brandsResult, settings] = await Promise.all([
     getAllBrandsResultServer({ cache: 'no-store' }),
@@ -73,10 +73,10 @@ export default async function BrandsHubPage({ params }: PageProps) {
   const allBrands = brandsResult.status === 'ok' ? brandsResult.data : [];
 
   const brands = allBrands.filter((b) => Boolean(b.slug));
-  const heading = isAr ? 'العلامات التجارية' : 'Brands';
+  const heading =t('brandsPage.brands');
 
   const breadcrumbs: BreadcrumbItem[] = [
-    { label: isAr ? 'الرئيسية' : 'Home', href: `/${lang}` },
+    { label: t('brandsPage.home'), href: `/${lang}` },
     { label: heading },
   ];
 
@@ -93,8 +93,8 @@ export default async function BrandsHubPage({ params }: PageProps) {
         '@type': 'WebSite',
         '@id': websiteId,
         url: BASE_URL,
-        name: isAr ? 'صفصافة' : 'Safsafah',
-        inLanguage: isAr ? 'ar-EG' : 'en-EG',
+        name: t('brandsPage.safsafah'),
+        inLanguage: intlLocaleFor(isAr),
         publisher: { '@id': orgId },
       },
       {
@@ -102,7 +102,7 @@ export default async function BrandsHubPage({ params }: PageProps) {
         '@id': `${pageUrl}#webpage`,
         name: heading,
         url: pageUrl,
-        inLanguage: isAr ? 'ar-EG' : 'en-EG',
+        inLanguage: intlLocaleFor(isAr),
         isPartOf: { '@id': websiteId },
         breadcrumb: { '@id': breadcrumbId },
         mainEntity: { '@id': itemListId },
@@ -149,14 +149,12 @@ export default async function BrandsHubPage({ params }: PageProps) {
           <Breadcrumbs
             items={breadcrumbs}
             locale={lang}
-            ariaLabel={isAr ? 'مسار التنقل' : 'Breadcrumb'}
+            ariaLabel={t('brandsPage.breadcrumb')}
           />
         </div>
 
         <p className="mt-4 max-w-3xl text-sm sm:text-base leading-relaxed text-neutral-700">
-          {isAr
-            ? 'تصفحي دليل العلامات التجارية الأصلية المتوفرة في صفصافة مصر. اختاري ماركتك المفضلة لاستعراض جميع منتجاتها الأصلية بأسعار واضحة وتوصيل سريع والدفع عند الاستلام.'
-            : 'Explore all authentic skincare and beauty brands available at Safsafah Egypt. Choose a brand below to browse its full range with fast nationwide delivery and cash on delivery.'}
+          {t('brandsPage.exploreAllAuthenticSkincareAnd')}
         </p>
 
         {brands.length > 0 ? (
@@ -205,8 +203,8 @@ export default async function BrandsHubPage({ params }: PageProps) {
                     )}
                     {typeof brand.productsCount === 'number' && (
                       <div className="mt-1.5 text-xs font-medium text-neutral-600">
-                        {brand.productsCount.toLocaleString(isAr ? 'ar-EG' : 'en-EG')}{' '}
-                        {isAr ? 'منتج' : 'products'}
+                        {brand.productsCount.toLocaleString(intlLocaleFor(isAr))}{' '}
+                        {t('brandsPage.products')}
                       </div>
                     )}
                   </div>
@@ -216,7 +214,7 @@ export default async function BrandsHubPage({ params }: PageProps) {
           </div>
         ) : (
           <div className="mt-8 rounded-2xl border border-neutral-200 bg-neutral-50 py-12 text-center text-neutral-600">
-            {isAr ? 'لا توجد علامات تجارية متاحة حاليًا.' : 'No brands available right now.'}
+            {t('brandsPage.noBrandsAvailableRightNow')}
           </div>
         )}
       </div>

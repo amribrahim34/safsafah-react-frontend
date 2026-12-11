@@ -7,6 +7,7 @@ import Link from "next/link";
 import { getLocalizedPath } from "@/lib/locale-navigation";
 import { getFixedT } from "@/lib/i18n-helpers";
 import type { Language } from "@/types";
+import { intlLocaleFor } from '@/lib/locale-codes';
 
 interface CartItemData {
   id: number;
@@ -55,7 +56,7 @@ export default function CartItem({ lang, brand, item, onQty, onRemove }: CartIte
   const slug = isAr ? item.slugAr : item.slugEn;
   const productHref = slug ? getLocalizedPath(`/product/${slug}`, lang) : null;
 
-  const fmt = new Intl.NumberFormat(isAr ? "ar-EG" : "en-EG", {
+  const fmt = new Intl.NumberFormat(intlLocaleFor(isAr), {
     style: "currency",
     currency: "EGP",
     maximumFractionDigits: 0,

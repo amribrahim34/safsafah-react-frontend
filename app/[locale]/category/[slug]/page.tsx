@@ -26,6 +26,7 @@ import type { CollectionChipItem } from '@/app/[locale]/_components/collection/C
 import type { BreadcrumbItem } from '@/components/ui/Breadcrumbs';
 import { redirectToCanonicalSlug } from '@/lib/redirect-canonical';
 import { pagePath, parsePageParam, totalPages } from '@/lib/pagination';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -74,6 +75,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
   const { locale, slug } = await params;
   const lang = locale === 'en' ? 'en' : 'ar';
   const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'catalog');
   const query = parseCollectionQueryState(await searchParams);
 
   const [detailResult, tree, filterOptions, settings] = await Promise.all([
@@ -140,7 +142,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
 
   const ancestors = findCategoryAncestors(tree, canonicalSlug, category.id);
   const breadcrumbs: BreadcrumbItem[] = [
-    { label: isAr ? 'الرئيسية' : 'Home', href: `/${lang}` },
+    { label: t('categoryPage.home'), href: `/${lang}` },
     ...ancestors.map((ancestor) => ({
       label:
         (isAr ? ancestor.nameAr : ancestor.nameEn)?.trim() ||
@@ -206,7 +208,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
       heroImage={category.image}
       introParagraph={introParagraph}
       breadcrumbs={breadcrumbs}
-      chipsHeading={isAr ? 'الفئات الفرعية والمشابهة' : 'Subcategories & Related'}
+      chipsHeading={t('categoryPage.subcategoriesRelated')}
       chips={chips}
       products={products}
       totalProducts={total}

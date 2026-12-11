@@ -9,6 +9,7 @@ import { useLandingCartActions } from '@/components/landing/useLandingCartAction
 import type { LandingLang } from '@/components/landing/types';
 import { LandingCountdown } from '@/components/landing/LandingCountdown';
 import type { BojAquaFreshProductData } from '../_types';
+import { intlLocaleFor } from '@/lib/locale-codes';
 
 interface BojHeroProps {
   product: BojAquaFreshProductData;
@@ -27,7 +28,7 @@ export const BojHero: React.FC<BojHeroProps> = ({
   const savings = product.originalPrice - product.price;
 
   const priceFmt = (val: number) =>
-    new Intl.NumberFormat(isAr ? 'ar-EG' : 'en-EG', {
+    new Intl.NumberFormat(intlLocaleFor(isAr), {
       style: 'currency',
       currency: 'EGP',
       maximumFractionDigits: 0,

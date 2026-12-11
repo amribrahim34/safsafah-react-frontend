@@ -1,0 +1,94 @@
+{
+  "brandsSection": {
+    "shopByBrand": "تسوق حسب العلامة التجارية",
+    "viewAll": "الكل"
+  },
+  "categoriesSection": {
+    "shopByCategory": "تسوق حسب الفئة",
+    "viewAll": "الكل",
+    "noImage": "لا توجد صورة"
+  },
+  "moreBanners": {
+    "findTheRightProductsFor": "اعرفي المنتجات المناسبة لبشرتك في دقيقة - جاوبي 5 أسئلة وهنرشحلك روتين مناسب ليكي - ابدئي الاختبار"
+  },
+  "aboutLayout": {
+    "aboutSafsafah": "عن صفصافة",
+    "learnAboutSafsafahAndHow": "تعرفي على قصة صفصافة وكيف نختار أفضل منتجات العناية والجمال في مصر."
+  },
+  "blogPostBreadcrumb": {
+    "breadcrumb": "مسار التنقل"
+  },
+  "blogRecommendedProducts": {
+    "curatedForYou": "مختارة لكِ"
+  },
+  "buildBlogJsonLd": {
+    "home": "الرئيسية",
+    "blog": "المدونة"
+  },
+  "slugPage": {
+    "siteName": "صفصافة | Safsafah"
+  },
+  "blogseo": {
+    "siteName": "صفصافة | Safsafah"
+  },
+  "usePlaceOrder": {
+    "couldNotReachTheServer": "تعذّر الاتصال بالخادم. تأكدي من اتصال الإنترنت ثم حاولي مرة أخرى."
+  },
+  "contactForm": {
+    "websiteMessage": "رسالة من الموقع"
+  },
+  "contactLayout": {
+    "contactUs": "تواصلي معنا",
+    "getInTouchWithThe": "تواصلي مع فريق صفصافة. نحن هنا لمساعدتك في أي استفسار."
+  },
+  "error": {
+    "temporaryErrorLoadingThisPage": "حدث خطأ مؤقت في تحميل الصفحة",
+    "weAreExperiencingATemporary": "نواجه مشكلة مؤقتة في الاتصال بالخادم. يرجى المحاولة مرة أخرى بعد قليل.",
+    "tryAgain": "إعادة المحاولة",
+    "backToHome": "العودة للرئيسية"
+  },
+  "howwechoosesuppliersPage": {
+    "siteName": "Safsafah | صفصافة"
+  },
+  "homeLayout": {
+    "safsafah": "صفصافة"
+  },
+  "ordersPage": {
+    "addressUnavailable": "العنوان غير متوفر"
+  },
+  "homePage": {
+    "safsafahPremiumCosmeticsSkincare": "صفصافة | مستحضرات تجميل ومنتجات عناية بالبشرة أصلية في مصر",
+    "discoverSafsafahYourDestinationFor": "اكتشفي صفصافة – وجهتك المثالية لأفضل مستحضرات التجميل والعناية بالبشرة. تسوّقي من أشهر الماركات، وروتينات العناية المختارة بعناية، وأحدث منتجات الجمال. استمتعي بتوصيل سريع وعروض حصرية يومية.",
+    "safsafahPremiumSkincareCosmetics": "صفصافة - أفضل منتجات العناية بالبشرة والتجميل",
+    "haveASkinConcernWe": "بشرتكِ فيها مشكلة؟ عندنا الحل - حب الشباب، الجفاف، التصبغات، المسامات - اكتشفي حل مشكلتكِ",
+    "yourCompleteRoutineIn3": "روتينك الكامل في ٣ خطوات - غسول، سيروم، واقي شمس مختارين بعناية - شوفي الروتينات"
+  },
+  "refundpolicyPage": {
+    "refundPolicy": "سياسة الاسترجاع",
+    "learnAboutSafsafahSReturn": "تعرفي على سياسة الاسترجاع والاستبدال في صفصافة.",
+    "siteName": "Safsafah | صفصافة"
+  },
+  "shippingpolicyPage": {
+    "shippingPolicy": "سياسة الشحن",
+    "deliveryAreasTimesAndShipping": "تعرفي على مناطق التوصيل ومواعيده وتكلفة الشحن في صفصافة. نوصل لكل أنحاء مصر خلال 3 إلى 7 أيام.",
+    "siteName": "Safsafah | صفصافة",
+    "readOurReturnRefundPolicy": "عرض سياسة الاسترجاع والاسترداد ←"
+  },
+  "bottomTabs": {
+    "home": "الرئيسية",
+    "cats": "المنتجات",
+    "cart": "السلة",
+    "account": "حسابي"
+  },
+  "heroSlider": {
+    "yourSkinDeservesTheBest": "بشرتك تستاهل الأفضل - منتجات كورية وعالمية - توصيل لحد بابك - تسوقي الآن"
+  },
+  "useCheckoutValidation": {
+    "nameIsRequired": "يجب إدخال الاسم",
+    "nameMustBeAtLeast": "الاسم يجب أن يكون حرفين على الأقل",
+    "mobileNumberIsRequired": "يجب إدخال رقم الموبايل",
+    "invalidMobileNumberMustStart": "رقم الموبايل غير صحيح. يجب أن يبدأ بـ 010 أو 011 أو 012 أو 015 ويتكون من 11 رقم",
+    "addressIsRequired": "يجب إدخال العنوان",
+    "addressTooShortPleaseEnter": "العنوان قصير جداً. يرجى إدخال عنوان تفصيلي (8 أحرف على الأقل)"
+  }
+}

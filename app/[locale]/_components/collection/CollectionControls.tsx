@@ -13,6 +13,7 @@ import {
   flattenCategoryOptions,
   toCheckboxOptions,
 } from './filterOptions';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface CollectionControlsProps {
   mode: 'category' | 'brand';
@@ -54,6 +55,7 @@ export default function CollectionControls({
 }: CollectionControlsProps) {
   const router = useRouter();
   const isAr = locale === 'ar';
+  const t = getFixedT(locale, 'catalog');
 
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const [brandIds, setBrandIds] = useState<number[]>(query.brandIds);
@@ -135,7 +137,7 @@ export default function CollectionControls({
           style={{ borderColor: brandPrimary, color: brandPrimary }}
         >
           <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-          <span>{isAr ? 'تصفية المنتجات' : 'Filters'}</span>
+          <span>{t('collectionControls.filters')}</span>
           {activeFilterCount > 0 && (
             <span
               className="rounded-full px-2 py-0.5 text-xs text-white"
@@ -165,7 +167,7 @@ export default function CollectionControls({
             onClick={handleResetFilters}
             className="text-xs font-semibold text-[#237971] underline underline-offset-2"
           >
-            {isAr ? 'مسح الكل' : 'Clear all'}
+            {t('collectionControls.clearAll')}
           </button>
         </div>
       )}
@@ -175,7 +177,7 @@ export default function CollectionControls({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {mode === 'category' && brandOptions.length > 0 && (
               <FilterCheckboxGroup
-                title={isAr ? 'العلامة التجارية' : 'Brand'}
+                title={t('collectionControls.brand')}
                 options={brandOptions}
                 selectedIds={brandIds}
                 onToggle={(id) => setBrandIds((prev) => toggleInList(prev, id))}
@@ -184,7 +186,7 @@ export default function CollectionControls({
             )}
             {mode === 'brand' && categoryOptions.length > 0 && (
               <FilterCheckboxGroup
-                title={isAr ? 'الفئة' : 'Category'}
+                title={t('collectionControls.category')}
                 options={categoryOptions}
                 selectedIds={categoryIds}
                 onToggle={(id) => setCategoryIds((prev) => toggleInList(prev, id))}
@@ -193,7 +195,7 @@ export default function CollectionControls({
             )}
             {skinTypeOptions.length > 0 && (
               <FilterCheckboxGroup
-                title={isAr ? 'نوع البشرة' : 'Skin Type'}
+                title={t('collectionControls.skinType')}
                 options={skinTypeOptions}
                 selectedIds={skinTypeIds}
                 onToggle={(id) => setSkinTypeIds((prev) => toggleInList(prev, id))}
@@ -202,7 +204,7 @@ export default function CollectionControls({
             )}
             {skinConcernOptions.length > 0 && (
               <FilterCheckboxGroup
-                title={isAr ? 'مشاكل البشرة' : 'Skin Concern'}
+                title={t('collectionControls.skinConcern')}
                 options={skinConcernOptions}
                 selectedIds={skinConcernIds}
                 onToggle={(id) => setSkinConcernIds((prev) => toggleInList(prev, id))}
@@ -213,7 +215,7 @@ export default function CollectionControls({
             <div className="space-y-3">
               <div>
                 <div className="mb-2 text-sm font-bold text-neutral-800">
-                  {isAr ? 'السعر (ج.م)' : 'Price (EGP)'}
+                  {t('collectionControls.priceEgp')}
                 </div>
                 <div className="flex items-center gap-2">
                   <input
@@ -222,7 +224,7 @@ export default function CollectionControls({
                     inputMode="numeric"
                     value={minPrice}
                     onChange={(e) => setMinPrice(e.target.value)}
-                    placeholder={isAr ? 'من' : 'Min'}
+                    placeholder={t('collectionControls.min')}
                     className="w-full rounded-xl border border-neutral-300 bg-white px-3 py-2 text-sm"
                   />
                   <input
@@ -231,7 +233,7 @@ export default function CollectionControls({
                     inputMode="numeric"
                     value={maxPrice}
                     onChange={(e) => setMaxPrice(e.target.value)}
-                    placeholder={isAr ? 'إلى' : 'Max'}
+                    placeholder={t('collectionControls.max')}
                     className="w-full rounded-xl border border-neutral-300 bg-white px-3 py-2 text-sm"
                   />
                 </div>
@@ -244,7 +246,7 @@ export default function CollectionControls({
                   onChange={(e) => setSale(e.target.checked)}
                   style={{ accentColor: brandPrimary }}
                 />
-                <span>{isAr ? 'عروض وتخفيضات فقط' : 'Discounted items only'}</span>
+                <span>{t('collectionControls.discountedItemsOnly')}</span>
               </label>
             </div>
           </div>
@@ -255,7 +257,7 @@ export default function CollectionControls({
               onClick={handleResetFilters}
               className="rounded-xl border border-neutral-300 bg-white px-4 py-2 text-sm font-semibold text-neutral-700 hover:bg-neutral-100"
             >
-              {isAr ? 'إعادة ضبط' : 'Reset'}
+              {t('collectionControls.reset')}
             </button>
             <button
               type="button"
@@ -263,7 +265,7 @@ export default function CollectionControls({
               className="rounded-xl px-5 py-2 text-sm font-semibold text-white hover:opacity-90"
               style={{ backgroundColor: brandPrimary }}
             >
-              {isAr ? 'تطبيق الفلاتر' : 'Apply filters'}
+              {t('collectionControls.applyFilters')}
             </button>
           </div>
         </div>

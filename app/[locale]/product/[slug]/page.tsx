@@ -20,6 +20,7 @@ import ProductDescription from "./_components/ProductDescription";
 import ProductHero from "./_components/ProductHero";
 import ProductJsonLd from "./_components/ProductJsonLd";
 import ProductPageClient from "./_components/ProductPageClient";
+import { ogLocaleFor } from '@/lib/locale-codes';
 
 // ─── Metadata ─────────────────────────────────────────────────────────────────
 export async function generateMetadata({
@@ -86,7 +87,7 @@ export async function generateMetadata({
         title: title ?? undefined,
         description: description ?? undefined,
         siteName: locale === "ar" ? "Safsafah | صفصافة" : "Safsafah",
-        locale: locale === "ar" ? "ar_EG" : "en_US",
+        locale: ogLocaleFor(locale === "ar"),
         url: productUrl,
         images: imageUrl
           ? [

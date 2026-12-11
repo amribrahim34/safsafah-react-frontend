@@ -1,0 +1,90 @@
+{
+  "bundleSelector": {
+    "freeShipping": "Free Shipping"
+  },
+  "landingCountdown": {
+    "n10FlashOfferEndsToday": "10% Flash Offer Ends Today In:",
+    "n10FlashOfferEndsIn": "10% Flash Offer Ends In:"
+  },
+  "landingGallery": {
+    "zoomImage": "Zoom Image",
+    "previousImage": "Previous Image",
+    "nextImage": "Next Image"
+  },
+  "landingGuestOrderForm": {
+    "expressCheckoutNoLoginNeeded": "Express Checkout — No Login Needed",
+    "n1ChooseYourPreferredOffer": "1. Choose Your Preferred Offer:",
+    "n2ContactDeliveryDetails": "2. Contact & Delivery Details:",
+    "contactDeliveryDetails": "Contact & Delivery Details:",
+    "fullName": "Full Name *",
+    "eGSarahMohamed": "e.g. Sarah Mohamed",
+    "phoneNumberWhatsapp": "Phone Number (WhatsApp) *",
+    "deliveryAddress": "Delivery Address *",
+    "eGCairoMaadiStreet": "e.g. Cairo, Maadi, Street 9, Bldg 12",
+    "deliveryNotesOptional": "Delivery Notes (Optional)",
+    "eGPleaseDeliverAfter": "e.g. Please deliver after 3 PM",
+    "confirmingYourOrder": "Confirming your order...",
+    "confirmOrderCashOnDelivery": "Confirm Order (Cash on Delivery)",
+    "deliveryIn37Days": "Delivery in 3–7 Days",
+    "n100DiscreetPackage": "100% Discreet Package",
+    "n14DayReturns": "14-Day Returns"
+  },
+  "landingHeroCtas": {
+    "orderNowCashOnDelivery": "Order Now (Cash on Delivery)",
+    "addingToCart": "Adding to cart...",
+    "addToCart": "Add to Cart",
+    "orOrderDirectlyWithExpress": "Or order directly with Express Cash on Delivery below ↓"
+  },
+  "landingPageShell": {
+    "home": "Home"
+  },
+  "landingReassuranceRow": {
+    "deliveryIn37Days": "Delivery in 3–7 Days",
+    "n100Genuine": "100% Genuine",
+    "n14DaysReturn": "14 Days Return"
+  },
+  "landingStickyCta": {
+    "confirmOrderCod": "Confirm Order · COD",
+    "orderNowCod": "Order Now · COD"
+  },
+  "orderFormAlerts": {
+    "weCouldNotSendYour": "We could not send your order yet. Please check the fields marked in red above.",
+    "yourOrderWasNotPlaced": "Your order was not placed",
+    "youHaveNotBeenCharged": "You have not been charged. Please try again."
+  },
+  "orderPriceSummary": {
+    "shippingDelivery": "Shipping & Delivery:",
+    "freeShipping": "Free Shipping 🎉",
+    "totalCod": "Total COD:"
+  },
+  "showOrderConfirmation": {
+    "orderConfirmedSuccessfully": "Order Confirmed Successfully! 🎉",
+    "name": "Name:",
+    "phone": "Phone:",
+    "product": "Product:",
+    "qty": "Qty:",
+    "productPrice": "Product Price:",
+    "shipping": "Shipping:",
+    "free": "Free 🎉",
+    "codTotal": "COD Total:",
+    "ourTeamWillContactYou": "Our team will contact you shortly to confirm delivery.",
+    "confirmButtonText": "Great, Thank you"
+  },
+  "useLandingOrderForm": {
+    "offline": "Could not reach the server. Check your connection and tap Confirm Order again.",
+    "fallback": "Please try again"
+  },
+  "landingSimilarProducts": {
+    "browseFullCatalog": "Browse Full Catalog"
+  },
+  "landingTestimonials": {
+    "verifiedBuyer": "Verified Buyer"
+  },
+  "useLandingCartActions": {
+    "addedToCartSuccessfully": "Added to cart successfully"
+  },
+  "landingseo": {
+    "siteName": "Safsafah",
+    "home": "Home"
+  }
+}

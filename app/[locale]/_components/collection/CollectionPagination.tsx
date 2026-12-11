@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { pagePath, paginationItems } from '@/lib/pagination';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface CollectionPaginationProps {
   basePath: string;
@@ -15,16 +16,16 @@ interface CollectionPaginationProps {
 export default function CollectionPagination({ basePath, page, totalPages, locale }: CollectionPaginationProps) {
   if (totalPages <= 1) return null;
 
-  const isAr = locale === 'ar';
+  const t = getFixedT(locale, 'catalog');
   const items = paginationItems(page, totalPages);
   const linkClass =
     'inline-flex h-10 min-w-10 items-center justify-center rounded-lg border border-neutral-200 px-3 text-sm font-medium text-neutral-700 hover:bg-neutral-50';
 
   return (
-    <nav aria-label={isAr ? 'التنقل بين الصفحات' : 'Pagination'} className="mt-8 flex flex-wrap items-center justify-center gap-2">
+    <nav aria-label={t('collectionPagination.pagination')} className="mt-8 flex flex-wrap items-center justify-center gap-2">
       {page > 1 && (
         <Link href={pagePath(basePath, page - 1)} rel="prev" className={linkClass}>
-          {isAr ? 'السابق' : 'Previous'}
+          {t('collectionPagination.previous')}
         </Link>
       )}
 
@@ -50,7 +51,7 @@ export default function CollectionPagination({ basePath, page, totalPages, local
 
       {page < totalPages && (
         <Link href={pagePath(basePath, page + 1)} rel="next" className={linkClass}>
-          {isAr ? 'التالي' : 'Next'}
+          {t('collectionPagination.next')}
         </Link>
       )}
     </nav>

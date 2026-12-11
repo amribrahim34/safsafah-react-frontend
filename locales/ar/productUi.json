@@ -1,0 +1,76 @@
+{
+  "addReview": {
+    "pleaseSelectARating": "الرجاء اختيار تقييم",
+    "pleaseEnterYourReview": "الرجاء كتابة مراجعتك",
+    "rating": "التقييم",
+    "stars": "نجوم",
+    "yourReview": "المراجعة",
+    "shareYourExperienceWithThis": "شارك تجربتك مع هذا المنتج...",
+    "cancel": "إلغاء"
+  },
+  "imageGallery": {
+    "noProductImage": "لا توجد صورة للمنتج",
+    "productMediaGallery": "معرض صور وفيديو المنتج"
+  },
+  "productBadges": {
+    "activeIngredients": "المكونات النشطة",
+    "skinConcerns": "مشاكل البشرة",
+    "idealFor": "مثالي لـ"
+  },
+  "productDescription": {
+    "fullDetails": "التفاصيل الكاملة",
+    "productDescription": "وصف المنتج"
+  },
+  "productMeta": {
+    "ratings": "تقييم",
+    "sku": "رمز المنتج: "
+  },
+  "productVideo": {
+    "productVideo": "فيديو المنتج"
+  },
+  "ratingBreakdown": {
+    "ratings": "تقييم"
+  },
+  "reviews": {
+    "showLess": "عرض أقل",
+    "readMore": "اقرأ المزيد",
+    "noReviewsYet": "لا توجد مراجعات بعد"
+  },
+  "reviewsSection": {
+    "customerReviews": "آراء العملاء",
+    "hide": "إخفاء",
+    "showReviews": "عرض المراجعات",
+    "loadingReviews": "جاري تحميل المراجعات..."
+  },
+  "showReviewsButton": {
+    "readReviews": "قراءة المراجعات"
+  },
+  "stickyATCBar": {
+    "decreaseQuantity": "تقليل الكمية",
+    "increaseQuantity": "زيادة الكمية",
+    "adding": "جاري الإضافة...",
+    "addToCart": "أضِف إلى السلة"
+  },
+  "buildProductJsonLd": {
+    "customer": "عميل",
+    "home": "الرئيسية",
+    "safsafah": "صفصافة"
+  },
+  "deliveryETA": {
+    "estimatedDelivery": "التسليم المتوقع"
+  },
+  "miniCart": {
+    "yourBag": "سلة المشتريات",
+    "closeCart": "إغلاق السلة",
+    "n1ItemAddedFreeShipping": "منتج واحد مضاف. شحن مجاني فوق 500 جنيه.",
+    "checkout": "إتمام الشراء",
+    "oneStepCloserToGlowing": "خطوة واحدة أقرب لبشرة متوهجة ✨"
+  },
+  "productCard": {
+    "recommended": "موصى به",
+    "outOfStock": "غير متوفر",
+    "inStock": "متوفر",
+    "orderNowWithoutAnAccount": "اطلب الآن بدون تسجيل",
+    "orderNow": "اطلب الآن"
+  }
+}

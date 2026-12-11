@@ -11,6 +11,7 @@ import SourcingSection from './_components/SourcingSection';
 import QuickFAQ, { type QuickFAQTranslations } from '@/components/QuickFAQ';
 import type { SiteSettings } from '@/lib/api/services/settings.service';
 import ContactPanel, { type ContactPanelTranslations } from './_components/ContactPanel';
+import { dirFor } from '@/lib/locale-codes';
 
 export default function AboutPage() {
   const lang = useLocale();
@@ -28,7 +29,7 @@ export default function AboutPage() {
       .catch(() => {});
   }, [lang]);
 
-  const dir = lang === 'ar' ? 'rtl' : 'ltr';
+  const dir = dirFor(lang === 'ar');
 
   return (
     <div className="min-h-screen bg-white text-neutral-900" dir={dir}>

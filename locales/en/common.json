@@ -1,0 +1,94 @@
+{
+  "brandsSection": {
+    "shopByBrand": "Shop by brand",
+    "viewAll": "View all"
+  },
+  "categoriesSection": {
+    "shopByCategory": "Shop by category",
+    "viewAll": "View all",
+    "noImage": "No image"
+  },
+  "moreBanners": {
+    "findTheRightProductsFor": "Find the right products for your skin in a minute - Answer 5 questions for a personalized routine - Start the quiz"
+  },
+  "aboutLayout": {
+    "aboutSafsafah": "About Safsafah",
+    "learnAboutSafsafahAndHow": "Learn about Safsafah and how we curate the best beauty and skincare products in Egypt."
+  },
+  "blogPostBreadcrumb": {
+    "breadcrumb": "Breadcrumb"
+  },
+  "blogRecommendedProducts": {
+    "curatedForYou": "Curated for you"
+  },
+  "buildBlogJsonLd": {
+    "home": "Home",
+    "blog": "Blog"
+  },
+  "slugPage": {
+    "siteName": "Safsafah"
+  },
+  "blogseo": {
+    "siteName": "Safsafah"
+  },
+  "usePlaceOrder": {
+    "couldNotReachTheServer": "Could not reach the server. Check your connection and try again."
+  },
+  "contactForm": {
+    "websiteMessage": "Website Message"
+  },
+  "contactLayout": {
+    "contactUs": "Contact Us",
+    "getInTouchWithThe": "Get in touch with the Safsafah team. We're here to help with any questions."
+  },
+  "error": {
+    "temporaryErrorLoadingThisPage": "Temporary error loading this page",
+    "weAreExperiencingATemporary": "We are experiencing a temporary issue connecting to our server. Please try again shortly.",
+    "tryAgain": "Try again",
+    "backToHome": "Back to home"
+  },
+  "howwechoosesuppliersPage": {
+    "siteName": "Safsafah"
+  },
+  "homeLayout": {
+    "safsafah": "Safsafah"
+  },
+  "ordersPage": {
+    "addressUnavailable": "Address unavailable"
+  },
+  "homePage": {
+    "safsafahPremiumCosmeticsSkincare": "Safsafah | Premium Cosmetics & Skincare",
+    "discoverSafsafahYourDestinationFor": "Discover Safsafah – your destination for premium cosmetics and skincare products. Shop trusted brands, expert-curated routines, and the latest beauty essentials. Enjoy fast delivery and exclusive deals every day.",
+    "safsafahPremiumSkincareCosmetics": "Safsafah - Premium Skincare & Cosmetics",
+    "haveASkinConcernWe": "Have a skin concern? We have the solution - Acne, Dryness, Pigmentation, Pores",
+    "yourCompleteRoutineIn3": "Your complete routine in 3 steps - Cleanser, serum, sunscreen carefully selected - View routines"
+  },
+  "refundpolicyPage": {
+    "refundPolicy": "Refund Policy",
+    "learnAboutSafsafahSReturn": "Learn about Safsafah's return and refund policy.",
+    "siteName": "Safsafah"
+  },
+  "shippingpolicyPage": {
+    "shippingPolicy": "Shipping Policy",
+    "deliveryAreasTimesAndShipping": "Delivery areas, times and shipping costs at Safsafah. We deliver across Egypt in 3 to 7 days.",
+    "siteName": "Safsafah",
+    "readOurReturnRefundPolicy": "Read our Return & Refund Policy →"
+  },
+  "bottomTabs": {
+    "home": "Home",
+    "cats": "Catalog",
+    "cart": "Cart",
+    "account": "Account"
+  },
+  "heroSlider": {
+    "yourSkinDeservesTheBest": "Your skin deserves the best - Korean & international skincare - Shop now"
+  },
+  "useCheckoutValidation": {
+    "nameIsRequired": "Name is required",
+    "nameMustBeAtLeast": "Name must be at least 2 characters",
+    "mobileNumberIsRequired": "Mobile number is required",
+    "invalidMobileNumberMustStart": "Invalid mobile number. Must start with 010, 011, 012, or 015 and be 11 digits",
+    "addressIsRequired": "Address is required",
+    "addressTooShortPleaseEnter": "Address too short. Please enter a detailed address (at least 8 characters)"
+  }
+}

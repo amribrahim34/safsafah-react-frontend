@@ -4,6 +4,7 @@ import type { SiteSettings } from '@/lib/api/services/settings.service';
 import type { BreadcrumbItem } from '@/components/ui/Breadcrumbs';
 import type { NormalizedSeoFaq } from '@/types/api/seo-landing.types';
 import type { Product } from '@/types/models/product';
+import { intlLocaleFor } from '@/lib/locale-codes';
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
@@ -108,7 +109,7 @@ export function buildSeoLandingJsonLd({
       '@id': websiteId,
       url: BASE_URL,
       name: isAr ? 'صفصافة' : 'Safsafah',
-      inLanguage: isAr ? 'ar-EG' : 'en-EG',
+      inLanguage: intlLocaleFor(isAr),
       publisher: { '@id': organizationId },
     },
     {
@@ -117,7 +118,7 @@ export function buildSeoLandingJsonLd({
       name,
       description,
       url: pageUrl,
-      inLanguage: isAr ? 'ar-EG' : 'en-EG',
+      inLanguage: intlLocaleFor(isAr),
       isPartOf: { '@id': websiteId },
       breadcrumb: { '@id': breadcrumbId },
       mainEntity: { '@id': itemListId },
@@ -179,7 +180,7 @@ export function buildSeoLandingHubJsonLd({
         '@id': websiteId,
         url: BASE_URL,
         name: isAr ? 'صفصافة' : 'Safsafah',
-        inLanguage: isAr ? 'ar-EG' : 'en-EG',
+        inLanguage: intlLocaleFor(isAr),
         publisher: { '@id': organizationId },
       },
       {
@@ -188,7 +189,7 @@ export function buildSeoLandingHubJsonLd({
         name,
         description,
         url: pageUrl,
-        inLanguage: isAr ? 'ar-EG' : 'en-EG',
+        inLanguage: intlLocaleFor(isAr),
         isPartOf: { '@id': websiteId },
         breadcrumb: { '@id': breadcrumbId },
         mainEntity: { '@id': itemListId },

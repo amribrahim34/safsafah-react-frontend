@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Star, User } from "lucide-react";
 import type { BrandColors, LocalReview } from '../types';
+import { intlLocaleFor } from '@/lib/locale-codes';
 
 interface StarRowProps {
   rating: number;
@@ -35,7 +36,7 @@ interface ReviewCardProps {
 function ReviewCard({ review, lang }: ReviewCardProps) {
   const [expanded, setExpanded] = useState(false);
   const date = new Date(review.createdAt).toLocaleDateString(
-    lang === "ar" ? "ar-EG" : "en-EG",
+    intlLocaleFor(lang === "ar"),
     { day: "2-digit", month: "short", year: "numeric" }
   );
   const isLong = (review.comment?.length ?? 0) > 120;

@@ -6,6 +6,7 @@ import {
 } from '@/lib/api/server/seo-landings';
 import type { SeoLandingDetail, SeoLandingKind } from '@/types/api/seo-landing.types';
 import type { Product } from '@/types/models/product';
+import { ogLocaleFor } from '@/lib/locale-codes';
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
@@ -107,7 +108,7 @@ export function buildSeoLandingMetadata({
       description,
       url: canonicalUrl,
       siteName: isAr ? 'Safsafah | صفصافة' : 'Safsafah',
-      locale: isAr ? 'ar_EG' : 'en_US',
+      locale: ogLocaleFor(isAr),
       images: firstImage ? [{ url: firstImage, alt: displayName }] : [],
     },
     twitter: {
@@ -169,7 +170,7 @@ export function buildSeoLandingHubMetadata({
       description,
       url: canonicalUrl,
       siteName: isAr ? 'Safsafah | صفصافة' : 'Safsafah',
-      locale: isAr ? 'ar_EG' : 'en_US',
+      locale: ogLocaleFor(isAr),
     },
     twitter: {
       card: 'summary',

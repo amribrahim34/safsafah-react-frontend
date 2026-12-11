@@ -5,6 +5,7 @@ import { Trash2 } from "lucide-react";
 import { useProductCart } from "@/hooks/useProductCart";
 import type { Product } from "@/types/models/product";
 import type { BrandColors } from '../types';
+import { intlLocaleFor } from '@/lib/locale-codes';
 
 const SCROLL_THRESHOLD = 500;
 
@@ -37,7 +38,7 @@ export default function StickyATCBar({ product, brand, lang }: StickyATCBarProps
   const price = typeof product.finalPrice === "number" ? product.finalPrice : (typeof product.price === "number" ? product.price : 0);
 
   const formattedPrice = new Intl.NumberFormat(
-    lang === "ar" ? "ar-EG" : "en-EG",
+    intlLocaleFor(lang === "ar"),
     { style: "currency", currency: "EGP", maximumFractionDigits: 0 }
   ).format(price);
 

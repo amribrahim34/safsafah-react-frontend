@@ -21,7 +21,17 @@ import arWalletPayment from '../locales/ar/walletPayment.json';
 import enProducts from '../locales/en/products.json';
 import arProducts from '../locales/ar/products.json';
 import enBlog from '../locales/en/blog.json';
+import enCatalog from '../locales/en/catalog.json';
+import enCommon from '../locales/en/common.json';
+import enProductUi from '../locales/en/productUi.json';
+import enLandingShared from '../locales/en/landingShared.json';
+import enSeoLanding from '../locales/en/seoLanding.json';
 import arBlog from '../locales/ar/blog.json';
+import arCatalog from '../locales/ar/catalog.json';
+import arCommon from '../locales/ar/common.json';
+import arProductUi from '../locales/ar/productUi.json';
+import arLandingShared from '../locales/ar/landingShared.json';
+import arSeoLanding from '../locales/ar/seoLanding.json';
 
 const resources = {
   en: {
@@ -35,6 +45,11 @@ const resources = {
     walletPayment: enWalletPayment,
     products: enProducts,
     blog: enBlog,
+    catalog: enCatalog,
+    common: enCommon,
+    productUi: enProductUi,
+    landingShared: enLandingShared,
+    seoLanding: enSeoLanding,
   },
   ar: {
     home: arHome,
@@ -47,6 +62,11 @@ const resources = {
     walletPayment: arWalletPayment,
     products: arProducts,
     blog: arBlog,
+    catalog: arCatalog,
+    common: arCommon,
+    productUi: arProductUi,
+    landingShared: arLandingShared,
+    seoLanding: arSeoLanding,
   },
 };
 
@@ -62,7 +82,7 @@ i18n
     },
     // Namespace configuration
     defaultNS: 'home',
-    ns: ['home', 'about', 'contact', 'account', 'quize', 'checkout', 'cart', 'walletPayment', 'products', 'blog'],
+    ns: ['home', 'about', 'contact', 'account', 'quize', 'checkout', 'cart', 'walletPayment', 'products', 'blog', 'catalog', 'seoLanding', 'landingShared', 'productUi', 'common'],
     react: {
       useSuspense: false, // Disable Suspense for SSR compatibility
     },

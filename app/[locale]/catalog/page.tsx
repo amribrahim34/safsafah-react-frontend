@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { buildAlternates, NOINDEX_ROBOTS } from '@/lib/seo';
 import CatalogClient from './_components/CatalogClient';
 import { validateCatalogRequest, type RawSearchParams } from './_lib/validateCatalogParams';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -16,12 +17,10 @@ export async function generateMetadata({
   const { locale } = await params;
   const resolvedSearchParams = await searchParams;
   const hasFilters = Object.keys(resolvedSearchParams).length > 0;
-  const isAr = locale === 'ar';
+  const t = getFixedT(locale, 'catalog');
 
-  const title = isAr ? 'تسوقي جميع المنتجات' : 'Shop All Products';
-  const description = isAr
-    ? 'تصفحي جميع منتجات العناية بالبشرة والتجميل من صفصافة. فلاتر متقدمة حسب النوع، الماركة، ونوع البشرة.'
-    : 'Browse all skincare and beauty products at Safsafah. Advanced filters by category, brand, and skin type.';
+  const title =t('catalogPage.shopAllProducts');
+  const description =t('catalogPage.browseAllSkincareAndBeauty');
 
   if (hasFilters) {
     const isValid = await validateCatalogRequest(JSON.stringify(resolvedSearchParams));

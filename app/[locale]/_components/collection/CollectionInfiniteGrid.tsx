@@ -7,6 +7,7 @@ import { productsService } from '@/lib/api/services/products.service';
 import type { CollectionQueryState } from '@/types/api/collection.types';
 import type { Product, ProductFilters } from '@/types/models/product';
 import type { BrandColors } from '@/types/models/brand';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 const PAGE_SIZE = 24;
 
@@ -48,7 +49,7 @@ export default function CollectionInfiniteGrid({
   locale,
   brand,
 }: CollectionInfiniteGridProps) {
-  const isAr = locale === 'ar';
+  const t = getFixedT(locale, 'catalog');
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [loadError, setLoadError] = useState(false);
@@ -177,7 +178,7 @@ export default function CollectionInfiniteGrid({
         <div className="flex justify-center py-6" role="status" aria-live="polite">
           <div
             className="h-8 w-8 animate-spin rounded-full border-2 border-neutral-200 border-t-[#237971]"
-            aria-label={isAr ? 'جاري تحميل المزيد...' : 'Loading more products...'}
+            aria-label={t('collectionGrid.loadingMoreProducts')}
           />
         </div>
       )}
@@ -192,14 +193,14 @@ export default function CollectionInfiniteGrid({
             }}
             className="rounded-xl border border-neutral-300 px-4 py-2 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"
           >
-            {isAr ? 'إعادة المحاولة لتحميل المزيد' : 'Retry loading more'}
+            {t('collectionGrid.retryLoadingMore')}
           </button>
         </div>
       )}
 
       {!hasMore && !isLoadingMore && products.length > 0 && (
         <p className="py-6 text-center text-sm text-neutral-500">
-          {isAr ? 'تم عرض جميع المنتجات' : 'All products shown'}
+          {t('collectionGrid.allProductsShown')}
         </p>
       )}
     </div>

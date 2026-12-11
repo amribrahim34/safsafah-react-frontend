@@ -24,6 +24,7 @@ import type { CollectionChipItem } from '@/app/[locale]/_components/collection/C
 import type { BreadcrumbItem } from '@/components/ui/Breadcrumbs';
 import { redirectToCanonicalSlug } from '@/lib/redirect-canonical';
 import { pagePath, parsePageParam, totalPages } from '@/lib/pagination';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -72,6 +73,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
   const { locale, slug } = await params;
   const lang = locale === 'en' ? 'en' : 'ar';
   const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'catalog');
   const query = parseCollectionQueryState(await searchParams);
 
   const [detailResult, filterOptions, settings] = await Promise.all([
@@ -134,8 +136,8 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
     (isAr ? brand.nameAr : brand.nameEn)?.trim() || brand.nameEn || brand.nameAr;
 
   const breadcrumbs: BreadcrumbItem[] = [
-    { label: isAr ? 'الرئيسية' : 'Home', href: `/${lang}` },
-    { label: isAr ? 'العلامات التجارية' : 'Brands', href: `/${lang}/brands` },
+    { label: t('brandPage.home'), href: `/${lang}` },
+    { label: t('brandPage.brands'), href: `/${lang}/brands` },
     { label: brandName },
   ];
 
@@ -190,11 +192,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
       heroImage={brand.logo}
       introParagraph={introParagraph}
       breadcrumbs={breadcrumbs}
-      chipsHeading={
-        isAr
-          ? 'علامات تجارية أخرى لنفس احتياج البشرة'
-          : 'Other Brands for the Same Concern'
-      }
+      chipsHeading={t('brandPage.otherBrandsForTheSame')}
       chips={chips}
       products={products}
       totalProducts={total}

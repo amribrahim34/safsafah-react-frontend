@@ -1,5 +1,6 @@
 import type { CatalogFilterLists, FilterOption, FilterPill } from '@/types/api/catalog-filters.types';
 import { DEFAULT_PRICE_RANGE, type BaseFilters } from './catalogUrl';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 function optionName(option: FilterOption, isAr: boolean): string | undefined {
   return isAr ? option.nameAr || option.name_ar : option.nameEn || option.name_en;
@@ -34,6 +35,7 @@ export function buildFilterPills(
   lang: 'ar' | 'en',
 ): FilterPill[] {
   const isAr = lang === 'ar';
+  const t = getFixedT(lang, 'catalog');
   const pills: FilterPill[] = [];
   const nameFromList = (items: FilterOption[] | undefined) => (id: number) => {
     const match = items?.find((item) => item.id === id);
@@ -43,47 +45,46 @@ export function buildFilterPills(
   if (filters.searchQuery) {
     pills.push({
       key: 'searchQuery',
-      label: `${isAr ? 'بحث' : 'Search'}: ${filters.searchQuery}`,
+      label: `${t('filterPills.search')}: ${filters.searchQuery}`,
       value: filters.searchQuery,
     });
   }
   if (filters.categoryIds?.length) {
     pills.push(
-      listPill('categoryIds', isAr ? 'الفئات' : 'Categories', filters.categoryIds, (id) =>
+      listPill('categoryIds',t('filterPills.categories'), filters.categoryIds, (id) =>
         findCategoryName(lists.categories, id, isAr),
       ),
     );
   }
   if (filters.brandIds?.length) {
     pills.push(
-      listPill('brandIds', isAr ? 'العلامات التجارية' : 'Brands', filters.brandIds, nameFromList(lists.brands)),
+      listPill('brandIds',t('filterPills.brands'), filters.brandIds, nameFromList(lists.brands)),
     );
   }
   if (filters.skinTypeIds?.length) {
     pills.push(
-      listPill('skinTypeIds', isAr ? 'نوع البشرة' : 'Skin Type', filters.skinTypeIds, nameFromList(lists.skinTypes)),
+      listPill('skinTypeIds',t('filterPills.skinType'), filters.skinTypeIds, nameFromList(lists.skinTypes)),
     );
   }
   if (filters.skinConcernIds?.length) {
     pills.push(
       listPill(
-        'skinConcernIds',
-        isAr ? 'مشاكل البشرة' : 'Skin Concern',
+        'skinConcernIds',t('filterPills.skinConcern'),
         filters.skinConcernIds,
         nameFromList(lists.skinConcerns),
       ),
     );
   }
   if (filters.recommended) {
-    pills.push({ key: 'recommended', label: isAr ? 'موصى به' : 'Recommended', value: true });
+    pills.push({ key: 'recommended', label: t('filterPills.recommended'), value: true });
   }
   if (filters.sale) {
-    pills.push({ key: 'sale', label: isAr ? 'خصومات فقط' : 'Discount only', value: true });
+    pills.push({ key: 'sale', label: t('filterPills.discountOnly'), value: true });
   }
   if (filters.minPrice || filters.maxPrice) {
     const min = filters.minPrice || 0;
     const max = filters.maxPrice || DEFAULT_PRICE_RANGE[1];
-    pills.push({ key: 'price', label: `${min}–${max} ${isAr ? 'ج.م' : 'EGP'}`, value: { min, max } });
+    pills.push({ key: 'price', label: `${min}–${max} ${t('filterPills.egp')}`, value: { min, max } });
   }
   return pills;
 }

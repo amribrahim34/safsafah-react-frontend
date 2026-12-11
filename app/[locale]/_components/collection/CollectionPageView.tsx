@@ -13,6 +13,8 @@ import CollectionControls from './CollectionControls';
 import CollectionInfiniteGrid from './CollectionInfiniteGrid';
 import CollectionPagination from './CollectionPagination';
 import CollectionFaq from './CollectionFaq';
+import { dirFor, intlLocaleFor } from '@/lib/locale-codes';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface CollectionPageViewProps {
   mode: 'category' | 'brand';
@@ -59,8 +61,9 @@ export default function CollectionPageView({
   pagination,
 }: CollectionPageViewProps) {
   const isAr = locale === 'ar';
-  const dir = isAr ? 'rtl' : 'ltr';
-  const formattedTotal = totalProducts.toLocaleString(isAr ? 'ar-EG' : 'en-EG');
+  const t = getFixedT(locale, 'catalog');
+  const dir = dirFor(isAr);
+  const formattedTotal = totalProducts.toLocaleString(intlLocaleFor(isAr));
   const filterKey = JSON.stringify(query);
 
   return (
@@ -114,7 +117,7 @@ export default function CollectionPageView({
           <Breadcrumbs
             items={breadcrumbs}
             locale={locale}
-            ariaLabel={isAr ? 'مسار التنقل' : 'Breadcrumb'}
+            ariaLabel={t('collectionPage.breadcrumb')}
           />
         </div>
 
@@ -165,9 +168,7 @@ export default function CollectionPageView({
             />
           ) : (
             <div className="rounded-2xl border border-neutral-200 bg-neutral-50 py-12 px-4 text-center text-neutral-600">
-              {isAr
-                ? 'لا توجد منتجات مطابقة للتصفية الحالية.'
-                : 'No products match the selected filters.'}
+              {t('collectionPage.noProductsMatchTheSelected')}
             </div>
           )}
 

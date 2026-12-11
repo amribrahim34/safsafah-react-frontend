@@ -20,6 +20,7 @@ export const metadata: Metadata = {
 };
 
 import { headers } from "next/headers";
+import { dirFor } from '@/lib/locale-codes';
 
 export default async function RootLayout({
   children,
@@ -28,7 +29,7 @@ export default async function RootLayout({
 }>) {
   const headersList = await headers();
   const locale = headersList.get("x-locale") || "ar";
-  const dir = locale === "ar" ? "rtl" : "ltr";
+  const dir = dirFor(locale === "ar");
 
   return (
     <html lang={locale} dir={dir} suppressHydrationWarning>

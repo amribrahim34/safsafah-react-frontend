@@ -8,6 +8,7 @@ import PromoBar from "@/components/header/PromoBar";
 import FloatingCart from "@/components/appchrome/FloatingCart";
 import { settingsService, type SiteSettings } from '@/lib/api/services';
 import type { Language } from '@/types/models/common';
+import { dirFor, intlLocaleFor } from '@/lib/locale-codes';
 
 export default function WalletPaymentPage() {
   return (
@@ -36,7 +37,7 @@ function WalletPaymentContent() {
   const total = parseFloat(searchParams.get('total') || '0');
 
   const fmt = (n: number): string =>
-    new Intl.NumberFormat(lang === "ar" ? "ar-EG" : "en-EG", { style: "currency", currency: "EGP", maximumFractionDigits: 0 }).format(n);
+    new Intl.NumberFormat(intlLocaleFor(lang === "ar"), { style: "currency", currency: "EGP", maximumFractionDigits: 0 }).format(n);
 
   // 30-minute hold countdown
   const [seconds, setSeconds] = useState<number>(30 * 60);
@@ -62,7 +63,7 @@ function WalletPaymentContent() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-neutral-900" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+    <div className="min-h-screen bg-white text-neutral-900" dir={dirFor(lang === 'ar')}>
       <PromoBar  />
       <main className="max-w-3xl mx-auto px-4 py-6">
         <h1 className="text-2xl md:text-3xl font-extrabold mb-1">

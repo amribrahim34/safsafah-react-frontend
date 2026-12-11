@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { Send, Upload } from 'lucide-react';
 import { BRAND } from '@/content/brand';
 import type { SiteSettings } from '@/lib/api/services';
+import { dirFor } from '@/lib/locale-codes';
 
 interface FormFieldTranslation {
   label: string;
@@ -57,7 +58,7 @@ interface FormStatus {
 }
 
 export default function ContactForm({ brand, t, siteSettings, lang }: ContactFormProps) {
-  const dir = lang === 'ar' ? 'rtl' : 'ltr';
+  const dir = dirFor(lang === 'ar');
 
   const [form, setForm] = useState<FormFields>({ name: '', phone: '', message: '' });
   const [files, setFiles] = useState<File[]>([]);

@@ -13,6 +13,7 @@ import EditorialBuyingGuide from './EditorialBuyingGuide';
 import IngredientLayeringGuide from './IngredientLayeringGuide';
 import RoutineStepsCard from './RoutineStepsCard';
 import SeoLandingFaq from './SeoLandingFaq';
+import { dirFor, intlLocaleFor } from '@/lib/locale-codes';
 
 interface SeoLandingPageViewProps {
   kind: SeoLandingKind;
@@ -30,7 +31,7 @@ function buildFallbackHeroIntro(
   total: number,
   locale: 'ar' | 'en',
 ): string {
-  const formattedCount = total.toLocaleString(locale === 'ar' ? 'ar-EG' : 'en-EG');
+  const formattedCount = total.toLocaleString(intlLocaleFor(locale === 'ar'));
   if (locale === 'ar') {
     return kind === 'ingredient'
       ? `اكتشفي ${formattedCount} منتجًا أصليًا غنيًا بـ ${name} للعناية بالبشرة في مصر عبر صفصافة، مع نصائح الخبراء والروتين المناسب وتوصيل سريع والدفع عند الاستلام.`
@@ -51,7 +52,7 @@ export default function SeoLandingPageView({
   settings,
 }: SeoLandingPageViewProps) {
   const isAr = locale === 'ar';
-  const dir = isAr ? 'rtl' : 'ltr';
+  const dir = dirFor(isAr);
   const segment = kind === 'ingredient' ? 'ingredient' : 'concern';
   const hubPath = kind === 'ingredient' ? `/${locale}/ingredients` : `/${locale}/concerns`;
 

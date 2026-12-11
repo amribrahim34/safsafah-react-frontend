@@ -7,6 +7,7 @@ import { resolveSeoLandingSlug } from '@/lib/api/server/seo-landings';
 import type { SiteSettings } from '@/lib/api/services/settings.service';
 import type { SeoLandingKind, SeoLandingSummary } from '@/types/api/seo-landing.types';
 import { buildSeoLandingHubJsonLd } from '@/app/[locale]/_lib/buildSeoLandingJsonLd';
+import { dirFor, intlLocaleFor } from '@/lib/locale-codes';
 
 interface SeoLandingHubViewProps {
   kind: SeoLandingKind;
@@ -22,7 +23,7 @@ export default function SeoLandingHubView({
   settings,
 }: SeoLandingHubViewProps) {
   const isAr = locale === 'ar';
-  const dir = isAr ? 'rtl' : 'ltr';
+  const dir = dirFor(isAr);
   const routePath = kind === 'ingredient' ? '/ingredients' : '/concerns';
   const segment = kind === 'ingredient' ? 'ingredient' : 'concern';
 
@@ -136,7 +137,7 @@ export default function SeoLandingHubView({
                         <BadgeIcon className="h-5 w-5" aria-hidden="true" />
                       </span>
                       <span className="rounded-full bg-[#8DA78A]/20 px-2.5 py-0.5 text-xs font-bold text-[#2C2C2C]">
-                        {item.productsCount.toLocaleString(isAr ? 'ar-EG' : 'en-EG')}{' '}
+                        {item.productsCount.toLocaleString(intlLocaleFor(isAr))}{' '}
                         {isAr ? 'منتج' : 'products'}
                       </span>
                     </div>

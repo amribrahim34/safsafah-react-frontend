@@ -7,6 +7,7 @@ import { AnimatedCtaRing } from '../AnimatedCtaRing';
 import { LandingStickyCta } from '../LandingStickyCta';
 import { pick } from '../pick';
 import type { Bilingual, LandingLang, LandingProductBase } from '../types';
+import { intlLocaleFor } from '@/lib/locale-codes';
 
 const SHOW_AFTER_SCROLL_PX = 400;
 const CTA_CLASS =
@@ -47,7 +48,7 @@ export function LandingStickyBar({
   if (!alwaysVisible && !scrolledPastThreshold) return null;
 
   const priceFmt = (value: number) =>
-    new Intl.NumberFormat(isAr ? 'ar-EG' : 'en-EG', {
+    new Intl.NumberFormat(intlLocaleFor(isAr), {
       style: 'currency',
       currency: 'EGP',
       maximumFractionDigits,

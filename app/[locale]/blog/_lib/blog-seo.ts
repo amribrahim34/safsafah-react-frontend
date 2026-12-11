@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getSiteUrl, hasEnglishBlogContent, resolveBlogTitle } from '@/lib/blog-utils';
 import { buildBlogIndexHref, type BlogQuery } from './blog-query';
+import { ogLocaleFor } from '@/lib/locale-codes';
 
 type Translate = (key: string) => string;
 type BlogPostSummary = {
@@ -76,7 +77,7 @@ export function buildBlogIndexMetadata(
       description,
       url: canonicalUrl,
       siteName: isAr ? 'صفصافة | Safsafah' : 'Safsafah',
-      locale: isAr ? 'ar_EG' : 'en_US',
+      locale: ogLocaleFor(isAr),
       images: [{ url: ogImage, alt: title }],
     },
     twitter: { card: 'summary_large_image', title, description, images: [ogImage] },

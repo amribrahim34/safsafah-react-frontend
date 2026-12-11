@@ -11,6 +11,7 @@ import { getLocalizedPath } from "@/lib/locale-navigation";
 import AddToCartButton from "./AddToCartButton";
 import WishlistButton from "./WishlistButton";
 import type { RootState } from "@/store";
+import { intlLocaleFor } from '@/lib/locale-codes';
 
 const GuestOrderModal = dynamic(() => import("./GuestOrderModal"), {
   ssr: false,
@@ -81,7 +82,7 @@ export default function ProductCard({
   const [cardIsInWishlist, setCardIsInWishlist] = useState(isInWishlist);
 
   const fmt = new Intl.NumberFormat(
-    lang === "ar" ? "ar-EG" : "en-EG",
+    intlLocaleFor(lang === "ar"),
     { style: "currency", currency: "EGP", maximumFractionDigits: 0 }
   );
   const hasDiscount = (discountPercentage ?? 0) > 0;

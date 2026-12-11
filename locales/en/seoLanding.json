@@ -1,0 +1,77 @@
+{
+  "editorialBuyingGuide": {
+    "howItWorks": "How It Works",
+    "usageTipsBestPractices": "Usage Tips & Best Practices"
+  },
+  "featuredTopPicksStrip": {
+    "editorSTopPicks": "Editor's Top Picks"
+  },
+  "ingredientLayeringGuide": {
+    "ingredientPairingLayeringGuide": "Ingredient Pairing & Layering Guide",
+    "pairsWellWith": "Pairs Well With",
+    "avoidMixingWith": "Avoid Mixing With"
+  },
+  "routineStepsCard": {
+    "fullRoutineAddedToCart": "Full routine added to cart",
+    "curated3StepRoutine": "Curated 3-Step Routine",
+    "totalRoutinePrice": "Total Routine Price",
+    "routineInCartViewCart": "Routine in Cart — View Cart",
+    "addingFullRoutine": "Adding Full Routine...",
+    "takeTheSkinQuizFor": "Take the Skin Quiz for a Custom Routine"
+  },
+  "seoLandingFaq": {
+    "frequentlyAskedQuestions": "Frequently Asked Questions"
+  },
+  "seoLandingHubView": {
+    "activeSkincareIngredients": "Active Skincare Ingredients",
+    "skinConcernsDirectory": "Skin Concerns Directory",
+    "browseActiveSkincareIngredientsCurated": "Browse active skincare ingredients curated at Safsafah Egypt. Select an ingredient to explore how it works, layering compatibility, and authentic formulas available with fast delivery.",
+    "findTargetedSkincareRoutinesAnd": "Find targeted skincare routines and dermatologist-backed formulas by skin concern at Safsafah Egypt, with fast nationwide shipping and cash on delivery.",
+    "home": "Home",
+    "breadcrumb": "Breadcrumb",
+    "ingredientLibrary": "Ingredient Library",
+    "targetedSkincare": "Targeted Skincare",
+    "products": "products",
+    "exploreGuideProducts": "Explore guide & products",
+    "noIngredientGuidesAvailableRight": "No ingredient guides available right now.",
+    "noSkinConcernGuidesAvailable": "No skin concern guides available right now."
+  },
+  "seoLandingPageView": {
+    "home": "Home",
+    "ingredients": "Ingredients",
+    "skinConcerns": "Skin Concerns",
+    "breadcrumb": "Breadcrumb"
+  },
+  "seoLandingProductBrowser": {
+    "sort": "Sort",
+    "featured": "Featured",
+    "priceLowToHigh": "Price: Low to High",
+    "priceHighToLow": "Price: High to Low",
+    "reset": "Reset",
+    "productCategory": "Product Category",
+    "allCategories": "All Categories",
+    "skinType": "Skin Type",
+    "allSkinTypes": "All Skin Types",
+    "priceRangeEgp": "Price Range (EGP)",
+    "all": "All",
+    "n300": "< 300",
+    "n300600": "300–600",
+    "n600": "600+",
+    "minPriceEgp": "Min price EGP",
+    "min": "Min",
+    "maxPriceEgp": "Max price EGP",
+    "max": "Max",
+    "noProductsMatchTheSelected": "No products match the selected filters right now.",
+    "showAllProducts": "Show all products"
+  },
+  "buildSeoLandingJsonLd": {
+    "safsafah": "Safsafah"
+  },
+  "seoLandingMetadata": {
+    "siteName": "Safsafah",
+    "activeSkincareIngredientsGuideIn": "Active Skincare Ingredients Guide in Egypt | Safsafah",
+    "skinConcernsTargetedSolutionsIn": "Skin Concerns & Targeted Solutions in Egypt | Safsafah",
+    "exploreSafsafahEgyptSDirectory": "Explore Safsafah Egypt’s directory of active skincare ingredients including niacinamide, hyaluronic acid, retinol, and more with curated routines.",
+    "browseTargetedSkincareSolutionsBy": "Browse targeted skincare solutions by skin concern at Safsafah Egypt, from acne and hyperpigmentation to dryness and barrier repair."
+  }
+}

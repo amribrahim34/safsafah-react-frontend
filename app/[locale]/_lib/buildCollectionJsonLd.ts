@@ -3,6 +3,7 @@ import type { SiteSettings } from '@/lib/api/services/settings.service';
 import type { NormalizedFaqEntry } from '@/types/api/collection.types';
 import type { Product } from '@/types/models/product';
 import { stripHtmlTags } from '@/lib/api/server/collections';
+import { intlLocaleFor } from '@/lib/locale-codes';
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
@@ -96,7 +97,7 @@ export function buildCollectionJsonLd({
       '@id': websiteId,
       url: BASE_URL,
       name: isAr ? 'صفصافة' : 'Safsafah',
-      inLanguage: isAr ? 'ar-EG' : 'en-EG',
+      inLanguage: intlLocaleFor(isAr),
       publisher: { '@id': organizationId },
     },
     {
@@ -105,7 +106,7 @@ export function buildCollectionJsonLd({
       name,
       description,
       url: pageUrl,
-      inLanguage: isAr ? 'ar-EG' : 'en-EG',
+      inLanguage: intlLocaleFor(isAr),
       isPartOf: { '@id': websiteId },
       breadcrumb: { '@id': breadcrumbId },
       mainEntity: { '@id': itemListId },

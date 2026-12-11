@@ -11,6 +11,7 @@ import QuickFAQ, { type QuickFAQTranslations } from '@/components/QuickFAQ';
 import ContactCards from './_components/ContactCards';
 import ContactForm, { type ContactFormTranslations } from './_components/ContactForm';
 import ResponseHoursPanel from './_components/ResponseHoursPanel';
+import { dirFor } from '@/lib/locale-codes';
 
 export default function ContactPage() {
   const params = useParams();
@@ -26,7 +27,7 @@ export default function ContactPage() {
     settingsService.getSettings().then(setSiteSettings).catch(() => {});
   }, [lang]);
 
-  const dir = lang === 'ar' ? 'rtl' : 'ltr';
+  const dir = dirFor(lang === 'ar');
 
   return (
     <div className="min-h-screen bg-white text-neutral-900" dir={dir}>

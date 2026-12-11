@@ -4,6 +4,7 @@ import { Award } from 'lucide-react';
 import AddToCartButton from '@/components/products/AddToCartButton';
 import { BRAND } from '@/content/brand';
 import type { SeoLandingFeaturedProduct } from '@/types/api/seo-landing.types';
+import { intlLocaleFor } from '@/lib/locale-codes';
 
 interface FeaturedTopPicksStripProps {
   items: SeoLandingFeaturedProduct[];
@@ -18,7 +19,7 @@ export default function FeaturedTopPicksStrip({
   if (topPicks.length === 0) return null;
 
   const isAr = locale === 'ar';
-  const fmt = new Intl.NumberFormat(isAr ? 'ar-EG' : 'en-EG', {
+  const fmt = new Intl.NumberFormat(intlLocaleFor(isAr), {
     style: 'currency',
     currency: 'EGP',
     maximumFractionDigits: 0,

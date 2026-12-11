@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { BRAND } from '@/content/brand';
+import { dirFor } from '@/lib/locale-codes';
 
 export default function LocaleError({
   error,
@@ -23,7 +24,7 @@ export default function LocaleError({
 
   return (
     <main
-      dir={isAr ? 'rtl' : 'ltr'}
+      dir={dirFor(isAr)}
       className="min-h-[60vh] bg-white flex flex-col items-center justify-center px-4 py-16 text-center"
     >
       <h1 className="text-2xl sm:text-3xl font-bold text-neutral-900 mb-3">

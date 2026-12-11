@@ -1,0 +1,90 @@
+{
+  "bundleSelector": {
+    "freeShipping": "شحن مجاني"
+  },
+  "landingCountdown": {
+    "n10FlashOfferEndsToday": "ينتهي عرض الخصم 10٪ اليوم خلال:",
+    "n10FlashOfferEndsIn": "ينتهي عرض الخصم 10٪ خلال:"
+  },
+  "landingGallery": {
+    "zoomImage": "تكبير الصورة",
+    "previousImage": "الصورة السابقة",
+    "nextImage": "الصورة التالية"
+  },
+  "landingGuestOrderForm": {
+    "expressCheckoutNoLoginNeeded": "طلب سريع بدون تسجيل دخول",
+    "n1ChooseYourPreferredOffer": "١. اختاري العرض المناسب لكِ:",
+    "n2ContactDeliveryDetails": "٢. بيانات التواصل والتوصيل:",
+    "contactDeliveryDetails": "بيانات التواصل والتوصيل:",
+    "fullName": "الاسم بالكامل *",
+    "eGSarahMohamed": "مثال: سارة محمد",
+    "phoneNumberWhatsapp": "رقم الهاتف (واتساب) *",
+    "deliveryAddress": "عنوان التوصيل (المنطقة، الشارع، رقم المبنى) *",
+    "eGCairoMaadiStreet": "مثال: القاهرة، المعادي، شارع النصر، عمارة 12",
+    "deliveryNotesOptional": "ملاحظات للتوصيل (اختياري)",
+    "eGPleaseDeliverAfter": "مثال: التوصيل بعد الساعة 3 عصراً",
+    "confirmingYourOrder": "جاري تأكيد طلبك...",
+    "confirmOrderCashOnDelivery": "تأكيد الطلب (الدفع عند الاستلام)",
+    "deliveryIn37Days": "توصيل خلال 3 إلى 7 أيام",
+    "n100DiscreetPackage": "تغليف سري محكم",
+    "n14DayReturns": "إرجاع خلال 14 يومًا"
+  },
+  "landingHeroCtas": {
+    "orderNowCashOnDelivery": "اطلبي الآن (دفع عند الاستلام)",
+    "addingToCart": "جاري الإضافة...",
+    "addToCart": "أضف إلى السلة",
+    "orOrderDirectlyWithExpress": "أو اطلبي بالدفع عند الاستلام السريع من هذه الصفحة مباشرة ↓"
+  },
+  "landingPageShell": {
+    "home": "الرئيسية"
+  },
+  "landingReassuranceRow": {
+    "deliveryIn37Days": "توصيل خلال 3 إلى 7 أيام",
+    "n100Genuine": "أصلي 100٪ ومضمون",
+    "n14DaysReturn": "استرجاع 14 يوم"
+  },
+  "landingStickyCta": {
+    "confirmOrderCod": "تأكيد الطلب · دفع عند الاستلام",
+    "orderNowCod": "اطلبي الآن · دفع عند الاستلام"
+  },
+  "orderFormAlerts": {
+    "weCouldNotSendYour": "لم نستطع إرسال الطلب بعد. راجعي الحقول المميزة باللون الأحمر أعلاه.",
+    "yourOrderWasNotPlaced": "لم يتم تأكيد طلبك",
+    "youHaveNotBeenCharged": "لم يتم خصم أي مبلغ. يمكنك المحاولة مرة أخرى."
+  },
+  "orderPriceSummary": {
+    "shippingDelivery": "الشحن والتوصيل:",
+    "freeShipping": "شحن مجاني 🎉",
+    "totalCod": "الإجمالي عند الاستلام:"
+  },
+  "showOrderConfirmation": {
+    "orderConfirmedSuccessfully": "تم تأكيد طلبك بنجاح! 🎉",
+    "name": "الاسم:",
+    "phone": "رقم الهاتف:",
+    "product": "المنتج:",
+    "qty": "الكمية:",
+    "productPrice": "سعر المنتج:",
+    "shipping": "الشحن:",
+    "free": "مجاني 🎉",
+    "codTotal": "الإجمالي عند الاستلام:",
+    "ourTeamWillContactYou": "سيصلك اتصال من فريق خدمة عملاء صفصافة لتأكيد موعد التسليم.",
+    "confirmButtonText": "تم، شكراً"
+  },
+  "useLandingOrderForm": {
+    "offline": "تعذّر الاتصال بالخادم. تأكدي من اتصال الإنترنت ثم اضغطي تأكيد الطلب مرة أخرى.",
+    "fallback": "يرجى المحاولة مرة أخرى"
+  },
+  "landingSimilarProducts": {
+    "browseFullCatalog": "تصفحي الكتالوج كاملاً"
+  },
+  "landingTestimonials": {
+    "verifiedBuyer": "شراء مؤكد"
+  },
+  "useLandingCartActions": {
+    "addedToCartSuccessfully": "تمت إضافة المنتج إلى السلة بنجاح"
+  },
+  "landingseo": {
+    "siteName": "صفصافة | Safsafah",
+    "home": "الرئيسية"
+  }
+}

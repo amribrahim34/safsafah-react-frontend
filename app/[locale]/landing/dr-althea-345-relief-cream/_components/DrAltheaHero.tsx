@@ -10,6 +10,7 @@ import type { LandingLang } from '@/components/landing/types';
 import { LandingCountdown } from '@/components/landing/LandingCountdown';
 import Stars from '@/components/ui/Stars';
 import type { DrAlthea345ProductData } from '../_types';
+import { intlLocaleFor } from '@/lib/locale-codes';
 
 interface DrAltheaHeroProps {
   product: DrAlthea345ProductData;
@@ -27,7 +28,7 @@ export const DrAltheaHero: React.FC<DrAltheaHeroProps> = ({
   const isAr = lang === 'ar';
 
   const priceFmt = (val: number) =>
-    new Intl.NumberFormat(isAr ? 'ar-EG' : 'en-EG', {
+    new Intl.NumberFormat(intlLocaleFor(isAr), {
       style: 'currency',
       currency: 'EGP',
       maximumFractionDigits: 1,

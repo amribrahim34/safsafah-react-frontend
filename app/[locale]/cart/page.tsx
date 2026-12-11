@@ -36,6 +36,7 @@ import OrderSummary from "@/components/cart/OrderSummary";
 import FreeShippingBar from "@/components/cart/FreeShippingBar";
 import EmptyCart from "@/components/cart/EmptyCart";
 import PromoCode from "@/components/cart/PromoCode";
+import { intlLocaleFor } from '@/lib/locale-codes';
 
 export default function CartPage() {
   const dispatch = useAppDispatch();
@@ -104,7 +105,7 @@ export default function CartPage() {
   }, [isAuthenticated, cart, localItems, guestProducts]);
 
   const fmt = (n: number): string =>
-    new Intl.NumberFormat(lang === "ar" ? "ar-EG" : "en-EG", {
+    new Intl.NumberFormat(intlLocaleFor(lang === "ar"), {
       style: "currency",
       currency: "EGP",
       maximumFractionDigits: 0,

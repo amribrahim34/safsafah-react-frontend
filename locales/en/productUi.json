@@ -1,0 +1,76 @@
+{
+  "addReview": {
+    "pleaseSelectARating": "Please select a rating",
+    "pleaseEnterYourReview": "Please enter your review",
+    "rating": "Rating",
+    "stars": "stars",
+    "yourReview": "Your Review",
+    "shareYourExperienceWithThis": "Share your experience with this product...",
+    "cancel": "Cancel"
+  },
+  "imageGallery": {
+    "noProductImage": "No product image",
+    "productMediaGallery": "Product media gallery"
+  },
+  "productBadges": {
+    "activeIngredients": "Active Ingredients",
+    "skinConcerns": "Skin Concerns",
+    "idealFor": "Ideal For"
+  },
+  "productDescription": {
+    "fullDetails": "Full Details",
+    "productDescription": "Product Description"
+  },
+  "productMeta": {
+    "ratings": "ratings",
+    "sku": "SKU: "
+  },
+  "productVideo": {
+    "productVideo": "Product video"
+  },
+  "ratingBreakdown": {
+    "ratings": "ratings"
+  },
+  "reviews": {
+    "showLess": "Show less",
+    "readMore": "Read more",
+    "noReviewsYet": "No reviews yet"
+  },
+  "reviewsSection": {
+    "customerReviews": "Customer reviews",
+    "hide": "Hide",
+    "showReviews": "Show reviews",
+    "loadingReviews": "Loading reviews..."
+  },
+  "showReviewsButton": {
+    "readReviews": "Read reviews"
+  },
+  "stickyATCBar": {
+    "decreaseQuantity": "Decrease quantity",
+    "increaseQuantity": "Increase quantity",
+    "adding": "Adding...",
+    "addToCart": "Add to cart"
+  },
+  "buildProductJsonLd": {
+    "customer": "Customer",
+    "home": "Home",
+    "safsafah": "Safsafah"
+  },
+  "deliveryETA": {
+    "estimatedDelivery": "Estimated delivery"
+  },
+  "miniCart": {
+    "yourBag": "Your bag",
+    "closeCart": "Close cart",
+    "n1ItemAddedFreeShipping": "1 item added. Free shipping over 500 EGP.",
+    "checkout": "Checkout",
+    "oneStepCloserToGlowing": "One step closer to glowing skin ✨"
+  },
+  "productCard": {
+    "recommended": "Recommended",
+    "outOfStock": "Out of Stock",
+    "inStock": "In Stock",
+    "orderNowWithoutAnAccount": "Order now without an account",
+    "orderNow": "Order now"
+  }
+}

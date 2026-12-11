@@ -10,6 +10,7 @@ import { localStorageManager } from '@/lib/localStorageManager';
 import { pushAddToCart } from '@/lib/gtmPurchase';
 import { showProductToast } from '@/lib/swal';
 import type { SeoLandingRoutineStep } from '@/types/api/seo-landing.types';
+import { intlLocaleFor } from '@/lib/locale-codes';
 
 interface RoutineStepsCardProps {
   steps: SeoLandingRoutineStep[];
@@ -32,7 +33,7 @@ export default function RoutineStepsCard({
   if (orderedSteps.length === 0) return null;
 
   const isAr = locale === 'ar';
-  const fmt = new Intl.NumberFormat(isAr ? 'ar-EG' : 'en-EG', {
+  const fmt = new Intl.NumberFormat(intlLocaleFor(isAr), {
     style: 'currency',
     currency: 'EGP',
     maximumFractionDigits: 0,

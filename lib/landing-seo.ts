@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { LandingLang, Bilingual, LandingProductBase } from '@/components/landing/types';
 import { buildOfferShippingDetails } from '@/lib/seo';
 import { buildReturnPolicy } from '@/lib/return-policy';
+import { ogLocaleFor } from '@/lib/locale-codes';
 
 /**
  * Everything the SEO layer needs to know about one landing page. Each landing page declares
@@ -85,7 +86,7 @@ export async function buildLandingMetadata(
       title,
       description,
       siteName: isAr ? 'صفصافة | Safsafah' : 'Safsafah',
-      locale: isAr ? 'ar_EG' : 'en_US',
+      locale: ogLocaleFor(isAr),
       images: [
         {
           url: mainImage,
