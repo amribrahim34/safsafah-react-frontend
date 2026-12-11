@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import { Sparkles, ShieldCheck, Sun, Droplets, CheckCircle } from 'lucide-react';
 import type { BojAquaFreshProductData } from '../_types';
+import { pick } from '@/components/landing/pick';
+import { BOJ_DESCRIPTION_COPY } from '../_data/bojDescriptionCopy';
 
 interface BojDescriptionProps {
   product: BojAquaFreshProductData;
@@ -30,72 +32,68 @@ export const BojDescription: React.FC<BojDescriptionProps> = ({ product, lang })
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
             <span className="text-xs font-bold tracking-widest text-teal-700 uppercase">
-              {isAr ? 'عناية كورية متطورة ضد الشمس' : 'Korean Dermatological Sun Care'}
+              {pick(lang, BOJ_DESCRIPTION_COPY.koreanDermatologicalSunCare)}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 leading-snug">
-              {isAr
-                ? 'حماية شمسية يومية بقوام مائي منعش يناسب البشرة الدهنية والمختلطة'
-                : 'Daily Broad-Spectrum UV Protection That Feels Like Refreshing Water'}
+              {pick(lang, BOJ_DESCRIPTION_COPY.dailyBroadSpectrumUvProtection)}
             </h2>
             <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-              {isAr
-                ? 'طوّرت علامة بيوتي أوف جوسون الكورية إصدار Relief Sun Aqua-fresh: Rice + B5 استجابةً لملايين الطلبات للحصول على نفس الحماية الفائقة للإصدار الأصلي لكن بقوام أخف وأكثر انتعاشاً. بفضل 30٪ من ماء بذور الأرز وفيتامين B5 (البانثينول)، يرطب البشرة ويهدئ احمرار الشمس دون أن يترك أي لمعان أو يسبب انسداد المسام، ليكون واقي الشمس اليومي المثالي في مناخ مصر.'
-                : 'Beauty of Joseon engineered Relief Sun Aqua-fresh: Rice + B5 to deliver the same trusted SPF50+ PA++++ protection as the iconic original, reimagined in an ultra-lightweight watery lotion. Powered by 30% Rice Seed Water and Panthenol (Vitamin B5), it hydrates, cools, and calms sun-exposed skin with zero greasiness, zero white cast, and zero pore congestion.'}
+              {pick(lang, BOJ_DESCRIPTION_COPY.beautyOfJoseonEngineeredRelief)}
             </p>
 
             <div className="grid grid-cols-2 gap-3 pt-2">
               <div className="flex items-center gap-2 text-xs text-neutral-700">
                 <CheckCircle className="w-4 h-4 text-teal-600 flex-shrink-0" />
-                <span>{isAr ? 'خالٍ من العطور والبارابين' : 'Fragrance & Paraben Free'}</span>
+                <span>{pick(lang, BOJ_DESCRIPTION_COPY.fragranceParabenFree)}</span>
               </div>
               <div className="flex items-center gap-2 text-xs text-neutral-700">
                 <CheckCircle className="w-4 h-4 text-teal-600 flex-shrink-0" />
-                <span>{isAr ? 'لا يسد المسام (Non-Comedogenic)' : 'Non-Comedogenic & Clean'}</span>
+                <span>{pick(lang, BOJ_DESCRIPTION_COPY.nonComedogenicClean)}</span>
               </div>
               <div className="flex items-center gap-2 text-xs text-neutral-700">
                 <CheckCircle className="w-4 h-4 text-teal-600 flex-shrink-0" />
-                <span>{isAr ? 'بدون أثر أبيض نهائياً' : 'Zero White Cast Finish'}</span>
+                <span>{pick(lang, BOJ_DESCRIPTION_COPY.zeroWhiteCastFinish)}</span>
               </div>
               <div className="flex items-center gap-2 text-xs text-neutral-700">
                 <CheckCircle className="w-4 h-4 text-teal-600 flex-shrink-0" />
-                <span>{isAr ? 'مثالي تحت المكياج' : 'Zero-Pilling Makeup Base'}</span>
+                <span>{pick(lang, BOJ_DESCRIPTION_COPY.zeroPillingMakeupBase)}</span>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-5 bg-stone-50/80 rounded-3xl border border-neutral-200/80 p-6 sm:p-7 shadow-xs">
             <h3 className="text-base font-bold text-neutral-900 mb-4 pb-2 border-b border-neutral-200">
-              {isAr ? 'المواصفات الفنية للمنتج' : 'Product Specifications'}
+              {pick(lang, BOJ_DESCRIPTION_COPY.productSpecifications)}
             </h3>
             <div className="space-y-3 text-xs sm:text-sm divide-y divide-neutral-100">
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'الماركة' : 'Brand'}</span>
+                <span className="text-neutral-500">{pick(lang, BOJ_DESCRIPTION_COPY.brand)}</span>
                 <span className="font-semibold text-neutral-800">Beauty of Joseon</span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'الحجم الصافي' : 'Net Volume'}</span>
+                <span className="text-neutral-500">{pick(lang, BOJ_DESCRIPTION_COPY.netVolume)}</span>
                 <span className="font-semibold text-neutral-800">{product.size}</span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'معامل الحماية' : 'UV Protection'}</span>
+                <span className="text-neutral-500">{pick(lang, BOJ_DESCRIPTION_COPY.uvProtection)}</span>
                 <span className="font-bold text-teal-800">SPF50+ PA++++</span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'نوع البشرة' : 'Skin Type'}</span>
+                <span className="text-neutral-500">{pick(lang, BOJ_DESCRIPTION_COPY.skinType)}</span>
                 <span className="font-semibold text-neutral-800">
-                  {isAr ? 'الدهنية، المختلطة، الحساسة، المعرضة للحبوب' : 'Oily, Combination, Sensitive & Acne-Prone'}
+                  {pick(lang, BOJ_DESCRIPTION_COPY.oilyCombinationSensitiveAcneProne)}
                 </span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'الملمس والقوام' : 'Texture'}</span>
+                <span className="text-neutral-500">{pick(lang, BOJ_DESCRIPTION_COPY.texture)}</span>
                 <span className="font-semibold text-neutral-800">
-                  {isAr ? 'لوشن مائي خفيف سريع الامتصاص' : 'Featherlight Watery Lotion'}
+                  {pick(lang, BOJ_DESCRIPTION_COPY.featherlightWateryLotion)}
                 </span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'بلد المنشأ' : 'Origin'}</span>
+                <span className="text-neutral-500">{pick(lang, BOJ_DESCRIPTION_COPY.origin)}</span>
                 <span className="font-semibold text-neutral-800">
-                  {isAr ? 'كوريا الجنوبية (أصلي 100٪)' : 'South Korea (100% Authentic)'}
+                  {pick(lang, BOJ_DESCRIPTION_COPY.southKorea100Authentic)}
                 </span>
               </div>
             </div>
@@ -106,12 +104,10 @@ export const BojDescription: React.FC<BojDescriptionProps> = ({ product, lang })
         <div>
           <div className="text-center max-w-2xl mx-auto mb-8">
             <span className="text-xs font-bold tracking-widest text-teal-700 uppercase">
-              {isAr ? 'تركيبة الأرز وفيتامين B5 الكورية' : 'Rice + B5 Bio-Active Synergy'}
+              {pick(lang, BOJ_DESCRIPTION_COPY.riceB5BioActiveSynergy)}
             </span>
             <h2 className="mt-1 text-2xl sm:text-3xl font-bold text-neutral-900">
-              {isAr
-                ? 'المكونات النشطة التي تحمي وتغذي بشرتك في خطوة واحدة'
-                : 'Four Key Actives Behind Relief Sun Aqua-fresh'}
+              {pick(lang, BOJ_DESCRIPTION_COPY.fourKeyActivesBehindRelief)}
             </h2>
           </div>
 
@@ -147,12 +143,10 @@ export const BojDescription: React.FC<BojDescriptionProps> = ({ product, lang })
         <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-teal-50/60 via-white to-stone-50 border border-teal-100">
           <div className="text-center max-w-xl mx-auto mb-6">
             <span className="text-xs font-bold tracking-widest text-teal-700 uppercase">
-              {isAr ? 'هل يناسب بشرتي؟' : 'Is It Right For My Skin?'}
+              {pick(lang, BOJ_DESCRIPTION_COPY.isItRightForMy)}
             </span>
             <h2 className="mt-1 text-xl sm:text-2xl font-extrabold text-neutral-900">
-              {isAr
-                ? 'اختاري نوع بشرتك أو استخدامك لمعرفة النتيجة'
-                : 'Select Your Skin Profile or Use Case'}
+              {pick(lang, BOJ_DESCRIPTION_COPY.selectYourSkinProfileOr)}
             </h2>
           </div>
 

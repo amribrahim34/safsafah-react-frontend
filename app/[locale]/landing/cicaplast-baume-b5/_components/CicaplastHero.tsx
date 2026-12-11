@@ -9,6 +9,8 @@ import { useLandingCartActions } from '@/components/landing/useLandingCartAction
 import type { LandingLang } from '@/components/landing/types';
 import type { CicaplastProductData } from '../_types';
 import { intlLocaleFor } from '@/lib/locale-codes';
+import { pick } from '@/components/landing/pick';
+import { CICAPLAST_HERO_COPY } from '../_data/cicaplastHeroCopy';
 
 interface CicaplastHeroProps {
   product: CicaplastProductData;
@@ -58,7 +60,7 @@ export const CicaplastHero: React.FC<CicaplastHeroProps> = ({
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                 </span>
                 <span className="text-xs font-bold text-emerald-800">
-                  {isAr ? 'متوفر بالمخزن للشحن الفوري' : 'In Stock for Immediate Delivery'}
+                  {pick(lang, CICAPLAST_HERO_COPY.inStockForImmediateDelivery)}
                 </span>
               </div>
             </div>
@@ -104,9 +106,7 @@ export const CicaplastHero: React.FC<CicaplastHeroProps> = ({
               <div className="mt-2 flex items-center gap-2 text-xs font-semibold text-teal-800">
                 <Lock className="w-3.5 h-3.5 text-teal-700" />
                 <span>
-                  {isAr
-                    ? 'شحن سريع والدفع عند الاستلام متاح في جميع المحافظات'
-                    : 'Fast Shipping & Cash on Delivery Available across Egypt'}
+                  {pick(lang, CICAPLAST_HERO_COPY.fastShippingCashOnDelivery)}
                 </span>
               </div>
             </div>
@@ -141,7 +141,7 @@ export const CicaplastHero: React.FC<CicaplastHeroProps> = ({
               <Heart
                 className={`w-4 h-4 transition-colors ${isLiked ? 'fill-red-500 text-red-500' : ''}`}
               />
-              <span>{isAr ? 'أضف إلى المفضلة' : 'Add to Wishlist'}</span>
+              <span>{pick(lang, CICAPLAST_HERO_COPY.addToWishlist)}</span>
             </button>
 
             {/* Reassurance Grid */}

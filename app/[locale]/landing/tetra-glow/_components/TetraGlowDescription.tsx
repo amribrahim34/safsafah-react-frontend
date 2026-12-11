@@ -16,6 +16,8 @@ import {
   Leaf,
 } from 'lucide-react';
 import type { TetraGlowProductData } from '../_types';
+import { pick } from '@/components/landing/pick';
+import { TETRA_GLOW_DESCRIPTION_COPY } from '../_data/tetraGlowDescriptionCopy';
 
 interface TetraGlowDescriptionProps {
   product: TetraGlowProductData;
@@ -44,17 +46,13 @@ export const TetraGlowDescription: React.FC<TetraGlowDescriptionProps> = ({ prod
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto">
           <span className="text-xs font-bold tracking-widest text-teal-700 uppercase">
-            {isAr ? 'الدليل والتفاصيل الشاملة' : 'Complete Product Guide'}
+            {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.completeProductGuide)}
           </span>
           <h2 className="mt-1 text-2xl sm:text-4xl font-extrabold text-neutral-900 leading-tight">
-            {isAr
-              ? 'وصف كريم تيترا جلو وطريقة عمله المتطورة'
-              : 'Tetra Glow Detailed Description & Dermatological Action'}
+            {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.tetraGlowDetailedDescriptionDermatological)}
           </h2>
           <p className="mt-3 text-sm sm:text-base text-neutral-600 leading-relaxed">
-            {isAr
-              ? 'صُمم كريم تيترا جلو 50 جم ليعالج الجذور الحقيقية للاسمرار في المناطق الحساسة ومناطق الاحتكاك، دون تقشير كيميائي قاسي أو التهاب.'
-              : 'Formulated to target the underlying biological triggers of hyperpigmentation in friction-prone delicate areas without chemical stinging or irritation.'}
+            {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.formulatedToTargetTheUnderlying)}
           </p>
           <div className="mt-4 mx-auto w-16 h-1 bg-teal-600 rounded-full" />
         </div>
@@ -63,19 +61,13 @@ export const TetraGlowDescription: React.FC<TetraGlowDescriptionProps> = ({ prod
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-stone-50/60 p-6 sm:p-10 rounded-3xl border border-neutral-100">
           <div className="lg:col-span-7 space-y-4">
             <h3 className="text-xl sm:text-2xl font-bold text-neutral-900">
-              {isAr
-                ? 'كيف يعالج تيترا جلو تصبغات المناطق الحساسة؟'
-                : 'How Does Tetra Glow Resolve Sensitive Zone Pigmentation?'}
+              {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.howDoesTetraGlowResolve)}
             </h3>
             <p className="text-sm sm:text-base text-neutral-700 leading-relaxed">
-              {isAr
-                ? 'تتعرض المناطق الحساسة (مثل منطقة البكيني، تحت الإبطين، وبين الفخذين) لاحتكاك حركي مستمر، رطوبة، تغيرات هرمونية، وتأثيرات إزالة الشعر المتكررة. يؤدي ذلك إلى إفراز مفرط لصبغة الميلانين وتراكم الخلايا الميتة السميكة.'
-                : 'Delicate areas like the bikini line, underarms, and inner thighs constantly endure mechanical friction, sweat, moisture, hormonal variations, and shaving stress. This triggers melanocyte overactivation and creates stubborn darkened patches.'}
+              {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.delicateAreasLikeTheBikini)}
             </p>
             <p className="text-sm sm:text-base text-neutral-700 leading-relaxed">
-              {isAr
-                ? 'بينما تسبب كريمات التفتيح التقليدية تهيجاً والتهاباً يؤدي لاحقاً لزيادة التصبغ العكسي، يعتمد كريم تيترا جلو على تركيبة الرباعية الذكية (Quad-Action): تثبيط إنتاج الميلانين عبر اللوميسكين والترانيكساميك، تجديد سطحي لطيف بحمض الماندليك، تهدئة فورية بمستخلص عرق السوس، وترطيب عميق يحمي حاجز البشرة.'
-                : 'While conventional bleaching creams cause post-inflammatory rebound hyperpigmentation, Tetra Glow utilizes a gentle Quad-Action approach: inhibits melanin synthesis via Lumiskin and Tranexamic Acid, gently micro-renews skin with Mandelic Acid, calms irritation with Licorice, and restores lipid barrier with Squalane.'}
+              {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.whileConventionalBleachingCreamsCause)}
             </p>
             <div className="pt-2 flex flex-wrap gap-2">
               {(isAr ? product.safetyBadgesAr : product.safetyBadgesEn).map((badge, idx) => (
@@ -93,33 +85,33 @@ export const TetraGlowDescription: React.FC<TetraGlowDescriptionProps> = ({ prod
           <div className="lg:col-span-5 bg-white p-6 rounded-2xl border border-neutral-100 shadow-sm space-y-4">
             <h4 className="text-base font-bold text-neutral-900 flex items-center gap-2">
               <Layers className="w-5 h-5 text-teal-600" />
-              {isAr ? 'مواصفات المنتج الفنية' : 'Product Specifications'}
+              {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.productSpecifications)}
             </h4>
             <div className="space-y-3 text-xs sm:text-sm divide-y divide-neutral-100">
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'اسم المنتج' : 'Product Name'}</span>
+                <span className="text-neutral-500">{pick(lang, TETRA_GLOW_DESCRIPTION_COPY.productName)}</span>
                 <span className="font-semibold text-neutral-800">Tetra Glow</span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'الحجم والوزن' : 'Net Weight'}</span>
+                <span className="text-neutral-500">{pick(lang, TETRA_GLOW_DESCRIPTION_COPY.netWeight)}</span>
                 <span className="font-semibold text-neutral-800">{product.size}</span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'نوع البشرة' : 'Skin Type'}</span>
+                <span className="text-neutral-500">{pick(lang, TETRA_GLOW_DESCRIPTION_COPY.skinType)}</span>
                 <span className="font-semibold text-neutral-800">
-                  {isAr ? 'جميع أنواع البشرة (بما فيها الحساسة)' : 'All Skin Types (Sensitive Safe)'}
+                  {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.allSkinTypesSensitiveSafe)}
                 </span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'الملمس والقوام' : 'Texture'}</span>
+                <span className="text-neutral-500">{pick(lang, TETRA_GLOW_DESCRIPTION_COPY.texture)}</span>
                 <span className="font-semibold text-neutral-800">
-                  {isAr ? 'كريمي مخملي خفيف سريع الامتصاص' : 'Lightweight Velvety Cream'}
+                  {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.lightweightVelvetyCream)}
                 </span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'بلد المنشأ' : 'Origin / Formulation'}</span>
+                <span className="text-neutral-500">{pick(lang, TETRA_GLOW_DESCRIPTION_COPY.originFormulation)}</span>
                 <span className="font-semibold text-neutral-800">
-                  {isAr ? 'معتمد ومسجل رسمياً' : 'Clinically Approved Formulation'}
+                  {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.clinicallyApprovedFormulation)}
                 </span>
               </div>
             </div>
@@ -130,12 +122,10 @@ export const TetraGlowDescription: React.FC<TetraGlowDescriptionProps> = ({ prod
         <div>
           <div className="text-center max-w-2xl mx-auto mb-8">
             <span className="text-xs font-bold tracking-widest text-teal-700 uppercase">
-              {isAr ? 'قوة العلم والطبيعة' : 'Targeted Active Ingredients'}
+              {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.targetedActiveIngredients)}
             </span>
             <h3 className="mt-1 text-2xl font-bold text-neutral-900">
-              {isAr
-                ? 'أهم المكونات الفعالة لنتائج آمنة ومستدامة'
-                : 'Key Bio-Actives Behind Tetra Glow’s Performance'}
+              {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.keyBioActivesBehindTetra)}
             </h3>
           </div>
 
@@ -173,12 +163,10 @@ export const TetraGlowDescription: React.FC<TetraGlowDescriptionProps> = ({ prod
         <div className="bg-gradient-to-br from-stone-50 via-teal-50/20 to-white p-6 sm:p-10 rounded-3xl border border-neutral-100">
           <div className="text-center max-w-2xl mx-auto mb-8">
             <span className="text-xs font-bold tracking-widest text-teal-700 uppercase">
-              {isAr ? 'مناطق الاستخدام المتعددة' : 'Targeted Application Areas'}
+              {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.targetedApplicationAreas)}
             </span>
             <h3 className="mt-1 text-2xl font-bold text-neutral-900">
-              {isAr
-                ? 'أين يمكنك استخدام كريم تيترا جلو؟'
-                : 'Where Can You Apply Tetra Glow Safely?'}
+              {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.whereCanYouApplyTetra)}
             </h3>
           </div>
 
@@ -225,13 +213,11 @@ export const TetraGlowDescription: React.FC<TetraGlowDescriptionProps> = ({ prod
               <div className="flex items-center gap-2 mb-2">
                 <HelpCircle className="w-5 h-5 text-teal-600" />
                 <h3 className="text-lg sm:text-xl font-bold text-neutral-900">
-                  {isAr ? 'طريقة الاستخدام المثالية' : 'How to Apply (Daily Routine)'}
+                  {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.howToApplyDailyRoutine)}
                 </h3>
               </div>
               <p className="text-xs sm:text-sm text-neutral-500 mb-6">
-                {isAr
-                  ? 'اتبعي هذه الخطوات البسيطة لتحقيق أعلى نتائج في أسرع وقت ممكن وبأمان تام:'
-                  : 'Follow these straightforward steps to maximize brightening results safely:'}
+                {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.followTheseStraightforwardStepsTo)}
               </p>
 
               <div className="space-y-4">
@@ -241,12 +227,10 @@ export const TetraGlowDescription: React.FC<TetraGlowDescriptionProps> = ({ prod
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-neutral-800">
-                      {isAr ? 'التنظيف والتجفيف' : 'Cleanse & Dry'}
+                      {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.cleanseDry)}
                     </h4>
                     <p className="text-xs text-neutral-600 mt-0.5 leading-relaxed">
-                      {isAr
-                        ? 'اغسلي المنطقة بغسول لطيف وجففيها جيداً برفق وبدون فرك قوي.'
-                        : 'Cleanse the area with a gentle cleanser and pat dry completely without harsh rubbing.'}
+                      {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.cleanseTheAreaWithA)}
                     </p>
                   </div>
                 </div>
@@ -257,12 +241,10 @@ export const TetraGlowDescription: React.FC<TetraGlowDescriptionProps> = ({ prod
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-neutral-800">
-                      {isAr ? 'كمية مناسبة' : 'Apply Pea-Sized Amount'}
+                      {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.applyPeaSizedAmount)}
                     </h4>
                     <p className="text-xs text-neutral-600 mt-0.5 leading-relaxed">
-                      {isAr
-                        ? 'ضعي كمية صغيرة بحجم حبة البازلاء على المنطقة التي ترغبين في تفتيحها.'
-                        : 'Take a pea-sized drop for each targeted area; a little goes a long way.'}
+                      {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.takeAPeaSizedDrop)}
                     </p>
                   </div>
                 </div>
@@ -273,12 +255,10 @@ export const TetraGlowDescription: React.FC<TetraGlowDescriptionProps> = ({ prod
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-neutral-800">
-                      {isAr ? 'تدليك خفيف حتى الامتصاص' : 'Gentle Circular Massage'}
+                      {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.gentleCircularMassage)}
                     </h4>
                     <p className="text-xs text-neutral-600 mt-0.5 leading-relaxed">
-                      {isAr
-                        ? 'دلكي الكريم بحركات دائرية ناعمة حتى يتشربه الجلد في ثوانٍ معدودة.'
-                        : 'Massage smoothly in circular motions until fully absorbed into the skin.'}
+                      {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.massageSmoothlyInCircularMotions)}
                     </p>
                   </div>
                 </div>
@@ -289,12 +269,10 @@ export const TetraGlowDescription: React.FC<TetraGlowDescriptionProps> = ({ prod
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-neutral-800">
-                      {isAr ? 'الانتظام مرتين يومياً' : 'Twice Daily Consistency'}
+                      {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.twiceDailyConsistency)}
                     </h4>
                     <p className="text-xs text-neutral-600 mt-0.5 leading-relaxed">
-                      {isAr
-                        ? 'استخدميه صباحاً ومساءً بانتظام للحصول على النتيجة المستمرة والتدريجية.'
-                        : 'Use consistently morning and night for progressive and lasting radiance.'}
+                      {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.useConsistentlyMorningAndNight)}
                     </p>
                   </div>
                 </div>
@@ -304,9 +282,7 @@ export const TetraGlowDescription: React.FC<TetraGlowDescriptionProps> = ({ prod
             <div className="p-3 bg-amber-50 rounded-xl border border-amber-200/80 text-xs text-amber-800 flex items-center gap-2">
               <ShieldAlert className="w-4 h-4 text-amber-600 flex-shrink-0" />
               <span>
-                {isAr
-                  ? 'نصيحة ذهبية: يُفضل ارتداء ملابس داخلية قطنية فضفاضة لمنع الاحتكاك المستمر أثناء فترة العلاج.'
-                  : 'Pro Tip: Wear breathable cotton loose clothing to minimize daily skin-on-skin friction.'}
+                {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.proTipWearBreathableCotton)}
               </span>
             </div>
           </div>
@@ -317,58 +293,50 @@ export const TetraGlowDescription: React.FC<TetraGlowDescriptionProps> = ({ prod
               <div className="flex items-center gap-2 mb-2">
                 <Calendar className="w-5 h-5 text-teal-300" />
                 <h3 className="text-lg sm:text-xl font-bold text-white">
-                  {isAr ? 'الجدول الزمني للنتائج المتوقعة' : 'What To Expect Over Time'}
+                  {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.whatToExpectOverTime)}
                 </h3>
               </div>
               <p className="text-xs sm:text-sm text-teal-200/80 mb-6">
-                {isAr
-                  ? 'رحلة تفتيح طبيعية متدرجة تحترم خلايا بشرتك:'
-                  : 'A natural progressive brightening journey engineered to preserve skin health:'}
+                {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.aNaturalProgressiveBrighteningJourney)}
               </p>
 
               <div className="space-y-6 border-s border-teal-700/60 ms-3 ps-5">
                 <div className="relative">
                   <div className="absolute -start-[27px] top-1 w-3.5 h-3.5 rounded-full bg-teal-400 border-2 border-teal-900" />
                   <span className="text-xs font-bold uppercase tracking-wider text-teal-300">
-                    {isAr ? 'الأسبوع الأول' : 'Week 1'}
+                    {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.week1)}
                   </span>
                   <h4 className="text-sm font-bold text-white mt-0.5">
-                    {isAr ? 'ترطيب فائق ونعومة حريرية' : 'Instant Hydration & Softness'}
+                    {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.instantHydrationSoftness)}
                   </h4>
                   <p className="text-xs text-teal-100/70 mt-1 leading-relaxed">
-                    {isAr
-                      ? 'اختفاء الخشونة والجفاف، وتهدئة كاملة لأي تهيج أو احمرار ناتج عن الاحتكاك السابق.'
-                      : 'Elimination of roughness and dry flaking; instant calming of friction redness.'}
+                    {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.eliminationOfRoughnessAndDry)}
                   </p>
                 </div>
 
                 <div className="relative">
                   <div className="absolute -start-[27px] top-1 w-3.5 h-3.5 rounded-full bg-teal-400 border-2 border-teal-900" />
                   <span className="text-xs font-bold uppercase tracking-wider text-teal-300">
-                    {isAr ? 'الأسبوع 2 - 3' : 'Weeks 2 - 3'}
+                    {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.weeks23)}
                   </span>
                   <h4 className="text-sm font-bold text-white mt-0.5">
-                    {isAr ? 'تراجع التصبغات وتوحيد اللون' : 'Hyperpigmentation Fading'}
+                    {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.hyperpigmentationFading)}
                   </h4>
                   <p className="text-xs text-teal-100/70 mt-1 leading-relaxed">
-                    {isAr
-                      ? 'يبدأ اللوميسكين وحمض الترانيكساميك في تفتيح البقع العميقة وتلاشي الحدود الداكنة.'
-                      : 'Melanin output decreases; dark stubborn patches begin blending into natural skin tone.'}
+                    {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.melaninOutputDecreasesDarkStubborn)}
                   </p>
                 </div>
 
                 <div className="relative">
                   <div className="absolute -start-[27px] top-1 w-3.5 h-3.5 rounded-full bg-teal-300 border-2 border-teal-900" />
                   <span className="text-xs font-bold uppercase tracking-wider text-teal-300">
-                    {isAr ? 'الأسبوع 4 فما فوق' : 'Week 4 Onward'}
+                    {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.week4Onward)}
                   </span>
                   <h4 className="text-sm font-bold text-white mt-0.5">
-                    {isAr ? 'لون موحد وإشراقة طبيعية ملموسة' : 'Unified Glow & Lasting Confidence'}
+                    {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.unifiedGlowLastingConfidence)}
                   </h4>
                   <p className="text-xs text-teal-100/70 mt-1 leading-relaxed">
-                    {isAr
-                      ? 'مظهر بشرة متناسق، مشرق، ومفعم بالثقة بدون قلق من اسمرار عكسي عند التوقف.'
-                      : 'Uniform, radiant skin tone with strong natural skin barrier and confidence.'}
+                    {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.uniformRadiantSkinToneWith)}
                   </p>
                 </div>
               </div>
@@ -377,9 +345,7 @@ export const TetraGlowDescription: React.FC<TetraGlowDescriptionProps> = ({ prod
             <div className="p-3 bg-teal-800/60 rounded-xl text-xs text-teal-100 border border-teal-700/60 flex items-center gap-2">
               <Heart className="w-4 h-4 text-pink-300 flex-shrink-0" />
               <span>
-                {isAr
-                  ? 'نتائج آمنة ومدروسة بدون أي كورتيزون أو مواد مقشرة حارقة.'
-                  : 'Zero cortisone, zero toxic bleaches—strictly safe dermatological actives.'}
+                {pick(lang, TETRA_GLOW_DESCRIPTION_COPY.zeroCortisoneZeroToxicBleaches)}
               </span>
             </div>
           </div>

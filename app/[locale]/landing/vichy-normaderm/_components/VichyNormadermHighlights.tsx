@@ -1,5 +1,7 @@
 import React from 'react';
 import { Sparkles, Clock } from 'lucide-react';
+import { pick } from '@/components/landing/pick';
+import { VICHY_NORMADERM_HIGHLIGHTS_COPY } from '../_data/vichyNormadermHighlightsCopy';
 
 interface VichyNormadermHighlightsProps {
   lang: string;
@@ -66,17 +68,13 @@ export const VichyNormadermHighlights: React.FC<VichyNormadermHighlightsProps> =
         <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-widest text-teal-700 uppercase">
             <Sparkles className="w-3.5 h-3.5" />
-            {isAr ? 'النتائج السريرية المعتمدة من فيشي' : 'Official Vichy Clinical Efficacy'}
+            {pick(lang, VICHY_NORMADERM_HIGHLIGHTS_COPY.officialVichyClinicalEfficacy)}
           </span>
           <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-neutral-900">
-            {isAr
-              ? 'نتائج ملموسة من الغسلة الأولى وحتى 4 أسابيع'
-              : 'Proven Results from 1st Wash to 4 Weeks'}
+            {pick(lang, VICHY_NORMADERM_HIGHLIGHTS_COPY.provenResultsFrom1stWash)}
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-neutral-500">
-            {isAr
-              ? 'اختبار سريري وتقييم ذاتي على 50 امرأة ببشرة دهنية وحساسة معرضة لحب الشباب (مرتين يومياً)'
-              : 'Clinical & self-assessment study on 50 women with oily, acne-prone & sensitive skin (twice daily)'}
+            {pick(lang, VICHY_NORMADERM_HIGHLIGHTS_COPY.clinicalSelfAssessmentStudyOn)}
           </p>
           <div className="mt-3 mx-auto w-12 h-1 bg-teal-600 rounded-full" />
         </div>
@@ -137,26 +135,26 @@ export const VichyNormadermHighlights: React.FC<VichyNormadermHighlightsProps> =
         <div className="mt-8 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-teal-900 to-teal-800 text-white shadow-lg grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-center divide-y sm:divide-y-0 sm:divide-x divide-white/10 rtl:sm:divide-x-reverse">
           <div className="pt-1 sm:pt-0">
             <div className="text-base sm:text-lg font-black text-teal-200">
-              {isAr ? 'تأثير مطفي فوري' : 'Instant Mattifying Effect'}
+              {pick(lang, VICHY_NORMADERM_HIGHLIGHTS_COPY.instantMattifyingEffect)}
             </div>
             <div className="text-xs text-teal-100/80 mt-0.5">
-              {isAr ? 'لمعان ودهون أقل طوال اليوم' : 'Skin regreases less throughout the day'}
+              {pick(lang, VICHY_NORMADERM_HIGHLIGHTS_COPY.skinRegreasesLessThroughoutThe)}
             </div>
           </div>
           <div className="pt-3 sm:pt-0">
             <div className="text-base sm:text-lg font-black text-teal-200">
-              {isAr ? 'تقليص مظهر المسام والرؤوس' : 'Less Visible Pores & Blackheads'}
+              {pick(lang, VICHY_NORMADERM_HIGHLIGHTS_COPY.lessVisiblePoresBlackheads)}
             </div>
             <div className="text-xs text-teal-100/80 mt-0.5">
-              {isAr ? 'تنقية عميقة مع الاستمرار اليومي' : 'Visible blackhead & pore reduction over time'}
+              {pick(lang, VICHY_NORMADERM_HIGHLIGHTS_COPY.visibleBlackheadPoreReductionOver)}
             </div>
           </div>
           <div className="pt-3 sm:pt-0">
             <div className="text-base sm:text-lg font-black text-teal-200">
-              {isAr ? 'احترام حاجز البشرة' : 'Respects Skin Moisture Barrier'}
+              {pick(lang, VICHY_NORMADERM_HIGHLIGHTS_COPY.respectsSkinMoistureBarrier)}
             </div>
             <div className="text-xs text-teal-100/80 mt-0.5">
-              {isAr ? 'تنقية مكثفة بدون شد أو جفاف' : 'Purifies intensively without stripping sensitive skin'}
+              {pick(lang, VICHY_NORMADERM_HIGHLIGHTS_COPY.purifiesIntensivelyWithoutStrippingSensitive)}
             </div>
           </div>
         </div>

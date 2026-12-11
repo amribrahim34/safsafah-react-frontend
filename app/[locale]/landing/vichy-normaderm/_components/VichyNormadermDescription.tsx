@@ -1,6 +1,8 @@
 import React from 'react';
 import type { VichyNormadermProductData } from '../_types';
 import VichyNormadermVisualScience from './VichyNormadermVisualScience';
+import { pick } from '@/components/landing/pick';
+import { VICHY_NORMADERM_DESCRIPTION_COPY } from '../_data/vichyNormadermDescriptionCopy';
 
 interface VichyNormadermDescriptionProps {
   product: VichyNormadermProductData;
@@ -20,55 +22,51 @@ export const VichyNormadermDescription: React.FC<VichyNormadermDescriptionProps>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
             <span className="text-xs font-bold tracking-widest text-teal-700 uppercase">
-              {isAr ? 'عناية جلدية فرنسية معتمدة' : 'Official Vichy Dermatological Care'}
+              {pick(lang, VICHY_NORMADERM_DESCRIPTION_COPY.officialVichyDermatologicalCare)}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 leading-snug">
-              {isAr
-                ? 'جل منقي مكثف للبشرة الدهنية والمعرضة لحب الشباب'
-                : 'Intensive Purifying Gel for Oily & Acne-Prone Skin'}
+              {pick(lang, VICHY_NORMADERM_DESCRIPTION_COPY.intensivePurifyingGelForOily)}
             </h2>
             <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-              {isAr
-                ? 'صُمم جل فيشي نورماديرم فيتوسوليوشن المنقي المكثف بقاعدة تنظيف نباتية لطيفة بدرجة حموضة فسيولوجية 5.5 لتحترم توازن البشرة الحساسة. يعمل على إزالة الأوساخ وجزيئات التلوث والدهون الزائدة من الغسلة الأولى، ليمنح البشرة مظهراً مطفياً متوازناً ويقلل مظهر المسام والرؤوس السوداء دون التسبب في جفاف.'
-                : 'Formulated on a gentle vegetal-origin cleansing base at physiological pH 5.5, Vichy Normaderm Phytosolution Intensive Purifying Gel removes dirt, excess sebum, and pollution particles from the very first wash. Enriched with minerals and probiotic extract, it leaves oily and sensitive acne-prone skin purified, instantly mattified, and comfortable without tightness.'}
+              {pick(lang, VICHY_NORMADERM_DESCRIPTION_COPY.formulatedOnAGentleVegetal)}
             </p>
           </div>
 
           <div className="lg:col-span-5 bg-stone-50/80 rounded-3xl border border-neutral-200/80 p-6 sm:p-7 shadow-xs">
             <h4 className="text-base font-bold text-neutral-900 mb-4 pb-2 border-b border-neutral-200">
-              {isAr ? 'المواصفات الفنية للمنتج' : 'Product Specifications'}
+              {pick(lang, VICHY_NORMADERM_DESCRIPTION_COPY.productSpecifications)}
             </h4>
             <div className="space-y-3 text-xs sm:text-sm divide-y divide-neutral-100">
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'الماركة' : 'Brand'}</span>
+                <span className="text-neutral-500">{pick(lang, VICHY_NORMADERM_DESCRIPTION_COPY.brand)}</span>
                 <span className="font-semibold text-neutral-800">Vichy Laboratoires</span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'الحجم والوزن' : 'Size / Net Volume'}</span>
+                <span className="text-neutral-500">{pick(lang, VICHY_NORMADERM_DESCRIPTION_COPY.sizeNetVolume)}</span>
                 <span className="font-semibold text-neutral-800">{product.size}</span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'نوع البشرة' : 'Skin Type'}</span>
+                <span className="text-neutral-500">{pick(lang, VICHY_NORMADERM_DESCRIPTION_COPY.skinType)}</span>
                 <span className="font-semibold text-neutral-800">
-                  {isAr ? 'دهنية، مختلطة، حساسة ومعرضة للحبوب' : 'Oily, Sensitive & Acne-Prone'}
+                  {pick(lang, VICHY_NORMADERM_DESCRIPTION_COPY.oilySensitiveAcneProne)}
                 </span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'القوام' : 'Texture'}</span>
+                <span className="text-neutral-500">{pick(lang, VICHY_NORMADERM_DESCRIPTION_COPY.texture)}</span>
                 <span className="font-semibold text-neutral-800">
-                  {isAr ? 'جل رغوي منقي منعش' : 'Fresh Purifying Gel-to-Foam'}
+                  {pick(lang, VICHY_NORMADERM_DESCRIPTION_COPY.freshPurifyingGelToFoam)}
                 </span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'درجة الحموضة' : 'Physiological pH'}</span>
+                <span className="text-neutral-500">{pick(lang, VICHY_NORMADERM_DESCRIPTION_COPY.physiologicalPh)}</span>
                 <span className="font-bold text-emerald-700" dir="ltr">
                   pH 5.5
                 </span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'بلد المنشأ' : 'Origin'}</span>
+                <span className="text-neutral-500">{pick(lang, VICHY_NORMADERM_DESCRIPTION_COPY.origin)}</span>
                 <span className="font-semibold text-neutral-800">
-                  {isAr ? 'فرنسا — مختبرات فيشي' : 'France — Vichy Laboratoires'}
+                  {pick(lang, VICHY_NORMADERM_DESCRIPTION_COPY.franceVichyLaboratoires)}
                 </span>
               </div>
             </div>
@@ -82,10 +80,10 @@ export const VichyNormadermDescription: React.FC<VichyNormadermDescriptionProps>
         <div className="bg-gradient-to-br from-stone-50 via-teal-50/20 to-white p-6 sm:p-10 rounded-3xl border border-neutral-100">
           <div className="text-center max-w-2xl mx-auto mb-8">
             <span className="text-xs font-bold tracking-widest text-teal-700 uppercase">
-              {isAr ? 'طريقة الاستخدام المعتمدة' : 'Official Daily Ritual'}
+              {pick(lang, VICHY_NORMADERM_DESCRIPTION_COPY.officialDailyRitual)}
             </span>
             <h3 className="mt-1 text-2xl font-bold text-neutral-900">
-              {isAr ? 'كيفية الاستخدام صباحاً ومساءً' : 'How to Apply Morning & Evening'}
+              {pick(lang, VICHY_NORMADERM_DESCRIPTION_COPY.howToApplyMorningEvening)}
             </h3>
           </div>
 

@@ -10,6 +10,8 @@ import type { LandingLang } from '@/components/landing/types';
 import { LandingCountdown } from '@/components/landing/LandingCountdown';
 import type { BojAquaFreshProductData } from '../_types';
 import { intlLocaleFor } from '@/lib/locale-codes';
+import { pick } from '@/components/landing/pick';
+import { BOJ_HERO_COPY } from '../_data/bojHeroCopy';
 
 interface BojHeroProps {
   product: BojAquaFreshProductData;
@@ -108,9 +110,7 @@ export const BojHero: React.FC<BojHeroProps> = ({
               <div className="mt-2 flex items-center gap-2 text-xs font-semibold text-teal-800">
                 <Lock className="w-3.5 h-3.5 text-teal-700" />
                 <span>
-                  {isAr
-                    ? 'توصيل خلال 3 إلى 7 أيام والدفع عند الاستلام في جميع المحافظات'
-                    : 'Delivery in 3–7 Days & Cash on Delivery Available Across Egypt'}
+                  {pick(lang, BOJ_HERO_COPY.deliveryIn37Days)}
                 </span>
               </div>
               <LandingCountdown lang={lang} />
@@ -146,7 +146,7 @@ export const BojHero: React.FC<BojHeroProps> = ({
               <Heart
                 className={`w-4 h-4 transition-colors ${isLiked ? 'fill-red-500 text-red-500' : ''}`}
               />
-              <span>{isAr ? 'أضف إلى المفضلة' : 'Add to Wishlist'}</span>
+              <span>{pick(lang, BOJ_HERO_COPY.addToWishlist)}</span>
             </button>
 
             {/* Reassurance Grid */}

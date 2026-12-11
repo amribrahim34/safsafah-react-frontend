@@ -1,5 +1,7 @@
 import React from 'react';
 import { Sparkles, Droplets, ShieldCheck } from 'lucide-react';
+import { pick } from '@/components/landing/pick';
+import { DR_ALTHEA_VISUAL_FORMULA_COPY } from '../_data/drAltheaVisualFormulaCopy';
 
 interface DrAltheaVisualFormulaProps {
   lang: string;
@@ -62,10 +64,10 @@ export const DrAltheaVisualFormula: React.FC<DrAltheaVisualFormulaProps> = ({ la
     <div className="rounded-3xl bg-gradient-to-br from-teal-50/60 via-white to-stone-50 border border-teal-100/90 p-5 sm:p-8 shadow-xs">
       <div className="text-center max-w-xl mx-auto mb-7">
         <span className="text-[11px] font-bold tracking-widest text-teal-700 uppercase">
-          {isAr ? 'خريطة تركيبة 3-4-5 البصرية' : 'Visual 3-4-5 Skin-Action Map'}
+          {pick(lang, DR_ALTHEA_VISUAL_FORMULA_COPY.visual345Skin)}
         </span>
         <h3 className="mt-1 text-xl sm:text-2xl font-extrabold text-neutral-900">
-          {isAr ? 'ماذا تعني أرقام 3 - 4 - 5 لبشرتك؟' : 'How 3 · 4 · 5 Works on Your Skin'}
+          {pick(lang, DR_ALTHEA_VISUAL_FORMULA_COPY.how345Works)}
         </h3>
       </div>
 
@@ -79,9 +81,7 @@ export const DrAltheaVisualFormula: React.FC<DrAltheaVisualFormulaProps> = ({ la
                 className="w-full h-auto select-none"
                 role="img"
                 aria-label={
-                  isAr
-                    ? 'رسم توضيحي لطبقات تركيبة 3-4-5 في كريم دكتور ألثيا'
-                    : 'Visual diagram of Dr. Althea 3-4-5 formula layers: 3 Blemish, 4 Nourishing, 5 Soothing'
+                  pick(lang, DR_ALTHEA_VISUAL_FORMULA_COPY.visualDiagramOfDrAlthea)
                 }
               >
                 <defs>

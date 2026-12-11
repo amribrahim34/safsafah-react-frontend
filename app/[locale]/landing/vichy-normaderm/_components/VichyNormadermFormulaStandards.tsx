@@ -1,5 +1,7 @@
 import React from 'react';
 import { Ban, ShieldCheck, FlaskConical, EyeOff, MapPin, ChevronDown } from 'lucide-react';
+import { pick } from '@/components/landing/pick';
+import { VICHY_NORMADERM_FORMULA_STANDARDS_COPY } from '../_data/vichyNormadermFormulaStandardsCopy';
 
 interface VichyNormadermFormulaStandardsProps {
   lang: string;
@@ -71,12 +73,10 @@ export const VichyNormadermFormulaStandards: React.FC<VichyNormadermFormulaStand
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-100/80 text-emerald-800 mb-3">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                {isAr ? 'معايير نقاء فيشي الرسمية' : 'Official Vichy Purity Standards'}
+                {pick(lang, VICHY_NORMADERM_FORMULA_STANDARDS_COPY.officialVichyPurityStandards)}
               </div>
               <h2 className="text-xl sm:text-2xl font-extrabold text-neutral-900">
-                {isAr
-                  ? 'أمان فائق حتى للبشرة الحساسة المعرضة للحبوب'
-                  : 'High-Tolerance Formula for Sensitive Acne-Prone Skin'}
+                {pick(lang, VICHY_NORMADERM_FORMULA_STANDARDS_COPY.highToleranceFormulaForSensitive)}
               </h2>
             </div>
 
@@ -102,12 +102,10 @@ export const VichyNormadermFormulaStandards: React.FC<VichyNormadermFormulaStand
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-teal-100/80 text-teal-800 mb-3">
                 <MapPin className="w-3.5 h-3.5" />
-                {isAr ? 'مناطق الاستخدام المعتمدة' : 'Approved Application Zones'}
+                {pick(lang, VICHY_NORMADERM_FORMULA_STANDARDS_COPY.approvedApplicationZones)}
               </div>
               <h3 className="text-xl sm:text-2xl font-extrabold text-neutral-900">
-                {isAr
-                  ? 'لا يقتصر على الوجه فقط — متعدد الاستخدامات'
-                  : 'Face & Targeted Body Blemish Zones'}
+                {pick(lang, VICHY_NORMADERM_FORMULA_STANDARDS_COPY.faceTargetedBodyBlemishZones)}
               </h3>
             </div>
 
@@ -130,9 +128,7 @@ export const VichyNormadermFormulaStandards: React.FC<VichyNormadermFormulaStand
             <div className="mt-4 pt-3 border-t border-teal-100/80 flex items-center gap-2 text-xs font-semibold text-amber-800">
               <EyeOff className="w-4 h-4 text-amber-700 shrink-0" />
               <span>
-                {isAr
-                  ? 'تنبيه فيشي الرسمي: يُتجنب محيط العينين عند التدليك.'
-                  : 'Official Vichy guidance: Avoid the delicate eye contour area.'}
+                {pick(lang, VICHY_NORMADERM_FORMULA_STANDARDS_COPY.officialVichyGuidanceAvoidThe)}
               </span>
             </div>
           </div>
@@ -144,9 +140,7 @@ export const VichyNormadermFormulaStandards: React.FC<VichyNormadermFormulaStand
             <span className="flex items-center gap-2">
               <FlaskConical className="w-4 h-4 text-teal-700 shrink-0" />
               <span>
-                {isAr
-                  ? 'قائمة المكونات الكاملة المعتمدة من فيشي (INCI Formula)'
-                  : 'Full Official Vichy Ingredient List (INCI)'}
+                {pick(lang, VICHY_NORMADERM_FORMULA_STANDARDS_COPY.fullOfficialVichyIngredientList)}
               </span>
             </span>
             <ChevronDown className="w-4 h-4 text-neutral-500 transition-transform duration-200 group-open:rotate-180 shrink-0" />

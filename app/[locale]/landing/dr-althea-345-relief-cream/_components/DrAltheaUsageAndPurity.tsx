@@ -1,5 +1,7 @@
 import React from 'react';
 import { Ban, ShieldCheck, Layers, Sparkles, FlaskConical, ChevronDown } from 'lucide-react';
+import { pick } from '@/components/landing/pick';
+import { DR_ALTHEA_USAGE_AND_PURITY_COPY } from '../_data/drAltheaUsageAndPurityCopy';
 
 interface DrAltheaUsageAndPurityProps {
   lang: string;
@@ -97,17 +99,13 @@ export const DrAltheaUsageAndPurity: React.FC<DrAltheaUsageAndPurityProps> = ({ 
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-teal-100/80 text-teal-800 mb-3">
                 <Layers className="w-3.5 h-3.5" />
-                {isAr ? 'طريقتا الاستخدام الرسميتان من دكتور ألثيا' : 'Official Dr. Althea Application'}
+                {pick(lang, DR_ALTHEA_USAGE_AND_PURITY_COPY.officialDrAltheaApplication)}
               </div>
               <h2 className="text-xl sm:text-2xl font-extrabold text-neutral-900">
-                {isAr
-                  ? 'طريقة الاستخدام اليومية وطريقة «الساندويتش» مع الريتينول'
-                  : 'Daily Routine & The Official Retinoid Sandwich Method'}
+                {pick(lang, DR_ALTHEA_USAGE_AND_PURITY_COPY.dailyRoutineTheOfficialRetinoid)}
               </h2>
               <p className="mt-2 text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                {isAr
-                  ? 'يمكنك استخدامه كخطوة ترطيب أخيرة صباحاً ومساءً بالضغط اللطيف حتى الامتصاص، أو اتباع طريقة الساندويتش عند استخدام الريتينول:'
-                  : 'Use as your final daily moisturizing step AM & PM by pressing gently until absorbed, or layer with strong actives like retinoids:'}
+                {pick(lang, DR_ALTHEA_USAGE_AND_PURITY_COPY.useAsYourFinalDaily)}
               </p>
             </div>
 
@@ -141,10 +139,10 @@ export const DrAltheaUsageAndPurity: React.FC<DrAltheaUsageAndPurityProps> = ({ 
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-100/80 text-emerald-800 mb-3">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                {isAr ? 'نقاء التركيبة الرسمية' : 'Official Purity Standards'}
+                {pick(lang, DR_ALTHEA_USAGE_AND_PURITY_COPY.officialPurityStandards)}
               </div>
               <h3 className="text-xl sm:text-2xl font-extrabold text-neutral-900">
-                {isAr ? 'عناية خفيفة بدون أي زيوت مهيجة' : 'Zero Added Oils · High Tolerance'}
+                {pick(lang, DR_ALTHEA_USAGE_AND_PURITY_COPY.zeroAddedOilsHighTolerance)}
               </h3>
             </div>
 
@@ -172,9 +170,7 @@ export const DrAltheaUsageAndPurity: React.FC<DrAltheaUsageAndPurityProps> = ({ 
             <span className="flex items-center gap-2">
               <FlaskConical className="w-4 h-4 text-teal-700 shrink-0" />
               <span>
-                {isAr
-                  ? 'قائمة المكونات الكاملة الرسمية من دكتور ألثيا (INCI Formula)'
-                  : 'Full Official Dr. Althea Ingredient List (INCI)'}
+                {pick(lang, DR_ALTHEA_USAGE_AND_PURITY_COPY.fullOfficialDrAltheaIngredient)}
               </span>
             </span>
             <ChevronDown className="w-4 h-4 text-neutral-500 transition-transform duration-200 group-open:rotate-180 shrink-0" />

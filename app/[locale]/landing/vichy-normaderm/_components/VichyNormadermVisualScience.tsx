@@ -1,5 +1,7 @@
 import React from 'react';
 import { Sparkles, Shield, Droplets, Scale } from 'lucide-react';
+import { pick } from '@/components/landing/pick';
+import { VICHY_NORMADERM_VISUAL_SCIENCE_COPY } from '../_data/vichyNormadermVisualScienceCopy';
 
 interface VichyNormadermVisualScienceProps {
   lang: string;
@@ -77,10 +79,10 @@ export const VichyNormadermVisualScience: React.FC<VichyNormadermVisualSciencePr
       {/* Compact Visual Header */}
       <div className="text-center max-w-xl mx-auto mb-7">
         <span className="text-[11px] font-bold tracking-widest text-teal-700 uppercase">
-          {isAr ? 'آلية العمل البصرية' : 'Visual Skin-Action Map'}
+          {pick(lang, VICHY_NORMADERM_VISUAL_SCIENCE_COPY.visualSkinActionMap)}
         </span>
         <h3 className="mt-1 text-xl sm:text-2xl font-extrabold text-neutral-900">
-          {isAr ? 'أين يعمل كل عنصر داخل بشرتك؟' : 'Where Every Active Works'}
+          {pick(lang, VICHY_NORMADERM_VISUAL_SCIENCE_COPY.whereEveryActiveWorks)}
         </h3>
       </div>
 
@@ -95,9 +97,7 @@ export const VichyNormadermVisualScience: React.FC<VichyNormadermVisualSciencePr
                 className="w-full h-auto select-none"
               role="img"
               aria-label={
-                isAr
-                  ? 'رسم توضيحي لطبقات البشرة والمسام يوضح عمل الغسول'
-                  : 'Skin cross-section illustration showing pore cleansing, barrier defense, and oil control'
+                pick(lang, VICHY_NORMADERM_VISUAL_SCIENCE_COPY.skinCrossSectionIllustrationShowing)
               }
             >
               <defs>
@@ -300,19 +300,19 @@ export const VichyNormadermVisualScience: React.FC<VichyNormadermVisualSciencePr
             <div className="mt-2 pt-2.5 border-t border-neutral-100 flex items-center justify-around gap-2 text-[10px] sm:text-[11px] font-bold text-neutral-600">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-sky-600" />
-                {isAr ? 'السطح' : 'Surface'}
+                {pick(lang, VICHY_NORMADERM_VISUAL_SCIENCE_COPY.surface)}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
-                {isAr ? 'الحاجز' : 'Barrier'}
+                {pick(lang, VICHY_NORMADERM_VISUAL_SCIENCE_COPY.barrier)}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-teal-700" />
-                {isAr ? 'المسام' : 'Pores'}
+                {pick(lang, VICHY_NORMADERM_VISUAL_SCIENCE_COPY.pores)}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-teal-900" />
-                {isAr ? 'الدهون' : 'Sebum'}
+                {pick(lang, VICHY_NORMADERM_VISUAL_SCIENCE_COPY.sebum)}
               </span>
             </div>
           </div>

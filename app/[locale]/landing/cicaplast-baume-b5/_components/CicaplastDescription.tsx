@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import { Sparkles, ShieldCheck, Leaf, Droplets, CheckCircle } from 'lucide-react';
 import type { CicaplastProductData } from '../_types';
+import { pick } from '@/components/landing/pick';
+import { CICAPLAST_DESCRIPTION_COPY } from '../_data/cicaplastDescriptionCopy';
 
 interface CicaplastDescriptionProps {
   product: CicaplastProductData;
@@ -29,74 +31,70 @@ export const CicaplastDescription: React.FC<CicaplastDescriptionProps> = ({ prod
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
             <span className="text-xs font-bold tracking-widest text-teal-700 uppercase">
-              {isAr ? 'العلاج المرمم الشامل' : 'Dermatological Recovery Science'}
+              {pick(lang, CICAPLAST_DESCRIPTION_COPY.dermatologicalRecoveryScience)}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 leading-snug">
-              {isAr
-                ? 'بلسم فائق الترميم والتسكين لإصلاح حاجز البشرة المتضرر'
-                : 'Intensive Skin Barrier Restoration & Instant Soothing Balm'}
+              {pick(lang, CICAPLAST_DESCRIPTION_COPY.intensiveSkinBarrierRestorationInstant)}
             </h2>
             <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-              {isAr
-                ? 'يُعد لاروش بوزيه سيكابلاست بوم +B5 البلسم المرمم الأول الموصى به من قبل أطباء الجلدية لعلاج مختلف حالات تهيج وجفاف وتلف الجلد. بفضل الجيل الجديد المعزز بمركب تريبيوما (Tribioma) والبانثينول 5% مع ماديكاسوسايد النقي، يوفر درعاً واقياً غير دهني ومضاداً للبكتيريا يحفز التئام الأنسجة السطحية ويمنع تكون الندبات ويمنح راحة فورية من الحرقان والوخز.'
-                : 'La Roche-Posay Cicaplast Baume B5+ is the gold standard multi-purpose barrier repair balm. Engineered with next-generation Tribioma prebiotic science, 5% Panthenol and pure Madecassoside, it forms an invisible, breathable anti-bacterial shield that instantly calms discomfort, accelerates tissue regeneration, and restores the skin natural defense against environmental aggressors.'}
+              {pick(lang, CICAPLAST_DESCRIPTION_COPY.laRochePosayCicaplastBaume)}
             </p>
 
             <div className="grid grid-cols-2 gap-3 pt-2">
               <div className="flex items-center gap-2 text-xs text-neutral-700">
                 <CheckCircle className="w-4 h-4 text-teal-600 flex-shrink-0" />
-                <span>{isAr ? 'خالٍ من العطور والبارابين' : 'Fragrance & Paraben Free'}</span>
+                <span>{pick(lang, CICAPLAST_DESCRIPTION_COPY.fragranceParabenFree)}</span>
               </div>
               <div className="flex items-center gap-2 text-xs text-neutral-700">
                 <CheckCircle className="w-4 h-4 text-teal-600 flex-shrink-0" />
-                <span>{isAr ? 'لا يسد المسام (Non-Comedogenic)' : 'Non-Comedogenic & Clean'}</span>
+                <span>{pick(lang, CICAPLAST_DESCRIPTION_COPY.nonComedogenicClean)}</span>
               </div>
               <div className="flex items-center gap-2 text-xs text-neutral-700">
                 <CheckCircle className="w-4 h-4 text-teal-600 flex-shrink-0" />
-                <span>{isAr ? 'آمن للرضع من عمر 3 أشهر' : 'Safe for Babies (3+ Months)'}</span>
+                <span>{pick(lang, CICAPLAST_DESCRIPTION_COPY.safeForBabies3Months)}</span>
               </div>
               <div className="flex items-center gap-2 text-xs text-neutral-700">
                 <CheckCircle className="w-4 h-4 text-teal-600 flex-shrink-0" />
-                <span>{isAr ? 'مياه ينابيع لاروش بوزيه الحرارية' : 'Enriched with Thermal Spring Water'}</span>
+                <span>{pick(lang, CICAPLAST_DESCRIPTION_COPY.enrichedWithThermalSpringWater)}</span>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-5 bg-stone-50/80 rounded-3xl border border-neutral-200/80 p-6 sm:p-7 shadow-xs">
             <h4 className="text-base font-bold text-neutral-900 mb-4 pb-2 border-b border-neutral-200">
-              {isAr ? 'المواصفات الفنية للمنتج' : 'Product Specifications'}
+              {pick(lang, CICAPLAST_DESCRIPTION_COPY.productSpecifications)}
             </h4>
             <div className="space-y-3 text-xs sm:text-sm divide-y divide-neutral-100">
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'الماركة' : 'Brand'}</span>
+                <span className="text-neutral-500">{pick(lang, CICAPLAST_DESCRIPTION_COPY.brand)}</span>
                 <span className="font-semibold text-neutral-800">La Roche-Posay</span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'الحجم والوزن' : 'Size / Net Volume'}</span>
+                <span className="text-neutral-500">{pick(lang, CICAPLAST_DESCRIPTION_COPY.sizeNetVolume)}</span>
                 <span className="font-semibold text-neutral-800">{product.size}</span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'نوع البشرة' : 'Skin Type'}</span>
+                <span className="text-neutral-500">{pick(lang, CICAPLAST_DESCRIPTION_COPY.skinType)}</span>
                 <span className="font-semibold text-neutral-800">
-                  {isAr ? 'جميع أنواع البشرة حتى شديدة الحساسية والتهيج' : 'All Skin Types (Ultra-Sensitive)'}
+                  {pick(lang, CICAPLAST_DESCRIPTION_COPY.allSkinTypesUltraSensitive)}
                 </span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'الملمس والقوام' : 'Texture'}</span>
+                <span className="text-neutral-500">{pick(lang, CICAPLAST_DESCRIPTION_COPY.texture)}</span>
                 <span className="font-semibold text-neutral-800">
-                  {isAr ? 'بلسم غني ومريح غير لزج' : 'Comforting Non-Greasy Rich Balm'}
+                  {pick(lang, CICAPLAST_DESCRIPTION_COPY.comfortingNonGreasyRichBalm)}
                 </span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'الملاءمة العمرية' : 'Age Suitability'}</span>
+                <span className="text-neutral-500">{pick(lang, CICAPLAST_DESCRIPTION_COPY.ageSuitability)}</span>
                 <span className="font-bold text-emerald-700">
-                  {isAr ? 'من الرضع (3 شهور) حتى البالغين' : 'Infants (3+ Mo), Kids & Adults'}
+                  {pick(lang, CICAPLAST_DESCRIPTION_COPY.infants3MoKidsAdults)}
                 </span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-neutral-500">{isAr ? 'بلد المنشأ' : 'Origin'}</span>
+                <span className="text-neutral-500">{pick(lang, CICAPLAST_DESCRIPTION_COPY.origin)}</span>
                 <span className="font-semibold text-neutral-800">
-                  {isAr ? 'فرنسا — لاروش بوزيه' : 'France — La Roche-Posay'}
+                  {pick(lang, CICAPLAST_DESCRIPTION_COPY.franceLaRochePosay)}
                 </span>
               </div>
             </div>
@@ -107,12 +105,10 @@ export const CicaplastDescription: React.FC<CicaplastDescriptionProps> = ({ prod
         <div>
           <div className="text-center max-w-2xl mx-auto mb-8">
             <span className="text-xs font-bold tracking-widest text-teal-700 uppercase">
-              {isAr ? 'قوة العلم والابتكار الطبي' : 'Clinical Bio-Active Innovation'}
+              {pick(lang, CICAPLAST_DESCRIPTION_COPY.clinicalBioActiveInnovation)}
             </span>
             <h3 className="mt-1 text-2xl font-bold text-neutral-900">
-              {isAr
-                ? 'أربعة مكونات طبية خارقة تجعل سيكابلاست +B5 متفرداً'
-                : 'Four Key Dermatological Actives Behind Cicaplast B5+'}
+              {pick(lang, CICAPLAST_DESCRIPTION_COPY.fourKeyDermatologicalActivesBehind)}
             </h3>
           </div>
 
@@ -150,12 +146,10 @@ export const CicaplastDescription: React.FC<CicaplastDescriptionProps> = ({ prod
         <div className="bg-gradient-to-br from-stone-50 via-teal-50/20 to-white p-6 sm:p-10 rounded-3xl border border-neutral-100">
           <div className="text-center max-w-2xl mx-auto mb-8">
             <span className="text-xs font-bold tracking-widest text-teal-700 uppercase">
-              {isAr ? 'استخدامات متعددة 14 في 1' : '14-in-1 Versatile Clinical Uses'}
+              {pick(lang, CICAPLAST_DESCRIPTION_COPY.n14In1VersatileClinical)}
             </span>
             <h3 className="mt-1 text-2xl font-bold text-neutral-900">
-              {isAr
-                ? 'أين وكيف يمكنك استخدام سيكابلاست بوم +B5؟'
-                : 'Targeted Application Areas for Everyday Skin Recovery'}
+              {pick(lang, CICAPLAST_DESCRIPTION_COPY.targetedApplicationAreasForEveryday)}
             </h3>
           </div>
 

@@ -1,5 +1,7 @@
 import React from 'react';
 import { ShieldCheck, Droplets, Sparkles, CheckCircle2 } from 'lucide-react';
+import { pick } from '@/components/landing/pick';
+import { DR_ALTHEA_HIGHLIGHTS_COPY } from '../_data/drAltheaHighlightsCopy';
 
 interface DrAltheaHighlightsProps {
   lang: string;
@@ -56,17 +58,13 @@ export const DrAltheaHighlights: React.FC<DrAltheaHighlightsProps> = ({ lang }) 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="text-xs font-bold tracking-widest text-teal-700 uppercase">
-            {isAr ? 'الاختبارات السريرية الكورية المعتمدة' : 'Official Korea Clinical Studies'}
+            {pick(lang, DR_ALTHEA_HIGHLIGHTS_COPY.officialKoreaClinicalStudies)}
           </span>
           <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-neutral-900">
-            {isAr
-              ? 'مختبر سريرياً في معهد العلوم الجلدية بكوريا الجنوبية'
-              : 'Tested by the Korea Institute of Dermatological Sciences'}
+            {pick(lang, DR_ALTHEA_HIGHLIGHTS_COPY.testedByTheKoreaInstitute)}
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-neutral-500">
-            {isAr
-              ? 'نتائج اختبارات رسمية للبشرة الحساسة والمعرضة للحبوب (يوليو 2025)'
-              : 'Official dermatological testing for acne-prone & sensitive skin (July 2025)'}
+            {pick(lang, DR_ALTHEA_HIGHLIGHTS_COPY.officialDermatologicalTestingForAcne)}
           </p>
           <div className="mt-3 mx-auto w-12 h-1 bg-teal-600 rounded-full" />
         </div>
@@ -103,7 +101,7 @@ export const DrAltheaHighlights: React.FC<DrAltheaHighlightsProps> = ({ lang }) 
               3-4-5
             </div>
             <div className="text-xs text-teal-100/80 mt-1">
-              {isAr ? 'توازن علاجي ثلاثي المفعول' : 'Blemish · Nourish · Soothe'}
+              {pick(lang, DR_ALTHEA_HIGHLIGHTS_COPY.blemishNourishSoothe)}
             </div>
           </div>
           <div>
@@ -111,15 +109,15 @@ export const DrAltheaHighlights: React.FC<DrAltheaHighlightsProps> = ({ lang }) 
               0%
             </div>
             <div className="text-xs text-teal-100/80 mt-1">
-              {isAr ? 'زيوت مضافة أو زيوت عطرية' : 'Added Oils or Essential Oils'}
+              {pick(lang, DR_ALTHEA_HIGHLIGHTS_COPY.addedOilsOrEssentialOils)}
             </div>
           </div>
           <div>
             <div className="text-xl sm:text-2xl font-black text-teal-200">
-              {isAr ? 'لا يسد المسام' : 'Non-Comedogenic'}
+              {pick(lang, DR_ALTHEA_HIGHLIGHTS_COPY.nonComedogenic)}
             </div>
             <div className="text-xs text-teal-100/80 mt-1">
-              {isAr ? 'آمن للبشرة المعرضة للحبوب' : 'Clinically Acne-Prone Safe'}
+              {pick(lang, DR_ALTHEA_HIGHLIGHTS_COPY.clinicallyAcneProneSafe)}
             </div>
           </div>
           <div>
@@ -127,7 +125,7 @@ export const DrAltheaHighlights: React.FC<DrAltheaHighlightsProps> = ({ lang }) 
               50ml
             </div>
             <div className="text-xs text-teal-100/80 mt-1">
-              {isAr ? 'صنع في كوريا الجنوبية' : 'Made in South Korea'}
+              {pick(lang, DR_ALTHEA_HIGHLIGHTS_COPY.madeInSouthKorea)}
             </div>
           </div>
         </div>

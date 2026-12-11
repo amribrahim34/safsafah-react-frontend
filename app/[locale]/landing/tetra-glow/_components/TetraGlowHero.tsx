@@ -9,6 +9,8 @@ import { useLandingCartActions } from '@/components/landing/useLandingCartAction
 import type { LandingLang } from '@/components/landing/types';
 import type { TetraGlowProductData } from '../_types';
 import { intlLocaleFor } from '@/lib/locale-codes';
+import { pick } from '@/components/landing/pick';
+import { TETRA_GLOW_HERO_COPY } from '../_data/tetraGlowHeroCopy';
 
 interface TetraGlowHeroProps {
   product: TetraGlowProductData;
@@ -51,7 +53,7 @@ export const TetraGlowHero: React.FC<TetraGlowHeroProps> = ({
             <div className="flex items-center justify-between">
               <div className="inline-flex items-center gap-2">
                 <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-50 text-teal-700 border border-teal-200/60">
-                  {isAr ? 'منتج حصري · تيترا جلو' : 'Exclusive · Tetra Glow'}
+                  {pick(lang, TETRA_GLOW_HERO_COPY.exclusiveTetraGlow)}
                 </span>
                 <span className="text-xs text-neutral-400 font-medium">
                   {product.size}
@@ -65,7 +67,7 @@ export const TetraGlowHero: React.FC<TetraGlowHeroProps> = ({
                     ? 'border-red-200 bg-red-50 text-red-500'
                     : 'border-neutral-200 text-neutral-400 hover:text-neutral-700 hover:border-neutral-300'
                 }`}
-                aria-label={isAr ? 'إضافة إلى المفضلة' : 'Add to wishlist'}
+                aria-label={pick(lang, TETRA_GLOW_HERO_COPY.addToWishlist)}
               >
                 <Heart className={`w-4 h-4 ${isLiked ? 'fill-red-500' : ''}`} />
               </button>
@@ -106,7 +108,7 @@ export const TetraGlowHero: React.FC<TetraGlowHeroProps> = ({
                     : `High demand: Only ${product.stockCount} units remaining at this price`}
                 </span>
                 <span className="text-neutral-500 hidden sm:inline">
-                  {isAr ? 'الدفع عند الاستلام متاح' : 'Cash on Delivery Available'}
+                  {pick(lang, TETRA_GLOW_HERO_COPY.cashOnDeliveryAvailable)}
                 </span>
               </div>
             </div>
