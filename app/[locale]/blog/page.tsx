@@ -1,265 +1,55 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import enBlog from '@/locales/en/blog.json';
-import arBlog from '@/locales/ar/blog.json';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
-import {
-  BLOG_PAGE_SIZE,
-  getBlogCategoriesServer,
-  getBlogPostsServer,
-  type RawSearchParams,
-} from '@/lib/api/server';
-import {
-  getSiteUrl,
-  hasEnglishBlogContent,
-  resolveBlogCategoryName,
-  resolveBlogTitle,
-} from '@/lib/blog-utils';
+import { getSiteUrl } from '@/lib/blog-utils';
+import type { RawSearchParams } from '@/lib/api/server';
 import BlogHero from './_components/BlogHero';
 import BlogSidebar from './_components/BlogSidebar';
 import MobileBlogFilters from './_components/MobileBlogFilters';
 import BlogGrid from './_components/BlogGrid';
 import BlogPagination from './_components/BlogPagination';
+import BlogEmptyState from './_components/BlogEmptyState';
+import { buildBlogIndexHref, loadBlogIndex, makeT, parseBlogQuery } from './_lib/blog-query';
+import { buildBlogIndexJsonLd, buildBlogIndexMetadata } from './_lib/blog-seo';
 
 type PageProps = {
   params: Promise<{ locale: string }>;
   searchParams: Promise<RawSearchParams>;
 };
 
-function makeT(locale: string) {
-  const dict = locale === 'ar' ? arBlog : enBlog;
-  return (key: string): string => (dict as Record<string, string>)[key] ?? key;
-}
-
-function firstParam(val: string | string[] | undefined): string | undefined {
-  return Array.isArray(val) ? val[0] : val;
-}
-
-function parsePositiveInt(raw: string | undefined, fallback: number): number {
-  if (!raw) return fallback;
-  const trimmed = raw.trim();
-  if (!/^[1-9]\d*$/.test(trimmed)) return fallback;
-  return Number(trimmed);
-}
-
-function parseOptionalPositiveInt(raw: string | undefined): number | undefined {
-  if (!raw) return undefined;
-  const trimmed = raw.trim();
-  if (!/^[1-9]\d*$/.test(trimmed)) return undefined;
-  return Number(trimmed);
-}
-
-function buildBlogIndexHref(
-  locale: string,
-  opts: {
-    page?: number;
-    categorySlug?: string;
-    categoryId?: number;
-    search?: string;
-  } = {},
-): string {
-  const params = new URLSearchParams();
-  if (opts.categorySlug) {
-    params.set('category', opts.categorySlug);
-  } else if (opts.categoryId) {
-    params.set('category_id', String(opts.categoryId));
-  }
-  if (opts.search) {
-    params.set('search', opts.search);
-  }
-  if (opts.page && opts.page > 1) {
-    params.set('page', String(opts.page));
-  }
-  const qs = params.toString();
-  return `/${locale}/blog${qs ? `?${qs}` : ''}`;
-}
-
-export async function generateMetadata({
-  params,
-  searchParams,
-}: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  if (locale !== 'ar' && locale !== 'en') {
-    notFound();
-  }
-
-  const sp = await searchParams;
-  const page = parsePositiveInt(firstParam(sp.page), 1);
-  const categorySlug = firstParam(sp.category)?.trim() || '';
-  const categoryId = parseOptionalPositiveInt(firstParam(sp.category_id));
-  const search = firstParam(sp.search)?.trim() || '';
-
-  const [postsResult, categories] = await Promise.all([
-    getBlogPostsServer(page, BLOG_PAGE_SIZE, search, categorySlug, categoryId),
-    getBlogCategoriesServer(),
-  ]);
-
-  if (postsResult.status === 'error') {
-    throw new Error('Failed to fetch blog posts metadata');
-  }
-  if (postsResult.status === 'not_found') {
-    notFound();
-  }
-
-  if (
-    page > 1 &&
-    postsResult.data.total > 0 &&
-    page > postsResult.data.lastPage
-  ) {
-    notFound();
-  }
-
-  const isAr = locale === 'ar';
-  const siteUrl = getSiteUrl();
-  const activeCategory = categories.find(
-    (c) =>
-      (categorySlug && c.slug === categorySlug) ||
-      (categoryId != null && c.id === categoryId),
+  const query = parseBlogQuery(await searchParams);
+  const { activeCategoryName } = await loadBlogIndex(
+    locale,
+    query,
+    'Failed to fetch blog posts metadata',
   );
-  const activeCategoryName = resolveBlogCategoryName(activeCategory, locale);
-
-  const pageSuffixAr = page > 1 ? ` – صفحة ${page}` : '';
-  const pageSuffixEn = page > 1 ? ` – Page ${page}` : '';
-
-  const rawTitle = activeCategoryName
-    ? isAr
-      ? `${activeCategoryName} – مدونة صفصافة${pageSuffixAr} | صفصافة`
-      : `${activeCategoryName} – Safsafah Blog${pageSuffixEn} | Safsafah`
-    : isAr
-      ? `مدونة صفصافة${pageSuffixAr} | نصائح العناية بالبشرة والجمال`
-      : `Safsafah Blog${pageSuffixEn} | Skincare Guides & Beauty Tips`;
-
-  const description = activeCategoryName
-    ? isAr
-      ? `تصفحي مقالات ${activeCategoryName} في مدونة صفصافة${pageSuffixAr}. نصائح خبراء العناية بالبشرة ومراجعات المنتجات الأصلية.`
-      : `Browse ${activeCategoryName} articles on the Safsafah Blog${pageSuffixEn}. Expert skincare advice and authentic product guides.`
-    : isAr
-      ? `اكتشفي أحدث مقالات العناية بالبشرة والجمال من مدونة صفصافة${pageSuffixAr}. نصائح خبراء، مكونات فعالة، وروتينات مختارة بعناية.`
-      : `Discover the latest skincare guides, ingredient breakdowns, and beauty routines from the Safsafah Blog${pageSuffixEn}.`;
-
-  const canonicalPath = buildBlogIndexHref(locale, {
-    page,
-    categorySlug: categorySlug || undefined,
-    categoryId,
-  });
-  const canonicalUrl = `${siteUrl}${canonicalPath}`;
-
-  const arPath = buildBlogIndexHref('ar', {
-    page,
-    categorySlug: categorySlug || undefined,
-    categoryId,
-  });
-  const enPath = buildBlogIndexHref('en', {
-    page,
-    categorySlug: categorySlug || undefined,
-    categoryId,
-  });
-
-  const ogImage = `${siteUrl}/safsafah-logo1.png`;
-
-  return {
-    title: { absolute: rawTitle },
-    description,
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        'ar-EG': `${siteUrl}${arPath}`,
-        'en-EG': `${siteUrl}${enPath}`,
-        'x-default': `${siteUrl}${arPath}`,
-      },
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-snippet': -1,
-        'max-image-preview': 'large',
-        'max-video-preview': -1,
-      },
-    },
-    openGraph: {
-      type: 'website',
-      title: rawTitle,
-      description,
-      url: canonicalUrl,
-      siteName: isAr ? 'صفصافة | Safsafah' : 'Safsafah',
-      locale: isAr ? 'ar_EG' : 'en_US',
-      images: [{ url: ogImage, alt: rawTitle }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: rawTitle,
-      description,
-      images: [ogImage],
-    },
-  };
+  return buildBlogIndexMetadata(locale, query, activeCategoryName);
 }
 
 export default async function BlogPage({ params, searchParams }: PageProps) {
   const { locale } = await params;
-  if (locale !== 'ar' && locale !== 'en') {
-    notFound();
-  }
+  const query = parseBlogQuery(await searchParams);
+  const { categorySlug, categoryId, search } = query;
 
-  const sp = await searchParams;
-  const page = parsePositiveInt(firstParam(sp.page), 1);
-  const categorySlug = firstParam(sp.category)?.trim() || '';
-  const categoryId = parseOptionalPositiveInt(firstParam(sp.category_id));
-  const search = firstParam(sp.search)?.trim() || '';
+  const { list, categories, activeCategoryName } = await loadBlogIndex(
+    locale,
+    query,
+    'Failed to fetch blog posts',
+  );
+  const { posts, total, currentPage, lastPage, perPage } = list;
 
   const isRTL = locale === 'ar';
   const t = makeT(locale);
-  const siteUrl = getSiteUrl();
-
-  const [postsResult, categories] = await Promise.all([
-    getBlogPostsServer(page, BLOG_PAGE_SIZE, search, categorySlug, categoryId),
-    getBlogCategoriesServer(),
-  ]);
-
-  if (postsResult.status === 'error') {
-    throw new Error('Failed to fetch blog posts');
-  }
-  if (postsResult.status === 'not_found') {
-    notFound();
-  }
-
-  if (
-    page > 1 &&
-    postsResult.data.total > 0 &&
-    page > postsResult.data.lastPage
-  ) {
-    notFound();
-  }
-
-  const listData = postsResult.data;
-
-  const { posts, total, currentPage, lastPage, perPage } = listData;
   const hasFilters = Boolean(search || categorySlug || categoryId);
-  const activeCategory = categories.find(
-    (c) =>
-      (categorySlug && c.slug === categorySlug) ||
-      (categoryId != null && c.id === categoryId),
-  );
-  const activeCategoryName = resolveBlogCategoryName(activeCategory, locale);
 
   const featuredPost =
     !hasFilters && currentPage === 1 && posts.length > 0
-      ? posts.find((p) => p.featured) ?? posts[0]
+      ? (posts.find((p) => p.featured) ?? posts[0])
       : null;
 
-  const buildHref = (opts: {
-    page?: number;
-    categorySlug?: string;
-    search?: string;
-  }) =>
-    buildBlogIndexHref(locale, {
-      page: opts.page,
-      categorySlug: opts.categorySlug,
-      search: opts.search,
-    });
+  const buildHref = (opts: { page?: number; categorySlug?: string; search?: string }) =>
+    buildBlogIndexHref(locale, opts);
 
   const buildPageHref = (targetPage: number) =>
     buildBlogIndexHref(locale, {
@@ -272,62 +62,12 @@ export default async function BlogPage({ params, searchParams }: PageProps) {
   const startIndex = total === 0 ? 0 : (currentPage - 1) * perPage + 1;
   const endIndex = Math.min(total, (currentPage - 1) * perPage + posts.length);
 
-  const pageUrl = `${siteUrl}${buildBlogIndexHref(locale, {
+  const pageUrl = `${getSiteUrl()}${buildBlogIndexHref(locale, {
     page: currentPage,
     categorySlug: categorySlug || undefined,
     categoryId,
   })}`;
-
-  const indexJsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Blog',
-        '@id': `${siteUrl}/${locale}/blog#blog`,
-        name: t('title'),
-        description: t('subtitle'),
-        url: pageUrl,
-        inLanguage: isRTL ? 'ar' : 'en',
-        publisher: {
-          '@type': 'Organization',
-          '@id': `${siteUrl}#organization`,
-          name: 'Safsafah',
-        },
-        blogPost: posts.map((p) => {
-          const targetLocale =
-            locale === 'en' && !hasEnglishBlogContent(p) ? 'ar' : locale;
-          return {
-            '@type': 'BlogPosting',
-            headline: resolveBlogTitle(p, targetLocale),
-            url: `${siteUrl}/${targetLocale}/blog/${p.slug}`,
-            datePublished: p.publishedAt || p.createdAt,
-            author: {
-              '@type': 'Person',
-              name: p.authorName,
-            },
-          };
-        }),
-      },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${pageUrl}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: t('breadcrumbHome'),
-            item: `${siteUrl}/${locale}`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: t('breadcrumbBlog'),
-            item: `${siteUrl}/${locale}/blog`,
-          },
-        ],
-      },
-    ],
-  };
+  const indexJsonLd = buildBlogIndexJsonLd({ locale, t, pageUrl, posts });
 
   return (
     <main className="min-h-screen bg-brand-cream" dir={isRTL ? 'rtl' : 'ltr'}>
@@ -418,19 +158,15 @@ export default async function BlogPage({ params, searchParams }: PageProps) {
             </h2>
 
             {posts.length === 0 ? (
-              <div className="text-center py-20 bg-white rounded-2xl border border-neutral-100 px-4">
-                <p className="text-2xl mb-2" aria-hidden="true">✦</p>
-                <p className="text-neutral-700 font-medium">{t('noResults')}</p>
-                <p className="text-sm text-neutral-500 mt-1">{t('noResultsHint')}</p>
-                {hasFilters && (
-                  <Link
-                    href={`/${locale}/blog`}
-                    className="inline-block mt-5 px-5 py-2.5 rounded-full text-sm font-medium bg-brand text-white hover:opacity-90 transition-opacity"
-                  >
-                    {t('clearAll')}
-                  </Link>
-                )}
-              </div>
+              <BlogEmptyState
+                locale={locale}
+                hasFilters={hasFilters}
+                labels={{
+                  noResults: t('noResults'),
+                  noResultsHint: t('noResultsHint'),
+                  clearAll: t('clearAll'),
+                }}
+              />
             ) : (
               <>
                 <p className="text-sm text-neutral-500 mb-6">
