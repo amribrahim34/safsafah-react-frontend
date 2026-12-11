@@ -7,17 +7,12 @@ import type { AppDispatch } from "@/store";
 import { setAuthData } from "@/store/slices/authSlice";
 import { ordersService, ApiException } from "@/lib/api";
 import { showProductToast } from "@/lib/swal";
-import { purchase as fbPurchase } from "@/lib/fbpixel";
-import {
-  pushPurchase,
-  mapOrderItemsToPurchaseItems,
-  resolveMerchantItemId,
-  type OrderItemLike,
-} from "@/lib/gtmPurchase";
+import { resolveMerchantItemId } from "@/lib/gtmPurchase";
+import { getOrderErrorMessage, toAuthUser, trackPurchase, type TrackableOrder } from "@/lib/order-helpers";
+import { formatEgp } from "@/lib/format-price";
 import posthog from "@/lib/posthog-client";
 import { isValidEgyptianMobile, normalizeEgyptianMobile } from "@/lib/phone";
 import { calculateShipping } from "@/components/landing/types";
-import type { User } from "@/types";
 
 interface GuestOrderModalProps {
   productId: number;
@@ -95,12 +90,7 @@ export default function GuestOrderModal({
 
   const shipping = unitPrice !== undefined ? calculateShipping(unitPrice) : null;
   const total = unitPrice !== undefined && shipping !== null ? unitPrice + shipping : null;
-  const money = (n: number) =>
-    new Intl.NumberFormat(isRtl ? "ar-EG" : "en-EG", {
-      style: "currency",
-      currency: "EGP",
-      maximumFractionDigits: 0,
-    }).format(n);
+  const money = (n: number) => formatEgp(n, lang);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -130,46 +120,21 @@ export default function GuestOrderModal({
         items: [{ product_id: productId, quantity: 1 }],
       });
 
-      const mappedUser: User = {
-        id: result.user.id.toString(),
-        name: result.user.name,
-        email: result.user.email,
-        phone: result.user.mobile,
-        tier: "Bronze",
-        points: result.user.points,
-        addresses: result.user.addresses,
-      };
+      dispatch(setAuthData({ user: toAuthUser(result.user), token: result.token }));
 
-      dispatch(setAuthData({ user: mappedUser, token: result.token }));
-
-      const orderTotal = Number(result.order?.total);
-      const resolvedTotal = Number.isFinite(orderTotal) ? orderTotal : 0;
-      const orderShipping = Number(result.order?.shipping);
-      const resolvedShipping = Number.isFinite(orderShipping) ? orderShipping : 0;
-
-      fbPurchase(result.order?.id, resolvedTotal);
-
-      const orderItemsFromApi = mapOrderItemsToPurchaseItems(
-        (result.order as { items?: OrderItemLike[] } | undefined)?.items
-      );
-      const purchaseItems =
-        orderItemsFromApi.length > 0
-          ? orderItemsFromApi
-          : [
-              {
-                item_id: resolveMerchantItemId(productId),
-                item_name: "",
-                item_brand: "",
-                price: resolvedTotal,
-                quantity: 1,
-              },
-            ];
-
-      pushPurchase({
-        orderId: result.order?.id,
-        total: resolvedTotal,
-        shipping: resolvedShipping,
-        items: purchaseItems,
+      const { total: resolvedTotal } = trackPurchase({
+        order: result.order as TrackableOrder | undefined,
+        fallbackTotal: 0,
+        fallbackShipping: 0,
+        fallbackItems: [
+          {
+            item_id: resolveMerchantItemId(productId),
+            item_name: "",
+            item_brand: "",
+            price: unitPrice ?? 0,
+            quantity: 1,
+          },
+        ],
       });
 
       // This path used to skip order_placed, so these orders were missing from the funnel.
@@ -190,13 +155,7 @@ export default function GuestOrderModal({
         error_message: err instanceof Error ? err.message : String(err),
         source: "product_card_modal",
       });
-      if (err instanceof ApiException && !err.statusCode) {
-        setError(t.network);
-      } else if (err instanceof ApiException && err.errors && Object.keys(err.errors).length > 0) {
-        setError(Object.values(err.errors).flat().join("\n"));
-      } else {
-        setError(err instanceof Error ? err.message : t.required);
-      }
+      setError(getOrderErrorMessage(err, { offline: t.network, fallback: t.required }));
     } finally {
       submittingRef.current = false;
       setIsLoading(false);

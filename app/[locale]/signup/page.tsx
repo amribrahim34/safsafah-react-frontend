@@ -9,7 +9,7 @@ import { useDir } from '@/hooks/useDir';
 import { readNextFromLocation } from '@/lib/auth-redirect';
 import { BRAND } from '@/content/brand';
 import AuthHeroPanel from '@/components/auth/AuthHeroPanel';
-import PasswordInput from './_components/PasswordInput';
+import PasswordInput from '@/components/forms/PasswordInput';
 import TermsCheckbox from './_components/TermsCheckbox';
 import { useSignupForm } from './_hooks/useSignupForm';
 
@@ -170,6 +170,7 @@ export default function SignupPage() {
                     showPassword={showPassword}
                     onChange={handlePasswordChange}
                     onToggleVisibility={togglePasswordVisibility}
+                    hint={isRTL ? 'على الأقل 6 أحرف.' : 'At least 6 characters.'}
                   />
                 </div>
 

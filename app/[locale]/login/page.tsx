@@ -10,7 +10,7 @@ import { readNextFromLocation } from '@/lib/auth-redirect';
 import { BRAND } from '@/content/brand';
 import AuthHeroPanel from '@/components/auth/AuthHeroPanel';
 import LoginModePills from './_components/LoginModePills';
-import PasswordInput from './_components/PasswordInput';
+import PasswordInput from '@/components/forms/PasswordInput';
 import { useLoginForm } from './_hooks/useLoginForm';
 
 const IDENTIFIER_CONFIG = {
@@ -131,6 +131,11 @@ export default function LoginPage() {
                     showPassword={showPassword}
                     onChange={handlePasswordChange}
                     onToggleVisibility={togglePasswordVisibility}
+                    labelAction={
+                      <Link href="/forgot" className="text-xs underline text-neutral-700">
+                        {isRTL ? 'نسيت كلمة المرور؟' : 'Forgot password?'}
+                      </Link>
+                    }
                   />
                 </div>
 

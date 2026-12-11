@@ -1,6 +1,6 @@
 'use client';
 
-import { ChangeEvent } from 'react';
+import type { ChangeEvent, ReactNode } from 'react';
 import { BRAND } from '@/content/brand';
 
 interface PasswordInputProps {
@@ -10,8 +10,13 @@ interface PasswordInputProps {
   showPassword: boolean;
   onChange: (value: string) => void;
   onToggleVisibility: () => void;
+  /** Shown opposite the label, e.g. a "Forgot password?" link. */
+  labelAction?: ReactNode;
+  /** Small helper text under the field, e.g. the minimum length. */
+  hint?: string;
 }
 
+/** Password field with a show/hide toggle, used by the login and signup forms. */
 export default function PasswordInput({
   value,
   isRTL,
@@ -19,19 +24,22 @@ export default function PasswordInput({
   showPassword,
   onChange,
   onToggleVisibility,
+  labelAction,
+  hint,
 }: PasswordInputProps) {
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => onChange(e.target.value);
+  const label = <div className="text-sm font-semibold mb-1">{isRTL ? 'كلمة المرور' : 'Password'}</div>;
 
   return (
     <label className="md:col-span-2">
-      <div className="flex items-center justify-between">
-        <div className="text-sm font-semibold mb-1">
-          {isRTL ? 'كلمة المرور' : 'Password'}
+      {labelAction ? (
+        <div className="flex items-center justify-between">
+          {label}
+          {labelAction}
         </div>
-        <a href="/forgot" className="text-xs underline text-neutral-700">
-          {isRTL ? 'نسيت كلمة المرور؟' : 'Forgot password?'}
-        </a>
-      </div>
+      ) : (
+        label
+      )}
       <div className="relative">
         <input
           type={showPassword ? 'text' : 'password'}
@@ -55,6 +63,7 @@ export default function PasswordInput({
           {showPassword ? (isRTL ? 'إخفاء' : 'Hide') : isRTL ? 'إظهار' : 'Show'}
         </button>
       </div>
+      {hint && <div className="text-xs text-neutral-600 mt-1">{hint}</div>}
     </label>
   );
 }
