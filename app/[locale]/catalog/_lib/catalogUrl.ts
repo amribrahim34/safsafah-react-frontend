@@ -1,0 +1,112 @@
+import type { ProductFilters } from '@/types';
+
+export type BaseFilters = Omit<ProductFilters, 'page' | 'limit'>;
+
+/** The price slider's full range. It is "no price filter" when nothing is narrowed. */
+export const DEFAULT_PRICE_RANGE: [number, number] = [0, 5000];
+
+/** What the catalog URL says, both as the API filters and as the values shown in the filter UI. */
+export interface CatalogUrlState {
+  baseFilters: BaseFilters;
+  searchQuery: string;
+  brandIds: number[];
+  categoryIds: number[];
+  skinTypeIds: number[];
+  skinConcernIds: number[];
+  sortValue: string;
+  recommended: boolean;
+  onSale: boolean;
+  priceRange: [number, number];
+}
+
+/** "1,2,x,-3" -> [1, 2]. Only positive whole numbers survive. */
+function parseIds(raw: string | null): number[] {
+  if (!raw) return [];
+  return raw
+    .split(',')
+    .map((id) => Number(id.trim()))
+    .filter((n) => Number.isInteger(n) && n > 0);
+}
+
+/** Reads every filter out of the catalog query string. Page and limit are ignored on purpose. */
+export function parseCatalogUrl(params: URLSearchParams): CatalogUrlState {
+  const searchQuery = params.get('searchQuery');
+  const minPrice = params.get('minPrice');
+  const maxPrice = params.get('maxPrice');
+  const sortBy = params.get('sortBy');
+  const sortOrder = params.get('sortOrder');
+  const recommended = params.get('recommended') === 'true';
+  const onSale = params.get('sale') === 'true';
+
+  const brandIds = parseIds(params.get('brandIds'));
+  const categoryIds = parseIds(params.get('categoryIds') || params.get('categoryId'));
+  const skinTypeIds = parseIds(params.get('skinTypeIds'));
+  const skinConcernIds = parseIds(params.get('skinConcernIds'));
+
+  return {
+    baseFilters: {
+      categoryIds: categoryIds.length > 0 ? categoryIds : undefined,
+      brandIds: brandIds.length > 0 ? brandIds : undefined,
+      skinTypeIds: skinTypeIds.length > 0 ? skinTypeIds : undefined,
+      skinConcernIds: skinConcernIds.length > 0 ? skinConcernIds : undefined,
+      searchQuery: searchQuery || undefined,
+      minPrice: minPrice ? Number(minPrice) : undefined,
+      maxPrice: maxPrice ? Number(maxPrice) : undefined,
+      sortBy: sortBy || undefined,
+      sortOrder: sortOrder as 'asc' | 'desc' | undefined,
+      recommended: recommended ? true : undefined,
+      sale: onSale ? true : undefined,
+    },
+    searchQuery: searchQuery ?? '',
+    brandIds,
+    categoryIds,
+    skinTypeIds,
+    skinConcernIds,
+    sortValue: sortBy || 'relevance',
+    recommended,
+    onSale,
+    priceRange:
+      minPrice || maxPrice
+        ? [minPrice ? Number(minPrice) : 0, maxPrice ? Number(maxPrice) : 0]
+        : DEFAULT_PRICE_RANGE,
+  };
+}
+
+/** Draft values from the filter panel, before they are applied to the URL. */
+export interface CatalogDraftFilters {
+  searchQuery: string;
+  brandIds: number[];
+  categoryIds: number[];
+  skinTypeIds: number[];
+  skinConcernIds: number[];
+  priceRange: [number, number];
+  recommended: boolean;
+  onSale: boolean;
+}
+
+/** The query string that applies the filter panel's values. */
+export function buildCatalogQuery(draft: CatalogDraftFilters): string {
+  const [min, max] = draft.priceRange;
+  const validMin = !isNaN(min) && min >= 0 ? min : DEFAULT_PRICE_RANGE[0];
+  const validMax = !isNaN(max) && max >= 0 ? max : DEFAULT_PRICE_RANGE[1];
+  const hasPriceChanged = validMin !== DEFAULT_PRICE_RANGE[0] || validMax !== DEFAULT_PRICE_RANGE[1];
+
+  const filters: BaseFilters = {
+    searchQuery: draft.searchQuery.trim() || undefined,
+    brandIds: draft.brandIds.length > 0 ? draft.brandIds : undefined,
+    categoryIds: draft.categoryIds.length > 0 ? draft.categoryIds : undefined,
+    skinTypeIds: draft.skinTypeIds.length > 0 ? draft.skinTypeIds : undefined,
+    skinConcernIds: draft.skinConcernIds.length > 0 ? draft.skinConcernIds : undefined,
+    minPrice: hasPriceChanged ? validMin : undefined,
+    maxPrice: hasPriceChanged ? validMax : undefined,
+    recommended: draft.recommended || undefined,
+    sale: draft.onSale || undefined,
+  };
+
+  const params = new URLSearchParams();
+  Object.entries(filters).forEach(([key, value]) => {
+    if (value === undefined || value === null || value === '') return;
+    params.set(key, Array.isArray(value) ? value.join(',') : String(value));
+  });
+  return params.toString();
+}
