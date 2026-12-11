@@ -3,11 +3,16 @@
 import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { SlidersHorizontal, X } from 'lucide-react';
-import type {
-  CollectionFilterOptions,
-  CollectionQueryState,
-  FilterOptionItem,
-} from '@/types/api/collection.types';
+import type { CollectionFilterOptions, CollectionQueryState } from '@/types/api/collection.types';
+import FilterCheckboxGroup from './FilterCheckboxGroup';
+import {
+  buildActivePills,
+  buildQueryUrl,
+  countActiveFilters,
+  dedupeOptionsById,
+  flattenCategoryOptions,
+  toCheckboxOptions,
+} from './filterOptions';
 
 interface CollectionControlsProps {
   mode: 'category' | 'brand';
@@ -18,67 +23,27 @@ interface CollectionControlsProps {
   brandPrimary: string;
 }
 
-function dedupeOptionsById(items: FilterOptionItem[]): FilterOptionItem[] {
-  const seen = new Set<number>();
-  return items.filter((item) => {
-    if (seen.has(item.id)) return false;
-    seen.add(item.id);
-    return true;
-  });
+const EMPTY_QUERY: CollectionQueryState = {
+  brandIds: [],
+  categoryIds: [],
+  skinTypeIds: [],
+  skinConcernIds: [],
+  minPrice: undefined,
+  maxPrice: undefined,
+  sale: false,
+};
+
+const toggleInList = (list: number[], id: number) =>
+  list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
+
+/** Parses a price box. Empty, negative and non-numeric input mean "no limit". */
+function parsePrice(raw: string): number | undefined {
+  if (!raw.trim()) return undefined;
+  const value = Number(raw);
+  return Number.isFinite(value) && value >= 0 ? value : undefined;
 }
 
-function flattenCategoryOptions(
-  categories: FilterOptionItem[],
-  isAr: boolean,
-): Array<{ id: number; label: string; isChild: boolean }> {
-  const nestedChildIds = new Set<number>();
-  for (const cat of categories) {
-    for (const child of cat.children ?? []) {
-      nestedChildIds.add(child.id);
-    }
-  }
-
-  const seenIds = new Set<number>();
-  const result: Array<{ id: number; label: string; isChild: boolean }> = [];
-  for (const cat of categories) {
-    if (nestedChildIds.has(cat.id) || seenIds.has(cat.id)) continue;
-    seenIds.add(cat.id);
-    result.push({ id: cat.id, label: isAr ? cat.nameAr : cat.nameEn, isChild: false });
-    if (cat.children?.length) {
-      for (const child of cat.children) {
-        if (seenIds.has(child.id)) continue;
-        seenIds.add(child.id);
-        result.push({
-          id: child.id,
-          label: isAr ? child.nameAr : child.nameEn,
-          isChild: true,
-        });
-      }
-    }
-  }
-  return result;
-}
-
-function buildQueryUrl(basePath: string, nextState: CollectionQueryState): string {
-  const params = new URLSearchParams();
-  if (nextState.brandIds.length > 0) params.set('brandIds', nextState.brandIds.join(','));
-  if (nextState.categoryIds.length > 0) {
-    params.set('categoryIds', nextState.categoryIds.join(','));
-  }
-  if (nextState.skinTypeIds.length > 0) {
-    params.set('skinTypeIds', nextState.skinTypeIds.join(','));
-  }
-  if (nextState.skinConcernIds.length > 0) {
-    params.set('skinConcernIds', nextState.skinConcernIds.join(','));
-  }
-  if (nextState.minPrice !== undefined) params.set('minPrice', String(nextState.minPrice));
-  if (nextState.maxPrice !== undefined) params.set('maxPrice', String(nextState.maxPrice));
-  if (nextState.sale) params.set('sale', 'true');
-
-  const qs = params.toString();
-  return qs ? `${basePath}?${qs}` : basePath;
-}
-
+/** Filter button, removable chips for applied filters, and the expandable filter panel. */
 export default function CollectionControls({
   mode,
   basePath,
@@ -103,48 +68,36 @@ export default function CollectionControls({
   );
   const [sale, setSale] = useState<boolean>(query.sale);
 
-  const uniqueBrands = useMemo(
-    () => dedupeOptionsById(filterOptions.brands),
-    [filterOptions.brands],
+  const brandOptions = useMemo(
+    () => toCheckboxOptions(dedupeOptionsById(filterOptions.brands), isAr),
+    [filterOptions.brands, isAr],
   );
-  const flatCategories = useMemo(
+  const categoryOptions = useMemo(
     () => flattenCategoryOptions(filterOptions.categories, isAr),
     [filterOptions.categories, isAr],
   );
-  const uniqueSkinTypes = useMemo(
-    () => dedupeOptionsById(filterOptions.skinTypes),
-    [filterOptions.skinTypes],
+  const skinTypeOptions = useMemo(
+    () => toCheckboxOptions(dedupeOptionsById(filterOptions.skinTypes), isAr),
+    [filterOptions.skinTypes, isAr],
   );
-  const uniqueSkinConcerns = useMemo(
-    () => dedupeOptionsById(filterOptions.skinConcerns),
-    [filterOptions.skinConcerns],
+  const skinConcernOptions = useMemo(
+    () => toCheckboxOptions(dedupeOptionsById(filterOptions.skinConcerns), isAr),
+    [filterOptions.skinConcerns, isAr],
   );
-
-  const toggleId = (list: number[], id: number, setter: (next: number[]) => void) => {
-    setter(list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
-  };
 
   const navigateWith = (nextState: CollectionQueryState) => {
     router.push(buildQueryUrl(basePath, nextState));
   };
 
   const handleApplyFilters = () => {
-    const parsedMin = minPrice.trim() ? Number(minPrice) : undefined;
-    const parsedMax = maxPrice.trim() ? Number(maxPrice) : undefined;
     setIsFiltersOpen(false);
     navigateWith({
       brandIds: mode === 'category' ? brandIds : [],
       categoryIds: mode === 'brand' ? categoryIds : [],
       skinTypeIds,
       skinConcernIds,
-      minPrice:
-        parsedMin !== undefined && Number.isFinite(parsedMin) && parsedMin >= 0
-          ? parsedMin
-          : undefined,
-      maxPrice:
-        parsedMax !== undefined && Number.isFinite(parsedMax) && parsedMax >= 0
-          ? parsedMax
-          : undefined,
+      minPrice: parsePrice(minPrice),
+      maxPrice: parsePrice(maxPrice),
       sale,
     });
   };
@@ -158,108 +111,18 @@ export default function CollectionControls({
     setMaxPrice('');
     setSale(false);
     setIsFiltersOpen(false);
-    navigateWith({
-      brandIds: [],
-      categoryIds: [],
-      skinTypeIds: [],
-      skinConcernIds: [],
-      minPrice: undefined,
-      maxPrice: undefined,
-      sale: false,
-    });
+    navigateWith(EMPTY_QUERY);
   };
 
-  const activeFilterCount =
-    (mode === 'category' ? query.brandIds.length : query.categoryIds.length) +
-    query.skinTypeIds.length +
-    query.skinConcernIds.length +
-    (query.minPrice !== undefined || query.maxPrice !== undefined ? 1 : 0) +
-    (query.sale ? 1 : 0);
-
-  const activePills = useMemo(() => {
-    const pills: Array<{ key: string; label: string; onRemove: () => void }> = [];
-
-    if (mode === 'category') {
-      for (const id of query.brandIds) {
-        const match = filterOptions.brands.find((b) => b.id === id);
-        if (match) {
-          pills.push({
-            key: `brand-${id}`,
-            label: isAr ? match.nameAr : match.nameEn,
-            onRemove: () =>
-              navigateWith({
-                ...query,
-                brandIds: query.brandIds.filter((x) => x !== id),
-              }),
-          });
-        }
-      }
-    } else {
-      for (const id of query.categoryIds) {
-        const match = flatCategories.find((c) => c.id === id);
-        if (match) {
-          pills.push({
-            key: `cat-${id}`,
-            label: match.label,
-            onRemove: () =>
-              navigateWith({
-                ...query,
-                categoryIds: query.categoryIds.filter((x) => x !== id),
-              }),
-          });
-        }
-      }
-    }
-
-    for (const id of query.skinTypeIds) {
-      const match = filterOptions.skinTypes.find((st) => st.id === id);
-      if (match) {
-        pills.push({
-          key: `st-${id}`,
-          label: isAr ? match.nameAr : match.nameEn,
-          onRemove: () =>
-            navigateWith({
-              ...query,
-              skinTypeIds: query.skinTypeIds.filter((x) => x !== id),
-            }),
-        });
-      }
-    }
-
-    for (const id of query.skinConcernIds) {
-      const match = filterOptions.skinConcerns.find((sc) => sc.id === id);
-      if (match) {
-        pills.push({
-          key: `sc-${id}`,
-          label: isAr ? match.nameAr : match.nameEn,
-          onRemove: () =>
-            navigateWith({
-              ...query,
-              skinConcernIds: query.skinConcernIds.filter((x) => x !== id),
-            }),
-        });
-      }
-    }
-
-    if (query.minPrice !== undefined || query.maxPrice !== undefined) {
-      pills.push({
-        key: 'price',
-        label: `${query.minPrice ?? 0}–${query.maxPrice ?? '∞'} ${isAr ? 'ج.م' : 'EGP'}`,
-        onRemove: () =>
-          navigateWith({ ...query, minPrice: undefined, maxPrice: undefined }),
-      });
-    }
-
-    if (query.sale) {
-      pills.push({
-        key: 'sale',
-        label: isAr ? 'عروض وتخفيضات' : 'On Sale',
-        onRemove: () => navigateWith({ ...query, sale: false }),
-      });
-    }
-
-    return pills;
-  }, [mode, query, filterOptions, flatCategories, isAr]);
+  const activeFilterCount = countActiveFilters(mode, query);
+  const activePills = buildActivePills({
+    mode,
+    query,
+    filterOptions,
+    flatCategories: categoryOptions,
+    isAr,
+    apply: navigateWith,
+  });
 
   return (
     <div className="mb-5">
@@ -310,104 +173,41 @@ export default function CollectionControls({
       {isFiltersOpen && (
         <div className="mt-4 rounded-2xl border border-neutral-200 bg-neutral-50 p-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {mode === 'category' && uniqueBrands.length > 0 && (
-              <div>
-                <div className="mb-2 text-sm font-bold text-neutral-800">
-                  {isAr ? 'العلامة التجارية' : 'Brand'}
-                </div>
-                <div className="max-h-44 space-y-1.5 overflow-y-auto rounded-xl border border-neutral-200 bg-white p-2.5">
-                  {uniqueBrands.map((brand) => (
-                    <label
-                      key={`brand-${brand.id}`}
-                      className="flex cursor-pointer items-center gap-2 text-sm text-neutral-700"
-                    >
-                      <input
-                        type="checkbox"
-                        checked={brandIds.includes(brand.id)}
-                        onChange={() => toggleId(brandIds, brand.id, setBrandIds)}
-                        style={{ accentColor: brandPrimary }}
-                      />
-                      <span>{isAr ? brand.nameAr : brand.nameEn}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
+            {mode === 'category' && brandOptions.length > 0 && (
+              <FilterCheckboxGroup
+                title={isAr ? 'العلامة التجارية' : 'Brand'}
+                options={brandOptions}
+                selectedIds={brandIds}
+                onToggle={(id) => setBrandIds((prev) => toggleInList(prev, id))}
+                accentColor={brandPrimary}
+              />
             )}
-
-            {mode === 'brand' && flatCategories.length > 0 && (
-              <div>
-                <div className="mb-2 text-sm font-bold text-neutral-800">
-                  {isAr ? 'الفئة' : 'Category'}
-                </div>
-                <div className="max-h-44 space-y-1.5 overflow-y-auto rounded-xl border border-neutral-200 bg-white p-2.5">
-                  {flatCategories.map((cat) => (
-                    <label
-                      key={`cat-${cat.id}`}
-                      className={`flex cursor-pointer items-center gap-2 text-sm text-neutral-700 ${
-                        cat.isChild ? 'ms-3' : ''
-                      }`}
-                    >
-                      <input
-                        type="checkbox"
-                        checked={categoryIds.includes(cat.id)}
-                        onChange={() => toggleId(categoryIds, cat.id, setCategoryIds)}
-                        style={{ accentColor: brandPrimary }}
-                      />
-                      <span>{cat.label}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
+            {mode === 'brand' && categoryOptions.length > 0 && (
+              <FilterCheckboxGroup
+                title={isAr ? 'الفئة' : 'Category'}
+                options={categoryOptions}
+                selectedIds={categoryIds}
+                onToggle={(id) => setCategoryIds((prev) => toggleInList(prev, id))}
+                accentColor={brandPrimary}
+              />
             )}
-
-            {uniqueSkinTypes.length > 0 && (
-              <div>
-                <div className="mb-2 text-sm font-bold text-neutral-800">
-                  {isAr ? 'نوع البشرة' : 'Skin Type'}
-                </div>
-                <div className="max-h-44 space-y-1.5 overflow-y-auto rounded-xl border border-neutral-200 bg-white p-2.5">
-                  {uniqueSkinTypes.map((st) => (
-                    <label
-                      key={`st-${st.id}`}
-                      className="flex cursor-pointer items-center gap-2 text-sm text-neutral-700"
-                    >
-                      <input
-                        type="checkbox"
-                        checked={skinTypeIds.includes(st.id)}
-                        onChange={() => toggleId(skinTypeIds, st.id, setSkinTypeIds)}
-                        style={{ accentColor: brandPrimary }}
-                      />
-                      <span>{isAr ? st.nameAr : st.nameEn}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
+            {skinTypeOptions.length > 0 && (
+              <FilterCheckboxGroup
+                title={isAr ? 'نوع البشرة' : 'Skin Type'}
+                options={skinTypeOptions}
+                selectedIds={skinTypeIds}
+                onToggle={(id) => setSkinTypeIds((prev) => toggleInList(prev, id))}
+                accentColor={brandPrimary}
+              />
             )}
-
-            {uniqueSkinConcerns.length > 0 && (
-              <div>
-                <div className="mb-2 text-sm font-bold text-neutral-800">
-                  {isAr ? 'مشاكل البشرة' : 'Skin Concern'}
-                </div>
-                <div className="max-h-44 space-y-1.5 overflow-y-auto rounded-xl border border-neutral-200 bg-white p-2.5">
-                  {uniqueSkinConcerns.map((sc) => (
-                    <label
-                      key={`sc-${sc.id}`}
-                      className="flex cursor-pointer items-center gap-2 text-sm text-neutral-700"
-                    >
-                      <input
-                        type="checkbox"
-                        checked={skinConcernIds.includes(sc.id)}
-                        onChange={() =>
-                          toggleId(skinConcernIds, sc.id, setSkinConcernIds)
-                        }
-                        style={{ accentColor: brandPrimary }}
-                      />
-                      <span>{isAr ? sc.nameAr : sc.nameEn}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
+            {skinConcernOptions.length > 0 && (
+              <FilterCheckboxGroup
+                title={isAr ? 'مشاكل البشرة' : 'Skin Concern'}
+                options={skinConcernOptions}
+                selectedIds={skinConcernIds}
+                onToggle={(id) => setSkinConcernIds((prev) => toggleInList(prev, id))}
+                accentColor={brandPrimary}
+              />
             )}
 
             <div className="space-y-3">
