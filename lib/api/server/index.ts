@@ -8,6 +8,7 @@
  */
 
 export { getBrandsServer } from './brands';
+export { getBeautyQuestionnaireServer } from './beauty';
 export { getSettingsServer, DEFAULT_SITE_SETTINGS } from './settings';
 export {
   BLOG_PAGE_SIZE,
