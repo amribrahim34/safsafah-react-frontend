@@ -14,18 +14,30 @@ import OrdersTabs from './_components/OrdersTabs';
 import OrderCard from './_components/OrderCard';
 import { getFixedT } from '@/lib/i18n-helpers';
 
+// Statuses the backend uses (OrderStatusEnum), grouped the way the tabs show them.
+const TAB_STATUSES: Record<Exclude<keyof TabCounts, 'all'>, string[]> = {
+  progress: ['PENDING', 'CONFIRMED', 'PROCESSING', 'ON_HOLD'],
+  shipped: ['SHIPPED'],
+  delivered: ['COMPLETED'],
+  canceled: ['CANCELED', 'REFUNDED', 'FAILED'],
+};
+
+const statusParamForTab = (tab: string): string | undefined =>
+  tab in TAB_STATUSES ? TAB_STATUSES[tab as keyof typeof TAB_STATUSES].join(',') : undefined;
+
 const mapStatusToUI = (apiStatus: string): UIOrderStatus => {
   const statusMap: Record<string, UIOrderStatus> = {
     PENDING: 'In Progress',
     CONFIRMED: 'In Progress',
     PROCESSING: 'In Progress',
+    ON_HOLD: 'In Progress',
     SHIPPED: 'Shipped',
-    OUT_FOR_DELIVERY: 'Shipped',
-    DELIVERED: 'Delivered',
-    CANCELLED: 'Canceled',
-    RETURNED: 'Returned',
+    COMPLETED: 'Delivered',
+    CANCELED: 'Canceled',
+    FAILED: 'Canceled',
+    REFUNDED: 'Returned',
   };
-  return statusMap[apiStatus] ?? (apiStatus as UIOrderStatus);
+  return statusMap[apiStatus?.toUpperCase()] ?? 'In Progress';
 };
 
 const mapApiOrderToUI = (apiOrder: PaginatedOrderItem, lang: string): UIOrder => {
@@ -84,32 +96,22 @@ export default function OrdersPage() {
   const [currentPage, setCurrentPage] = useState(0);
   const pageSize = 10;
 
-  const { paginatedOrders, pagination, isLoading } = useAppSelector((state) => state.orders);
+  const { paginatedOrders, pagination, statusCounts, isLoading } = useAppSelector((state) => state.orders);
 
-  const apiStatusMap: Record<string, string> = {
-    progress: 'PENDING',
-    shipped: 'SHIPPED',
-    delivered: 'DELIVERED',
-    canceled: 'CANCELED',
-  };
+  // currentPage is 0-based here; the API's pages start at 1.
+  const loadOrders = React.useCallback(
+    () => dispatch(fetchPaginatedOrders({ page: currentPage + 1, size: pageSize, status: statusParamForTab(tab) })),
+    [dispatch, tab, currentPage],
+  );
 
   const handleCancel = async (rawId: number) => {
     await dispatch(cancelOrder({ orderId: String(rawId) })).unwrap();
-    const status = tab === 'all' ? undefined : apiStatusMap[tab];
-    dispatch(fetchPaginatedOrders({ page: currentPage, size: pageSize, status }));
+    loadOrders();
   };
 
   useEffect(() => {
-    const statusMap: Record<string, string> = {
-      progress: 'PENDING',
-      shipped: 'SHIPPED',
-      delivered: 'DELIVERED',
-      canceled: 'CANCELLED',
-    };
-
-    const status = tab === 'all' ? undefined : statusMap[tab];
-    dispatch(fetchPaginatedOrders({ page: currentPage, size: pageSize, status }));
-  }, [dispatch, tab, currentPage]);
+    loadOrders();
+  }, [loadOrders]);
 
   const mappedOrders = useMemo(() => {
     return paginatedOrders.map((order) => mapApiOrderToUI(order, lang));
@@ -125,12 +127,17 @@ export default function OrdersPage() {
 
   const orders = mappedOrders.filter(filter);
 
+  const countFor = (key: keyof typeof TAB_STATUSES, fallback: number) =>
+    statusCounts ? TAB_STATUSES[key].reduce((sum, s) => sum + (statusCounts[s] ?? 0), 0) : fallback;
+
   const tabCounts: TabCounts = {
-    all: pagination?.total ?? mappedOrders.length,
-    progress: mappedOrders.filter((o) => o.status === 'In Progress').length,
-    shipped: mappedOrders.filter((o) => o.status === 'Shipped').length,
-    delivered: mappedOrders.filter((o) => o.status === 'Delivered').length,
-    canceled: mappedOrders.filter((o) => o.status === 'Returned' || o.status === 'Canceled').length,
+    all: statusCounts
+      ? Object.values(statusCounts).reduce((sum, n) => sum + n, 0)
+      : (pagination?.total ?? mappedOrders.length),
+    progress: countFor('progress', mappedOrders.filter((o) => o.status === 'In Progress').length),
+    shipped: countFor('shipped', mappedOrders.filter((o) => o.status === 'Shipped').length),
+    delivered: countFor('delivered', mappedOrders.filter((o) => o.status === 'Delivered').length),
+    canceled: countFor('canceled', mappedOrders.filter((o) => o.status === 'Returned' || o.status === 'Canceled').length),
   };
 
   return (

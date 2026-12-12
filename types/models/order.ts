@@ -269,4 +269,6 @@ export interface PaginatedOrdersResponse {
     to: number | null;
     total: number;
   };
+  /** Orders per API status (e.g. PENDING, SHIPPED, COMPLETED, CANCELED), regardless of the status filter. */
+  status_counts?: Record<string, number>;
 }

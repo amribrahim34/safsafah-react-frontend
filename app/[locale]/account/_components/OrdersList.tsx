@@ -35,7 +35,7 @@ export default function OrdersList({ brand, lang, t }: OrdersListProps) {
     t.statuses[status?.toUpperCase()] || status;
 
   useEffect(() => {
-    dispatch(fetchPaginatedOrders({ page: 0, size: 2 }));
+    dispatch(fetchPaginatedOrders({ page: 1, size: 2 }));
   }, [dispatch]);
 
   return (

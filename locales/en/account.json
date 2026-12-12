@@ -26,7 +26,12 @@
       "PROCESSING": "Processing",
       "SHIPPED": "Shipped",
       "CANCELLED": "Cancelled",
-      "RETURNED": "Returned"
+      "RETURNED": "Returned",
+      "COMPLETED": "Delivered",
+      "CANCELED": "Cancelled",
+      "REFUNDED": "Refunded",
+      "FAILED": "Failed",
+      "ON_HOLD": "On hold"
     }
   },
   "wishlist": {

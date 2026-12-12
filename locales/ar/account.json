@@ -26,7 +26,12 @@
       "PROCESSING": "قيد المعالجة",
       "SHIPPED": "تم الشحن",
       "CANCELLED": "ملغي",
-      "RETURNED": "تم الإرجاع"
+      "RETURNED": "تم الإرجاع",
+      "COMPLETED": "تم التسليم",
+      "CANCELED": "ملغي",
+      "REFUNDED": "تم الاسترداد",
+      "FAILED": "فشل",
+      "ON_HOLD": "معلّق"
     }
   },
   "wishlist": {

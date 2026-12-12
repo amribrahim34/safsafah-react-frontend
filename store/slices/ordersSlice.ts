@@ -39,6 +39,8 @@ export interface OrdersState {
     hasNext: boolean;
     hasPrevious: boolean;
   } | null;
+  /** How many of the user's orders are in each API status, for the status tabs. */
+  statusCounts: Record<string, number> | null;
 }
 
 /**
@@ -54,6 +56,7 @@ const initialState: OrdersState = {
   error: null,
   paginatedOrders: [],
   pagination: null,
+  statusCounts: null,
 };
 
 /**
@@ -125,7 +128,7 @@ export const fetchPaginatedOrders = createAsyncThunk<
   PaginatedOrdersResponse,
   { page?: number; size?: number; status?: string },
   { rejectValue: string }
->('orders/fetchPaginatedOrders', async ({ page = 0, size = 10, status }, { rejectWithValue }) => {
+>('orders/fetchPaginatedOrders', async ({ page = 1, size = 10, status }, { rejectWithValue }) => {
   try {
     const response = await ordersService.getPaginatedOrders(page, size, status);
     return response;
@@ -250,6 +253,7 @@ const ordersSlice = createSlice({
           hasNext: links.next !== null,
           hasPrevious: links.prev !== null,
         };
+        state.statusCounts = action.payload.status_counts ?? null;
         state.error = null;
       })
       .addCase(fetchPaginatedOrders.rejected, (state, action) => {

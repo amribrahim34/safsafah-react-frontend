@@ -47,7 +47,7 @@ export const ordersService = {
    * @param status - Optional order status filter
    * @returns Paginated order list with metadata
    */
-  async getPaginatedOrders(page: number = 0, size: number = 10, status?: string): Promise<PaginatedOrdersResponse> {
+  async getPaginatedOrders(page: number = 1, size: number = 10, status?: string): Promise<PaginatedOrdersResponse> {
     const params: Record<string, unknown> = { page, size };
     if (status) params.status = status;
     // The endpoint returns the paginator itself, not the usual ApiResponse wrapper.
