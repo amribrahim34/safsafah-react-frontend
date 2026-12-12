@@ -169,6 +169,7 @@ const staticRoutes: {
   { path: '/concerns', lastModified: '2026-12-06T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/refund-policy', lastModified: '2026-12-06T00:00:00.000Z', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/shipping-policy', lastModified: '2026-12-06T00:00:00.000Z', changeFrequency: 'monthly', priority: 0.5 },
+  { path: '/privacy-policy', lastModified: '2026-12-12T00:00:00.000Z', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/collaborate', lastModified: '2026-12-11T00:00:00.000Z', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/how-we-choose-suppliers', lastModified: '2026-12-11T00:00:00.000Z', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/landing/beauty-of-joseon-relief-sun-aqua-fresh', lastModified: '2026-11-25T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },

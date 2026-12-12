@@ -43,4 +43,5 @@ export const HELP_LINKS: FooterLink[] = [
   { path: '/checkout', label: { ar: 'الدفع', en: 'Checkout' }, authOnly: true },
   { path: '/refund-policy', label: { ar: 'سياسة الإرجاع', en: 'Refund Policy' } },
   { path: '/shipping-policy', label: { ar: 'سياسة الشحن', en: 'Shipping Policy' } },
+  { path: '/privacy-policy', label: { ar: 'سياسة الخصوصية', en: 'Privacy Policy' } },
 ];
