@@ -11,6 +11,8 @@ export interface SiteSettings {
   deliveryWindowAr?: string | null;
   deliveryWindowEn?: string | null;
   returnWindowDays?: number | null;
+  /** False only when an admin switched the gift wheel off. */
+  giftWheelEnabled?: boolean;
 }
 
 export const settingsService = {

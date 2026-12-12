@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import BottomTabs from '@/components/appchrome/BottomTabs';
 import Footer from '@/components/footer/Footer';
+import GiftWheel from '@/components/giftwheel/GiftWheel';
 import { BRAND } from '@/content/brand';
 import PromoBar from '@/components/header/PromoBar';
 import PromoParamCapture from '@/components/promo/PromoParamCapture';
@@ -65,6 +66,7 @@ export default async function LocaleLayout({ children }: LayoutProps) {
       {children}
       <Footer brand={BRAND} settings={settings} />
       <BottomTabs />
+      <GiftWheel enabled={settings.giftWheelEnabled !== false} />
     </>
   );
 }

@@ -95,5 +95,31 @@
     "siteName": "Safsafah",
     "home": "Home",
     "breadcrumbLabel": "Breadcrumb"
+  },
+  "giftWheel": {
+    "launcher": "Spin the gift wheel",
+    "title": "Spin & win",
+    "subtitle": "Spin the wheel once for a discount on your next order.",
+    "emailLabel": "Your email",
+    "emailPlaceholder": "name@gmail.com",
+    "emailHint": "We'll send your prize here. One spin per email every 30 days.",
+    "accountEmail": "Your prize goes to {{email}}.",
+    "emailInvalid": "Enter a real email address so we can send you your prize.",
+    "spin": "Spin",
+    "spinning": "Spinning…",
+    "close": "Close",
+    "wonTitle": "You won {{prize}}!",
+    "lostTitle": "Better luck next time!",
+    "lostBody": "No prize this time. You can spin again on {{date}}.",
+    "alreadyTitle": "You've already spun the wheel",
+    "codeLabel": "Your code",
+    "copy": "Copy code",
+    "copied": "Copied",
+    "expires": "Single use, expires in 7 days ({{date}}).",
+    "savedForCart": "We saved it: it's applied in your cart once you're signed in.",
+    "shop": "Shop now",
+    "unavailable": "The gift wheel isn't available right now.",
+    "error": "Something went wrong. Please try again.",
+    "wheelLabel": "Gift wheel with {{count}} prizes"
   }
 }
