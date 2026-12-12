@@ -12,6 +12,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   deliveryWindowAr: '3-7 أيام',
   deliveryWindowEn: '3-7 days',
   returnWindowDays: 14,
+  giftWheelEnabled: true,
 };
 
 /**
@@ -63,6 +64,7 @@ export async function getSettingsServer(): Promise<SiteSettings> {
           ? rawDeliveryEn.trim()
           : DEFAULT_SITE_SETTINGS.deliveryWindowEn,
       returnWindowDays: parsedReturnDays,
+      giftWheelEnabled: data.gift_wheel_enabled !== false && data.giftWheelEnabled !== false,
     };
   } catch {
     return DEFAULT_SITE_SETTINGS;
