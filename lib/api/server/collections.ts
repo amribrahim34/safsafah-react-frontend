@@ -262,12 +262,27 @@ function dedupeCategoryFilterTree(items: FilterOptionItem[]): FilterOptionItem[]
 
 export const getCollectionFilterOptionsServer = cache(
   async (): Promise<CollectionFilterOptions> => {
-    const [brandsRes, categoriesRes, skinTypesRes, skinConcernsRes] = await Promise.all([
+    const [
+      brandsRes,
+      categoriesRes,
+      skinTypesRes,
+      skinConcernsRes,
+      hairTypesRes,
+      hairConcernsRes,
+    ] = await Promise.all([
       fetchApiJson<unknown[]>('/filters/brands', { revalidate: 3600, tags: ['brands'] }),
       fetchApiJson<unknown[]>('/filters/categories', { revalidate: 3600, tags: ['categories'] }),
-      fetchApiJson<unknown[]>('/filters/skin-types', { revalidate: 3600 }),
-      fetchApiJson<unknown[]>('/filters/skin-concerns', { revalidate: 3600 }),
+      fetchApiJson<unknown[]>('/filters/skin-types?target=skin', { revalidate: 3600 }),
+      fetchApiJson<unknown[]>('/filters/skin-concerns?target=skin', { revalidate: 3600 }),
+      // Not there on an API from before the hair split: the hair groups then stay empty.
+      fetchApiJson<unknown[]>('/filters/hair-types', { revalidate: 3600 }),
+      fetchApiJson<unknown[]>('/filters/hair-concerns', { revalidate: 3600 }),
     ]);
+
+    const optionList = (res: typeof hairTypesRes) =>
+      res.status === 'ok' && Array.isArray(res.data)
+        ? dedupeFilterOptionsById(res.data.map(normalizeFilterOption))
+        : [];
 
     return {
       brands:
@@ -286,6 +301,8 @@ export const getCollectionFilterOptionsServer = cache(
         skinConcernsRes.status === 'ok' && Array.isArray(skinConcernsRes.data)
           ? dedupeFilterOptionsById(skinConcernsRes.data.map(normalizeFilterOption))
           : [],
+      hairTypes: optionList(hairTypesRes),
+      hairConcerns: optionList(hairConcernsRes),
     };
   },
 );

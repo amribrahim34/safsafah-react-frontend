@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BRAND } from '@/content/brand';
 import FloatingCart from '@/components/appchrome/FloatingCart';
 import { useIsClient } from '@/hooks/useIsClient';
@@ -11,16 +11,29 @@ import { useQuizText } from '../_hooks/useQuizText';
 import {
   DRAFT_STORAGE_KEY,
   EMPTY_FORM,
-  TOTAL_STEPS,
+  activeBranch,
+  buildProfileRequest,
+  chooseBranch,
   firstInvalidStep,
+  formForOffer,
   hasAnswers,
+  hasHairBranch,
   isStepValid,
   parseDraft,
+  quizSteps,
+  selectedConcernIds,
+  selectedTypeId,
   serializeDraft,
+  stepIndex,
   togglePreferred,
   toggleAvoided,
+  withConcernIds,
+  withTypeId,
+  type QuizBranch,
   type QuizFormData,
+  type QuizStep,
 } from '../_lib/quizState';
+import BranchStep from './BranchStep';
 import IngredientsStep from './IngredientsStep';
 import QuizError from './QuizError';
 import QuizLoader from './QuizLoader';
@@ -30,7 +43,7 @@ import QuizResults from './QuizResults';
 import SkinConcernsStep from './SkinConcernsStep';
 import SkinTypeStep from './SkinTypeStep';
 
-/** After picking a skin type, wait a beat so the choice is seen before the next question. */
+/** After a pick-one answer (branch, skin or hair type), wait a beat so the choice is seen before the next question. */
 const AUTO_ADVANCE_MS = 260;
 
 interface QuizClientProps {
@@ -49,7 +62,9 @@ export default function QuizClient({ initialOptions }: QuizClientProps) {
   const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated) && mounted;
 
   const [step, setStep] = useState(0);
-  const [form, setForm] = useState<QuizFormData>(EMPTY_FORM);
+  // A draft names its step by kind; it becomes an index once the questions (and so the steps) are known.
+  const [restoredStep, setRestoredStep] = useState<QuizStep | null>(null);
+  const [rawForm, setForm] = useState<QuizFormData>(EMPTY_FORM);
   const [stage, setStage] = useState<'questions' | 'results'>('questions');
   const [saved, setSaved] = useState(false);
   const [restored, setRestored] = useState(false);
@@ -57,6 +72,21 @@ export default function QuizClient({ initialOptions }: QuizClientProps) {
   const stepRef = useRef<HTMLDivElement>(null);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isFirstRender = useRef(true);
+
+  // Hair is only offered once the backend has hair types and concerns. Until then this is the skin
+  // quiz it always was: no branch question, and any hair choice from an old draft reads as skin.
+  const offerHair = hasHairBranch(options);
+  const steps = useMemo(() => quizSteps(offerHair), [offerHair]);
+  const form = useMemo(() => formForOffer(rawForm, offerHair), [rawForm, offerHair]);
+  const branch = activeBranch(form);
+  const currentStep = steps[step] ?? steps[0];
+
+  /** Changes the answers as the quiz reads them, so a stale hair choice is never written to. */
+  const updateForm = useCallback(
+    (change: (current: QuizFormData) => QuizFormData) =>
+      setForm((prev) => change(formForOffer(prev, offerHair))),
+    [offerHair],
+  );
 
   const clearAdvanceTimer = useCallback(() => {
     if (advanceTimer.current) clearTimeout(advanceTimer.current);
@@ -70,19 +100,31 @@ export default function QuizClient({ initialOptions }: QuizClientProps) {
       // Reading browser storage once on mount is what this effect is for.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setForm(draft.form);
-      setStep(draft.step);
+      setRestoredStep(draft.step);
     }
     setRestored(true);
     return clearAdvanceTimer;
   }, [clearAdvanceTimer]);
 
-  // Keep the draft up to date so a refresh or a detour to sign-in loses nothing.
+  // Put the shopper back on the step they left, once the questions have loaded. The step is
+  // looked up by kind, so it is still right if the skin-or-hair step has appeared or gone since.
+  // Adjusted while rendering rather than in an effect, so the first step never flashes.
+  if (restoredStep !== null && options) {
+    setRestoredStep(null);
+    setStep(stepIndex(steps, restoredStep));
+  }
+
+  // Keep the draft up to date so a refresh or a detour to sign-in loses nothing. The chosen
+  // branch travels with it.
   useEffect(() => {
-    if (!restored || (stage === 'results' && saved)) return;
-    if (hasAnswers(form)) {
-      window.sessionStorage.setItem(DRAFT_STORAGE_KEY, serializeDraft({ step, form }));
+    if (!restored || restoredStep !== null || (stage === 'results' && saved)) return;
+    if (hasAnswers(rawForm)) {
+      window.sessionStorage.setItem(
+        DRAFT_STORAGE_KEY,
+        serializeDraft({ step: steps[step] ?? steps[0], form: rawForm }),
+      );
     }
-  }, [restored, form, step, stage, saved]);
+  }, [restored, restoredStep, rawForm, step, steps, stage, saved]);
 
   // Moving between steps puts focus on the new heading and brings it into view.
   useEffect(() => {
@@ -97,15 +139,29 @@ export default function QuizClient({ initialOptions }: QuizClientProps) {
     (next: number) => {
       clearAdvanceTimer();
       resetSubmit();
-      setStep(Math.min(Math.max(next, 0), TOTAL_STEPS - 1));
+      setStep(Math.min(Math.max(next, 0), steps.length - 1));
     },
-    [clearAdvanceTimer, resetSubmit],
+    [clearAdvanceTimer, resetSubmit, steps.length],
   );
 
-  const handleSkinTypeSelect = (skinTypeId: number) => {
-    setForm((prev) => ({ ...prev, skinTypeId }));
+  /** Moves on from a pick-one step after a beat, unless the shopper has already moved. */
+  const advanceFrom = (from: number) => {
     clearAdvanceTimer();
-    advanceTimer.current = setTimeout(() => setStep((s) => (s === 0 ? 1 : s)), AUTO_ADVANCE_MS);
+    advanceTimer.current = setTimeout(
+      () => setStep((s) => (s === from ? Math.min(from + 1, steps.length - 1) : s)),
+      AUTO_ADVANCE_MS,
+    );
+  };
+
+  const handleBranchSelect = (next: QuizBranch) => {
+    updateForm((prev) => chooseBranch(prev, next));
+    resetSubmit();
+    advanceFrom(step);
+  };
+
+  const handleTypeSelect = (typeId: number) => {
+    updateForm((prev) => withTypeId(prev, typeId));
+    advanceFrom(step);
   };
 
   // A guest who signs in from the results (the sign-in window keeps them on this page)
@@ -132,7 +188,7 @@ export default function QuizClient({ initialOptions }: QuizClientProps) {
   }, [isAuthenticated, stage, saved, form, submitProfile]);
 
   const handleSubmit = async () => {
-    const invalid = firstInvalidStep(form);
+    const invalid = firstInvalidStep(steps, form);
     if (invalid !== null) {
       goToStep(invalid);
       return;
@@ -146,13 +202,8 @@ export default function QuizClient({ initialOptions }: QuizClientProps) {
     }
 
     try {
-      await submitProfile({
-        skinTypeId: form.skinTypeId as number,
-        skinConcernIds: form.skinConcernIds,
-        allergies: form.allergies.trim(),
-        preferredIngredientIds: form.preferredIngredientIds,
-        avoidedIngredientIds: form.avoidedIngredientIds,
-      });
+      // The skin quiz saves the skin half of the profile, the hair quiz the hair half.
+      await submitProfile(buildProfileRequest(form));
       window.sessionStorage.removeItem(DRAFT_STORAGE_KEY);
       setSaved(true);
       setStage('results');
@@ -166,14 +217,30 @@ export default function QuizClient({ initialOptions }: QuizClientProps) {
     clearAdvanceTimer();
     resetSubmit();
     setForm(EMPTY_FORM);
+    setRestoredStep(null);
     setSaved(false);
     setStep(0);
     setStage('questions');
   };
 
-  const isLastStep = step === TOTAL_STEPS - 1;
-  const stepValid = isStepValid(step, form);
+  const isLastStep = step === steps.length - 1;
+  const stepValid = isStepValid(steps, step, form);
   const showIntro = stage === 'questions' && step === 0;
+
+  // Before the branch is chosen the page speaks of both; after, of the one that was picked.
+  const pageTitle = !offerHair || form.branch === 'skin'
+    ? t('pageTitle')
+    : form.branch === 'hair'
+      ? t('pageTitleHair')
+      : t('pageTitleAny');
+  const stepHint =
+    currentStep === 'branch'
+      ? t('stepHints.branch')
+      : currentStep === 'type'
+        ? branch === 'hair'
+          ? t('stepHints.hairType')
+          : t('stepHints.skinType')
+        : t('stepHints.concerns');
 
   return (
     <main className="min-h-screen bg-white text-neutral-900">
@@ -183,11 +250,13 @@ export default function QuizClient({ initialOptions }: QuizClientProps) {
         {stage === 'questions' && (
           <header className="mb-6">
             <h1 className="text-2xl font-extrabold leading-tight text-brand-ink md:text-3xl">
-              {t('pageTitle')}
+              {pageTitle}
             </h1>
             {showIntro && (
               <>
-                <p className="mt-2 leading-relaxed text-neutral-700">{t('pageDescription')}</p>
+                <p className="mt-2 leading-relaxed text-neutral-700">
+                  {offerHair ? t('pageDescriptionAny') : t('pageDescription')}
+                </p>
                 <p className="mt-1 text-sm text-neutral-600">{t('reassurance')}</p>
               </>
             )}
@@ -200,32 +269,40 @@ export default function QuizClient({ initialOptions }: QuizClientProps) {
 
         {options && stage === 'questions' && !loading && (
           <>
-            <QuizProgress currentStep={step} totalSteps={TOTAL_STEPS} onJump={goToStep} />
+            <QuizProgress steps={steps} currentStep={step} branch={branch} onJump={goToStep} />
 
-            <div ref={stepRef} key={step}>
-              {step === 0 && (
+            <div ref={stepRef} key={`${step}-${currentStep}`}>
+              {currentStep === 'branch' && (
+                <BranchStep selected={form.branch} onSelect={handleBranchSelect} />
+              )}
+              {currentStep === 'type' && (
                 <SkinTypeStep
-                  skinTypes={options.skinTypes}
-                  selectedSkinType={form.skinTypeId}
-                  onSelect={handleSkinTypeSelect}
+                  key={branch}
+                  branch={branch}
+                  skinTypes={branch === 'hair' ? options.hairTypes : options.skinTypes}
+                  selectedSkinType={selectedTypeId(form)}
+                  onSelect={handleTypeSelect}
                 />
               )}
-              {step === 1 && (
+              {currentStep === 'concerns' && (
                 <SkinConcernsStep
-                  skinConcerns={options.skinConcerns}
-                  selectedConcerns={form.skinConcernIds}
-                  onChange={(skinConcernIds) => setForm((prev) => ({ ...prev, skinConcernIds }))}
+                  key={branch}
+                  branch={branch}
+                  skinConcerns={branch === 'hair' ? options.hairConcerns : options.skinConcerns}
+                  selectedConcerns={selectedConcernIds(form)}
+                  onChange={(ids) => updateForm((prev) => withConcernIds(prev, ids))}
                 />
               )}
-              {step === 2 && (
+              {currentStep === 'ingredients' && (
                 <IngredientsStep
+                  branch={branch}
                   ingredients={options.activeIngredients}
                   selectedPreferred={form.preferredIngredientIds}
                   selectedAvoided={form.avoidedIngredientIds}
                   allergies={form.allergies}
-                  onTogglePreferred={(id) => setForm((prev) => togglePreferred(prev, id))}
-                  onToggleAvoided={(id) => setForm((prev) => toggleAvoided(prev, id))}
-                  onAllergiesChange={(allergies) => setForm((prev) => ({ ...prev, allergies }))}
+                  onTogglePreferred={(id) => updateForm((prev) => togglePreferred(prev, id))}
+                  onToggleAvoided={(id) => updateForm((prev) => toggleAvoided(prev, id))}
+                  onAllergiesChange={(allergies) => updateForm((prev) => ({ ...prev, allergies }))}
                 />
               )}
             </div>
@@ -242,7 +319,7 @@ export default function QuizClient({ initialOptions }: QuizClientProps) {
                   : undefined
               }
               nextDisabled={!stepValid}
-              hint={step === 0 ? t('stepHints.skinType') : t('stepHints.concerns')}
+              hint={stepHint}
               error={submitError ? t('errors.saveError') : null}
               isLoading={submitting}
             />

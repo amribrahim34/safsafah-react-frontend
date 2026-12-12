@@ -18,6 +18,7 @@ import type {
   CatalogFiltersResponse,
 } from '@/types';
 import type { FilterOption } from '@/types/api/catalog-filters.types';
+import type { CareTarget } from '@/types/models/beauty-profile';
 
 /**
  * Some endpoints wrap their payload as `{ data: ... }` and some return it bare. Handles both.
@@ -275,17 +276,41 @@ export const productsService = {
 
   /**
    * Fetches skin concerns for filter
+   * @param target - 'skin' for skin concerns only, 'hair' for hair concerns only; both when left out
    * @returns List of skin concerns
    */
-  async getSkinConcerns(): Promise<FilterOption[]> {
-    return unwrapData<FilterOption[]>(await get<FilterOption[]>('/filters/skin-concerns'));
+  async getSkinConcerns(target?: CareTarget): Promise<FilterOption[]> {
+    return unwrapData<FilterOption[]>(
+      await get<FilterOption[]>('/filters/skin-concerns', target ? { target } : undefined),
+    );
   },
 
   /**
    * Fetches skin types for filter
+   * @param target - 'skin' for skin types only, 'hair' for hair types only; both when left out
    * @returns List of skin types
    */
-  async getSkinTypes(): Promise<FilterOption[]> {
-    return unwrapData<FilterOption[]>(await get<FilterOption[]>('/filters/skin-types'));
+  async getSkinTypes(target?: CareTarget): Promise<FilterOption[]> {
+    return unwrapData<FilterOption[]>(
+      await get<FilterOption[]>('/filters/skin-types', target ? { target } : undefined),
+    );
+  },
+
+  /**
+   * Fetches hair types for filter. Same shape as skin types; their ids are filtered through
+   * `skinTypeIds`. Empty until the backend's hair split has run.
+   * @returns List of hair types
+   */
+  async getHairTypes(): Promise<FilterOption[]> {
+    return unwrapData<FilterOption[]>(await get<FilterOption[]>('/filters/hair-types'));
+  },
+
+  /**
+   * Fetches hair concerns for filter. Same shape as skin concerns; their ids are filtered
+   * through `skinConcernIds`. Empty until the backend's hair split has run.
+   * @returns List of hair concerns
+   */
+  async getHairConcerns(): Promise<FilterOption[]> {
+    return unwrapData<FilterOption[]>(await get<FilterOption[]>('/filters/hair-concerns'));
   },
 };

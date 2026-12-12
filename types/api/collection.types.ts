@@ -108,14 +108,22 @@ export interface FilterOptionItem {
 export interface CollectionFilterOptions {
   brands: FilterOptionItem[];
   categories: FilterOptionItem[];
+  /** Skin-target types only. */
   skinTypes: FilterOptionItem[];
+  /** Skin-target concerns only. */
   skinConcerns: FilterOptionItem[];
+  /** Filtered through skinTypeIds (same table as skin types). Empty until the hair split has run. */
+  hairTypes: FilterOptionItem[];
+  /** Filtered through skinConcernIds (same table as skin concerns). Empty until the hair split has run. */
+  hairConcerns: FilterOptionItem[];
 }
 
 export interface CollectionQueryState {
   brandIds: number[];
   categoryIds: number[];
+  /** Skin and hair type ids alike. */
   skinTypeIds: number[];
+  /** Skin and hair concern ids alike. */
   skinConcernIds: number[];
   minPrice?: number;
   maxPrice?: number;

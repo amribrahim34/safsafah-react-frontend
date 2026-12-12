@@ -1,26 +1,37 @@
 'use client';
 
+import type { QuizBranch, QuizStep } from '../_lib/quizState';
 import { useQuizText } from '../_hooks/useQuizText';
 
 interface QuizProgressProps {
+  /** The quiz's steps, in order: three, or four when the skin-or-hair question comes first. */
+  steps: readonly QuizStep[];
   currentStep: number;
-  totalSteps: number;
+  /** Names the type step "Skin type" or "Hair type". */
+  branch: QuizBranch;
   /** Lets a shopper jump back to an answered step. */
   onJump: (step: number) => void;
 }
 
-/** Three labelled segments instead of a bare percentage: it says what is left, not just how much. */
-export default function QuizProgress({ currentStep, totalSteps, onJump }: QuizProgressProps) {
+/** Labelled segments instead of a bare percentage: it says what is left, not just how much. */
+export default function QuizProgress({ steps, currentStep, branch, onJump }: QuizProgressProps) {
   const { t } = useQuizText();
-  const labels = [t('steps.skinType'), t('steps.concerns'), t('steps.preferences')];
+  const totalSteps = steps.length;
+  const labelOf = (step: QuizStep) => {
+    if (step === 'branch') return t('steps.routine');
+    if (step === 'type') return branch === 'hair' ? t('steps.hairType') : t('steps.skinType');
+    if (step === 'concerns') return t('steps.concerns');
+    return t('steps.preferences');
+  };
 
   return (
     <nav aria-label={t('progress.label')} className="mb-6">
       <p className="sr-only" role="status">
         {t('progress.stepOf', { current: currentStep + 1, total: totalSteps })}
       </p>
-      <ol className="grid grid-cols-3 gap-2">
-        {labels.slice(0, totalSteps).map((label, index) => {
+      <ol className={`grid gap-2 ${totalSteps === 4 ? 'grid-cols-4' : 'grid-cols-3'}`}>
+        {steps.map((step, index) => {
+          const label = labelOf(step);
           const isDone = index < currentStep;
           const isCurrent = index === currentStep;
           const content = (
@@ -42,7 +53,7 @@ export default function QuizProgress({ currentStep, totalSteps, onJump }: QuizPr
           );
 
           return (
-            <li key={label} aria-current={isCurrent ? 'step' : undefined}>
+            <li key={step} aria-current={isCurrent ? 'step' : undefined}>
               {isDone ? (
                 <button
                   type="button"

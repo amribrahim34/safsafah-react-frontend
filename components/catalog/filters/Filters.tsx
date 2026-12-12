@@ -6,6 +6,7 @@ import PriceRangeSlider from "./PriceRangeSlider";
 import SkinTypeFilter from "./SkinTypeFilter";
 import SkinConcernFilter from "./SkinConcernFilter";
 import type { CatalogFilterLists, FilterOption } from '@/types/api/catalog-filters.types';
+import type { ProductType } from '@/types/models/product';
 import { getFixedT } from '@/lib/i18n-helpers';
 
 export interface FilterState {
@@ -25,6 +26,9 @@ export interface FilterState {
   setSkinTypeIds: (skinTypeIds: number[]) => void;
   skinConcernIds: number[];
   setSkinConcernIds: (skinConcernIds: number[]) => void;
+  /** "" means all products. */
+  productType: ProductType | '';
+  setProductType: (productType: ProductType | '') => void;
   recommended: boolean;
   setRecommended: (recommended: boolean) => void;
 }
@@ -53,11 +57,13 @@ export default function Filters({ lang, brandTokens, priceMin, priceMax, catalog
     price, setPrice,
     skinTypeIds, setSkinTypeIds,
     skinConcernIds, setSkinConcernIds,
+    productType, setProductType,
     recommended, setRecommended,
   } = state;
 
   const [open, setOpen] = useState({
-    brand: true, category: true, price: true, sale: true, recommended: true, tags: false, skinType: false, skinConcern: false
+    brand: true, category: true, price: true, sale: true, recommended: true, tags: false,
+    productType: true, skinType: false, skinConcern: false, hairType: false, hairConcern: false,
   });
   const toggle = (k: keyof typeof open) => setOpen(o => ({ ...o, [k]: !o[k] }));
 
@@ -82,6 +88,27 @@ export default function Filters({ lang, brandTokens, priceMin, priceMax, catalog
   };
 
   const allCategories = getAllCategories(catalogFilters.categories);
+
+  // Hair groups exist once the backend has hair types and concerns. Their ids share the skin
+  // params (skinTypeIds / skinConcernIds), since both live in the same tables.
+  const hairTypes = catalogFilters.hairTypes ?? [];
+  const hairConcerns = catalogFilters.hairConcerns ?? [];
+  const hasHairFilters = hairTypes.length > 0 || hairConcerns.length > 0;
+  const productTypeOptions: { value: ProductType | ''; label: string }[] = [
+    { value: '', label: t('filters.productTypeAll') },
+    { value: 'skin', label: t('filters.productTypeSkin') },
+    { value: 'hair', label: t('filters.productTypeHair') },
+    { value: 'body', label: t('filters.productTypeBody') },
+  ];
+
+  /** Picking a hair option narrows the catalog to hair products, unless a product type was already chosen. */
+  const withHairProductType = (setter: (ids: number[]) => void, hairOptions: FilterOption[]) =>
+    (ids: number[]) => {
+      setter(ids);
+      if (!productType && ids.some((id) => hairOptions.some((option) => option.id === id))) {
+        setProductType('hair');
+      }
+    };
 
 
 
@@ -185,6 +212,27 @@ export default function Filters({ lang, brandTokens, priceMin, priceMax, catalog
         </label>
       </FilterGroup>
 
+      {/* Product type: only worth offering once hair products are told apart from skin ones */}
+      {hasHairFilters && (
+        <FilterGroup title={t('filters.productType')} open={open.productType} onToggle={() => toggle("productType")}>
+          <div role="radiogroup" aria-label={t('filters.productType')} className="space-y-1">
+            {productTypeOptions.map(option => (
+              <label key={option.value || 'all'} className="flex items-center gap-2 cursor-pointer hover:bg-neutral-50 p-1 rounded transition-colors">
+                <input
+                  type="radio"
+                  name="catalog-product-type"
+                  checked={productType === option.value}
+                  onChange={() => setProductType(option.value)}
+                  className="border-neutral-300 w-4 h-4 cursor-pointer"
+                  style={{ accentColor: brandTokens.primary }}
+                />
+                <span className="text-sm">{option.label}</span>
+              </label>
+            ))}
+          </div>
+        </FilterGroup>
+      )}
+
       {/* Skin Type */}
       {catalogFilters.skinTypes && catalogFilters.skinTypes.length > 0 && (
         <FilterGroup title={t('filters.skinType')} open={open.skinType} onToggle={() => toggle("skinType")}>
@@ -205,6 +253,32 @@ export default function Filters({ lang, brandTokens, priceMin, priceMax, catalog
             skinConcerns={catalogFilters.skinConcerns}
             selectedIds={skinConcernIds}
             onSelectionChange={setSkinConcernIds}
+            lang={lang}
+            brandTokens={brandTokens}
+          />
+        </FilterGroup>
+      )}
+
+      {/* Hair Type (filtered through skinTypeIds) */}
+      {hairTypes.length > 0 && (
+        <FilterGroup title={t('filters.hairType')} open={open.hairType} onToggle={() => toggle("hairType")}>
+          <SkinTypeFilter
+            skinTypes={hairTypes}
+            selectedIds={skinTypeIds}
+            onSelectionChange={withHairProductType(setSkinTypeIds, hairTypes)}
+            lang={lang}
+            brandTokens={brandTokens}
+          />
+        </FilterGroup>
+      )}
+
+      {/* Hair Concern (filtered through skinConcernIds) */}
+      {hairConcerns.length > 0 && (
+        <FilterGroup title={t('filters.hairConcern')} open={open.hairConcern} onToggle={() => toggle("hairConcern")}>
+          <SkinConcernFilter
+            skinConcerns={hairConcerns}
+            selectedIds={skinConcernIds}
+            onSelectionChange={withHairProductType(setSkinConcernIds, hairConcerns)}
             lang={lang}
             brandTokens={brandTokens}
           />

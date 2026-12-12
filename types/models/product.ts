@@ -32,6 +32,31 @@ export interface ProductMedia {
   alt?: string | null;
 }
 
+/** What a product is for. Hair products use hair types and concerns; skin and body use skin ones. */
+export type ProductType = 'skin' | 'hair' | 'body';
+
+/** A skin or hair type as attached to a product. */
+export interface ProductCareType {
+  id: number;
+  nameAr: string;
+  nameEn: string;
+  target?: 'skin' | 'hair';
+}
+
+/** A skin or hair concern as attached to a product. Indexable concerns have a landing page. */
+export interface ProductCareConcern {
+  id: number;
+  nameAr: string;
+  nameEn: string;
+  target?: 'skin' | 'hair';
+  slugAr?: string | null;
+  slugEn?: string | null;
+  slug_ar?: string | null;
+  slug_en?: string | null;
+  isIndexable?: boolean | null;
+  is_indexable?: boolean | null;
+}
+
 export interface Product {
   id: number;
   slugAr?: string;
@@ -75,21 +100,14 @@ export interface Product {
     isIndexable?: boolean | null;
     is_indexable?: boolean | null;
   }[];
-  skinTypes?: { id: number; nameAr: string; nameEn: string }[];
-  skinConcerns?: Array<
-    | {
-        id: number;
-        nameAr: string;
-        nameEn: string;
-        slugAr?: string | null;
-        slugEn?: string | null;
-        slug_ar?: string | null;
-        slug_en?: string | null;
-        isIndexable?: boolean | null;
-        is_indexable?: boolean | null;
-      }
-    | string
-  >;
+  /** "skin" | "hair" | "body". Missing on APIs from before the hair split: read as skin. */
+  productType?: ProductType;
+  /** Skin-target types only. Hair products carry theirs in `hairTypes`. */
+  skinTypes?: ProductCareType[];
+  /** Skin-target concerns only. Hair products carry theirs in `hairConcerns`. */
+  skinConcerns?: Array<ProductCareConcern | string>;
+  hairTypes?: ProductCareType[];
+  hairConcerns?: ProductCareConcern[];
   onSale?: boolean;
   inStock?: boolean;
   stock?: number;
@@ -143,6 +161,8 @@ export interface ProductFilters {
   sortOrder?: 'asc' | 'desc';
   recommended?: boolean;
   sale?: boolean;
+  /** Hair type and concern ids still go in skinTypeIds / skinConcernIds (they share tables). */
+  productType?: ProductType;
 }
 
 export interface ProductSearchResult {

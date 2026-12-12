@@ -2,6 +2,7 @@ import { cache } from 'react';
 import { ApiException } from '@/lib/api/client';
 import { productsService } from '@/lib/api/services/products.service';
 import type { ProductFilters } from '@/types';
+import { parseProductType } from './catalogUrl';
 
 export type RawSearchParams = Record<string, string | string[] | undefined>;
 
@@ -58,6 +59,14 @@ export function parseAndValidateCatalogParams(
     const ids = parsePositiveIdList(rawSkinConcernIds);
     if (!ids) return null;
     filters.skinConcernIds = ids;
+  }
+
+  // Hair type and concern ids come in skinTypeIds / skinConcernIds too (they share tables).
+  const rawProductType = firstValue(searchParams.productType);
+  if (rawProductType !== undefined && rawProductType !== '') {
+    const productType = parseProductType(rawProductType);
+    if (!productType) return null;
+    filters.productType = productType;
   }
 
   const rawMinPrice = firstValue(searchParams.minPrice);

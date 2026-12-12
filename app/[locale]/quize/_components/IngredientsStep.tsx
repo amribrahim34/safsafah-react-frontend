@@ -2,7 +2,7 @@
 
 import { useId, useState, type KeyboardEvent } from 'react';
 import { Search, X } from 'lucide-react';
-import { ALLERGIES_MAX, filterByName } from '../_lib/quizState';
+import { ALLERGIES_MAX, filterByName, type QuizBranch } from '../_lib/quizState';
 import { useQuizText } from '../_hooks/useQuizText';
 import ChoiceOption from './ChoiceOption';
 
@@ -14,11 +14,13 @@ interface IngredientsStepProps {
   onTogglePreferred: (id: number) => void;
   onToggleAvoided: (id: number) => void;
   onAllergiesChange: (value: string) => void;
+  /** Only changes the heading: the ingredient question is the same for skin and hair. */
+  branch?: QuizBranch;
 }
 
 type Tab = 'preferred' | 'avoided';
 
-/** Step 3. Optional: the primary button works with nothing chosen here. */
+/** The last step, on both branches. Optional: the primary button works with nothing chosen here. */
 export default function IngredientsStep({
   ingredients,
   selectedPreferred,
@@ -27,6 +29,7 @@ export default function IngredientsStep({
   onTogglePreferred,
   onToggleAvoided,
   onAllergiesChange,
+  branch = 'skin',
 }: IngredientsStepProps) {
   const { lang, t } = useQuizText();
   const [tab, setTab] = useState<Tab>('preferred');
@@ -57,7 +60,7 @@ export default function IngredientsStep({
     <div className="quiz-step-in space-y-5">
       <div>
         <h2 tabIndex={-1} className="scroll-mt-24 text-2xl font-bold text-brand-ink outline-none">
-          {t('ingredients.title')}
+          {branch === 'hair' ? t('ingredients.titleHair') : t('ingredients.title')}
         </h2>
         <p className="mt-1 text-sm text-neutral-700">{t('ingredients.description')}</p>
       </div>

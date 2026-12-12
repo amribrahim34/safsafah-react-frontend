@@ -2,8 +2,8 @@ import { env } from '@/config';
 import type { BeautyQuestionnaireOptions } from '@/types/models/beauty-profile';
 
 /**
- * The skin quiz's questions (skin types, concerns, active ingredients) on the server, cached for
- * an hour. They are the same for everyone, so the page can ship with them instead of showing a
+ * The quiz's questions (skin types and concerns, hair types and concerns, active ingredients) on
+ * the server, cached for an hour. They are the same for everyone, so the page can ship with them instead of showing a
  * spinner and fetching in the browser. Returns null when the API is down: the quiz then falls
  * back to fetching in the browser, where it can show a retry button.
  */
@@ -23,6 +23,9 @@ export async function getBeautyQuestionnaireServer(): Promise<BeautyQuestionnair
     return {
       skinTypes: data.skinTypes,
       skinConcerns: data.skinConcerns,
+      // Missing on an API from before the hair split: the quiz then offers skin only.
+      hairTypes: Array.isArray(data.hairTypes) ? data.hairTypes : [],
+      hairConcerns: Array.isArray(data.hairConcerns) ? data.hairConcerns : [],
       activeIngredients: Array.isArray(data.activeIngredients) ? data.activeIngredients : [],
     };
   } catch {

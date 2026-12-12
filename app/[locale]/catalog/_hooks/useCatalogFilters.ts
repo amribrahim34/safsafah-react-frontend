@@ -39,6 +39,7 @@ export function useCatalogFilters(lang: Locale) {
   const [selectedCategoryIds, setSelectedCategoryIds] = useState(urlState.categoryIds);
   const [selectedSkinTypeIds, setSelectedSkinTypeIds] = useState(urlState.skinTypeIds);
   const [selectedSkinConcernIds, setSelectedSkinConcernIds] = useState(urlState.skinConcernIds);
+  const [selectedProductType, setSelectedProductType] = useState(urlState.productType);
   const [onSale, setOnSale] = useState(urlState.onSale);
   const [recommended, setRecommended] = useState(urlState.recommended);
   const [priceRange, setPriceRange] = useState<[number, number]>(urlState.priceRange);
@@ -56,6 +57,7 @@ export function useCatalogFilters(lang: Locale) {
     setSelectedCategoryIds(urlState.categoryIds);
     setSelectedSkinTypeIds(urlState.skinTypeIds);
     setSelectedSkinConcernIds(urlState.skinConcernIds);
+    setSelectedProductType(urlState.productType);
     setOnSale(urlState.onSale);
     setRecommended(urlState.recommended);
     setPriceRange(urlState.priceRange);
@@ -130,6 +132,7 @@ export function useCatalogFilters(lang: Locale) {
         categoryIds: selectedCategoryIds,
         skinTypeIds: selectedSkinTypeIds,
         skinConcernIds: selectedSkinConcernIds,
+        productType: selectedProductType,
         priceRange,
         recommended,
         onSale,
@@ -143,6 +146,7 @@ export function useCatalogFilters(lang: Locale) {
     selectedCategoryIds,
     selectedSkinTypeIds,
     selectedSkinConcernIds,
+    selectedProductType,
     priceRange,
     recommended,
     onSale,
@@ -220,6 +224,8 @@ export function useCatalogFilters(lang: Locale) {
       setSkinTypeIds: setSelectedSkinTypeIds,
       skinConcernIds: selectedSkinConcernIds,
       setSkinConcernIds: setSelectedSkinConcernIds,
+      productType: selectedProductType,
+      setProductType: setSelectedProductType,
       recommended,
       setRecommended,
     }),
@@ -232,6 +238,7 @@ export function useCatalogFilters(lang: Locale) {
       selectedTags,
       selectedSkinTypeIds,
       selectedSkinConcernIds,
+      selectedProductType,
       recommended,
     ],
   );

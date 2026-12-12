@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { productsService } from '@/lib/api';
 import { logger } from '@/lib/logger';
 import type { Product } from '@/types';
-import type { QuizFormData } from '../_lib/quizState';
+import { buildMatchFilters, type QuizFormData } from '../_lib/quizState';
 
 const PREVIEW_COUNT = 4;
 
@@ -14,20 +14,26 @@ export type QuizMatches =
 /**
  * A few products that fit the answers, for the results screen.
  * With a saved profile (`useRecommended`) the backend's Recommended ranking comes first, because
- * it also weighs ingredients and allergies. If that comes back empty, fall back to the plain
- * skin type and concern match, so the shopper is never left with an empty screen they did not cause.
+ * it also weighs ingredients and allergies (and, with productType=hair, ranks by the saved hair
+ * type). If that comes back empty, fall back to the plain type and concern match, so the shopper
+ * is never left with an empty screen they did not cause.
+ *
+ * Skin answers look among skin products, hair answers among hair products. Hair type and concern
+ * ids travel in the skinTypeIds / skinConcernIds params, since they share tables.
  */
-export function useQuizMatches(form: QuizFormData, useRecommended: boolean) {
+export function useQuizMatches(form: QuizFormData, useRecommended: boolean, withProductType = true) {
   const [state, setState] = useState<QuizMatches>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
-  const { skinTypeId, skinConcernIds } = form;
+  const { productType, skinTypeIds, skinConcernIds } = buildMatchFilters(form, withProductType);
+  const typeId = skinTypeIds[0] ?? null;
   const concernKey = skinConcernIds.join(',');
 
   useEffect(() => {
-    if (skinTypeId === null) return;
+    if (typeId === null) return;
     let cancelled = false;
     const base = {
-      skinTypeIds: [skinTypeId],
+      ...(productType ? { productType } : {}),
+      skinTypeIds: [typeId],
       skinConcernIds: concernKey ? concernKey.split(',').map(Number) : [],
       limit: PREVIEW_COUNT,
     };
@@ -52,7 +58,7 @@ export function useQuizMatches(form: QuizFormData, useRecommended: boolean) {
     return () => {
       cancelled = true;
     };
-  }, [skinTypeId, concernKey, useRecommended, attempt]);
+  }, [productType, typeId, concernKey, useRecommended, attempt]);
 
   const retry = useCallback(() => {
     setState({ status: 'loading' });

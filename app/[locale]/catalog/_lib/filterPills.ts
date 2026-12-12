@@ -61,19 +61,43 @@ export function buildFilterPills(
       listPill('brandIds',t('filterPills.brands'), filters.brandIds, nameFromList(lists.brands)),
     );
   }
+  // Skin and hair ids share one param each, so one chip covers both. It is titled for hair
+  // when every chosen id is a hair one.
+  const allHair = (ids: number[], hair: FilterOption[] | undefined) =>
+    Boolean(hair?.length) && ids.every((id) => hair!.some((item) => item.id === id));
   if (filters.skinTypeIds?.length) {
+    const ids = filters.skinTypeIds;
     pills.push(
-      listPill('skinTypeIds',t('filterPills.skinType'), filters.skinTypeIds, nameFromList(lists.skinTypes)),
+      listPill(
+        'skinTypeIds',
+        allHair(ids, lists.hairTypes) ? t('filterPills.hairType') : t('filterPills.skinType'),
+        ids,
+        nameFromList([...(lists.skinTypes ?? []), ...(lists.hairTypes ?? [])]),
+      ),
     );
   }
   if (filters.skinConcernIds?.length) {
+    const ids = filters.skinConcernIds;
     pills.push(
       listPill(
-        'skinConcernIds',t('filterPills.skinConcern'),
-        filters.skinConcernIds,
-        nameFromList(lists.skinConcerns),
+        'skinConcernIds',
+        allHair(ids, lists.hairConcerns) ? t('filterPills.hairConcern') : t('filterPills.skinConcern'),
+        ids,
+        nameFromList([...(lists.skinConcerns ?? []), ...(lists.hairConcerns ?? [])]),
       ),
     );
+  }
+  if (filters.productType) {
+    const typeLabel = {
+      skin: t('filters.productTypeSkin'),
+      hair: t('filters.productTypeHair'),
+      body: t('filters.productTypeBody'),
+    }[filters.productType];
+    pills.push({
+      key: 'productType',
+      label: `${t('filterPills.productType')}: ${typeLabel}`,
+      value: filters.productType,
+    });
   }
   if (filters.recommended) {
     pills.push({ key: 'recommended', label: t('filterPills.recommended'), value: true });

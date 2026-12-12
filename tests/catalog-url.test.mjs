@@ -59,3 +59,31 @@ test('buildCatalogQuery writes only the filters that were chosen', () => {
   assert.equal(query.get('sale'), 'true');
   assert.equal(query.has('recommended'), false);
 });
+
+test('parseCatalogUrl reads a known productType and ignores anything else', () => {
+  const hair = parseCatalogUrl(new URLSearchParams('productType=hair&skinTypeIds=9&skinConcernIds=11,12'));
+  assert.equal(hair.productType, 'hair');
+  assert.equal(hair.baseFilters.productType, 'hair');
+  assert.deepEqual(hair.baseFilters.skinTypeIds, [9], 'hair type ids travel in skinTypeIds');
+  assert.deepEqual(hair.skinConcernIds, [11, 12]);
+
+  const junk = parseCatalogUrl(new URLSearchParams('productType=shoes'));
+  assert.equal(junk.productType, '');
+  assert.equal(junk.baseFilters.productType, undefined);
+  assert.equal(parseCatalogUrl(new URLSearchParams('')).productType, '');
+});
+
+test('buildCatalogQuery writes the productType only when one is chosen', () => {
+  assert.equal(buildCatalogQuery({ ...draft, productType: '' }), '');
+  const query = new URLSearchParams(buildCatalogQuery({ ...draft, productType: 'hair', skinTypeIds: [9] }));
+  assert.equal(query.get('productType'), 'hair');
+  assert.equal(query.get('skinTypeIds'), '9');
+});
+
+test('the quiz results link survives a round trip through the catalog URL', () => {
+  const state = parseCatalogUrl(new URLSearchParams('productType=skin&skinTypeIds=2&skinConcernIds=4%2C7&recommended=true'));
+  assert.equal(state.productType, 'skin');
+  assert.deepEqual(state.skinTypeIds, [2]);
+  assert.deepEqual(state.skinConcernIds, [4, 7]);
+  assert.equal(state.recommended, true);
+});

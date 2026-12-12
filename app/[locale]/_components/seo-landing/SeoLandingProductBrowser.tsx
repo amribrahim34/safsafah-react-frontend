@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { RotateCcw, SlidersHorizontal } from 'lucide-react';
 import ProductCard from '@/components/products/ProductCard';
 import { BRAND } from '@/content/brand';
@@ -35,6 +35,7 @@ export default function SeoLandingProductBrowser({
 
   const [selectedCategoryId, setSelectedCategoryId] = useState<number | 'all'>('all');
   const [selectedSkinTypeId, setSelectedSkinTypeId] = useState<number | 'all'>('all');
+  const [selectedHairTypeId, setSelectedHairTypeId] = useState<number | 'all'>('all');
   const [pricePreset, setPricePreset] = useState<PricePreset>('all');
   const [minPriceInput, setMinPriceInput] = useState<string>('');
   const [maxPriceInput, setMaxPriceInput] = useState<string>('');
@@ -60,20 +61,27 @@ export default function SeoLandingProductBrowser({
     return Array.from(map.entries()).map(([id, label]) => ({ id, label }));
   }, [products, isAr]);
 
-  const skinTypeOptions = useMemo<FilterItem[]>(() => {
-    const map = new Map<number, string>();
-    for (const product of products) {
-      for (const st of product.skinTypes ?? []) {
-        if (!st || typeof st.id !== 'number') continue;
-        const label =
-          (isAr ? st.nameAr : st.nameEn)?.trim() || st.nameEn || st.nameAr;
-        if (label && !map.has(st.id)) {
-          map.set(st.id, label);
+  // Skin types come from skin and body products, hair types from hair products: each list only
+  // holds its own values, so a page with both kinds of product shows both filters.
+  const typeOptionsFrom = useCallback(
+    (pick: (product: ListingProduct) => ListingProduct['skinTypes']): FilterItem[] => {
+      const map = new Map<number, string>();
+      for (const product of products) {
+        for (const st of pick(product) ?? []) {
+          if (!st || typeof st.id !== 'number') continue;
+          const label =
+            (isAr ? st.nameAr : st.nameEn)?.trim() || st.nameEn || st.nameAr;
+          if (label && !map.has(st.id)) {
+            map.set(st.id, label);
+          }
         }
       }
-    }
-    return Array.from(map.entries()).map(([id, label]) => ({ id, label }));
-  }, [products, isAr]);
+      return Array.from(map.entries()).map(([id, label]) => ({ id, label }));
+    },
+    [products, isAr],
+  );
+  const skinTypeOptions = useMemo(() => typeOptionsFrom((p) => p.skinTypes), [typeOptionsFrom]);
+  const hairTypeOptions = useMemo(() => typeOptionsFrom((p) => p.hairTypes), [typeOptionsFrom]);
 
   const filteredProducts = useMemo(() => {
     const parsedMin = minPriceInput.trim() ? Number(minPriceInput) : undefined;
@@ -93,6 +101,13 @@ export default function SeoLandingProductBrowser({
       if (selectedSkinTypeId !== 'all') {
         const types = product.skinTypes ?? [];
         if (!types.some((st) => st?.id === selectedSkinTypeId)) {
+          return false;
+        }
+      }
+
+      if (selectedHairTypeId !== 'all') {
+        const types = product.hairTypes ?? [];
+        if (!types.some((ht) => ht?.id === selectedHairTypeId)) {
           return false;
         }
       }
@@ -124,6 +139,7 @@ export default function SeoLandingProductBrowser({
     products,
     selectedCategoryId,
     selectedSkinTypeId,
+    selectedHairTypeId,
     pricePreset,
     minPriceInput,
     maxPriceInput,
@@ -133,12 +149,14 @@ export default function SeoLandingProductBrowser({
   const hasActiveFilters =
     selectedCategoryId !== 'all' ||
     selectedSkinTypeId !== 'all' ||
+    selectedHairTypeId !== 'all' ||
     pricePreset !== 'all' ||
     sortBy !== 'featured';
 
   const handleReset = () => {
     setSelectedCategoryId('all');
     setSelectedSkinTypeId('all');
+    setSelectedHairTypeId('all');
     setPricePreset('all');
     setMinPriceInput('');
     setMaxPriceInput('');
@@ -255,6 +273,35 @@ export default function SeoLandingProductBrowser({
                 {skinTypeOptions.map((st) => (
                   <option key={st.id} value={st.id}>
                     {st.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
+          {/* Hair Type Filter */}
+          {hairTypeOptions.length > 0 && (
+            <div>
+              <label
+                htmlFor="seo-filter-hair-type"
+                className="block text-xs font-semibold text-neutral-600 mb-1"
+              >
+                {t('seoLandingProductBrowser.hairType')}
+              </label>
+              <select
+                id="seo-filter-hair-type"
+                value={selectedHairTypeId === 'all' ? 'all' : String(selectedHairTypeId)}
+                onChange={(e) =>
+                  setSelectedHairTypeId(
+                    e.target.value === 'all' ? 'all' : Number(e.target.value),
+                  )
+                }
+                className="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2 text-sm text-[#2C2C2C] focus:border-[#007F75] focus:outline-none"
+              >
+                <option value="all">{t('seoLandingProductBrowser.allHairTypes')}</option>
+                {hairTypeOptions.map((ht) => (
+                  <option key={ht.id} value={ht.id}>
+                    {ht.label}
                   </option>
                 ))}
               </select>

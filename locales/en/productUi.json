@@ -19,7 +19,9 @@
   "productBadges": {
     "activeIngredients": "Active Ingredients",
     "skinConcerns": "Skin Concerns",
-    "idealFor": "Ideal For"
+    "hairConcerns": "Hair Concerns",
+    "idealFor": "Ideal For",
+    "idealForHair": "Suits Hair Types"
   },
   "productDescription": {
     "fullDetails": "Full Details",

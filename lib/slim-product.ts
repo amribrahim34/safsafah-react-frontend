@@ -1,4 +1,4 @@
-import type { Product } from '@/types/models/product';
+import type { Product, ProductType } from '@/types/models/product';
 
 /**
  * The few fields a product listing card and its filters actually read. Passing full products
@@ -33,7 +33,11 @@ export interface ListingProduct {
   stock?: number;
   category?: ListingTaxon;
   categories?: ListingTaxon[];
+  productType?: ProductType;
+  /** Skin values only. */
   skinTypes?: ListingTaxon[];
+  /** Hair products' types, kept so a hair landing page can still filter by type. */
+  hairTypes?: ListingTaxon[];
 }
 
 function taxon(item: { id: number; nameAr: string; nameEn: string } | null | undefined): ListingTaxon | undefined {
@@ -81,7 +85,9 @@ export function slimProductForListing(product: Product): ListingProduct {
       : undefined,
     category: taxon(source.category),
     categories: taxa(source.categories),
+    productType: source.productType,
     skinTypes: taxa(source.skinTypes),
+    hairTypes: taxa(source.hairTypes),
   };
 
   for (const [key, value] of Object.entries(optional)) {
