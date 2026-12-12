@@ -38,12 +38,18 @@ function resolveItemSlug(
 /**
  * ProductBadges
  * Renders optional badge groups beneath the product meta:
- *   1. Active Ingredients — linked to /[locale]/ingredient/[slug] when indexable
- *   2. Skin Concerns      — linked to /[locale]/concern/[slug] when indexable
- *   3. Skin Types         — tag pills
+ *   1. Active Ingredients        — linked to /[locale]/ingredient/[slug] when indexable
+ *   2. Skin (or Hair) Concerns   — linked to /[locale]/concern/[slug] when indexable
+ *   3. Skin (or Hair) Types      — tag pills
+ *
+ * Hair products carry their types and concerns in `hairTypes` / `hairConcerns`; skin and body
+ * products in `skinTypes` / `skinConcerns`, which hold skin values only.
  */
 export default function ProductBadges({ product, lang }: ProductBadgesProps) {
-  const { activeIngredients, skinConcerns, skinTypes } = product;
+  const { activeIngredients } = product;
+  const isHair = product.productType === 'hair';
+  const skinConcerns = isHair ? product.hairConcerns : product.skinConcerns;
+  const skinTypes = isHair ? product.hairTypes : product.skinTypes;
   const locale: 'ar' | 'en' = lang === 'en' ? 'en' : 'ar';
   const t = getFixedT(locale, 'productUi');
 
@@ -92,10 +98,10 @@ export default function ProductBadges({ product, lang }: ProductBadgesProps) {
         </BadgeSection>
       )}
 
-      {/* Skin Concerns */}
+      {/* Skin Concerns, or Hair Concerns on a hair product */}
       {hasSkinConcerns && (
         <BadgeSection
-          label={t('productBadges.skinConcerns')}
+          label={isHair ? t('productBadges.hairConcerns') : t('productBadges.skinConcerns')}
         >
           {skinConcerns!.map((concern, index) => {
             if (typeof concern === 'string') {
@@ -141,10 +147,10 @@ export default function ProductBadges({ product, lang }: ProductBadgesProps) {
         </BadgeSection>
       )}
 
-      {/* Skin Types */}
+      {/* Skin Types, or Hair Types on a hair product */}
       {hasSkinTypes && (
         <BadgeSection
-          label={t('productBadges.idealFor')}
+          label={isHair ? t('productBadges.idealForHair') : t('productBadges.idealFor')}
         >
           {skinTypes!.map((skinType) => (
             <span

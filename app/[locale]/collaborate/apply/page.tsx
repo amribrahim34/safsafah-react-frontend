@@ -6,10 +6,11 @@ import { useRouter } from 'next/navigation';
 import FormInput from '@/components/forms/FormInput';
 import { ApiException } from '@/lib/api/client';
 import { collaboratorService } from '@/lib/api/services';
-import { COLLABORATE_APPLY_PATH, COLLABORATOR_DASHBOARD_PATH, fill, getCollaboratorPortalCopy } from '@/lib/collaborate';
+import { COLLABORATOR_DASHBOARD_PATH, fill, getCollaboratorPortalCopy } from '@/lib/collaborate';
 import { dirFor } from '@/lib/locale-codes';
 import { getLocalizedPath, useLocale } from '@/lib/locale-navigation';
 import { useRequireLogin } from '@/hooks/useRequireLogin';
+import LoginRequired from '@/components/auth/LoginRequired';
 import { useDir } from '@/hooks/useDir';
 import { useAppSelector } from '@/store/hooks';
 import type { CollaboratorApplication } from '@/types/models/collaborator';
@@ -38,7 +39,7 @@ export default function CollaborateApplyPage() {
   const dir = dirFor(lang === 'ar');
   const t = getCollaboratorPortalCopy(lang).apply;
   const router = useRouter();
-  const { ready } = useRequireLogin(COLLABORATE_APPLY_PATH);
+  const { ready, needsLogin } = useRequireLogin();
   const user = useAppSelector((state) => state.auth.user);
 
   const [values, setValues] = useState<FormValues>(EMPTY);
@@ -131,6 +132,10 @@ export default function CollaborateApplyPage() {
       <main className="mx-auto max-w-2xl px-4 py-8 md:py-12">{children}</main>
     </div>
   );
+
+  if (needsLogin) {
+    return <LoginRequired />;
+  }
 
   if (!ready || checking) {
     return shell(<p className="py-20 text-center text-neutral-600" role="status">{t.loading}</p>);

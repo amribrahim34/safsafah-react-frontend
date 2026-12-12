@@ -36,19 +36,27 @@ function unwrapBeautyProfile(response: unknown): BeautyProfile | null {
 export const beautyProfileService = {
   /**
    * Fetches beauty questionnaire options
-   * Returns all available skin types, concerns, and ingredients
+   * Returns all available skin types and concerns, hair types and concerns, and ingredients
    * @returns Beauty questionnaire options
    */
   async getQuestionnaireOptions(): Promise<BeautyQuestionnaireOptions> {
     const response = await get<BeautyQuestionnaireResponse>('/beauty-questionnaire');
 
-    // Handle different response structures
-    if ('data' in response && response.data) {
-      return (response as unknown as { data: BeautyQuestionnaireOptions }).data;
-    }
+    // Handle different response structures: wrapped in `data`, or returned directly
+    const options = (
+      'data' in response && response.data
+        ? (response as unknown as { data: Partial<BeautyQuestionnaireOptions> }).data
+        : (response as unknown as Partial<BeautyQuestionnaireOptions>)
+    ) ?? {};
 
-    // If the API returns data directly wrapped
-    return response as unknown as BeautyQuestionnaireOptions;
+    // Hair lists are missing on an API from before the hair split: the quiz then offers skin only.
+    return {
+      skinTypes: Array.isArray(options.skinTypes) ? options.skinTypes : [],
+      skinConcerns: Array.isArray(options.skinConcerns) ? options.skinConcerns : [],
+      hairTypes: Array.isArray(options.hairTypes) ? options.hairTypes : [],
+      hairConcerns: Array.isArray(options.hairConcerns) ? options.hairConcerns : [],
+      activeIngredients: Array.isArray(options.activeIngredients) ? options.activeIngredients : [],
+    };
   },
 
   /**

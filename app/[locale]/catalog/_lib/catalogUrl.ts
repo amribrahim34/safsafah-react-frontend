@@ -1,6 +1,14 @@
-import type { ProductFilters } from '@/types';
+import type { ProductFilters, ProductType } from '@/types';
 
 export type BaseFilters = Omit<ProductFilters, 'page' | 'limit'>;
+
+/** The productType values the API accepts. Anything else in the URL is ignored. */
+export const CATALOG_PRODUCT_TYPES: readonly ProductType[] = ['skin', 'hair', 'body'];
+
+/** "hair" -> "hair"; "", "shoes" or null -> "" (no product type filter). */
+export function parseProductType(raw: string | null | undefined): ProductType | '' {
+  return CATALOG_PRODUCT_TYPES.includes(raw as ProductType) ? (raw as ProductType) : '';
+}
 
 /** The price slider's full range. It is "no price filter" when nothing is narrowed. */
 export const DEFAULT_PRICE_RANGE: [number, number] = [0, 5000];
@@ -11,8 +19,12 @@ export interface CatalogUrlState {
   searchQuery: string;
   brandIds: number[];
   categoryIds: number[];
+  /** Skin and hair type ids alike: they share one table and one URL param. */
   skinTypeIds: number[];
+  /** Skin and hair concern ids alike. */
   skinConcernIds: number[];
+  /** "" when the catalog is not narrowed to skin, hair or body products. */
+  productType: ProductType | '';
   sortValue: string;
   recommended: boolean;
   onSale: boolean;
@@ -42,6 +54,7 @@ export function parseCatalogUrl(params: URLSearchParams): CatalogUrlState {
   const categoryIds = parseIds(params.get('categoryIds') || params.get('categoryId'));
   const skinTypeIds = parseIds(params.get('skinTypeIds'));
   const skinConcernIds = parseIds(params.get('skinConcernIds'));
+  const productType = parseProductType(params.get('productType'));
 
   return {
     baseFilters: {
@@ -49,6 +62,7 @@ export function parseCatalogUrl(params: URLSearchParams): CatalogUrlState {
       brandIds: brandIds.length > 0 ? brandIds : undefined,
       skinTypeIds: skinTypeIds.length > 0 ? skinTypeIds : undefined,
       skinConcernIds: skinConcernIds.length > 0 ? skinConcernIds : undefined,
+      productType: productType || undefined,
       searchQuery: searchQuery || undefined,
       minPrice: minPrice ? Number(minPrice) : undefined,
       maxPrice: maxPrice ? Number(maxPrice) : undefined,
@@ -62,6 +76,7 @@ export function parseCatalogUrl(params: URLSearchParams): CatalogUrlState {
     categoryIds,
     skinTypeIds,
     skinConcernIds,
+    productType,
     sortValue: sortBy || 'relevance',
     recommended,
     onSale,
@@ -79,6 +94,8 @@ export interface CatalogDraftFilters {
   categoryIds: number[];
   skinTypeIds: number[];
   skinConcernIds: number[];
+  /** Optional, so a draft from before product types still builds the same query. */
+  productType?: ProductType | '';
   priceRange: [number, number];
   recommended: boolean;
   onSale: boolean;
@@ -97,6 +114,7 @@ export function buildCatalogQuery(draft: CatalogDraftFilters): string {
     categoryIds: draft.categoryIds.length > 0 ? draft.categoryIds : undefined,
     skinTypeIds: draft.skinTypeIds.length > 0 ? draft.skinTypeIds : undefined,
     skinConcernIds: draft.skinConcernIds.length > 0 ? draft.skinConcernIds : undefined,
+    productType: parseProductType(draft.productType) || undefined,
     minPrice: hasPriceChanged ? validMin : undefined,
     maxPrice: hasPriceChanged ? validMax : undefined,
     recommended: draft.recommended || undefined,

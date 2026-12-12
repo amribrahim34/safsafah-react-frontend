@@ -86,6 +86,15 @@ export default function CollectionControls({
     () => toCheckboxOptions(dedupeOptionsById(filterOptions.skinConcerns), isAr),
     [filterOptions.skinConcerns, isAr],
   );
+  // Hair groups toggle the same id lists as the skin ones: both live in the same tables.
+  const hairTypeOptions = useMemo(
+    () => toCheckboxOptions(dedupeOptionsById(filterOptions.hairTypes ?? []), isAr),
+    [filterOptions.hairTypes, isAr],
+  );
+  const hairConcernOptions = useMemo(
+    () => toCheckboxOptions(dedupeOptionsById(filterOptions.hairConcerns ?? []), isAr),
+    [filterOptions.hairConcerns, isAr],
+  );
 
   const navigateWith = (nextState: CollectionQueryState) => {
     router.push(buildQueryUrl(basePath, nextState));
@@ -206,6 +215,24 @@ export default function CollectionControls({
               <FilterCheckboxGroup
                 title={t('collectionControls.skinConcern')}
                 options={skinConcernOptions}
+                selectedIds={skinConcernIds}
+                onToggle={(id) => setSkinConcernIds((prev) => toggleInList(prev, id))}
+                accentColor={brandPrimary}
+              />
+            )}
+            {hairTypeOptions.length > 0 && (
+              <FilterCheckboxGroup
+                title={t('collectionControls.hairType')}
+                options={hairTypeOptions}
+                selectedIds={skinTypeIds}
+                onToggle={(id) => setSkinTypeIds((prev) => toggleInList(prev, id))}
+                accentColor={brandPrimary}
+              />
+            )}
+            {hairConcernOptions.length > 0 && (
+              <FilterCheckboxGroup
+                title={t('collectionControls.hairConcern')}
+                options={hairConcernOptions}
                 selectedIds={skinConcernIds}
                 onToggle={(id) => setSkinConcernIds((prev) => toggleInList(prev, id))}
                 accentColor={brandPrimary}

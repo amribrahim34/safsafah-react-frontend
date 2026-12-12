@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { BRAND } from '@/content/brand';
 import { useDir } from '@/hooks/useDir';
@@ -11,7 +10,6 @@ import { useGuestProducts } from '@/hooks/useGuestProducts';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchCart } from '@/store/slices/cartsSlice';
 import { fetchUserProfile } from '@/store/slices/authSlice';
-import { buildAuthUrl } from '@/lib/auth-redirect';
 import { getPendingPromo } from '@/lib/pending-promo';
 import { settingsService, type SiteSettings } from '@/lib/api/services/settings.service';
 import { pointsService, type PointsSummary } from '@/lib/api';
@@ -27,8 +25,10 @@ import OrderPlacedConfirmation from './_components/OrderPlacedConfirmation';
 import { useCheckoutPricing } from './_hooks/useCheckoutPricing';
 import { useCheckoutForm } from './_hooks/useCheckoutForm';
 import { usePlaceOrder } from './_hooks/usePlaceOrder';
+import { useAuthModal } from '@/hooks/useAuthModal';
 
 export default function CheckoutQuickPage() {
+  const openAuth = useAuthModal();
   const params = useParams();
   const locale = params?.locale as string | undefined;
   const lang = locale === 'en' || locale === 'ar' ? locale : 'ar';
@@ -166,9 +166,9 @@ export default function CheckoutQuickPage() {
           {pendingPromo && (
             <div className="rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900">
               {t('promoNotice', { code: pendingPromo })}{' '}
-              <Link href={buildAuthUrl('login', lang, '/cart')} className="font-bold underline">
+              <button type="button" onClick={() => openAuth({ view: 'login' })} className="font-bold underline">
                 {t('promoLogin')}
-              </Link>
+              </button>
             </div>
           )}
           {form.hasFieldErrors && (

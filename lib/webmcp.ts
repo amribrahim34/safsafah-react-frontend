@@ -23,6 +23,7 @@ interface SearchProductsInput extends Record<string, unknown> {
   brandIds?: number[];
   skinTypeIds?: number[];
   skinConcernIds?: number[];
+  productType?: string;
   minPrice?: number;
   maxPrice?: number;
   sale?: boolean;
@@ -141,7 +142,7 @@ export const createStorefrontWebMcpTools = (
   const searchProductsTool: WebMcpToolDescriptor<SearchProductsInput> = {
     name: 'search_products',
     description:
-      'Search Safsafah skincare and cosmetics products by keyword, category/brand/skin-type/skin-concern IDs, price range (EGP), or sale status.',
+      'Search Safsafah skincare, haircare and cosmetics products by keyword, category/brand IDs, skin or hair type/concern IDs, product type (skin, hair, body), price range (EGP), or sale status.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -162,12 +163,17 @@ export const createStorefrontWebMcpTools = (
         skinTypeIds: {
           type: 'array',
           items: { type: 'integer' },
-          description: 'Optional skin type IDs from get_catalog_filters.',
+          description: 'Optional skin type or hair type IDs from get_catalog_filters (both go here).',
         },
         skinConcernIds: {
           type: 'array',
           items: { type: 'integer' },
-          description: 'Optional skin concern IDs from get_catalog_filters.',
+          description: 'Optional skin concern or hair concern IDs from get_catalog_filters (both go here).',
+        },
+        productType: {
+          type: 'string',
+          enum: ['skin', 'hair', 'body'],
+          description: 'Optional: only skincare, haircare or body care products.',
         },
         minPrice: {
           type: 'number',
@@ -220,6 +226,9 @@ export const createStorefrontWebMcpTools = (
         if (skinTypeIds) filters.skinTypeIds = skinTypeIds;
         const skinConcernIds = toPositiveIntArray(input.skinConcernIds);
         if (skinConcernIds) filters.skinConcernIds = skinConcernIds;
+        if (input.productType === 'skin' || input.productType === 'hair' || input.productType === 'body') {
+          filters.productType = input.productType;
+        }
 
         if (typeof input.minPrice === 'number' && Number.isFinite(input.minPrice) && input.minPrice >= 0) {
           filters.minPrice = input.minPrice;
@@ -249,7 +258,7 @@ export const createStorefrontWebMcpTools = (
   const getProductDetailsTool: WebMcpToolDescriptor<ProductDetailsInput> = {
     name: 'get_product_details',
     description:
-      'Retrieve full details for a Safsafah product by its numeric ID or URL slug, including description, ingredients, skin types, price, and stock.',
+      'Retrieve full details for a Safsafah product by its numeric ID or URL slug, including description, ingredients, product type, skin or hair types and concerns, price, and stock.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -281,8 +290,11 @@ export const createStorefrontWebMcpTools = (
           usage: product.usage,
           ingredients: product.ingredients,
           activeIngredients: product.activeIngredients,
+          productType: product.productType ?? 'skin',
           skinTypes: product.skinTypes,
           skinConcerns: product.skinConcerns,
+          hairTypes: product.hairTypes ?? [],
+          hairConcerns: product.hairConcerns ?? [],
           categories: product.categories ?? (product.category ? [product.category] : []),
         });
       } catch (error) {
@@ -294,7 +306,7 @@ export const createStorefrontWebMcpTools = (
   const getCatalogFiltersTool: WebMcpToolDescriptor = {
     name: 'get_catalog_filters',
     description:
-      'List available Safsafah categories, brands, skin types, and skin concerns with their IDs for filtering products.',
+      'List available Safsafah categories, brands, skin types, skin concerns, hair types, and hair concerns with their IDs for filtering products. Hair type and concern IDs are passed in skinTypeIds / skinConcernIds.',
     inputSchema: {
       type: 'object',
       properties: {},
@@ -304,11 +316,14 @@ export const createStorefrontWebMcpTools = (
     },
     execute: async () => {
       try {
-        const [catalogFiltersRes, skinTypesRes, skinConcernsRes] = await Promise.allSettled([
-          productsService.getCatalogFilters(),
-          productsService.getSkinTypes(),
-          productsService.getSkinConcerns(),
-        ]);
+        const [catalogFiltersRes, skinTypesRes, skinConcernsRes, hairTypesRes, hairConcernsRes] =
+          await Promise.allSettled([
+            productsService.getCatalogFilters(),
+            productsService.getSkinTypes('skin'),
+            productsService.getSkinConcerns('skin'),
+            productsService.getHairTypes(),
+            productsService.getHairConcerns(),
+          ]);
 
         return formatToolResult({
           categories:
@@ -316,6 +331,8 @@ export const createStorefrontWebMcpTools = (
           brands: catalogFiltersRes.status === 'fulfilled' ? catalogFiltersRes.value.brands : [],
           skinTypes: skinTypesRes.status === 'fulfilled' ? skinTypesRes.value : [],
           skinConcerns: skinConcernsRes.status === 'fulfilled' ? skinConcernsRes.value : [],
+          hairTypes: hairTypesRes.status === 'fulfilled' ? hairTypesRes.value : [],
+          hairConcerns: hairConcernsRes.status === 'fulfilled' ? hairConcernsRes.value : [],
         });
       } catch (error) {
         return formatToolError(error);

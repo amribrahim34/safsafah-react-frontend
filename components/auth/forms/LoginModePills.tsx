@@ -1,7 +1,7 @@
 'use client';
 
 import { BRAND } from '@/content/brand';
-import type { LoginMode } from '../_hooks/useLoginForm';
+import type { LoginMode } from './useLoginForm';
 
 interface LoginModePillsProps {
   mode: LoginMode;

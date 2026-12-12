@@ -3,11 +3,12 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { collaboratorService } from '@/lib/api/services';
-import { COLLABORATE_APPLY_PATH, COLLABORATOR_DASHBOARD_PATH, fill, getCollaboratorPortalCopy } from '@/lib/collaborate';
+import { COLLABORATE_APPLY_PATH, fill, getCollaboratorPortalCopy } from '@/lib/collaborate';
 import { dirFor } from '@/lib/locale-codes';
 import { getLocalizedPath, useLocale } from '@/lib/locale-navigation';
 import { useDir } from '@/hooks/useDir';
 import { useRequireLogin } from '@/hooks/useRequireLogin';
+import LoginRequired from '@/components/auth/LoginRequired';
 import { useAppSelector } from '@/store/hooks';
 import type { Collaborator, CollaboratorStats } from '@/types/models/collaborator';
 import CodeAndRate from './_components/CodeAndRate';
@@ -23,7 +24,7 @@ export default function CollaboratorDashboardPage() {
   useDir();
   const dir = dirFor(lang === 'ar');
   const t = getCollaboratorPortalCopy(lang).dashboard;
-  const { ready } = useRequireLogin(COLLABORATOR_DASHBOARD_PATH);
+  const { ready, needsLogin } = useRequireLogin();
   const user = useAppSelector((state) => state.auth.user);
 
   const [month, setMonth] = useState(currentMonth());
@@ -65,6 +66,10 @@ export default function CollaboratorDashboardPage() {
       <main className="mx-auto max-w-5xl space-y-8 px-4 py-8 md:py-12">{children}</main>
     </div>
   );
+
+  if (needsLogin) {
+    return <LoginRequired />;
+  }
 
   if (!ready || loading) {
     return shell(<p className="py-20 text-center text-neutral-600" role="status">{t.loading}</p>);

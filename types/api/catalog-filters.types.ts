@@ -44,15 +44,25 @@ export interface FilterOption {
   name_en?: string;
   slugAr?: string | null;
   slugEn?: string | null;
+  /** "skin" or "hair" on skin type / concern options. */
+  target?: 'skin' | 'hair';
   children?: FilterOption[];
 }
 
-/** Every filter list the catalog offers, as held in the store. */
+/**
+ * Every filter list the catalog offers, as held in the store. Skin and hair lists come from the
+ * same tables: hair type and concern ids are filtered through skinTypeIds / skinConcernIds too.
+ */
 export interface CatalogFilterLists {
   categories: FilterOption[];
   brands: FilterOption[];
+  /** Skin-target types only. */
   skinTypes: FilterOption[];
+  /** Skin-target concerns only. */
   skinConcerns: FilterOption[];
+  /** Empty until the backend's hair split has run. */
+  hairTypes: FilterOption[];
+  hairConcerns: FilterOption[];
 }
 
 /** A removable chip describing one active catalog filter. */

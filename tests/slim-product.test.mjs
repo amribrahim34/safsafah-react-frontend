@@ -31,7 +31,10 @@ const full = {
   isInWishlist: false,
   categories: [{ id: 1, nameAr: 'ف', nameEn: 'Cat', slug: 'cat', image: '/c.png', parentId: null }],
   category: { id: 1, nameAr: 'ف', nameEn: 'Cat', slug: 'cat' },
+  productType: 'skin',
   skinTypes: [{ id: 2, nameAr: 'ج', nameEn: 'Dry' }],
+  hairTypes: [{ id: 8, nameAr: 'ش', nameEn: 'Curly hair', target: 'hair' }],
+  hairConcerns: [{ id: 9, nameAr: 'ت', nameEn: 'Frizz' }],
   activeIngredients: [{ id: 1, nameEn: 'HA' }],
   skinConcerns: ['acne'],
   usage: { ar: 'x', en: 'y' },
@@ -40,7 +43,7 @@ const full = {
 
 test('the heavy fields never reach the client component', () => {
   const slim = slimProductForListing(full);
-  for (const heavy of ['descriptionAr', 'descriptionEn', 'media', 'images', 'reviews', 'sku', 'gtin13', 'activeIngredients', 'skinConcerns', 'usage', 'ingredients', 'ratingCount']) {
+  for (const heavy of ['descriptionAr', 'descriptionEn', 'media', 'images', 'reviews', 'sku', 'gtin13', 'activeIngredients', 'skinConcerns', 'hairConcerns', 'usage', 'ingredients', 'ratingCount']) {
     assert.ok(!(heavy in slim), `${heavy} should not be serialized`);
   }
   assert.ok(JSON.stringify(slim).length < JSON.stringify(full).length / 10);
@@ -65,6 +68,8 @@ test('category and skin-type filters still work on the slim objects', () => {
   const slim = slimProductForListing(full);
   assert.ok(slim.categories.some((c) => c.id === 1));
   assert.ok(slim.skinTypes.some((s) => s.id === 2));
+  assert.deepEqual(slim.hairTypes, [{ id: 8, nameAr: 'ش', nameEn: 'Curly hair' }], 'hair types are kept, slimmed');
+  assert.equal(slim.productType, 'skin');
   assert.deepEqual(slim.categories[0], { id: 1, nameAr: 'ف', nameEn: 'Cat' });
   assert.deepEqual(slim.category, { id: 1, nameAr: 'ف', nameEn: 'Cat' });
 });

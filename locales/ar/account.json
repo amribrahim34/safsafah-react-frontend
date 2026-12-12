@@ -26,7 +26,12 @@
       "PROCESSING": "قيد المعالجة",
       "SHIPPED": "تم الشحن",
       "CANCELLED": "ملغي",
-      "RETURNED": "تم الإرجاع"
+      "RETURNED": "تم الإرجاع",
+      "COMPLETED": "تم التسليم",
+      "CANCELED": "ملغي",
+      "REFUNDED": "تم الاسترداد",
+      "FAILED": "فشل",
+      "ON_HOLD": "معلّق"
     }
   },
   "wishlist": {
@@ -37,10 +42,13 @@
     "title": "ملف الجمال",
     "skinType": "نوع البشرة",
     "concerns": "الاهتمامات",
+    "hairType": "نوع الشعر",
+    "hairConcerns": "مشاكل الشعر",
     "preferred": "المكونات المفضلة",
     "avoided": "المكونات المتجنبة",
     "allergies": "الحساسية",
     "cta": "مشاهدة الروتين المقترح",
+    "ctaHair": "مشاهدة روتين الشعر المقترح",
     "empty": "لا يوجد ملف جمال بعد."
   },
   "addresses": {

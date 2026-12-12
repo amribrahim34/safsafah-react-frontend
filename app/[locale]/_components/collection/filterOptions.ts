@@ -134,11 +134,14 @@ export function buildActivePills({
       categoryIds: query.categoryIds.filter((x) => x !== id),
     }));
   }
-  addIdPills('st', query.skinTypeIds, optionLabel(filterOptions.skinTypes), (id) => ({
+  // Hair types and concerns share the skin params, so their names are looked up in both lists.
+  const types = [...filterOptions.skinTypes, ...(filterOptions.hairTypes ?? [])];
+  const concerns = [...filterOptions.skinConcerns, ...(filterOptions.hairConcerns ?? [])];
+  addIdPills('st', query.skinTypeIds, optionLabel(types), (id) => ({
     ...query,
     skinTypeIds: query.skinTypeIds.filter((x) => x !== id),
   }));
-  addIdPills('sc', query.skinConcernIds, optionLabel(filterOptions.skinConcerns), (id) => ({
+  addIdPills('sc', query.skinConcernIds, optionLabel(concerns), (id) => ({
     ...query,
     skinConcernIds: query.skinConcernIds.filter((x) => x !== id),
   }));

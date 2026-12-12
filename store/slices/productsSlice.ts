@@ -25,6 +25,8 @@ export interface ProductsState {
   brands: FilterOption[];
   skinTypes: FilterOption[];
   skinConcerns: FilterOption[];
+  hairTypes: FilterOption[];
+  hairConcerns: FilterOption[];
   activeIngredients: FilterOption[];
   filters: ProductFilters;
   isLoading: boolean;
@@ -48,11 +50,15 @@ const initialState: ProductsState = {
     brands: [],
     skinTypes: [],
     skinConcerns: [],
+    hairTypes: [],
+    hairConcerns: [],
   },
   categories: [],
   brands: [],
   skinTypes: [],
   skinConcerns: [],
+  hairTypes: [],
+  hairConcerns: [],
   activeIngredients: [],
   filters: {
     page: 1,
@@ -157,25 +163,35 @@ export const fetchAllFilters = createAsyncThunk<
     categories: FilterOption[];
     skinConcerns: FilterOption[];
     skinTypes: FilterOption[];
+    hairConcerns: FilterOption[];
+    hairTypes: FilterOption[];
   },
   void,
   { rejectValue: string }
 >('products/fetchAllFilters', async (_, { rejectWithValue }) => {
   try {
-    const [activeIngredients, brands, categories, skinConcerns, skinTypes] = await Promise.all([
-      productsService.getActiveIngredients(),
-      productsService.getBrands(),
-      productsService.getCategories(),
-      productsService.getSkinConcerns(),
-      productsService.getSkinTypes(),
-    ]);
-    
+    // Hair lists are optional: an API from before the hair split has no such endpoints, and the
+    // catalog then simply shows no hair groups.
+    const optional = (request: Promise<FilterOption[]>) => request.catch((): FilterOption[] => []);
+    const [activeIngredients, brands, categories, skinConcerns, skinTypes, hairConcerns, hairTypes] =
+      await Promise.all([
+        productsService.getActiveIngredients(),
+        productsService.getBrands(),
+        productsService.getCategories(),
+        productsService.getSkinConcerns('skin'),
+        productsService.getSkinTypes('skin'),
+        optional(productsService.getHairConcerns()),
+        optional(productsService.getHairTypes()),
+      ]);
+
     return {
       activeIngredients,
       brands,
       categories,
       skinConcerns,
       skinTypes,
+      hairConcerns,
+      hairTypes,
     };
   } catch (error) {
     return rejectWithValue(error instanceof Error ? error.message : 'Failed to fetch filters');
@@ -302,6 +318,8 @@ const productsSlice = createSlice({
           brands: action.payload.brands || [],
           skinTypes: [],
           skinConcerns: [],
+          hairTypes: [],
+          hairConcerns: [],
         };
         state.error = null;
       })
@@ -323,11 +341,15 @@ const productsSlice = createSlice({
         state.categories = action.payload.categories || [];
         state.skinConcerns = action.payload.skinConcerns || [];
         state.skinTypes = action.payload.skinTypes || [];
+        state.hairConcerns = action.payload.hairConcerns || [];
+        state.hairTypes = action.payload.hairTypes || [];
         state.catalogFilters = {
           categories: action.payload.categories || [],
           brands: action.payload.brands || [],
           skinTypes: action.payload.skinTypes || [],
           skinConcerns: action.payload.skinConcerns || [],
+          hairTypes: action.payload.hairTypes || [],
+          hairConcerns: action.payload.hairConcerns || [],
         };
         state.error = null;
       })

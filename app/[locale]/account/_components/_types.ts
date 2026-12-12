@@ -31,10 +31,13 @@ export interface BeautyProfileTranslations {
   title: string;
   skinType: string;
   concerns: string;
+  hairType: string;
+  hairConcerns: string;
   preferred: string;
   avoided: string;
   allergies: string;
   cta: string;
+  ctaHair: string;
   empty: string;
 }
 

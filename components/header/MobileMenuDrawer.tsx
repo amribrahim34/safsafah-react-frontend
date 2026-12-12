@@ -9,6 +9,7 @@ import { getFixedT } from '@/lib/i18n-helpers';
 import LanguageSwitcher from './LanguageSwitcher';
 import NavLink from './NavLink';
 import logo from '../../assets/safsafah-logo.png';
+import { useAuthModal } from '@/hooks/useAuthModal';
 
 interface NavItem {
   label: string;
@@ -37,6 +38,7 @@ export default function MobileMenuDrawer({
   onLogout,
 }: MobileMenuDrawerProps) {
   const pathname = usePathname();
+  const openAuth = useAuthModal();
   const t = getFixedT(lang, 'home');
 
   return (
@@ -132,14 +134,14 @@ export default function MobileMenuDrawer({
             {/* Login — not authenticated */}
             {!isAuthenticated && (
               <div className="mt-6 pt-6 border-t border-neutral-200">
-                <Link
-                  href={getLocalizedPath('/login', lang)}
-                  className="flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-700 hover:bg-neutral-100 transition-colors"
-                  onClick={onClose}
+                <button
+                  type="button"
+                  className="flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-700 hover:bg-neutral-100 transition-colors w-full text-start"
+                  onClick={() => { onClose(); openAuth({ view: 'login' }); }}
                 >
                   <User2 className="w-5 h-5" />
                   <span className="font-medium">{t('header.login')}</span>
-                </Link>
+                </button>
               </div>
             )}
 

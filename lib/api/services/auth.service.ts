@@ -16,7 +16,6 @@ import type {
   GoogleAuthResponse,
   ForgotPasswordRequest,
   ResetPasswordRequest,
-  ApiResponse,
 } from '@/types';
 
 export const authService = {
@@ -74,21 +73,20 @@ export const authService = {
 
 
   /**
-   * Initiates password reset process
-   * @param email - User's email address
-   * @returns Success message
+   * Asks for a password reset link by email or mobile. The link goes to the account's email.
+   * The answer is the same whether or not the account exists.
    */
-  async forgotPassword(data: ForgotPasswordRequest): Promise<ApiResponse<void>> {
-    return await post<void, ForgotPasswordRequest>('/auth/forgot-password', data);
+  async forgotPassword(data: ForgotPasswordRequest): Promise<{ message: string }> {
+    const { data: res } = await apiClient.post<{ message: string }>('/auth/forgot-password', data);
+    return res;
   },
 
   /**
-   * Resets user password with reset token
-   * @param data - Reset token and new password
-   * @returns Success message
+   * Sets a new password with the token from the reset email. 422 when the link is invalid or expired.
    */
-  async resetPassword(data: ResetPasswordRequest): Promise<ApiResponse<void>> {
-    return await post<void, ResetPasswordRequest>('/auth/reset-password', data);
+  async resetPassword(data: ResetPasswordRequest): Promise<{ message: string }> {
+    const { data: res } = await apiClient.post<{ message: string }>('/auth/reset-password', data);
+    return res;
   },
 
   /**

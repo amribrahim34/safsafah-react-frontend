@@ -26,7 +26,12 @@
       "PROCESSING": "Processing",
       "SHIPPED": "Shipped",
       "CANCELLED": "Cancelled",
-      "RETURNED": "Returned"
+      "RETURNED": "Returned",
+      "COMPLETED": "Delivered",
+      "CANCELED": "Cancelled",
+      "REFUNDED": "Refunded",
+      "FAILED": "Failed",
+      "ON_HOLD": "On hold"
     }
   },
   "wishlist": {
@@ -37,10 +42,13 @@
     "title": "Beauty profile",
     "skinType": "Skin type",
     "concerns": "Concerns",
+    "hairType": "Hair type",
+    "hairConcerns": "Hair concerns",
     "preferred": "Preferred ingredients",
     "avoided": "Avoided ingredients",
     "allergies": "Allergies",
     "cta": "See my routine",
+    "ctaHair": "See my hair routine",
     "empty": "No beauty profile found."
   },
   "addresses": {

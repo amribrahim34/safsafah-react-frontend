@@ -49,29 +49,66 @@ export default function BeautyProfileCard({ brand, lang, t }: BeautyProfileCardP
   }
 
   const skinTypeLabel = isRTL ? profile.skinType?.nameAr : profile.skinType?.nameEn;
+  // The hair half exists once the hair quiz has been saved. A profile can hold either or both.
+  const hairType = profile.hairType ?? null;
+  const hairConcerns = profile.hairConcerns ?? [];
+  const hasHair = hairType !== null || hairConcerns.length > 0;
 
   return (
     <section className="rounded-3xl border border-neutral-200 p-4 bg-white">
       <div className="text-lg font-extrabold mb-2">{t.title}</div>
 
       <div className="grid md:grid-cols-2 gap-3">
-        <div>
-          <div className="text-sm font-semibold mb-1">{t.skinType}</div>
-          <div className="flex flex-wrap gap-2">
-            <span
-              className="px-3 py-1.5 rounded-xl border text-sm text-white"
-              style={{ background: brand.primary }}
-            >
-              {skinTypeLabel}
-            </span>
+        {profile.skinType && (
+          <div>
+            <div className="text-sm font-semibold mb-1">{t.skinType}</div>
+            <div className="flex flex-wrap gap-2">
+              <span
+                className="px-3 py-1.5 rounded-xl border text-sm text-white"
+                style={{ background: brand.primary }}
+              >
+                {skinTypeLabel}
+              </span>
+            </div>
           </div>
-        </div>
+        )}
 
         {profile.skinConcerns?.length > 0 && (
           <div>
             <div className="text-sm font-semibold mb-1">{t.concerns}</div>
             <div className="flex flex-wrap gap-2">
               {profile.skinConcerns.map((concern) => (
+                <span
+                  key={concern.id}
+                  className="px-3 py-1.5 rounded-xl border text-sm text-white"
+                  style={{ background: brand.primary }}
+                >
+                  {isRTL ? concern.nameAr : concern.nameEn}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {hairType && (
+          <div>
+            <div className="text-sm font-semibold mb-1">{t.hairType}</div>
+            <div className="flex flex-wrap gap-2">
+              <span
+                className="px-3 py-1.5 rounded-xl border text-sm text-white"
+                style={{ background: brand.primary }}
+              >
+                {isRTL ? hairType.nameAr : hairType.nameEn}
+              </span>
+            </div>
+          </div>
+        )}
+
+        {hairConcerns.length > 0 && (
+          <div>
+            <div className="text-sm font-semibold mb-1">{t.hairConcerns}</div>
+            <div className="flex flex-wrap gap-2">
+              {hairConcerns.map((concern) => (
                 <span
                   key={concern.id}
                   className="px-3 py-1.5 rounded-xl border text-sm text-white"
@@ -121,13 +158,25 @@ export default function BeautyProfileCard({ brand, lang, t }: BeautyProfileCardP
         )}
       </div>
 
-      <Link
-        href={getLocalizedPath('/catalog?personalized=1', lang)}
-        className="inline-block mt-3 px-4 py-2 rounded-2xl text-white font-semibold"
-        style={{ background: brand.primary }}
-      >
-        {t.cta}
-      </Link>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Link
+          href={getLocalizedPath('/catalog?personalized=1', lang)}
+          className="inline-block px-4 py-2 rounded-2xl text-white font-semibold"
+          style={{ background: brand.primary }}
+        >
+          {t.cta}
+        </Link>
+        {hasHair && (
+          // Recommended + productType=hair ranks hair products by the saved hair type.
+          <Link
+            href={getLocalizedPath('/catalog?productType=hair&recommended=true', lang)}
+            className="inline-block px-4 py-2 rounded-2xl border-2 font-semibold"
+            style={{ borderColor: brand.primary, color: brand.primary }}
+          >
+            {t.ctaHair}
+          </Link>
+        )}
+      </div>
     </section>
   );
 }

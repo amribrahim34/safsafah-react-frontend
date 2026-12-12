@@ -19,7 +19,9 @@
   "productBadges": {
     "activeIngredients": "المكونات النشطة",
     "skinConcerns": "مشاكل البشرة",
-    "idealFor": "مثالي لـ"
+    "hairConcerns": "مشاكل الشعر",
+    "idealFor": "مثالي لـ",
+    "idealForHair": "مناسب لنوع الشعر"
   },
   "productDescription": {
     "fullDetails": "التفاصيل الكاملة",

@@ -4,9 +4,16 @@ import Link from 'next/link';
 import { CheckCircle2, UserRound } from 'lucide-react';
 import ProductGrid from '@/components/products/ProductGrid';
 import { BRAND } from '@/content/brand';
-import { buildAuthUrl } from '@/lib/auth-redirect';
+import { useAuthModal } from '@/hooks/useAuthModal';
 import type { BeautyQuestionnaireOptions } from '@/types/models/beauty-profile';
-import { buildResultsQuery, type QuizFormData } from '../_lib/quizState';
+import {
+  activeBranch,
+  buildResultsQuery,
+  hasHairBranch,
+  selectedConcernIds,
+  selectedTypeId,
+  type QuizFormData,
+} from '../_lib/quizState';
 import { useQuizMatches } from '../_hooks/useQuizMatches';
 import { useQuizText } from '../_hooks/useQuizText';
 import StickyBar from './StickyBar';
@@ -22,31 +29,40 @@ interface QuizResultsProps {
 const primaryLink =
   'inline-flex h-12 w-full items-center justify-center rounded-xl bg-brand px-6 font-semibold text-white transition-colors hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
 
-/** The payoff: the answers as a skin profile, and the products that fit it. */
+/** The payoff: the answers as a skin or hair profile, and the products that fit it. */
 export default function QuizResults({ form, options, saved, onRetake }: QuizResultsProps) {
   const { lang, t } = useQuizText();
-  const { matches, retry } = useQuizMatches(form, saved);
+  const openAuth = useAuthModal();
+  // productType goes out only once the backend offers hair answers, i.e. knows product types.
+  const withProductType = hasHairBranch(options);
+  const { matches, retry } = useQuizMatches(form, saved, withProductType);
+  const isHair = activeBranch(form) === 'hair';
 
   const name = (item: { nameAr: string; nameEn: string }) => (lang === 'ar' ? item.nameAr : item.nameEn);
-  const skinType = options.skinTypes.find((s) => s.id === form.skinTypeId);
-  const concerns = options.skinConcerns.filter((c) => form.skinConcernIds.includes(c.id));
+  const typeId = selectedTypeId(form);
+  const concernIds = selectedConcernIds(form);
+  const type = (isHair ? options.hairTypes : options.skinTypes).find((s) => s.id === typeId);
+  const concerns = (isHair ? options.hairConcerns : options.skinConcerns).filter((c) =>
+    concernIds.includes(c.id),
+  );
+  const title = isHair ? t('results.titleHair') : t('results.title');
   const preferred = options.activeIngredients.filter((i) => form.preferredIngredientIds.includes(i.id));
   const avoided = options.activeIngredients.filter((i) => form.avoidedIngredientIds.includes(i.id));
 
   const catalogHref = (recommended: boolean) =>
-    `/${lang}/catalog?${buildResultsQuery(form, recommended)}`;
+    `/${lang}/catalog?${buildResultsQuery(form, recommended, withProductType)}`;
   const recommendedUsed = matches.status === 'ready' && matches.recommended;
   const total = matches.status === 'ready' ? matches.total : null;
 
   return (
     <div className="quiz-step-in">
       <h2 tabIndex={-1} className="sr-only">
-        {t('results.title')}
+        {title}
       </h2>
 
-      <section aria-label={t('results.title')} className="rounded-3xl bg-brand-ink p-5 text-white md:p-6">
-        <p className="text-sm text-white/75">{t('results.skinType')}</p>
-        <p className="mt-0.5 text-3xl font-extrabold leading-tight">{skinType ? name(skinType) : ''}</p>
+      <section aria-label={title} className="rounded-3xl bg-brand-ink p-5 text-white md:p-6">
+        <p className="text-sm text-white/75">{isHair ? t('results.hairType') : t('results.skinType')}</p>
+        <p className="mt-0.5 text-3xl font-extrabold leading-tight">{type ? name(type) : ''}</p>
 
         <p className="mt-5 text-sm text-white/75">{t('results.concerns')}</p>
         <ul className="mt-2 flex flex-wrap gap-2">
@@ -85,7 +101,9 @@ export default function QuizResults({ form, options, saved, onRetake }: QuizResu
       </section>
 
       <section className="mt-6" aria-live="polite">
-        <h3 className="mb-3 text-xl font-bold text-brand-ink">{t('results.productsTitle')}</h3>
+        <h3 className="mb-3 text-xl font-bold text-brand-ink">
+          {isHair ? t('results.productsTitleHair') : t('results.productsTitle')}
+        </h3>
 
         {matches.status === 'loading' && (
           <div role="status" aria-busy="true" className="animate-pulse">
@@ -126,7 +144,9 @@ export default function QuizResults({ form, options, saved, onRetake }: QuizResu
         {matches.status === 'ready' && matches.products.length === 0 && (
           <div className="rounded-2xl border border-neutral-200 p-5 text-center">
             <p className="font-bold text-brand-ink">{t('results.emptyTitle')}</p>
-            <p className="mx-auto mt-1 max-w-sm text-sm text-neutral-700">{t('results.emptyDescription')}</p>
+            <p className="mx-auto mt-1 max-w-sm text-sm text-neutral-700">
+              {isHair ? t('results.emptyDescriptionHair') : t('results.emptyDescription')}
+            </p>
             <Link href={catalogHref(false)} className={`${primaryLink} mx-auto mt-4 max-w-xs`}>
               {t('results.emptyCta')}
             </Link>
@@ -140,12 +160,13 @@ export default function QuizResults({ form, options, saved, onRetake }: QuizResu
           <div className="min-w-0 flex-1">
             <h3 className="font-bold text-brand-ink">{t('results.guestTitle')}</h3>
             <p className="mt-1 text-sm leading-relaxed text-neutral-700">{t('results.guestDescription')}</p>
-            <Link
-              href={buildAuthUrl('login', lang, `/${lang}/quize`)}
+            <button
+              type="button"
+              onClick={() => openAuth({ view: 'login', reason: t('results.guestDescription') })}
               className="mt-3 inline-flex h-11 items-center rounded-xl border-2 border-brand px-5 text-sm font-semibold text-brand transition-colors hover:bg-brand-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               {t('results.signIn')}
-            </Link>
+            </button>
           </div>
         </section>
       )}
