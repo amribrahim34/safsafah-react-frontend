@@ -7,9 +7,7 @@ import { addToCart, addLocalCartItem } from '@/store/slices/cartsSlice';
 import { localStorageManager } from '@/lib/localStorageManager';
 import { showProductToast } from '@/lib/swal';
 import posthog from '@/lib/posthog-client';
-import { addToCart as fbAddToCart, initiateCheckout as fbInitiateCheckout } from '@/lib/fbpixel';
-import { pushAddToCart } from '@/lib/gtmPurchase';
-import { trackTikTokProduct } from '@/lib/tiktok-pixel';
+import { trackAddToCart, trackBeginCheckout, toAnalyticsItem } from '@/lib/analytics';
 import { LANDING_ORDER_SECTION_ID } from './useOrderSectionInView';
 import type { LandingLang, LandingProductBase } from './types';
 import { getFixedT } from '@/lib/i18n-helpers';
@@ -20,7 +18,7 @@ type CartProduct = Pick<LandingProductBase, 'id' | 'nameAr' | 'nameEn' | 'price'
  * Cart behaviour for a landing page hero.
  *
  * - "Add to cart" uses the server cart when signed in and the local (guest) cart otherwise,
- *   tracks the event in PostHog, Meta Pixel and GTM, and opens the mini cart.
+ *   tracks the event in PostHog and the GTM data layer, and opens the mini cart.
  * - "Buy now" does not go to /checkout; it scrolls to the express cash-on-delivery form.
  */
 export function useLandingCartActions(product: CartProduct, lang: LandingLang) {
@@ -53,12 +51,7 @@ export function useLandingCartActions(product: CartProduct, lang: LandingLang) {
         price: product.price,
         quantity,
       });
-      fbAddToCart(
-        { id: product.id, nameEn: product.nameEn, nameAr: product.nameAr, price: product.price },
-        quantity,
-      );
-      pushAddToCart(product, quantity);
-      trackTikTokProduct('AddToCart', product, quantity);
+      trackAddToCart(product, quantity);
 
       document.dispatchEvent(new CustomEvent('open-mini-cart'));
       return true;
@@ -93,7 +86,7 @@ export function useLandingCartActions(product: CartProduct, lang: LandingLang) {
       item_count: 1,
       source: 'landing_hero_buy_now',
     });
-    fbInitiateCheckout(product.price, 1);
+    trackBeginCheckout([toAnalyticsItem(product, 1)], product.price);
     scrollToOrderForm();
   };
 

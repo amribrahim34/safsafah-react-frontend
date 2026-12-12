@@ -6,8 +6,7 @@ import { register, clearError } from '@/store/slices/authSlice';
 import { readNextFromLocation } from '@/lib/auth-redirect';
 import { useLocaleRouter, type Locale } from '@/lib/locale-navigation';
 import posthog from '@/lib/posthog-client';
-import { completeRegistration as fbCompleteRegistration } from '@/lib/fbpixel';
-import { trackTikTokEvent } from '@/lib/tiktok-pixel';
+import { trackSignUp } from '@/lib/analytics';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MOBILE_REGEX = /^(01|\+201)[0-9]{8,10}$/;
@@ -140,8 +139,7 @@ export function useSignupForm(locale: Locale) {
       posthog.capture('user_signed_up', {
         name: name.trim(),
       });
-      fbCompleteRegistration();
-      trackTikTokEvent('CompleteRegistration');
+      trackSignUp('email');
       // The cart is loaded by AuthSyncInitializer after it has merged the guest cart.
       // A second fetchCart here raced with it and could overwrite the merged cart.
       router.push(readNextFromLocation());

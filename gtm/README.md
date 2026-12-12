@@ -1,0 +1,47 @@
+# Google Tag Manager setup (GTM-PNDN4S2Z)
+
+The site code only pushes events to `window.dataLayer` (see `lib/analytics.ts`).
+Every tag (GA4, Google Ads, Meta Pixel, TikTok Pixel) lives in GTM, in the container
+file `safsafah-gtm-container.json` next to this README.
+
+## Events the site pushes
+
+| dataLayer event | When | GA4 | TikTok | Meta |
+|---|---|---|---|---|
+| `gtm.js` (All Pages) | first page load | page_view (Google tag) | PageView | PageView |
+| `virtual_page_view` | client-side route change | (enhanced measurement) | PageView | PageView |
+| `view_item` | product page | view_item | ViewContent | ViewContent |
+| `add_to_cart` | any add to cart | add_to_cart | AddToCart | AddToCart |
+| `add_to_wishlist` | wishlist add | add_to_wishlist | AddToWishlist | AddToWishlist |
+| `begin_checkout` | cart "checkout", landing form, quick order | begin_checkout | InitiateCheckout | InitiateCheckout |
+| `add_payment_info` | checkout submitted (cod / card / wallet) | add_payment_info | AddPaymentInfo | AddPaymentInfo |
+| `purchase` | order placed (once per order id) | purchase | Purchase | Purchase |
+| `sign_up` | account created (email or Google) | sign_up | CompleteRegistration | CompleteRegistration |
+| `login` | Google sign-in of an existing account | login | – | – |
+| `search` | header search | search | Search | Search |
+| `generate_lead` | gift wheel email win | generate_lead | SubmitForm | Lead |
+| `gift_wheel_spin` | gift wheel spin | gift_wheel_spin | – | – |
+
+Ecommerce events carry `ecommerce.currency` (`EGP`), `ecommerce.value` and
+`ecommerce.items[]` (`item_id` in Google Merchant feed format: SKU, or `P<product id>`).
+Pixels use `item_id` as the content id. `purchase` also has `ecommerce.transaction_id`,
+used as the deduplication event id (`order_<id>`).
+
+## Import (about 5 minutes)
+
+1. tagmanager.google.com → container **GTM-PNDN4S2Z** → **Admin** → **Import Container**.
+2. Choose `safsafah-gtm-container.json`, workspace **Existing → Default Workspace**,
+   option **Merge → Rename conflicting tags, triggers and variables**. Confirm.
+3. **Variables** → open `Const - Meta Pixel ID` and put the Meta Pixel ID
+   (the value of `NEXT_PUBLIC_FB_PIXEL_ID` on the server). Until then the Meta tags do nothing.
+   The TikTok (DCE8B53C77UAC0I9EBE0), GA4 (G-XPJ4C7758M) and Google Ads (AW-18167280131) IDs are already filled in.
+4. Optional: **Tags** → `Google Ads - Purchase conversion` is paused. Put the conversion
+   label from Google Ads (Goals → Conversions → your purchase action → Tag setup → Use GTM) and unpause it.
+5. If the container already had its own GA4 / TikTok / Meta tags, pause or delete them so nothing counts twice.
+6. **Preview**: open safsafah.com, view a product, add to cart, check out. In Tag Assistant
+   each event should fire `GA4 - Shopper events`, `TikTok - Events` and `Meta - Events`.
+   TikTok Events Manager → Test events, and Meta Events Manager → Test events, should show them.
+7. **Submit** → Publish.
+
+Publish the container **before** deploying this frontend version: the code no longer loads
+GA4, Meta or TikTok directly.

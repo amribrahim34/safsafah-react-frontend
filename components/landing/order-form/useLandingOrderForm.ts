@@ -6,12 +6,8 @@ import { setAuthData, fetchUserProfile } from '@/store/slices/authSlice';
 import { fetchCart } from '@/store/slices/cartsSlice';
 import { ordersService, ApiException } from '@/lib/api';
 import posthog from '@/lib/posthog-client';
-import {
-  addToCart as fbAddToCart,
-  initiateCheckout as fbInitiateCheckout,
-} from '@/lib/fbpixel';
-import { pushAddToCart, resolveMerchantItemId } from '@/lib/gtmPurchase';
-import { trackTikTokProduct, trackTikTokItems } from '@/lib/tiktok-pixel';
+import { resolveMerchantItemId } from '@/lib/gtmPurchase';
+import { trackAddToCart, trackBeginCheckout, toAnalyticsItem } from '@/lib/analytics';
 import { normalizeEgyptianMobile } from '@/lib/phone';
 import { getOrderErrorMessage, toAuthUser, trackPurchase, type TrackableOrder } from '@/lib/order-helpers';
 import { calculateShipping, type LandingBundle, type LandingLang, type LandingProductMeta } from '../types';
@@ -102,38 +98,22 @@ export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderF
       quantity: units,
       source: FORM_SOURCE,
     });
-    fbAddToCart(
-      { id: product.id, nameEn: product.nameEn, nameAr: product.nameAr, price: subtotal },
-      units,
-    );
-    pushAddToCart(
-      {
-        id: product.id,
-        sku: product.sku,
-        nameEn: product.nameEn,
-        nameAr: product.nameAr,
-        brand: product.brand,
-        price: unitPrice,
-      },
-      units,
-    );
-    trackTikTokProduct(
-      'AddToCart',
-      { id: product.id, nameAr: product.nameAr, nameEn: product.nameEn, price: unitPrice },
-      units,
-    );
+    const analyticsProduct = {
+      id: product.id,
+      sku: product.sku,
+      nameEn: product.nameEn,
+      nameAr: product.nameAr,
+      brand: product.brand,
+      price: unitPrice,
+    };
+    trackAddToCart(analyticsProduct, units);
     posthog.capture('checkout_started', {
       product_id: product.id,
       cart_total: totalPrice,
       item_count: units,
       source: FORM_SOURCE,
     });
-    fbInitiateCheckout(totalPrice, units);
-    trackTikTokItems(
-      'InitiateCheckout',
-      [{ id: product.id, nameAr: product.nameAr, nameEn: product.nameEn, price: unitPrice, quantity: units }],
-      totalPrice,
-    );
+    trackBeginCheckout([toAnalyticsItem(analyticsProduct, units)], totalPrice);
   };
 
   const resetForm = () => {

@@ -7,15 +7,13 @@ import { localStorageManager } from '@/lib/localStorageManager';
 import { showProductToast } from '@/lib/swal';
 import { useTranslation } from 'react-i18next';
 import posthog from '@/lib/posthog-client';
-import { addToWishlist as fbAddToWishlist } from '@/lib/fbpixel';
-import { trackTikTokProduct } from '@/lib/tiktok-pixel';
-import type { TikTokProductData } from '@/lib/tiktok-pixel';
+import { trackAddToWishlist, type AnalyticsProduct } from '@/lib/analytics';
 
 export function useCardWishlist(
   productId: number,
   isInWishlistProp: boolean,
   lang: 'ar' | 'en',
-  product?: TikTokProductData,
+  product?: AnalyticsProduct,
 ) {
   const { t } = useTranslation('products');
   const dispatch = useAppDispatch();
@@ -53,8 +51,7 @@ export function useCardWishlist(
         posthog.capture(isInWishlist ? 'wishlist_item_removed' : 'wishlist_item_added', {
           product_id: productId,
         });
-        if (!isInWishlist) fbAddToWishlist({ id: productId });
-        if (!isInWishlist) trackTikTokProduct('AddToWishlist', product ?? { id: productId });
+        if (!isInWishlist) trackAddToWishlist(product ?? { id: productId });
         setHasInteracted(true);
         setOptimistic(null);
       } catch (error) {
@@ -71,7 +68,7 @@ export function useCardWishlist(
       }
       localStorageManager.setWishlistItems(currentItems);
       dispatch(toggleLocalItem(productId));
-      if (next) trackTikTokProduct('AddToWishlist', product ?? { id: productId });
+      if (next) trackAddToWishlist(product ?? { id: productId });
       setHasInteracted(true);
       setOptimistic(null);
       showProductToast(

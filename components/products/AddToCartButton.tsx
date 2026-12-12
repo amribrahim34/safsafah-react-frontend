@@ -6,10 +6,9 @@ import { getLocalizedPath } from "@/lib/locale-navigation";
 import { useProductCart } from "@/hooks/useProductCart";
 import { useCardCart } from "@/hooks/useCardCart";
 import { useAppSelector } from "@/store/hooks";
-import { pushAddToCart } from "@/lib/gtmPurchase";
 import type { Product } from "@/types/models/product";
 import type { BrandColors } from "@/types/models/brand";
-import type { TikTokProductData } from "@/lib/tiktok-pixel";
+import type { AnalyticsProduct } from "@/lib/analytics";
 
 type Variant = "card" | "detail";
 
@@ -28,7 +27,7 @@ interface AddToCartButtonProps {
    */
   outOfStock?: boolean;
   /** Details for analytics when only the product ID is needed for cart behavior. */
-  analyticsProduct?: TikTokProductData;
+  analyticsProduct?: AnalyticsProduct;
   onSuccess?: () => void;
 }
 
@@ -66,7 +65,7 @@ export default function AddToCartButton({
     isInCart: cardInCart,
     isLoading: cardLoading,
     handleAddToCart: handleCardAdd,
-  } = useCardCart(productId, langKey, analyticsProduct);
+  } = useCardCart(productId, langKey, product ?? analyticsProduct);
 
   const isOutOfStock =
     outOfStock ?? (product?.inStock === false || (product?.stock != null && product.stock < 1));
@@ -86,9 +85,7 @@ export default function AddToCartButton({
         onSuccess?.();
       });
     } else {
-      if (product && !cardInCart) {
-        pushAddToCart(product, 1);
-      }
+      // useCardCart reports add_to_cart once the item is really in the cart.
       handleCardAdd();
       onSuccess?.();
     }

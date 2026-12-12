@@ -3,7 +3,7 @@ import { useRef, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import type { TFunction } from 'i18next';
 import posthog from '@/lib/posthog-client';
-import { resolveMerchantItemId } from '@/lib/gtmPurchase';
+import { resolveMerchantItemId, type PurchaseItem } from '@/lib/gtmPurchase';
 import { ordersService, ApiException } from '@/lib/api';
 import { localStorageManager } from '@/lib/localStorageManager';
 import { normalizeEgyptianMobile } from '@/lib/phone';
@@ -12,7 +12,7 @@ import { useAppDispatch } from '@/store/hooks';
 import { fetchCart, clearLocalCart } from '@/store/slices/cartsSlice';
 import { createOrder } from '@/store/slices/ordersSlice';
 import { setAuthData } from '@/store/slices/authSlice';
-import { trackTikTokEvent } from '@/lib/tiktok-pixel';
+import { trackAddPaymentInfo } from '@/lib/analytics';
 import type { CartResponse, Order } from '@/types';
 import type { CreateOrderApiRequest } from '@/types/models/order';
 import type { AddressResponse } from '@/types/models/common';
@@ -86,9 +86,23 @@ export function usePlaceOrder({
 
     if (!validateAll()) return;
 
-    if (payment !== 'cod') {
-      trackTikTokEvent('AddPaymentInfo');
-    }
+    // The same lines are reported with the order if the API response has no items.
+    const checkoutItems: PurchaseItem[] = isGuest
+      ? guestLines.map((l) => ({
+          item_id: resolveMerchantItemId(l.productId),
+          item_name: l.name,
+          item_brand: '',
+          price: l.price,
+          quantity: l.quantity,
+        }))
+      : (cart?.items ?? []).map((item) => ({
+          item_id: resolveMerchantItemId(item.productId),
+          item_name: item.productNameEn || item.productNameAr || '',
+          item_brand: '',
+          price: item.quantity > 0 ? item.subtotal / item.quantity : item.productPrice,
+          quantity: item.quantity,
+        }));
+    trackAddPaymentInfo(payment, checkoutItems, total);
 
     if (payment === "wallet") {
       const walletParams = new URLSearchParams({
@@ -186,21 +200,7 @@ export function usePlaceOrder({
         order: orderResult as TrackableOrder | undefined,
         fallbackTotal: total,
         fallbackShipping: shipping,
-        fallbackItems: isGuest
-          ? guestLines.map((l) => ({
-              item_id: resolveMerchantItemId(l.productId),
-              item_name: l.name,
-              item_brand: '',
-              price: l.price,
-              quantity: l.quantity,
-            }))
-          : (cart?.items ?? []).map((item) => ({
-              item_id: resolveMerchantItemId(item.productId),
-              item_name: item.productNameEn || item.productNameAr || '',
-              item_brand: '',
-              price: item.quantity > 0 ? item.subtotal / item.quantity : item.productPrice,
-              quantity: item.quantity,
-            })),
+        fallbackItems: checkoutItems,
       });
 
       // Signed-in shoppers: refresh the (now empty) server cart. For a guest the sign-in above
