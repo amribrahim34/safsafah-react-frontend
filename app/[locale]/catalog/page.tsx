@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { buildAlternates, NOINDEX_ROBOTS } from '@/lib/seo';
+import { NOINDEX_ROBOTS } from '@/lib/seo';
 import CatalogClient from './_components/CatalogClient';
 import { validateCatalogRequest, type RawSearchParams } from './_lib/validateCatalogParams';
 import { getFixedT } from '@/lib/i18n-helpers';
@@ -32,7 +32,8 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: buildAlternates(locale, '/catalog'),
+    // No canonical or hreflang: the catalog and every filtered variant stay out of the index, and
+    // pointing them at another URL would only send search engines a second, conflicting signal.
     robots: NOINDEX_ROBOTS,
   };
 }
