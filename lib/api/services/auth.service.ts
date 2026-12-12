@@ -12,6 +12,8 @@ import type {
   LoginRequest,
   RegisterRequest,
   AuthResponse,
+  GoogleLoginRequest,
+  GoogleAuthResponse,
   ForgotPasswordRequest,
   ResetPasswordRequest,
   ApiResponse,
@@ -39,6 +41,17 @@ export const authService = {
    */
   async register(userData: RegisterRequest): Promise<AuthResponse> {
     const { data } = await apiClient.post<AuthResponse>('/auth/register', userData);
+    return data;
+  },
+
+  /**
+   * Signs in (or signs up) with a Google ID token from Google Identity Services
+   * @param payload - The Google credential (ID token)
+   * @returns Authentication response, plus is_new_user
+   * @note Token storage is handled by Redux slice
+   */
+  async loginWithGoogle(payload: GoogleLoginRequest): Promise<GoogleAuthResponse> {
+    const { data } = await apiClient.post<GoogleAuthResponse>('/auth/google', payload);
     return data;
   },
 

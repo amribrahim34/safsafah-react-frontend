@@ -57,6 +57,8 @@ export type {
   LoginRequest,
   RegisterRequest,
   AuthResponse,
+  GoogleLoginRequest,
+  GoogleAuthResponse,
 } from './api/auth.types';
 
 export type { ApiError, HttpMethod } from './api/common.types';
