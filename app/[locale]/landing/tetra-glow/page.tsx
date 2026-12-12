@@ -1,3 +1,4 @@
+import { getLandingProduct } from '@/lib/api/server/landing';
 import React from 'react';
 import { LandingPageShell } from '@/components/landing/LandingPageShell';
 import { LandingClosingSections } from '@/components/landing/sections/LandingClosingSections';
@@ -26,10 +27,10 @@ export function generateMetadata(props: LandingPageProps) {
 
 export default async function TetraGlowLandingPage({ params }: LandingPageProps) {
   const lang = await resolveLandingLang(params);
-  const { product } = TETRA_GLOW_LANDING;
+  const product = await getLandingProduct(TETRA_GLOW_LANDING.product);
 
   return (
-    <LandingPageShell config={TETRA_GLOW_LANDING} lang={lang}>
+    <LandingPageShell config={{ ...TETRA_GLOW_LANDING, product }} lang={lang}>
       <TetraGlowHero product={product} lang={lang} />
       <LandingPillars lang={lang} content={TETRA_GLOW_PILLARS} />
       <TetraGlowDescription product={product} lang={lang} />

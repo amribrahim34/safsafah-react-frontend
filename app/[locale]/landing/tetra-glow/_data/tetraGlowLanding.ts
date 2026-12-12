@@ -1,3 +1,4 @@
+import { offerPriceText } from '@/lib/landing-offer';
 import type { LandingPageConfig } from '@/lib/landing-seo';
 import type { TetraGlowProductData } from '../_types';
 import { TETRA_GLOW_DATA } from './tetraGlowData';
@@ -10,10 +11,10 @@ export const TETRA_GLOW_LANDING: LandingPageConfig<TetraGlowProductData> = {
   path: '/landing/tetra-glow',
   seo: {
     title: (isAr) => (isAr ? `${product.nameAr} | صفصافة` : `${product.nameEn} | Safsafah`),
-    description: (isAr) =>
+    description: (isAr, offer) =>
       isAr
-        ? `تسوقي الآن ${product.nameAr} من صفصافة بأفضل سعر في مصر — ${product.price} جنيه فقط (بدلاً من ${product.originalPrice} جنيه). تركيبة رباعية الفعالية لتفتيح وتوحيد لون المناطق الحساسة والبكيني والإبطين بأمان ونعومة فائقة. توصيل خلال 3 إلى 7 أيام والدفع عند الاستلام في جميع محافظات مصر.`
-        : `Shop ${product.nameEn} at Safsafah Egypt — only ${product.price} EGP (was ${product.originalPrice} EGP). Quad-action dermatological formula to safely brighten and unify delicate intimate zones and underarms. Delivery in 3-7 days & Cash on Delivery across all Egypt governorates.`,
+        ? `تسوقي الآن ${product.nameAr} من صفصافة${offerPriceText(offer, isAr)}. تركيبة رباعية الفعالية لتفتيح وتوحيد لون المناطق الحساسة والبكيني والإبطين بأمان ونعومة فائقة. توصيل خلال 3 إلى 7 أيام والدفع عند الاستلام في جميع محافظات مصر.`
+        : `Shop ${product.nameEn} at Safsafah Egypt${offerPriceText(offer, isAr)}. Quad-action dermatological formula to safely brighten and unify delicate intimate zones and underarms. Delivery in 3-7 days & Cash on Delivery across all Egypt governorates.`,
     keywords: (isAr) =>
       isAr
         ? [

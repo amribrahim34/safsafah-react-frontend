@@ -1,3 +1,4 @@
+import { getLandingProduct } from '@/lib/api/server/landing';
 import React from 'react';
 import { LandingPageShell } from '@/components/landing/LandingPageShell';
 import { LandingClosingSections } from '@/components/landing/sections/LandingClosingSections';
@@ -28,10 +29,10 @@ export function generateMetadata(props: LandingPageProps) {
 
 export default async function VichyNormadermLandingPage({ params }: LandingPageProps) {
   const lang = await resolveLandingLang(params);
-  const { product } = VICHY_NORMADERM_LANDING;
+  const product = await getLandingProduct(VICHY_NORMADERM_LANDING.product);
 
   return (
-    <LandingPageShell config={VICHY_NORMADERM_LANDING} lang={lang}>
+    <LandingPageShell config={{ ...VICHY_NORMADERM_LANDING, product }} lang={lang}>
       <VichyNormadermHero product={product} lang={lang} />
       <VichyNormadermHighlights lang={lang} />
       <VichyNormadermDescription product={product} lang={lang} />

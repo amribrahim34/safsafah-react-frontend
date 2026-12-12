@@ -1,3 +1,4 @@
+import { getLandingProduct } from '@/lib/api/server/landing';
 import React from 'react';
 import { LandingPageShell } from '@/components/landing/LandingPageShell';
 import { LandingClosingSections } from '@/components/landing/sections/LandingClosingSections';
@@ -22,10 +23,10 @@ export function generateMetadata(props: LandingPageProps) {
 
 export default async function CicaplastLandingPage({ params }: LandingPageProps) {
   const lang = await resolveLandingLang(params);
-  const { product } = CICAPLAST_LANDING;
+  const product = await getLandingProduct(CICAPLAST_LANDING.product);
 
   return (
-    <LandingPageShell config={CICAPLAST_LANDING} lang={lang}>
+    <LandingPageShell config={{ ...CICAPLAST_LANDING, product }} lang={lang}>
       <CicaplastHero product={product} lang={lang} />
       <LandingPillars lang={lang} content={CICAPLAST_PILLARS} />
       <CicaplastDescription product={product} lang={lang} />

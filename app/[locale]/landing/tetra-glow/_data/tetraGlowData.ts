@@ -8,13 +8,8 @@ export const TETRA_GLOW_DATA: TetraGlowProductData = {
   taglineAr: 'تركيبة متطورة رباعية الفعالية لتفتيح وتوحيد لون المناطق الحساسة بأمان ونعومة فائقة',
   taglineEn: 'Advanced Quad-Action Formula for Safe, Gentle & Luminous Sensitive Zone Brightening',
   size: '50 gm / 1.76 oz',
-  price: 418,
-  originalPrice: 522,
-  discountPercentage: 20,
   rating: 4.9,
   ratingCount: 148,
-  inStock: true,
-  stockCount: 14,
   highlightsAr: [
     'تفتيح تدريجي آمن وفعال للبقع والتصبغات الناتجة عن الاحتكاك وتغير الهرمونات',
     'غني بمركب اللوميسكين (Lumiskin) وحمض الترانيكساميك لتثبيط صبغة الميلانين',

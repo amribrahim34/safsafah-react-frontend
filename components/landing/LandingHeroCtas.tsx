@@ -1,14 +1,17 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { ShoppingCart, Zap } from 'lucide-react';
 import { AnimatedCtaRing } from './AnimatedCtaRing';
 import { LandingPriceNote } from './LandingPriceNote';
 import type { LandingLang } from './types';
+import { isOrderable, type LandingOffer } from '@/lib/landing-offer';
 import { getFixedT } from '@/lib/i18n-helpers';
 
 interface LandingHeroCtasProps {
   lang: LandingLang;
+  offer: LandingOffer;
   isAdding: boolean;
   onBuyNow: () => void;
   onAddToCart: () => void;
@@ -20,6 +23,7 @@ interface LandingHeroCtasProps {
 /** Buy now (cash on delivery), add to cart and "jump to the form" buttons of a landing hero. */
 export function LandingHeroCtas({
   lang,
+  offer,
   isAdding,
   onBuyNow,
   onAddToCart,
@@ -28,6 +32,22 @@ export function LandingHeroCtas({
 }: LandingHeroCtasProps) {
   const t = getFixedT(lang, 'landingShared');
   const buyLabel = t('landingHeroCtas.orderNowCashOnDelivery');
+
+  if (!isOrderable(offer)) {
+    return (
+      <div className="space-y-3 pt-2">
+        <p className="rounded-xl bg-stone-100 px-4 py-3 text-center text-sm font-bold text-neutral-700">
+          {offer.listed ? t('landingOffer.outOfStockNotice') : t('landingOffer.unavailableNotice')}
+        </p>
+        <Link
+          href={`/${lang}/catalog`}
+          className="flex w-full items-center justify-center rounded-xl bg-teal-700 px-6 py-3.5 text-sm sm:text-base font-extrabold text-white hover:bg-teal-800"
+        >
+          {t('landingOffer.browseProducts')}
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-3 pt-2">

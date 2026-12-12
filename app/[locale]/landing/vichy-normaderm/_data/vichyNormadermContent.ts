@@ -109,5 +109,5 @@ export const VICHY_NORMADERM_TESTIMONIALS: LandingTestimonialsContent = {
     { stars: 2, percent: 1 },
     { stars: 1, percent: 5 },
   ],
-  sourceNote: { ar: '(نون)', en: '(Noon)' },
+  source: { ar: 'نون مصر', en: 'Noon Egypt' },
 };

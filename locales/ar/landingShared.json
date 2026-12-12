@@ -2,10 +2,6 @@
   "bundleSelector": {
     "freeShipping": "شحن مجاني"
   },
-  "landingCountdown": {
-    "flashOfferEndsToday": "ينتهي عرض الخصم 10٪ اليوم خلال:",
-    "flashOfferEndsIn": "ينتهي عرض الخصم 10٪ خلال:"
-  },
   "landingGallery": {
     "zoomImage": "تكبير الصورة",
     "previousImage": "الصورة السابقة",
@@ -79,7 +75,9 @@
   },
   "landingTestimonials": {
     "verifiedBuyer": "شراء مؤكد",
-    "verifiedWithSource": "شراء مؤكد · {{source}}"
+    "verifiedWithSource": "شراء مؤكد · {{source}}",
+    "fromSource": "التقييمات والمراجعات دي منقولة من موقع {{source}}، ومش من عملاء صفصافة.",
+    "ratingsOnSource": "{{count}} تقييم على {{source}}"
   },
   "useLandingCartActions": {
     "addedToCartSuccessfully": "تمت إضافة المنتج إلى السلة بنجاح"
@@ -95,5 +93,13 @@
     "phoneInvalid": "رقم الهاتف غير صحيح — اكتبي 11 رقمًا يبدأ بـ 010 أو 011 أو 012 أو 015",
     "addressRequired": "العنوان مطلوب",
     "addressTooShort": "يرجى كتابة عنوانك بشكل أوضح"
+  },
+  "landingOffer": {
+    "inStock": "متوفر الآن",
+    "outOfStock": "غير متوفر حاليًا",
+    "unavailable": "غير متاح للبيع حاليًا",
+    "outOfStockNotice": "المنتج خلص من المخزن حاليًا.",
+    "unavailableNotice": "المنتج غير متاح للطلب حاليًا.",
+    "browseProducts": "تصفحي منتجات تانية"
   }
 }

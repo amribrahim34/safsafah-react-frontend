@@ -2,10 +2,6 @@
   "bundleSelector": {
     "freeShipping": "Free Shipping"
   },
-  "landingCountdown": {
-    "flashOfferEndsToday": "10% Flash Offer Ends Today In:",
-    "flashOfferEndsIn": "10% Flash Offer Ends In:"
-  },
   "landingGallery": {
     "zoomImage": "Zoom Image",
     "previousImage": "Previous Image",
@@ -79,7 +75,9 @@
   },
   "landingTestimonials": {
     "verifiedBuyer": "Verified Buyer",
-    "verifiedWithSource": "Verified · {{source}}"
+    "verifiedWithSource": "Verified · {{source}}",
+    "fromSource": "These ratings and reviews are from {{source}}, not from Safsafah customers.",
+    "ratingsOnSource": "{{count}} ratings on {{source}}"
   },
   "useLandingCartActions": {
     "addedToCartSuccessfully": "Added to cart successfully"
@@ -95,5 +93,13 @@
     "phoneInvalid": "Invalid number — enter 11 digits starting with 010, 011, 012, or 015",
     "addressRequired": "Address is required",
     "addressTooShort": "Please enter a more complete address"
+  },
+  "landingOffer": {
+    "inStock": "In stock",
+    "outOfStock": "Out of stock",
+    "unavailable": "Currently unavailable",
+    "outOfStockNotice": "This product is out of stock right now.",
+    "unavailableNotice": "This product cannot be ordered right now.",
+    "browseProducts": "Browse other products"
   }
 }

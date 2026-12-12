@@ -1,3 +1,4 @@
+import { offerPriceText } from '@/lib/landing-offer';
 import type { LandingPageConfig } from '@/lib/landing-seo';
 import type { VichyNormadermProductData } from '../_types';
 import { VICHY_NORMADERM_DATA } from './vichyNormadermData';
@@ -10,10 +11,10 @@ export const VICHY_NORMADERM_LANDING: LandingPageConfig<VichyNormadermProductDat
   path: '/landing/vichy-normaderm',
   seo: {
     title: (isAr) => (isAr ? `${product.nameAr} | صفصافة` : `${product.nameEn} | Safsafah`),
-    description: (isAr) =>
+    description: (isAr, offer) =>
       isAr
-        ? `تسوقي الآن ${product.nameAr} من صفصافة بأفضل سعر في مصر — ${product.price} جنيه فقط (بدلاً من ${product.originalPrice} جنيه بخصم ${product.discountPercentage}٪). جل منقي بقاعدة نباتية خالٍ من السلفات والصابون والكحول بدرجة حموضة 5.5 مع حمض الساليسيليك ومعادن الزنك والنحاس والبروبيوتيك. توصيل خلال 3 إلى 7 أيام والدفع عند الاستلام.`
-        : `Shop ${product.nameEn} at Safsafah Egypt — only ${product.price} EGP (was ${product.originalPrice} EGP, save ${product.discountPercentage}%). Sulfate-, soap- & alcohol-free purifying gel at physiological pH 5.5 with Salicylic Acid, Zinc & Copper minerals & Bifidus probiotic. Delivery in 3-7 days & Cash on Delivery.`,
+        ? `تسوقي الآن ${product.nameAr} من صفصافة${offerPriceText(offer, isAr)}. جل منقي بقاعدة نباتية خالٍ من السلفات والصابون والكحول بدرجة حموضة 5.5 مع حمض الساليسيليك ومعادن الزنك والنحاس والبروبيوتيك. توصيل خلال 3 إلى 7 أيام والدفع عند الاستلام.`
+        : `Shop ${product.nameEn} at Safsafah Egypt${offerPriceText(offer, isAr)}. Sulfate-, soap- & alcohol-free purifying gel at physiological pH 5.5 with Salicylic Acid, Zinc & Copper minerals & Bifidus probiotic. Delivery in 3-7 days & Cash on Delivery.`,
     keywords: (isAr) =>
       isAr
         ? [

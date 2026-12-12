@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
-import type { LandingLang, Bilingual, LandingProductBase } from '@/components/landing/types';
+import type { LandingLang, Bilingual, LandingProductBase, LandingProductContent } from '@/components/landing/types';
+import { getLandingProduct } from '@/lib/api/server/landing';
+import type { LandingOffer } from '@/lib/landing-offer';
 import { buildOfferShippingDetails } from '@/lib/seo';
 import { buildReturnPolicy } from '@/lib/return-policy';
 import { ogLocaleFor } from '@/lib/locale-codes';
@@ -9,13 +11,14 @@ import { getFixedT } from '@/lib/i18n-helpers';
  * Everything the SEO layer needs to know about one landing page. Each landing page declares
  * one of these next to its product data, so metadata and structured data live in one place.
  */
-export interface LandingPageConfig<P extends LandingProductBase = LandingProductBase> {
+export interface LandingPageConfig<P extends LandingProductContent = LandingProductContent> {
   product: P;
   /** Route below the locale segment, e.g. `/landing/tetra-glow`. */
   path: string;
   seo: {
     title: (isAr: boolean) => string;
-    description: (isAr: boolean) => string;
+    /** `offer` is the live price: build any price wording from it. */
+    description: (isAr: boolean, offer: LandingOffer) => string;
     keywords: (isAr: boolean) => string[];
     /** Used for Open Graph / Twitter when the product has no gallery image. */
     fallbackImage: string;
@@ -62,10 +65,11 @@ export async function buildLandingMetadata(
   const { locale } = await params;
   const isAr = locale === 'ar';
   const t = getFixedT(locale, 'landingShared');
-  const { product, path, seo } = config;
+  const { path, seo } = config;
+  const product = await getLandingProduct(config.product);
 
   const title = seo.title(isAr);
-  const description = seo.description(isAr);
+  const description = seo.description(isAr, product);
   const base = siteUrl();
   const canonicalUrl = `${base}/${locale}${path}`;
   const mainImage = `${base}${product.images[0]?.src || seo.fallbackImage}`;
@@ -111,20 +115,24 @@ export async function buildLandingMetadata(
       'geo.placename': 'Egypt',
       'geo.position': '26.8206;30.8025',
       ICBM: '26.8206, 30.8025',
-      // Price signals for search parsers.
-      'product:price:amount': String(product.price),
-      'product:price:currency': 'EGP',
-      'product:sale_price:amount': String(product.price),
-      'product:original_price:amount': String(product.originalPrice),
-      'product:availability': product.inStock ? 'in stock' : 'out of stock',
-      'product:condition': 'new',
-      'product:price_valid_until': priceValidUntil(),
+      // Price signals for search parsers, only while the product is actually sold.
+      ...(product.listed && {
+        'product:price:amount': String(product.price),
+        'product:price:currency': 'EGP',
+        ...(product.discountPercentage > 0 && {
+          'product:sale_price:amount': String(product.price),
+          'product:original_price:amount': String(product.originalPrice),
+        }),
+        'product:availability': product.inStock ? 'in stock' : 'out of stock',
+        'product:condition': 'new',
+        'product:price_valid_until': priceValidUntil(),
+      }),
     },
   };
 }
 
 /** Product, BreadcrumbList and FAQPage structured data for one landing page. */
-export function buildLandingJsonLd(config: LandingPageConfig, lang: LandingLang) {
+export function buildLandingJsonLd(config: LandingPageConfig<LandingProductBase>, lang: LandingLang) {
   const isAr = lang === 'ar';
   const t = getFixedT(lang, 'landingShared');
   const { product, path, schema, breadcrumb } = config;
@@ -158,22 +166,8 @@ export function buildLandingJsonLd(config: LandingPageConfig, lang: LandingLang)
       shippingDetails: buildOfferShippingDetails(),
       seller: { '@type': 'Organization', name: 'Safsafah', url: base },
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: product.rating,
-      reviewCount: product.ratingCount,
-      bestRating: 5,
-      worstRating: 1,
-    },
-    ...(product.reviews.length > 0 && {
-      review: product.reviews.map((r) => ({
-        '@type': 'Review',
-        author: { '@type': 'Person', name: isAr ? r.authorAr || r.author : r.author },
-        reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5, worstRating: 1 },
-        reviewBody: isAr ? r.commentAr : r.commentEn,
-        name: isAr ? r.titleAr : r.titleEn,
-      })),
-    }),
+    // No aggregateRating or review here on purpose: the ratings shown on these pages were collected
+    // on another site (Noon), and Google does not allow marking those up as this store's reviews.
   };
 
   const breadcrumbJsonLd = {
@@ -196,5 +190,6 @@ export function buildLandingJsonLd(config: LandingPageConfig, lang: LandingLang)
     })),
   };
 
-  return [productJsonLd, breadcrumbJsonLd, faqJsonLd];
+  // A Product without a price is invalid, so an unlisted product gets none.
+  return [...(product.listed ? [productJsonLd] : []), breadcrumbJsonLd, faqJsonLd];
 }

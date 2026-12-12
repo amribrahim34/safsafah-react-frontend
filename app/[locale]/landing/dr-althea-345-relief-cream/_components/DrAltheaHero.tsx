@@ -6,16 +6,19 @@ import { LandingGallery } from '@/components/landing/LandingGallery';
 import { LandingHeroCtas } from '@/components/landing/LandingHeroCtas';
 import { LandingReassuranceRow } from '@/components/landing/LandingReassuranceRow';
 import { useLandingCartActions } from '@/components/landing/useLandingCartActions';
+import { LandingPrice } from '@/components/landing/LandingPrice';
+import { LandingStockBadge } from '@/components/landing/LandingStockBadge';
+import type { LandingOffer } from '@/lib/landing-offer';
 import type { LandingLang } from '@/components/landing/types';
-import { LandingCountdown } from '@/components/landing/LandingCountdown';
 import Stars from '@/components/ui/Stars';
 import type { DrAlthea345ProductData } from '../_types';
-import { intlLocaleFor } from '@/lib/locale-codes';
+import { getFixedT } from '@/lib/i18n-helpers';
+import { DR_ALTHEA_345_TESTIMONIALS } from '../_data/drAlthea345Content';
 import { pick } from '@/components/landing/pick';
 import { DR_ALTHEA_HERO_COPY } from '../_data/drAltheaHeroCopy';
 
 interface DrAltheaHeroProps {
-  product: DrAlthea345ProductData;
+  product: DrAlthea345ProductData & LandingOffer;
   lang: LandingLang;
 }
 
@@ -29,13 +32,6 @@ export const DrAltheaHero: React.FC<DrAltheaHeroProps> = ({
 
   const isAr = lang === 'ar';
 
-  const priceFmt = (val: number) =>
-    new Intl.NumberFormat(intlLocaleFor(isAr), {
-      style: 'currency',
-      currency: 'EGP',
-      maximumFractionDigits: 1,
-    }).format(val);
-
   const scrollToReviews = () => {
     const target = document.getElementById('customer-reviews-section');
     if (target) {
@@ -45,6 +41,11 @@ export const DrAltheaHero: React.FC<DrAltheaHeroProps> = ({
 
   const formattedRating = product.rating.toFixed(1);
   const formattedReviewCount = product.ratingCount.toLocaleString('en-US');
+  const t = getFixedT(lang, 'landingShared');
+  const ratingsLabel = t('landingTestimonials.ratingsOnSource', {
+    count: formattedReviewCount,
+    source: pick(lang, DR_ALTHEA_345_TESTIMONIALS.source),
+  });
 
   return (
     <section className="w-full py-4 sm:py-8">
@@ -66,17 +67,7 @@ export const DrAltheaHero: React.FC<DrAltheaHeroProps> = ({
               <span className="px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200/80 tracking-wide uppercase">
                 DR. ALTHEA · PRO LAB KOREA
               </span>
-              <div className="flex items-center gap-2">
-                <span className="flex h-2 w-2 relative">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                </span>
-                <span className="text-xs font-bold text-emerald-800">
-                  {isAr
-                    ? `متوفر الآن (${product.stockCount} قطعة متبقية للشحن الفوري)`
-                    : `In Stock (${product.stockCount} units left for instant dispatch)`}
-                </span>
-              </div>
+              <LandingStockBadge offer={product} lang={lang} />
             </div>
 
             {/* Product Title, Top Rating Summary & Tagline */}
@@ -89,11 +80,7 @@ export const DrAltheaHero: React.FC<DrAltheaHeroProps> = ({
                 type="button"
                 onClick={scrollToReviews}
                 className="mt-2.5 inline-flex items-center gap-2 text-xs sm:text-sm text-neutral-600 hover:text-neutral-900 transition-colors cursor-pointer group w-fit"
-                aria-label={
-                  isAr
-                    ? `التقييم ${formattedRating} من 5 بناءً على ${formattedReviewCount} تقييم`
-                    : `Rated ${formattedRating} out of 5 from ${formattedReviewCount} reviews`
-                }
+                aria-label={`${formattedRating} / 5 · ${ratingsLabel}`}
               >
                 <Stars rating={product.rating} size="sm" />
                 <span className="font-bold text-neutral-900 tabular-nums" dir="ltr">
@@ -103,9 +90,7 @@ export const DrAltheaHero: React.FC<DrAltheaHeroProps> = ({
                   ·
                 </span>
                 <span className="font-medium text-neutral-600 group-hover:text-teal-800 underline decoration-neutral-300 group-hover:decoration-teal-600 underline-offset-2 transition-colors">
-                  {isAr
-                    ? `${formattedReviewCount} تقييم`
-                    : `${formattedReviewCount} reviews`}
+                  {ratingsLabel}
                 </span>
               </button>
 
@@ -129,26 +114,13 @@ export const DrAltheaHero: React.FC<DrAltheaHeroProps> = ({
 
             {/* Price Box + Countdown */}
             <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-teal-50/80 via-white to-stone-50 border border-teal-100 shadow-xs">
-              <div className="flex items-baseline gap-3 flex-wrap">
-                <span className="text-3xl sm:text-4xl font-black text-teal-800">
-                  {priceFmt(product.price)}
-                </span>
-                <span className="text-base sm:text-lg text-neutral-400 line-through font-semibold">
-                  {priceFmt(product.originalPrice)}
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold text-white bg-red-500 shadow-xs">
-                  {isAr
-                    ? `خصم ${product.discountPercentage}٪`
-                    : `Save ${product.discountPercentage}%`}
-                </span>
-              </div>
+              <LandingPrice offer={product} lang={lang} />
               <div className="mt-2 flex items-center gap-2 text-xs font-semibold text-teal-800">
                 <Lock className="w-3.5 h-3.5 text-teal-700" />
                 <span>
                   {pick(lang, DR_ALTHEA_HERO_COPY.deliveryIn37Days)}
                 </span>
               </div>
-              <LandingCountdown lang={lang} />
             </div>
 
             {/* Action CTAs: Order Now (COD) & Add to Cart */}
@@ -158,6 +130,7 @@ export const DrAltheaHero: React.FC<DrAltheaHeroProps> = ({
               onBuyNow={handleBuyNow}
               onAddToCart={handleAddToCart}
               onJumpToOrderForm={scrollToOrderForm}
+              offer={product}
               highlightBuyNow
             />
 

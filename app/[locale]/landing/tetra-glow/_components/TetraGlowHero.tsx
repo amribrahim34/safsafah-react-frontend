@@ -1,19 +1,21 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CheckCircle2, Flame, Heart } from 'lucide-react';
+import { CheckCircle2, Heart } from 'lucide-react';
 import { LandingGallery } from '@/components/landing/LandingGallery';
 import { LandingHeroCtas } from '@/components/landing/LandingHeroCtas';
 import { LandingReassuranceRow } from '@/components/landing/LandingReassuranceRow';
 import { useLandingCartActions } from '@/components/landing/useLandingCartActions';
+import { LandingPrice } from '@/components/landing/LandingPrice';
+import { LandingStockBadge } from '@/components/landing/LandingStockBadge';
+import type { LandingOffer } from '@/lib/landing-offer';
 import type { LandingLang } from '@/components/landing/types';
 import type { TetraGlowProductData } from '../_types';
-import { intlLocaleFor } from '@/lib/locale-codes';
 import { pick } from '@/components/landing/pick';
 import { TETRA_GLOW_HERO_COPY } from '../_data/tetraGlowHeroCopy';
 
 interface TetraGlowHeroProps {
-  product: TetraGlowProductData;
+  product: TetraGlowProductData & LandingOffer;
   lang: LandingLang;
 }
 
@@ -26,13 +28,6 @@ export const TetraGlowHero: React.FC<TetraGlowHeroProps> = ({
   const { isAdding, handleAddToCart, handleBuyNow, scrollToOrderForm } = useLandingCartActions(product, lang);
 
   const isAr = lang === 'ar';
-
-  const priceFmt = (val: number) =>
-    new Intl.NumberFormat(intlLocaleFor(isAr), {
-      style: 'currency',
-      currency: 'EGP',
-      maximumFractionDigits: 0,
-    }).format(val);
 
   return (
     <section className="w-full py-4 sm:py-8">
@@ -85,28 +80,11 @@ export const TetraGlowHero: React.FC<TetraGlowHeroProps> = ({
 
             {/* Pricing Card */}
             <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-teal-50/50 via-white to-stone-50 border border-teal-100/70 shadow-xs">
-              <div className="flex items-baseline gap-2.5 sm:gap-3 flex-wrap">
-                <span className="text-2xl sm:text-4xl font-black text-teal-800 tracking-tight">
-                  {priceFmt(product.price)}
-                </span>
-                <span className="text-base sm:text-lg text-neutral-400 line-through">
-                  {priceFmt(product.originalPrice)}
-                </span>
-                <span className="px-2 sm:px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-600 border border-red-200">
-                  {isAr
-                    ? `وفر ${product.discountPercentage}% (${priceFmt(product.originalPrice - product.price)})`
-                    : `Save ${product.discountPercentage}% (${priceFmt(product.originalPrice - product.price)})`}
-                </span>
-              </div>
+              <LandingPrice offer={product} lang={lang} showSavings />
 
-              {/* Scarcity Bar */}
+              {/* Availability */}
               <div className="mt-3 pt-2.5 border-t border-teal-100/50 flex items-center justify-between text-[11px] sm:text-xs">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-amber-700">
-                  <Flame className="w-3.5 h-3.5 text-amber-500 animate-pulse flex-shrink-0" />
-                  {isAr
-                    ? `طلب مرتفع: متبقي فقط ${product.stockCount} عبوات بهذا السعر`
-                    : `High demand: Only ${product.stockCount} units remaining at this price`}
-                </span>
+                <LandingStockBadge offer={product} lang={lang} />
                 <span className="text-neutral-500 hidden sm:inline">
                   {pick(lang, TETRA_GLOW_HERO_COPY.cashOnDeliveryAvailable)}
                 </span>
@@ -132,6 +110,7 @@ export const TetraGlowHero: React.FC<TetraGlowHeroProps> = ({
               onBuyNow={handleBuyNow}
               onAddToCart={handleAddToCart}
               onJumpToOrderForm={scrollToOrderForm}
+              offer={product}
             />
 
             {/* Reassurance Grid */}

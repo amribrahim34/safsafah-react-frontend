@@ -3,8 +3,6 @@ import type { DrAlthea345ProductData } from '../_types';
 /**
  * Dr. Althea 345 Relief Cream 50ml
  * Backend Product ID: 122
- * Original Price: 1105 EGP
- * Discount: 10% (110.50 EGP) -> Final Price: 994.5 EGP
  * Size: 50ml / 50 مل
  *
  * Official brand data (doctoraltheaglobal.com/products/345-relief-cream):
@@ -26,13 +24,8 @@ export const DR_ALTHEA_345_DATA: DrAlthea345ProductData = {
   taglineEn:
     'Clinically tested non-comedogenic daily moisturizer powered by the official 3-4-5 formula: Resveratrol, Niacinamide, Ceramide NP, PDRN, and Tea Tree & Centella leaf waters to calm redness, fade post-blemish marks, and restore hydration without greasiness.',
   size: '50 مل / 50ml',
-  price: 994.5,
-  originalPrice: 1105,
-  discountPercentage: 10,
   rating: 4.6,
   ratingCount: 2179,
-  inStock: true,
-  stockCount: 11,
   highlightsAr: [
     '3 مكونات لعلاج آثار الحبوب (Blemish Care): ريسفيراترول + حمض التانيك + نياسيناميد',
     '4 مكونات للتغذية والترميم (Nourishing Care): بيتا جلوكان + هيالورونيك أسيد متحلل + سيراميد NP + Rice Bran PDRN',

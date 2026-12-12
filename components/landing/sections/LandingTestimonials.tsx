@@ -10,8 +10,8 @@ export interface LandingTestimonialsContent {
   title: Bilingual;
   /** Share of ratings per star count, in percent. */
   distribution: { stars: number; percent: number }[];
-  /** Where the ratings come from, appended to the "based on N ratings" line. */
-  sourceNote?: Bilingual;
+  /** The site the ratings and reviews were collected on. Shown to shoppers: they are not ours. */
+  source: Bilingual;
 }
 
 interface LandingTestimonialsProps {
@@ -20,13 +20,6 @@ interface LandingTestimonialsProps {
   rating: number;
   ratingCount: number;
   content: LandingTestimonialsContent;
-}
-
-function VerifiedLabel({ review, lang }: { review: LandingReview; lang: LandingLang }) {
-  const t = getFixedT(lang, 'landingShared');
-  const isAr = lang === 'ar';
-  if (!review.sourceAr) return <>{t('landingTestimonials.verifiedBuyer')}</>;
-  return <>{t('landingTestimonials.verifiedWithSource', { source: isAr ? review.sourceAr : review.sourceEn })}</>;
 }
 
 /** Rating summary plus a strip of customer reviews. */
@@ -39,12 +32,17 @@ export function LandingTestimonials({
 }: LandingTestimonialsProps) {
   const isAr = lang === 'ar';
   const formattedCount = ratingCount.toLocaleString('en-US');
-  const note = content.sourceNote ? ` ${isAr ? content.sourceNote.ar : content.sourceNote.en}` : '';
+  const t = getFixedT(lang, 'landingShared');
+  const source = isAr ? content.source.ar : content.source.en;
 
   return (
     <section className="py-14 bg-white border-t border-neutral-100" id="customer-reviews-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <LandingSectionHeader lang={lang} eyebrow={content.eyebrow} title={content.title} />
+
+        <p className="mx-auto mb-4 max-w-3xl rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-center text-xs sm:text-sm font-semibold text-amber-900">
+          {t('landingTestimonials.fromSource', { source })}
+        </p>
 
         <div className="max-w-3xl mx-auto mb-10 rounded-3xl bg-stone-50/80 border border-neutral-200/80 p-5 sm:p-6 shadow-2xs">
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
@@ -56,9 +54,7 @@ export function LandingTestimonials({
                 <Stars rating={rating} size="sm" />
               </div>
               <p className="mt-2 text-xs font-semibold text-neutral-600">
-                {isAr
-                  ? `بناءً على ${formattedCount} تقييم من مشترين موثقين${note}`
-                  : `Based on ${formattedCount} ratings from verified buyers${note}`}
+                {t('landingTestimonials.ratingsOnSource', { count: formattedCount, source })}
               </p>
             </div>
 
@@ -131,7 +127,7 @@ export function LandingTestimonials({
                   </div>
                 </div>
                 <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md shrink-0">
-                  <VerifiedLabel review={review} lang={lang} />
+                  {t('landingTestimonials.verifiedWithSource', { source })}
                 </span>
               </div>
             </div>

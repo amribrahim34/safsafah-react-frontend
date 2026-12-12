@@ -62,13 +62,8 @@ export interface TetraGlowProductData {
   taglineAr: string;
   taglineEn: string;
   size: string;
-  price: number;
-  originalPrice: number;
-  discountPercentage: number;
   rating: number;
   ratingCount: number;
-  inStock: boolean;
-  stockCount: number;
   images: LandingGalleryImage[];
   ingredients: IngredientHighlight[];
   targetedAreas: TargetedArea[];

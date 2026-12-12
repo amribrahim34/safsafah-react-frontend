@@ -1,3 +1,4 @@
+import { getLandingProduct } from '@/lib/api/server/landing';
 import React from 'react';
 import { LandingPageShell } from '@/components/landing/LandingPageShell';
 import { LandingClosingSections } from '@/components/landing/sections/LandingClosingSections';
@@ -28,10 +29,10 @@ export function generateMetadata(props: LandingPageProps) {
 
 export default async function DrAlthea345LandingPage({ params }: LandingPageProps) {
   const lang = await resolveLandingLang(params);
-  const { product } = DR_ALTHEA_345_LANDING;
+  const product = await getLandingProduct(DR_ALTHEA_345_LANDING.product);
 
   return (
-    <LandingPageShell config={DR_ALTHEA_345_LANDING} lang={lang}>
+    <LandingPageShell config={{ ...DR_ALTHEA_345_LANDING, product }} lang={lang}>
       <DrAltheaHero product={product} lang={lang} />
       <DrAltheaHighlights lang={lang} />
       <DrAltheaDescription product={product} lang={lang} />

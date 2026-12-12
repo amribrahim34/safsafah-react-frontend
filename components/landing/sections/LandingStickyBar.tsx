@@ -8,6 +8,7 @@ import { LandingStickyCta } from '../LandingStickyCta';
 import { pick } from '../pick';
 import type { Bilingual, LandingLang, LandingProductBase } from '../types';
 import { intlLocaleFor } from '@/lib/locale-codes';
+import { isOrderable } from '@/lib/landing-offer';
 
 const SHOW_AFTER_SCROLL_PX = 400;
 const CTA_CLASS =
@@ -17,7 +18,7 @@ const CTA_IN_RING_CLASS =
   'relative z-10 cursor-pointer py-2.5 px-3 sm:px-5 rounded-[10px] font-extrabold text-[11px] sm:text-xs text-white bg-teal-700 hover:bg-teal-800 active:scale-[0.98] whitespace-nowrap';
 
 interface LandingStickyBarProps {
-  product: Pick<LandingProductBase, 'images' | 'nameAr' | 'nameEn' | 'price' | 'originalPrice'>;
+  product: Pick<LandingProductBase, 'images' | 'nameAr' | 'nameEn' | 'price' | 'originalPrice' | 'listed' | 'inStock' | 'discountPercentage'>;
   lang: LandingLang;
   /** Short product name that fits next to the price. */
   shortName: Bilingual;
@@ -45,7 +46,7 @@ export function LandingStickyBar({
   const scrolledPastThreshold = useScrolledPast(SHOW_AFTER_SCROLL_PX);
   const isAr = lang === 'ar';
 
-  if (!alwaysVisible && !scrolledPastThreshold) return null;
+  if (!isOrderable(product) || (!alwaysVisible && !scrolledPastThreshold)) return null;
 
   const priceFmt = (value: number) =>
     new Intl.NumberFormat(intlLocaleFor(isAr), {
@@ -79,9 +80,11 @@ export function LandingStickyBar({
               <span className="text-[13px] sm:text-sm font-black text-teal-800 whitespace-nowrap">
                 {priceFmt(product.price)}
               </span>
-              <span className="text-[10px] sm:text-[11px] text-neutral-400 line-through whitespace-nowrap">
-                {priceFmt(product.originalPrice)}
-              </span>
+              {product.discountPercentage > 0 && (
+                <span className="text-[10px] sm:text-[11px] text-neutral-400 line-through whitespace-nowrap">
+                  {priceFmt(product.originalPrice)}
+                </span>
+              )}
             </div>
           </div>
         </div>

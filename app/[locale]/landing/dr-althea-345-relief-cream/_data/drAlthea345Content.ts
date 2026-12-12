@@ -95,7 +95,8 @@ export const DR_ALTHEA_345_CLOSING: LandingClosingContent = {
 };
 
 export const DR_ALTHEA_345_TESTIMONIALS: LandingTestimonialsContent = {
-  eyebrow: { ar: 'المراجعات والتقييمات', en: 'Reviews' },
+  eyebrow: { ar: 'المراجعات والتقييمات · نون مصر', en: 'Reviews · Noon Egypt' },
+  source: { ar: 'نون مصر', en: 'Noon Egypt' },
   title: {
     ar: 'تجارب المستخدمين مع كريم دكتور ألثيا 345 ريليف',
     en: 'What Verified Buyers Say About Dr. Althea 345',

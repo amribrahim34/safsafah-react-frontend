@@ -3,9 +3,10 @@
 import React from 'react';
 import { LandingGuestOrderForm } from '../LandingGuestOrderForm';
 import type { Bilingual, LandingLang, LandingProductBase } from '../types';
+import { isOrderable } from '@/lib/landing-offer';
 
 interface LandingOrderSectionProps {
-  product: Pick<LandingProductBase, 'id' | 'nameAr' | 'nameEn' | 'price' | 'originalPrice'>;
+  product: Pick<LandingProductBase, 'id' | 'nameAr' | 'nameEn' | 'price' | 'originalPrice' | 'listed' | 'inStock' | 'discountPercentage'>;
   lang: LandingLang;
   /** How one unit is described on the order confirmation, e.g. "Tetra Glow 50g unit". */
   unitLabel: Bilingual;
@@ -14,6 +15,9 @@ interface LandingOrderSectionProps {
 
 /** The express cash-on-delivery order form with this product's copy. */
 export function LandingOrderSection({ product, lang, unitLabel, subtitle }: LandingOrderSectionProps) {
+  // Nothing to order: the hero already says why.
+  if (!isOrderable(product)) return null;
+
   return (
     <LandingGuestOrderForm
       product={{

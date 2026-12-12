@@ -1,3 +1,5 @@
+import type { LandingOffer } from '@/lib/landing-offer';
+
 /**
  * Shared types for reusable landing-page order components.
  * Any landing page that uses <LandingExpressOrder> imports from here.
@@ -87,8 +89,6 @@ export interface LandingReview {
   verified: boolean;
   highlightAr?: string;
   highlightEn?: string;
-  sourceAr?: string;
-  sourceEn?: string;
 }
 
 export interface LandingFaqItem {
@@ -100,8 +100,11 @@ export interface LandingFaqItem {
   category: 'usage' | 'safety' | 'results' | 'shipping';
 }
 
-/** The fields every landing page's product data must provide. */
-export interface LandingProductBase {
+/**
+ * The written content every landing page's product data must provide. Price and availability are
+ * deliberately not here: they come from the backend (lib/landing-offer.ts).
+ */
+export interface LandingProductContent {
   id: number;
   slug: string;
   nameAr: string;
@@ -109,13 +112,8 @@ export interface LandingProductBase {
   taglineAr: string;
   taglineEn: string;
   size: string;
-  price: number;
-  originalPrice: number;
-  discountPercentage: number;
   rating: number;
   ratingCount: number;
-  inStock: boolean;
-  stockCount: number;
   images: LandingGalleryImage[];
   ingredients: IngredientHighlight[];
   reviews: LandingReview[];
@@ -125,6 +123,9 @@ export interface LandingProductBase {
   safetyBadgesAr: string[];
   safetyBadgesEn: string[];
 }
+
+/** A landing page's content together with what the backend currently sells it for. */
+export type LandingProductBase = LandingProductContent & LandingOffer;
 
 /** Copy and settings for the sections that close every landing page: FAQ, order form, related products, sticky bar. */
 export interface LandingClosingContent {

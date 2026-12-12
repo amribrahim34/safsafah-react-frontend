@@ -1,3 +1,4 @@
+import { offerPriceText } from '@/lib/landing-offer';
 import type { LandingPageConfig } from '@/lib/landing-seo';
 import type { DrAlthea345ProductData } from '../_types';
 import { DR_ALTHEA_345_DATA } from './drAlthea345Data';
@@ -13,10 +14,10 @@ export const DR_ALTHEA_345_LANDING: LandingPageConfig<DrAlthea345ProductData> = 
       isAr
         ? 'كريم دكتور ألثيا 345 ريليف الأصلي لتهدئة وترميم البشرة 50 مل | صفصافة مصر'
         : 'Dr. Althea 345 Relief Cream 50ml — Barrier & Post-Acne Care | Safsafah Egypt',
-    description: (isAr) =>
+    description: (isAr, offer) =>
       isAr
-        ? `تسوقي الآن ${product.nameAr} الأصلي من صفصافة بسعر ${product.price} جنيه فقط (بدلاً من ${product.originalPrice} جنيه بخصم ${product.discountPercentage}٪). مرطب كوري خفيف لا يسد المسام بتركيبة 3-4-5 الرسمية بالريسفيراترول والنياسيناميد والسيراميد NP ومياه شجرة الشاي والسنتيلا والـ PDRN. توصيل خلال 3 إلى 7 أيام والدفع عند الاستلام.`
-        : `Shop 100% authentic ${product.nameEn} at Safsafah Egypt — only ${product.price} EGP (was ${product.originalPrice} EGP, save ${product.discountPercentage}%). Clinically tested non-comedogenic 3-4-5 moisturizer with Resveratrol, Niacinamide, Ceramide NP, PDRN & Tea Tree/Centella waters. Delivery in 3-7 days & Cash on Delivery.`,
+        ? `تسوقي الآن ${product.nameAr} الأصلي من صفصافة${offerPriceText(offer, isAr)}. مرطب كوري خفيف لا يسد المسام بتركيبة 3-4-5 الرسمية بالريسفيراترول والنياسيناميد والسيراميد NP ومياه شجرة الشاي والسنتيلا والـ PDRN. توصيل خلال 3 إلى 7 أيام والدفع عند الاستلام.`
+        : `Shop 100% authentic ${product.nameEn} at Safsafah Egypt${offerPriceText(offer, isAr)}. Clinically tested non-comedogenic 3-4-5 moisturizer with Resveratrol, Niacinamide, Ceramide NP, PDRN & Tea Tree/Centella waters. Delivery in 3-7 days & Cash on Delivery.`,
     keywords: (isAr) =>
       isAr
         ? [

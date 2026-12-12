@@ -2,10 +2,6 @@ import type { Bilingual } from '@/components/landing/types';
 
 /** Arabic and English copy for CicaplastHero. Edit the text here, not in the component. */
 export const CICAPLAST_HERO_COPY = {
-  inStockForImmediateDelivery: {
-    ar: 'متوفر بالمخزن للشحن الفوري',
-    en: 'In Stock for Immediate Delivery',
-  },
   fastShippingCashOnDelivery: {
     ar: 'شحن سريع والدفع عند الاستلام متاح في جميع المحافظات',
     en: 'Fast Shipping & Cash on Delivery Available across Egypt',

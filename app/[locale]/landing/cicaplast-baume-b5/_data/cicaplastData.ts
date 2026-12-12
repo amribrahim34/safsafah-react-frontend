@@ -2,8 +2,6 @@ import type { CicaplastProductData } from '../_types';
 
 /**
  * La Roche-Posay Cicaplast Baume B5+ Ultra-Repairing Soothing Balm
- * Original Price: 1400 EGP
- * Discount: 15% -> Price: 1190 EGP (1400 - 210 = 1190 EGP)
  * Size: 100ml / 100 مل
  */
 export const CICAPLAST_DATA: CicaplastProductData = {
@@ -14,13 +12,8 @@ export const CICAPLAST_DATA: CicaplastProductData = {
   taglineAr: 'البلسم العلاجي الأول عالمياً لإصلاح وترميم حاجز البشرة المتضرر، ملطف فوري للتهيج والجفاف والتشققات ومناسب لجميع أفراد الأسرة من الرضع حتى البالغين',
   taglineEn: 'The #1 dermatological multi-purpose repairing balm with Madecassoside, 5% Panthenol & Tribioma to restore and soothe compromised, irritated skin',
   size: '100 مل / 100ml',
-  price: 1190,
-  originalPrice: 1400,
-  discountPercentage: 15,
   rating: 4.9,
   ratingCount: 342,
-  inStock: true,
-  stockCount: 16,
   highlightsAr: [
     'ترميم وتسريع التئام حاجز البشرة خلال ساعات بفضل مركب تريبيوما (Tribioma) وماديكاسوسايد النقي',
     'تركيز 5٪ من البانثينول (فيتامين B5) لتسكين وتلطيف فوري ومكثف للتهيج والحرقان والجفاف الشديد',

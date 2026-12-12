@@ -1,3 +1,4 @@
+import { offerPriceText } from '@/lib/landing-offer';
 import type { LandingPageConfig } from '@/lib/landing-seo';
 import type { CicaplastProductData } from '../_types';
 import { CICAPLAST_DATA } from './cicaplastData';
@@ -10,10 +11,10 @@ export const CICAPLAST_LANDING: LandingPageConfig<CicaplastProductData> = {
   path: '/landing/cicaplast-baume-b5',
   seo: {
     title: (isAr) => (isAr ? `${product.nameAr} | صفصافة` : `${product.nameEn} | Safsafah`),
-    description: (isAr) =>
+    description: (isAr, offer) =>
       isAr
-        ? `تسوقي الآن ${product.nameAr} من صفصافة بأفضل سعر في مصر — ${product.price} جنيه فقط (بدلاً من ${product.originalPrice} جنيه بخصم ${product.discountPercentage}٪). بلسم مرمم فائق بالبانثينول 5٪ وتريبيوما وماديكاسوسايد لعلاج الجفاف والتهيج والتشققات للوجه والجسم والشفاه. توصيل خلال 3 إلى 7 أيام والدفع عند الاستلام.`
-        : `Shop ${product.nameEn} at Safsafah Egypt — only ${product.price} EGP (was ${product.originalPrice} EGP, save ${product.discountPercentage}%). Dermatological ultra-repairing multi-purpose balm with 5% Panthenol, Madecassoside & Tribioma for irritated skin, face, body & lips. Delivery in 3-7 days & Cash on Delivery.`,
+        ? `تسوقي الآن ${product.nameAr} من صفصافة${offerPriceText(offer, isAr)}. بلسم مرمم فائق بالبانثينول 5٪ وتريبيوما وماديكاسوسايد لعلاج الجفاف والتهيج والتشققات للوجه والجسم والشفاه. توصيل خلال 3 إلى 7 أيام والدفع عند الاستلام.`
+        : `Shop ${product.nameEn} at Safsafah Egypt${offerPriceText(offer, isAr)}. Dermatological ultra-repairing multi-purpose balm with 5% Panthenol, Madecassoside & Tribioma for irritated skin, face, body & lips. Delivery in 3-7 days & Cash on Delivery.`,
     keywords: (isAr) =>
       isAr
         ? [

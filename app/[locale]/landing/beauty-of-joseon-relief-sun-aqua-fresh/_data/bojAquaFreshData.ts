@@ -3,8 +3,6 @@ import type { BojAquaFreshProductData } from '../_types';
 /**
  * Beauty of Joseon Relief Sun Aqua-fresh: Rice + B5 SPF50+ PA++++ – 50ml
  * Backend Product ID: 649
- * Original Price: 1020 EGP
- * Discount: 10% (102 EGP) -> Final Price: 918 EGP
  * Size: 50ml / 50 مل
  */
 export const BOJ_AQUA_FRESH_DATA: BojAquaFreshProductData = {
@@ -17,13 +15,8 @@ export const BOJ_AQUA_FRESH_DATA: BojAquaFreshProductData = {
   taglineEn:
     'The ultra-lightweight Korean watery sunscreen infused with 30% Rice Seed Water & Panthenol (Vitamin B5) — maximum SPF50+ PA++++ protection with zero white cast and zero grease.',
   size: '50 مل / 50ml',
-  price: 918,
-  originalPrice: 1020,
-  discountPercentage: 10,
   rating: 4.9,
   ratingCount: 284,
-  inStock: true,
-  stockCount: 14,
   highlightsAr: [
     'حماية فائقة واسعة النطاق SPF50+ PA++++ ضد أشعة UVA وUVB المسببة للتصبغات والشيخوخة المبكرة',
     'قوام أكوا مائي فائق الخفة يمتص خلال ثوانٍ دون أي ملمس دهني أو لمعان أو سد للمسام (مثالي للبشرة الدهنية والمختلطة)',

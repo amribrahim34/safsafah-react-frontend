@@ -21,13 +21,8 @@ export const VICHY_NORMADERM_DATA: VichyNormadermProductData = {
   taglineEn:
     'Sulfate-, soap- & alcohol-free purifying gel on a vegetal cleansing base — powered by Salicylic Acid, Zinc & Copper Minerals, and Bifidus Probiotic at physiological pH 5.5',
   size: '200 مل / 200ml',
-  price: 722,
-  originalPrice: 850,
-  discountPercentage: 15,
   rating: 4.6,
   ratingCount: 6259,
-  inStock: true,
-  stockCount: 19,
   highlightsAr: [
     'حمض الساليسيليك (Salicylic Acid): يتغلغل بعمق لتنظيف المسام المسدودة وإزالة الرؤوس السوداء والشوائب',
     'معادن الزنك والنحاس (Zinc & Copper Gluconate): تنظيم الإفرازات الدهنية وتنقية البشرة ومقاومة البكتيريا المسببة للحبوب',
@@ -152,8 +147,6 @@ export const VICHY_NORMADERM_DATA: VichyNormadermProductData = {
       verified: true,
       highlightAr: 'تنظيف المسام وتقليل الحبوب',
       highlightEn: 'Pore Care & Fewer Breakouts',
-      sourceAr: 'نون مصر',
-      sourceEn: 'Noon Egypt',
     },
     {
       id: 'noon-2',
@@ -172,8 +165,6 @@ export const VICHY_NORMADERM_DATA: VichyNormadermProductData = {
       verified: true,
       highlightAr: 'بدون جفاف أو شد',
       highlightEn: 'Zero Tightness & Balanced',
-      sourceAr: 'نون مصر',
-      sourceEn: 'Noon Egypt',
     },
     {
       id: 'noon-3',
@@ -192,8 +183,6 @@ export const VICHY_NORMADERM_DATA: VichyNormadermProductData = {
       verified: true,
       highlightAr: 'أصلي وموثق بالباركود',
       highlightEn: 'Batch-Code Verified',
-      sourceAr: 'نون مصر',
-      sourceEn: 'Noon Egypt',
     },
     {
       id: 'noon-4',
@@ -212,8 +201,6 @@ export const VICHY_NORMADERM_DATA: VichyNormadermProductData = {
       verified: true,
       highlightAr: 'ملمس ناعم وسهل الشطف',
       highlightEn: 'Smooth & Gentle Cleanse',
-      sourceAr: 'نون مصر',
-      sourceEn: 'Noon Egypt',
     },
     {
       id: 'noon-5',
@@ -232,8 +219,6 @@ export const VICHY_NORMADERM_DATA: VichyNormadermProductData = {
       verified: true,
       highlightAr: 'تحكم في الـ T-Zone',
       highlightEn: 'T-Zone & Chin Oil Control',
-      sourceAr: 'نون مصر',
-      sourceEn: 'Noon Egypt',
     },
     {
       id: 'noon-6',
@@ -252,8 +237,6 @@ export const VICHY_NORMADERM_DATA: VichyNormadermProductData = {
       verified: true,
       highlightAr: 'نصيحة للبشرة الحساسة',
       highlightEn: 'Sensitive Skin Tip',
-      sourceAr: 'نون مصر',
-      sourceEn: 'Noon Egypt',
     },
   ],
   faqs: [

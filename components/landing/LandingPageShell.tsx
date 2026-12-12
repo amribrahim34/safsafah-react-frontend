@@ -3,11 +3,11 @@ import FloatingCart from '@/components/appchrome/FloatingCart';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import { BRAND } from '@/content/brand';
 import { buildLandingJsonLd, type LandingPageConfig } from '@/lib/landing-seo';
-import type { LandingLang } from './types';
+import type { LandingLang, LandingProductBase } from './types';
 import { getFixedT } from '@/lib/i18n-helpers';
 
 interface LandingPageShellProps {
-  config: LandingPageConfig;
+  config: LandingPageConfig<LandingProductBase>;
   lang: LandingLang;
   /** The page's sections, in order. */
   children: React.ReactNode;

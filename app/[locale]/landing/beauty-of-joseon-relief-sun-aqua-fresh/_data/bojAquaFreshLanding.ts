@@ -1,3 +1,4 @@
+import { offerPriceText } from '@/lib/landing-offer';
 import type { LandingPageConfig } from '@/lib/landing-seo';
 import type { BojAquaFreshProductData } from '../_types';
 import { BOJ_AQUA_FRESH_DATA } from './bojAquaFreshData';
@@ -13,10 +14,10 @@ export const BOJ_AQUA_FRESH_LANDING: LandingPageConfig<BojAquaFreshProductData> 
       isAr
         ? 'واقي شمس بيوتي أوف جوسون أكوا فريش بالأرز وفيتامين B5 (50 مل) | صفصافة مصر'
         : 'Beauty of Joseon Relief Sun Aqua-fresh: Rice + B5 SPF50+ PA++++ 50ml | Safsafah Egypt',
-    description: (isAr) =>
+    description: (isAr, offer) =>
       isAr
-        ? `اطلبي الآن واقي شمس بيوتي أوف جوسون أكوا فريش الأصلي في مصر بسعر ${product.price} جنيه فقط (بدلاً من ${product.originalPrice} جنيه بخصم ${product.discountPercentage}٪). تركيبة مائية خفيفة بـ 30٪ ماء بذور الأرز وفيتامين B5 لحماية SPF50+ PA++++ بدون أثر أبيض أو لمعان دهني. توصيل خلال 3 إلى 7 أيام والدفع عند الاستلام.`
-        : `Shop 100% authentic Beauty of Joseon Relief Sun Aqua-fresh: Rice + B5 SPF50+ PA++++ (50ml) at Safsafah Egypt — only ${product.price} EGP (was ${product.originalPrice} EGP, save ${product.discountPercentage}%). Featherlight watery Korean sunscreen with zero white cast for oily & acne-prone skin. Delivery in 3-7 days & Cash on Delivery.`,
+        ? `اطلبي الآن واقي شمس بيوتي أوف جوسون أكوا فريش الأصلي في مصر${offerPriceText(offer, isAr)}. تركيبة مائية خفيفة بـ 30٪ ماء بذور الأرز وفيتامين B5 لحماية SPF50+ PA++++ بدون أثر أبيض أو لمعان دهني. توصيل خلال 3 إلى 7 أيام والدفع عند الاستلام.`
+        : `Shop 100% authentic Beauty of Joseon Relief Sun Aqua-fresh: Rice + B5 SPF50+ PA++++ (50ml) at Safsafah Egypt${offerPriceText(offer, isAr)}. Featherlight watery Korean sunscreen with zero white cast for oily & acne-prone skin. Delivery in 3-7 days & Cash on Delivery.`,
     keywords: (isAr) =>
       isAr
         ? [
