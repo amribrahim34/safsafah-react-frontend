@@ -5,8 +5,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import type { Language } from "@/types";
 import posthog from "@/lib/posthog-client";
-import { initiateCheckout as fbInitiateCheckout } from "@/lib/fbpixel";
-import { trackTikTokItems } from '@/lib/tiktok-pixel';
+import { trackBeginCheckout, toAnalyticsItem } from "@/lib/analytics";
 import { BRAND } from "@/content/brand";
 import { useDir } from "@/hooks/useDir";
 import { getFixedT } from "@/lib/i18n-helpers";
@@ -222,16 +221,13 @@ export default function CartPage() {
       cart_total: total,
       item_count: items.length,
     });
-    fbInitiateCheckout(total, items.length);
-    trackTikTokItems(
-      'InitiateCheckout',
-      items.map((item) => ({
-        id: item.productId,
-        nameEn: item.name.en,
-        nameAr: item.name.ar,
-        price: item.price,
-        quantity: item.qty,
-      })),
+    trackBeginCheckout(
+      items.map((item) =>
+        toAnalyticsItem(
+          { id: item.productId, nameEn: item.name.en, nameAr: item.name.ar, price: item.price },
+          item.qty,
+        ),
+      ),
       total,
     );
     router.push(`/${locale}/checkout`);

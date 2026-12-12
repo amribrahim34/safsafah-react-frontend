@@ -3,8 +3,8 @@ import { Cairo } from "next/font/google";
 import Script from "next/script";
 import { Suspense } from "react";
 import AnalyticsScripts from "@/components/AnalyticsScripts";
-import FacebookPixelPageView from "@/components/FacebookPixelPageView";
-import TikTokPixelPageView from "@/components/TikTokPixelPageView";
+import PageViewTracker from "@/components/PageViewTracker";
+import { GTM_ID } from "@/lib/gtm";
 
 
 const cairo = Cairo({
@@ -49,74 +49,23 @@ export default async function RootLayout({
       >
 
         {/* GTM noscript: must be first in body */}
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-PNDN4S2Z"
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
-
-        {process.env.NEXT_PUBLIC_FB_PIXEL_ID && (
+        {GTM_ID && (
           <noscript>
-            {/* A tracking pixel for visitors without JavaScript; next/image needs JavaScript. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              height="1"
-              width="1"
-              style={{ display: 'none' }}
-              src={`https://www.facebook.com/tr?id=${process.env.NEXT_PUBLIC_FB_PIXEL_ID}&ev=PageView&noscript=1`}
-              alt=""
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
             />
           </noscript>
         )}
-        <AnalyticsScripts fbPixelId={process.env.NEXT_PUBLIC_FB_PIXEL_ID} />
+
+        <AnalyticsScripts />
         <LocaleSync />
         <Suspense fallback={null}>
-          <FacebookPixelPageView />
-          <TikTokPixelPageView />
+          <PageViewTracker />
         </Suspense>
         <Providers>{children}</Providers>
-        <Script id="tiktok-pixel" strategy="afterInteractive">
-          {`!function (w, d, t) {
-            w.TiktokAnalyticsObject = t;
-            var ttq = w[t] = w[t] || [];
-            ttq.methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias", "group", "enableCookie", "disableCookie", "holdConsent", "revokeConsent", "grantConsent"];
-            ttq.setAndDefer = function (t, e) {
-              t[e] = function () {
-                t.push([e].concat(Array.prototype.slice.call(arguments, 0)));
-              };
-            };
-            for (var i = 0; i < ttq.methods.length; i++) {
-              ttq.setAndDefer(ttq, ttq.methods[i]);
-            }
-            ttq.instance = function (t) {
-              for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) {
-                ttq.setAndDefer(e, ttq.methods[n]);
-              }
-              return e;
-            };
-            ttq.load = function (e, n) {
-              var r = "https://analytics.tiktok.com/i18n/pixel/events.js";
-              ttq._i = ttq._i || {};
-              ttq._i[e] = [];
-              ttq._i[e]._u = r;
-              ttq._t = ttq._t || {};
-              ttq._t[e] = +new Date();
-              ttq._o = ttq._o || {};
-              ttq._o[e] = n || {};
-              var script = d.createElement("script");
-              script.type = "text/javascript";
-              script.async = true;
-              script.src = r + "?sdkid=" + e + "&lib=" + t;
-              var firstScript = d.getElementsByTagName("script")[0];
-              firstScript.parentNode.insertBefore(script, firstScript);
-            };
-            ttq.load("DCE8B53C77UAC0I9EBE0");
-            ttq.page();
-          }(window, document, "ttq");`}
-        </Script>
         <Script
           src="https://agents.yozo.ai/widgets/yozo-widgets.js?v=1796301639246"
           strategy="afterInteractive"

@@ -7,7 +7,7 @@ import { useCardWishlist } from "@/hooks/useCardWishlist";
 import { useAppSelector } from "@/store/hooks";
 import type { Product } from "@/types/models/product";
 import type { BrandColors } from "@/types/models/brand";
-import type { TikTokProductData } from "@/lib/tiktok-pixel";
+import type { AnalyticsProduct } from "@/lib/analytics";
 
 type Variant = "card" | "detail";
 
@@ -17,7 +17,7 @@ interface WishlistButtonProps {
   /** Full product — required by the `detail` variant for the auth-aware flow. */
   product?: Product | null;
   /** Details for analytics when a card does not provide the full Product model. */
-  analyticsProduct?: TikTokProductData;
+  analyticsProduct?: AnalyticsProduct;
   /** SSR initial wishlist state, used as a fallback by the `card` variant. */
   isInWishlist?: boolean;
   brand: BrandColors;

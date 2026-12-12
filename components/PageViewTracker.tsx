@@ -2,9 +2,13 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { trackTikTokPageView } from '@/lib/tiktok-pixel';
+import { trackPageView } from '@/lib/analytics';
 
-export default function TikTokPixelPageView() {
+/**
+ * Reports client-side route changes as `virtual_page_view` for the pixels in GTM.
+ * The first page is counted by GTM's own page view trigger, so it is skipped here.
+ */
+export default function PageViewTracker() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const isFirstRender = useRef(true);
@@ -14,8 +18,8 @@ export default function TikTokPixelPageView() {
       isFirstRender.current = false;
       return;
     }
-
-    trackTikTokPageView();
+    const query = searchParams?.toString();
+    trackPageView(query ? `${pathname}?${query}` : pathname);
   }, [pathname, searchParams]);
 
   return null;

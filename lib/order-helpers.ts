@@ -1,5 +1,4 @@
 import { ApiException } from '@/lib/api';
-import { purchase as fbPurchase } from '@/lib/fbpixel';
 import {
   mapOrderItemsToPurchaseItems,
   pushPurchase,
@@ -8,7 +7,6 @@ import {
 } from '@/lib/gtmPurchase';
 import type { User } from '@/types';
 import type { ApiUserProfile } from '@/types/models/user';
-import { trackTikTokItems } from '@/lib/tiktok-pixel';
 
 /** The order fields the tracking code reads; the API returns more. */
 export interface TrackableOrder {
@@ -16,9 +14,6 @@ export interface TrackableOrder {
   total?: number | string;
   shipping?: number | string;
   items?: OrderItemLike[];
-  payment?: {
-    status?: string;
-  };
 }
 
 /** Turns the user returned with a guest order into the app's signed-in user shape. */
@@ -49,8 +44,10 @@ interface TrackPurchaseParams {
 }
 
 /**
- * Reports an accepted order to Meta Pixel and Google Tag Manager, preferring server totals.
- * TikTok receives PlaceAnOrder here and Purchase only when payment is confirmed complete.
+ * Reports a placed order to the GTM data layer (`purchase`), preferring what the server says
+ * it charged over what the page computed. GTM forwards it to GA4, Google Ads, Meta and TikTok.
+ * Most orders are cash on delivery, so the order itself counts as the purchase.
+ * Returns the amounts that were reported.
  */
 export function trackPurchase({
   order,
@@ -61,21 +58,8 @@ export function trackPurchase({
   const total = numberOr(order?.total, fallbackTotal);
   const shipping = numberOr(order?.shipping, fallbackShipping);
 
-  fbPurchase(order?.id, total);
-
   const itemsFromApi = mapOrderItemsToPurchaseItems(order?.items);
   const items = itemsFromApi.length > 0 ? itemsFromApi : fallbackItems;
-  const tiktokItems = items.map((item) => ({
-    id: item.item_id,
-    nameEn: item.item_name,
-    price: item.price,
-    quantity: item.quantity,
-  }));
-  trackTikTokItems('PlaceAnOrder', tiktokItems, total);
-  if (order?.payment?.status?.toLowerCase() === 'completed') {
-    trackTikTokItems('Purchase', tiktokItems, total);
-  }
-
   pushPurchase({
     orderId: order?.id,
     total,

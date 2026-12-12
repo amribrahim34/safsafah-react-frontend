@@ -3,9 +3,7 @@ import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { addToCart as addToCartAction, updateCartItem, removeFromCart } from "../store/slices/cartsSlice";
 import type { Product } from "@/types/models/product";
 import posthog from "@/lib/posthog-client";
-import { addToCart as fbAddToCart } from "@/lib/fbpixel";
-import { pushAddToCart } from "@/lib/gtmPurchase";
-import { trackTikTokProduct } from "@/lib/tiktok-pixel";
+import { trackAddToCart } from "@/lib/analytics";
 
 export function useProductCart(product: Product | null | undefined) {
   const dispatch = useAppDispatch();
@@ -29,9 +27,7 @@ export function useProductCart(product: Product | null | undefined) {
         price: product.price,
         quantity: 1,
       });
-      fbAddToCart(product, 1);
-      pushAddToCart(product, 1);
-      trackTikTokProduct('AddToCart', product, 1);
+      trackAddToCart(product, 1);
 
       onSuccess?.();
     } catch (error) {

@@ -13,7 +13,7 @@ import { formatEgp } from "@/lib/format-price";
 import posthog from "@/lib/posthog-client";
 import { isValidEgyptianMobile, normalizeEgyptianMobile } from "@/lib/phone";
 import { calculateShipping } from "@/components/landing/types";
-import { trackTikTokItems } from "@/lib/tiktok-pixel";
+import { trackBeginCheckout, toAnalyticsItem } from "@/lib/analytics";
 
 interface GuestOrderModalProps {
   productId: number;
@@ -92,16 +92,13 @@ export default function GuestOrderModal({
   const total = unitPrice !== undefined && shipping !== null ? unitPrice + shipping : null;
   const money = (n: number) => formatEgp(n, lang);
 
+  // Opening the quick-order form is the start of checkout; report it once per opening.
+  const checkoutTrackedRef = useRef(false);
   useEffect(() => {
-    trackTikTokItems(
-      'InitiateCheckout',
-      [{
-        id: productId,
-        nameEn: productName,
-        nameAr: productName,
-        price: unitPrice,
-        quantity: 1,
-      }],
+    if (checkoutTrackedRef.current) return;
+    checkoutTrackedRef.current = true;
+    trackBeginCheckout(
+      [toAnalyticsItem({ id: productId, nameEn: productName, nameAr: productName, price: unitPrice }, 1)],
       total ?? unitPrice,
     );
   }, [productId, productName, total, unitPrice]);

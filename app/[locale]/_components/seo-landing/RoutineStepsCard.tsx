@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, Check, ShoppingBag, Sparkles } from 'lucide-reac
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { addLocalCartItem, addToCart } from '@/store/slices/cartsSlice';
 import { localStorageManager } from '@/lib/localStorageManager';
-import { pushAddToCart } from '@/lib/gtmPurchase';
+import { trackAddToCart } from '@/lib/analytics';
 import { showProductToast } from '@/lib/swal';
 import type { SeoLandingRoutineStep } from '@/types/api/seo-landing.types';
 import { intlLocaleFor } from '@/lib/locale-codes';
@@ -66,7 +66,7 @@ export default function RoutineStepsCard({
             await dispatch(
               addToCart({ productId: step.product.id, quantity: 1 }),
             ).unwrap();
-            pushAddToCart(step.product, 1);
+            trackAddToCart(step.product, 1);
           }
         }
       } else {
@@ -76,7 +76,7 @@ export default function RoutineStepsCard({
           if (!existing) {
             currentItems.push({ productId: step.product.id, quantity: 1 });
             dispatch(addLocalCartItem(step.product.id));
-            pushAddToCart(step.product, 1);
+            trackAddToCart(step.product, 1);
           }
         }
         localStorageManager.setCartItems(currentItems);
