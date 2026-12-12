@@ -47,15 +47,6 @@ export interface AddressesTranslations {
   fallback: string;
 }
 
-export interface RewardsTranslations {
-  title: string;
-  points: string;
-  balance: string;
-  toNext: string;
-  redeem: string;
-  rate: string;
-}
-
 export interface SettingsTranslations {
   title: string;
   notifications: string;

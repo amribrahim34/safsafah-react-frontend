@@ -11,7 +11,7 @@ import { toAuthUser, trackPurchase, type TrackableOrder } from '@/lib/order-help
 import { useAppDispatch } from '@/store/hooks';
 import { fetchCart, clearLocalCart } from '@/store/slices/cartsSlice';
 import { createOrder } from '@/store/slices/ordersSlice';
-import { setAuthData } from '@/store/slices/authSlice';
+import { setAuthData, fetchUserProfile } from '@/store/slices/authSlice';
 import { trackAddPaymentInfo } from '@/lib/analytics';
 import type { CartResponse, Order } from '@/types';
 import type { CreateOrderApiRequest } from '@/types/models/order';
@@ -50,6 +50,8 @@ interface UsePlaceOrderParams {
   validateAll: () => boolean;
   /** Shows a message to the shopper when the order cannot be placed. */
   onError: (message: string) => void;
+  /** Spend the customer's points on this order (signed-in orders only). */
+  usePoints?: boolean;
 }
 
 /** Places the order (guest, signed-in or wallet hand-off), tracks it and reports failures. */
@@ -69,6 +71,7 @@ export function usePlaceOrder({
   isUsingSavedAddress,
   validateAll,
   onError,
+  usePoints = false,
 }: UsePlaceOrderParams) {
   const router = useRouter();
   const dispatch = useAppDispatch();
@@ -171,6 +174,7 @@ export function usePlaceOrder({
           deliveryNotes: formData.notes || undefined,
           paymentType: paymentTypeMap[payment],
         };
+        if (usePoints) orderData.usePoints = true;
 
         if (isUsingSavedAddress) {
           orderData.addressId = selectedAddressId as number;
@@ -205,7 +209,11 @@ export function usePlaceOrder({
 
       // Signed-in shoppers: refresh the (now empty) server cart. For a guest the sign-in above
       // makes AuthSyncInitializer load the cart and profile.
-      if (!isGuest) await dispatch(fetchCart());
+      if (!isGuest) {
+        await dispatch(fetchCart());
+        // The points balance changed if points were spent.
+        if (usePoints) dispatch(fetchUserProfile());
+      }
 
       setPlacedOrder({ id: orderResult?.id, total: resolvedTotal, mobile });
       window.scrollTo({ top: 0, behavior: 'smooth' });

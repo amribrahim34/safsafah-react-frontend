@@ -11,6 +11,9 @@ interface OrderSummaryProps {
   fmt: (n: number) => string;
   subtotal: number;
   discount: number;
+  /** EGP taken off with loyalty points (checkout only). */
+  pointsDiscount?: number;
+  pointsDiscountLabel?: string;
   shipping: number;
   total: number;
   onCheckout?: () => void;
@@ -25,7 +28,7 @@ interface RowProps {
   bold?: boolean;
 }
 
-export default function OrderSummary({ brand, fmt, subtotal, discount, shipping, total, onCheckout, checkoutButton, trustItems }: OrderSummaryProps) {
+export default function OrderSummary({ brand, fmt, subtotal, discount, pointsDiscount = 0, pointsDiscountLabel, shipping, total, onCheckout, checkoutButton, trustItems }: OrderSummaryProps) {
   const params = useParams();
   const locale = params?.locale as string | undefined;
   const lang = (locale === 'en' || locale === 'ar') ? locale : 'ar';
@@ -40,6 +43,9 @@ export default function OrderSummary({ brand, fmt, subtotal, discount, shipping,
         <Row label={t('subtotal')} value={fmt(subtotal)} />
         {discount > 0 && (
           <Row label={t('discount')} value={`– ${fmt(discount)}`} />
+        )}
+        {pointsDiscount > 0 && (
+          <Row label={pointsDiscountLabel ?? t('discount')} value={`– ${fmt(pointsDiscount)}`} />
         )}
         <Row label={t('shipping')} value={shipping === 0 ? t('free') : fmt(shipping)} />
         <div className="h-px bg-neutral-200 my-2" />

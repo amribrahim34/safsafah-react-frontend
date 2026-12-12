@@ -12,6 +12,7 @@ import BeautyProfileCard from './_components/BeautyProfileCard';
 import AddressesPayments from './_components/AddressesPayments';
 import SupportLinks from './_components/SupportLinks';
 import CollaboratorLink from './_components/CollaboratorLink';
+import RewardsWallet from './_components/RewardsWallet';
 
 import type {
   OverviewHeaderTranslations,
@@ -82,7 +83,7 @@ export default function ProfilePage() {
           </div>
 
           <aside className="space-y-6 lg:sticky lg:top-24">
-            {/* <RewardsWallet brand={BRAND} lang={lang} user={user} t={rewardsT} /> */}
+            <RewardsWallet brand={BRAND} lang={lang} />
             <CollaboratorLink lang={lang} />
             <AddressesPayments brand={BRAND} lang={lang} t={addressesT} />
             {/* <SettingsPanel brand={BRAND} lang={lang} user={user} t={settingsT} /> */}

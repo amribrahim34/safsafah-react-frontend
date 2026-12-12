@@ -138,6 +138,10 @@ export interface CreateOrderApiRequest {
   deliveryNotes?: string;
   paymentType: 'CASH_ON_DELIVERY' | 'CREDIT_CARD' | 'DEBIT_CARD' | 'WALLET' | 'BANK_TRANSFER';
   addressId?: number; // Send this when using a saved address
+  /** Spend as many loyalty points as the order allows. */
+  usePoints?: boolean;
+  /** Or spend exactly this many points. */
+  pointsToRedeem?: number;
 }
 
 export interface GuestOrderRequest {

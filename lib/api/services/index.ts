@@ -19,5 +19,7 @@ export { homeService } from './home.service';
 export { settingsService } from './settings.service';
 export { collaboratorService } from './collaborator.service';
 export { giftWheelService } from './gift-wheel.service';
+export { pointsService } from './points.service';
+export type { PointsSummary, PointsTransaction } from './points.service';
 export type { GiftWheelPrize, GiftWheelSpinResult } from './gift-wheel.service';
 export type { SiteSettings } from './settings.service';

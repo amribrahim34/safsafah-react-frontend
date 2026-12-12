@@ -45,5 +45,13 @@
   "errorSummary": "Please check the fields marked in red, then tap Checkout again.",
   "guestNotice": "No account needed. Complete your order and pay on delivery.",
   "promoNotice": "Promo code {{code}} will not be applied to a guest order. Sign in from the cart to get the discount.",
-  "promoLogin": "Sign in to apply the code"
+  "promoLogin": "Sign in to apply the code",
+  "points": {
+    "title": "Use your points",
+    "use": "Use {{points}} points for {{amount}} off",
+    "balance": "You have {{points}} points",
+    "belowMin": "Points can be used from {{min}} points.",
+    "walletNote": "Points can be used with cash on delivery or card.",
+    "summaryRow": "Points discount"
+  }
 }

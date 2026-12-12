@@ -14,11 +14,13 @@ import { fetchUserProfile } from '@/store/slices/authSlice';
 import { buildAuthUrl } from '@/lib/auth-redirect';
 import { getPendingPromo } from '@/lib/pending-promo';
 import { settingsService, type SiteSettings } from '@/lib/api/services/settings.service';
+import { pointsService, type PointsSummary } from '@/lib/api';
 import FloatingCart from '@/components/appchrome/FloatingCart';
 import EmptyCart from '@/components/cart/EmptyCart';
 import OrderSummary from '@/components/cart/OrderSummary';
 import ErrorToast from '@/components/notifications/ErrorToast';
 import PaymentMethods from './_components/PaymentMethods';
+import PointsRedeem from './_components/PointsRedeem';
 import CheckoutForm from './_components/CheckoutForm';
 import MobileCheckoutButton from './_components/MobileCheckoutButton';
 import OrderPlacedConfirmation from './_components/OrderPlacedConfirmation';
@@ -63,8 +65,19 @@ export default function CheckoutQuickPage() {
   const walletNumber = siteSettings?.mobile || '—';
 
   const { products: guestProducts, loading: guestLoading } = useGuestProducts(localItems, isGuest);
-  const pricing = useCheckoutPricing({ lang, isGuest, localItems, guestProducts, cart });
+  const basePricing = useCheckoutPricing({ lang, isGuest, localItems, guestProducts, cart });
   const fmt = (amount: number) => formatEgp(amount, lang);
+  const fmtExact = (amount: number) => formatEgp(amount, lang, 2);
+
+  // Loyalty points (signed-in only). The server works out how many points the cart allows,
+  // so the discount shown here is the one the order will get.
+  const [pointsSummary, setPointsSummary] = useState<PointsSummary | null>(null);
+  const [usePoints, setUsePoints] = useState(false);
+  const cartKey = `${cart?.cartId ?? ''}:${cart?.totalItems ?? 0}:${cart?.totalPrice ?? 0}:${cart?.discountAmount ?? 0}`;
+  useEffect(() => {
+    if (isGuest) return;
+    pointsService.getSummary().then(setPointsSummary).catch(() => setPointsSummary(null));
+  }, [isGuest, cartKey]);
 
   const [errorMessage, setErrorMessage] = useState('');
   const [showError, setShowError] = useState(false);
@@ -79,6 +92,14 @@ export default function CheckoutQuickPage() {
     isGuest,
     onInvalid: () => showFormError(t('errorSummary')),
   });
+
+  const pointsApplied =
+    usePoints && !isGuest && form.payment !== 'wallet' && !!pointsSummary?.cart.canRedeem;
+  const pointsDiscount = pointsApplied ? pointsSummary!.cart.maxDiscount : 0;
+  const pricing = {
+    ...basePricing,
+    total: Math.max(0, Math.round((basePricing.total - pointsDiscount) * 100) / 100),
+  };
 
   const { placeOrder, isSubmitting, placedOrder } = usePlaceOrder({
     lang,
@@ -96,6 +117,7 @@ export default function CheckoutQuickPage() {
     isUsingSavedAddress: form.isUsingSavedAddress,
     validateAll: form.validateAll,
     onError: showFormError,
+    usePoints: pointsApplied,
   });
 
   // The mobile bar's button submits the form through this hidden one.
@@ -168,6 +190,18 @@ export default function CheckoutQuickPage() {
           />
 
           <PaymentMethods lang={lang} brand={BRAND} value={form.payment} onChange={form.setPayment} />
+
+          {!isGuest && pointsSummary && (
+            <PointsRedeem
+              summary={pointsSummary}
+              checked={usePoints}
+              onChange={setUsePoints}
+              disabled={form.payment === 'wallet'}
+              t={t}
+              fmt={fmtExact}
+              brand={BRAND}
+            />
+          )}
         </section>
 
         <aside className="self-start md:sticky md:top-24 md:max-h-[calc(100vh-6rem)] md:overflow-auto">
@@ -176,6 +210,8 @@ export default function CheckoutQuickPage() {
             fmt={fmt}
             subtotal={pricing.subtotal}
             discount={pricing.discount}
+            pointsDiscount={pointsDiscount}
+            pointsDiscountLabel={t('points.summaryRow')}
             shipping={pricing.shipping}
             total={pricing.total}
             onCheckout={undefined}
