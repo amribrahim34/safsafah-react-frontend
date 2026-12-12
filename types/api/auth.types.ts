@@ -44,6 +44,22 @@ export interface AuthResponse {
 }
 
 /**
+ * Google sign-in request payload: the ID token ("credential") from Google Identity Services
+ */
+export interface GoogleLoginRequest {
+  credential: string;
+}
+
+/**
+ * Google sign-in response: the login response, plus whether the account was just created.
+ * A user created by Google sign-in has no mobile number yet.
+ */
+export interface GoogleAuthResponse extends Omit<AuthResponse, 'user'> {
+  user: Omit<AuthResponse['user'], 'mobile'> & { mobile: string | null };
+  is_new_user: boolean;
+}
+
+/**
  * Refresh token request payload
  */
 export interface RefreshTokenRequest {

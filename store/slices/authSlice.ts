@@ -13,6 +13,7 @@ import type {
   LoginRequest,
   RegisterRequest,
   AuthResponse,
+  GoogleAuthResponse,
 } from '@/types';
 
 /**
@@ -63,6 +64,21 @@ export const register = createAsyncThunk<AuthResponse, RegisterRequest, { reject
       return response;
     } catch (error) {
       return rejectWithValue(error instanceof Error ? error.message : 'Registration failed');
+    }
+  }
+);
+
+/**
+ * Async thunk for Google sign-in (signs up a new user too)
+ * @param credential - The ID token from Google Identity Services
+ */
+export const googleLogin = createAsyncThunk<GoogleAuthResponse, string, { rejectValue: string }>(
+  'auth/googleLogin',
+  async (credential, { rejectWithValue }) => {
+    try {
+      return await authService.loginWithGoogle({ credential });
+    } catch (error) {
+      return rejectWithValue(error instanceof Error ? error.message : 'Google sign-in failed');
     }
   }
 );
@@ -210,6 +226,35 @@ const authSlice = createSlice({
       .addCase(register.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.payload || 'Registration failed';
+        state.isAuthenticated = false;
+      });
+
+    // Google sign-in: stored exactly like login. A new Google user has no mobile yet.
+    builder
+      .addCase(googleLogin.pending, (state) => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(googleLogin.fulfilled, (state, action) => {
+        state.isLoading = false;
+        const { user, token } = action.payload;
+        state.user = {
+          id: user.id.toString(),
+          name: user.name,
+          email: user.email,
+          phone: user.mobile ?? '',
+          tier: 'Bronze',
+          points: user.points,
+          addresses: user.addresses,
+        };
+        state.token = token;
+        state.isAuthenticated = true;
+        state.error = null;
+        tokenManager.setToken(token);
+      })
+      .addCase(googleLogin.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error = action.payload || 'Google sign-in failed';
         state.isAuthenticated = false;
       });
 

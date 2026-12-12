@@ -48,6 +48,14 @@ test('a guest 401 on a cart call is not a session expiry', () => {
   assert.equal(shouldRedirectToLoginOn401({ hadToken: false, url: '/cart/items?x=1' }), false);
 });
 
+test('a 401 from a sign-in endpoint stays on the page', () => {
+  assert.equal(shouldRedirectToLoginOn401({ hadToken: false, url: '/auth/google' }), false);
+  assert.equal(shouldRedirectToLoginOn401({ hadToken: true, url: '/auth/google' }), false);
+  assert.equal(shouldRedirectToLoginOn401({ hadToken: false, url: '/auth/login' }), false);
+  assert.equal(shouldRedirectToLoginOn401({ hadToken: false, url: 'auth/register' }), false);
+  assert.equal(shouldRedirectToLoginOn401({ hadToken: true, url: '/auth/logout' }), true);
+});
+
 test('other 401s, and any 401 with a token, still go to login', () => {
   assert.equal(shouldRedirectToLoginOn401({ hadToken: true, url: '/cart' }), true);
   assert.equal(shouldRedirectToLoginOn401({ hadToken: false, url: '/orders' }), true);

@@ -9,6 +9,7 @@ import { useDir } from '@/hooks/useDir';
 import { readNextFromLocation } from '@/lib/auth-redirect';
 import { BRAND } from '@/content/brand';
 import AuthHeroPanel from '@/components/auth/AuthHeroPanel';
+import GoogleSignInButton from '@/components/auth/GoogleSignInButton';
 import LoginModePills from './_components/LoginModePills';
 import PasswordInput from '@/components/forms/PasswordInput';
 import { useLoginForm } from './_hooks/useLoginForm';
@@ -93,6 +94,8 @@ export default function LoginPage() {
                   ? 'سجّل دخولك للوصول إلى طلباتك، قائمة الرغبات، وعروضك الحصرية.'
                   : 'Sign in to access your orders, wishlist, and exclusive member deals.'}
               </p>
+
+              <GoogleSignInButton isRTL={isRTL} context="signin" />
 
               <LoginModePills
                 mode={mode}

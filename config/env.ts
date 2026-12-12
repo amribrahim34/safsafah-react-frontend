@@ -43,6 +43,8 @@ export const env = {
   NEXT_PUBLIC_API_TIMEOUT: parsePositiveNumber(process.env.NEXT_PUBLIC_API_TIMEOUT, 30000),
   NEXT_PUBLIC_APP_NAME: process.env.NEXT_PUBLIC_APP_NAME?.trim() || 'Safsafah',
   NEXT_PUBLIC_APP_ENV: parseAppEnv(process.env.NEXT_PUBLIC_APP_ENV),
+  /** Google sign-in OAuth Web client ID. Optional: the Google button is hidden when it is empty. */
+  NEXT_PUBLIC_GOOGLE_CLIENT_ID: process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID?.trim() || '',
 } as const;
 
 /**

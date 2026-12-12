@@ -50,8 +50,11 @@ export function shouldRedirectToLoginOn401(args: {
   hadToken: boolean;
   url: string | undefined;
 }): boolean {
-  if (args.hadToken) return true;
   const path = (args.url ?? '').split('?')[0];
+  // A 401 from a sign-in endpoint means the credentials were refused, not that a session expired:
+  // the sign-in page shows the error itself.
+  if (/^\/?auth\/(login|register|google)$/.test(path)) return false;
+  if (args.hadToken) return true;
   return !/^\/?cart(\/|$)/.test(path);
 }
 
