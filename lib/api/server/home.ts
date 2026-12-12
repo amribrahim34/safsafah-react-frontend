@@ -31,3 +31,16 @@ export const getHomeProductsServer = cache((query: string) =>
 export function getHomeSectionProducts(filters: HomeQueryFilters) {
   return getHomeProductsServer(buildHomeProductQuery(filters));
 }
+
+/** Hand-picked products by id, in the given order. Missing and out-of-stock ones are skipped. */
+export async function getHomeProductsByIds(ids: readonly number[]): Promise<Product[]> {
+  const results = await Promise.all(
+    ids.map((id) =>
+      fetchApiJson<Product>(`/products/${id}`, {
+        revalidate: HOME_REVALIDATE_SECONDS,
+        tags: ['home-products'],
+      }),
+    ),
+  );
+  return results.flatMap((res) => (res.status === 'ok' && res.data.inStock !== false ? [res.data] : []));
+}

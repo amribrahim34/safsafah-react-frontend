@@ -14,6 +14,8 @@ import BestSellers from "./_components/BestSellers";
 import CategoriesSection from "./_components/CategoriesSection";
 import BrandsSection from "./_components/BrandsSection";
 import HomeProductSection from "./_components/HomeProductSection";
+import PopularSearches from "./_components/PopularSearches";
+import ShopByType from "./_components/ShopByType";
 import TrustSignals from "@/components/trust/TrustSignals";
 import SourcingCallout from "@/components/trust/SourcingCallout";
 import { getFixedT } from '@/lib/i18n-helpers';
@@ -47,9 +49,14 @@ export default async function Home({ params }: PageProps) {
   // "View all" links go to the indexable /brand and /category pages, so the homepage passes
   // link equity to them. They fall back to the noindex /catalog filter only if no slug is known.
   const [brands, categoryTree] = await Promise.all([getBrandsServer(), getCategoriesTreeServer()]);
-  const somebymiPath = collectionViewAllPath('brand', 3, brands.find((b) => b.id === 3)?.slug);
-  const category18Path = collectionViewAllPath('category', 18, findSlugById(categoryTree, 18));
-  const category22Path = collectionViewAllPath('category', 22, findSlugById(categoryTree, 22));
+  const brandPath = (id: number) => collectionViewAllPath('brand', id, brands.find((b) => b.id === id)?.slug);
+  const categoryPath = (id: number) => collectionViewAllPath('category', id, findSlugById(categoryTree, id));
+  const leylakPath = brandPath(2);
+  const cosrxPath = brandPath(4);
+  const category9Path = categoryPath(9);
+  const category18Path = categoryPath(18);
+  const category22Path = categoryPath(22);
+  const category33Path = categoryPath(33);
 
   return (
     <ClientWrapper lang={lang} className="">
@@ -61,10 +68,10 @@ export default async function Home({ params }: PageProps) {
         <TrustSignals variant="strip" lang={lang} className="mt-4 mb-2" />
         {/* Server-rendered content */}
         <HomeProductSection
-          titleKey="homeSections.onSale.title"
-          viewAllKey="homeSections.onSale.viewAll"
-          filters={{ sale: true }}
-          viewAllPath="/catalog?sale=true"
+          titleKey="homeSections.brandLeylak.title"
+          viewAllKey="homeSections.brandLeylak.viewAll"
+          filters={{ brandIds: [2] }}
+          viewAllPath={leylakPath}
           lang={lang}
           brand={BRAND}
         />
@@ -75,14 +82,7 @@ export default async function Home({ params }: PageProps) {
         <section id="categories">
           <CategoriesSection lang={lang} />
         </section>
-        <HomeProductSection
-          titleKey="homeSections.brandSomebymi.title"
-          viewAllKey="homeSections.brandSomebymi.viewAll"
-          filters={{ brandIds: [3] }}
-          viewAllPath={somebymiPath}
-          lang={lang}
-          brand={BRAND}
-        />
+        <PopularSearches lang={lang} brand={BRAND} />
       </section>
       <ResponsiveBanner
         id="banner_1"
@@ -102,6 +102,14 @@ export default async function Home({ params }: PageProps) {
           lang={lang}
           brand={BRAND}
         />
+        <HomeProductSection
+          titleKey="homeSections.category33.title"
+          viewAllKey="homeSections.category33.viewAll"
+          filters={{ categoryIds: [33] }}
+          viewAllPath={category33Path}
+          lang={lang}
+          brand={BRAND}
+        />
         <SourcingCallout lang={lang} className="mt-6" />
         <section id="brands">
           <BrandsSection lang={lang} />
@@ -117,6 +125,23 @@ export default async function Home({ params }: PageProps) {
         }
       />
       <section className="mx-2 lg:mx-10">
+        <HomeProductSection
+          titleKey="homeSections.category9.title"
+          viewAllKey="homeSections.category9.viewAll"
+          filters={{ categoryIds: [9] }}
+          viewAllPath={category9Path}
+          lang={lang}
+          brand={BRAND}
+        />
+        <ShopByType lang={lang} />
+        <HomeProductSection
+          titleKey="homeSections.brandCosrx.title"
+          viewAllKey="homeSections.brandCosrx.viewAll"
+          filters={{ brandIds: [4] }}
+          viewAllPath={cosrxPath}
+          lang={lang}
+          brand={BRAND}
+        />
         <HomeProductSection
           titleKey="homeSections.category22.title"
           viewAllKey="homeSections.category22.viewAll"

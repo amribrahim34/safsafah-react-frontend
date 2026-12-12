@@ -113,8 +113,12 @@
     "viewAll": "View all"
   },
   "homeSections": {
-    "onSale": { "title": "On Sale", "viewAll": "View all" },
-    "brandSomebymi": { "title": "Shop Some By Mi", "viewAll": "View all" },
+    "brandLeylak": { "title": "Shop Leylak", "viewAll": "View all" },
+    "category33": { "title": "Moisturizers", "viewAll": "View all" },
+    "category9": { "title": "Hair Care", "viewAll": "View all" },
+    "brandCosrx": { "title": "Shop COSRX", "viewAll": "View all" },
+    "popular": { "title": "Popular on Google" },
+    "byType": { "title": "Shop by product type", "skin": "Skincare", "hair": "Hair care", "body": "Personal care" },
     "category18": { "title": "SPF Products", "viewAll": "View all" },
     "category22": { "title": "Makeup", "viewAll": "View all" }
   },

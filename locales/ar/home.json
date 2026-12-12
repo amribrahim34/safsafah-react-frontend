@@ -113,8 +113,12 @@
     "viewAll": "المزيد"
   },
   "homeSections": {
-    "onSale": { "title": "عروض وتخفيضات", "viewAll": "المزيد" },
-    "brandSomebymi": { "title": "تسوق Some By Mi", "viewAll": "المزيد" },
+    "brandLeylak": { "title": "منتجات ليلاك", "viewAll": "المزيد" },
+    "category33": { "title": "المرطبات", "viewAll": "المزيد" },
+    "category9": { "title": "العناية بالشعر", "viewAll": "المزيد" },
+    "brandCosrx": { "title": "تسوق COSRX", "viewAll": "المزيد" },
+    "popular": { "title": "الأكثر بحثًا على جوجل" },
+    "byType": { "title": "تسوق حسب نوع المنتج", "skin": "العناية بالبشرة", "hair": "منتجات الشعر", "body": "العناية الشخصية" },
     "category18": { "title": "منتجات الحماية من الشمس", "viewAll": "المزيد" },
     "category22": { "title": "ميك اب", "viewAll": "المزيد" }
   },

@@ -4,6 +4,7 @@ import { getHomeSectionProducts } from "@/lib/api/server/home";
 import type { HomeQueryFilters } from "@/lib/home-links";
 import { getLocalizedPath } from '@/lib/localized-path';
 import { makeHomeT } from "@/lib/home-t";
+import { slimProductForListing } from "@/lib/slim-product";
 
 interface HomeProductSectionProps {
   titleKey: string;
@@ -37,7 +38,7 @@ export default async function HomeProductSection({ titleKey, viewAllKey, filters
           viewAllText={t(viewAllKey)}
           viewAllColor={brand.primary}
         />
-        <ProductGrid products={products} brand={brand} />
+        <ProductGrid products={products.map(slimProductForListing)} brand={brand} />
       </div>
     </section>
   );
