@@ -170,14 +170,8 @@ export default function QuizClient({ initialOptions }: QuizClientProps) {
   useEffect(() => {
     const justSignedIn = isAuthenticated && !wasAuthenticated.current;
     wasAuthenticated.current = isAuthenticated;
-    if (!justSignedIn || stage !== 'results' || saved || firstInvalidStep(form) !== null) return;
-    submitProfile({
-      skinTypeId: form.skinTypeId as number,
-      skinConcernIds: form.skinConcernIds,
-      allergies: form.allergies.trim(),
-      preferredIngredientIds: form.preferredIngredientIds,
-      avoidedIngredientIds: form.avoidedIngredientIds,
-    })
+    if (!justSignedIn || stage !== 'results' || saved || firstInvalidStep(steps, form) !== null) return;
+    submitProfile(buildProfileRequest(form))
       .then(() => {
         window.sessionStorage.removeItem(DRAFT_STORAGE_KEY);
         setSaved(true);
@@ -185,7 +179,7 @@ export default function QuizClient({ initialOptions }: QuizClientProps) {
       .catch(() => {
         // The guest results stay on screen with the "sign in to save" card; nothing is lost.
       });
-  }, [isAuthenticated, stage, saved, form, submitProfile]);
+  }, [isAuthenticated, stage, saved, form, steps, submitProfile]);
 
   const handleSubmit = async () => {
     const invalid = firstInvalidStep(steps, form);
