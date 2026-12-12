@@ -1,5 +1,9 @@
 'use client';
 
+import { useRequireLogin } from '@/hooks/useRequireLogin';
+import LoginRequired from '@/components/auth/LoginRequired';
+import { useLocale as useAuthGateLocale } from '@/lib/locale-navigation';
+
 import { useParams } from 'next/navigation';
 import { getFixedT } from '@/lib/i18n-helpers';
 import { BRAND } from '@/content/brand';
@@ -23,7 +27,7 @@ import type {
 } from './_components/_types';
 import { dirFor } from '@/lib/locale-codes';
 
-export default function ProfilePage() {
+function ProfileContent() {
   const params = useParams();
   const locale = params?.locale as string | undefined;
   const lang = (locale === 'en' || locale === 'ar') ? locale : 'ar';
@@ -93,4 +97,14 @@ export default function ProfilePage() {
 
     </div>
   );
+}
+
+/** Guests stay on the page and get a sign-in prompt instead of being sent to a login page. */
+export default function ProfilePage() {
+  const { needsLogin } = useRequireLogin();
+  const isRTL = useAuthGateLocale() === 'ar';
+  if (needsLogin) {
+    return <LoginRequired message={isRTL ? 'سجّل دخولك عشان تشوف حسابك وطلباتك وعناوينك.' : 'Sign in to see your account, orders and addresses.'} />;
+  }
+  return <ProfileContent />;
 }

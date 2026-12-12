@@ -91,3 +91,19 @@ test('promo errors: a specific server reason in the page language is kept', () =
   assert.deepEqual(promoErrorKind('Minimum order is 500 EGP', 'en'), { kind: 'server', text: 'Minimum order is 500 EGP' });
   assert.deepEqual(promoErrorKind('انتهت صلاحية الكود', 'en'), { kind: 'invalid' });
 });
+
+test('isAuthRoutePath matches the login, signup and forgot-password links only', async () => {
+  const { isAuthRoutePath } = await loadTs('../lib/auth-redirect.ts', import.meta.url);
+  for (const p of ['/login', '/ar/login', '/en/signup', '/ar/forgot-password', '/en/login/']) {
+    assert.equal(isAuthRoutePath(p), true, p);
+  }
+  for (const p of ['/ar', '/ar/cart', '/ar/reset-password', '/ar/loginx', '/ar/account/login']) {
+    assert.equal(isAuthRoutePath(p), false, p);
+  }
+});
+
+test('a 401 from the password reset endpoints is not an expired session', () => {
+  for (const url of ['/auth/forgot-password', '/auth/reset-password']) {
+    assert.equal(shouldRedirectToLoginOn401({ hadToken: false, url }), false, url);
+  }
+});

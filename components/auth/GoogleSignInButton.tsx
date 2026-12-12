@@ -5,8 +5,7 @@ import Script from 'next/script';
 import { env } from '@/config';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { googleLogin } from '@/store/slices/authSlice';
-import { readNextFromLocation } from '@/lib/auth-redirect';
-import { useLocaleRouter } from '@/lib/locale-navigation';
+import { useAuthSuccess } from '@/hooks/useAuthSuccess';
 import { pushAuthEvent } from '@/lib/gtm-auth';
 import posthog from '@/lib/posthog-client';
 
@@ -64,7 +63,7 @@ interface GoogleSignInButtonProps {
 export default function GoogleSignInButton({ isRTL, context }: GoogleSignInButtonProps) {
   const clientId = env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
   const dispatch = useAppDispatch();
-  const router = useLocaleRouter();
+  const onAuthSuccess = useAuthSuccess();
   const isLoading = useAppSelector((state) => state.auth.isLoading);
   const containerRef = useRef<HTMLDivElement>(null);
   const [scriptReady, setScriptReady] = useState(false);
@@ -84,9 +83,9 @@ export default function GoogleSignInButton({ isRTL, context }: GoogleSignInButto
         login_method: 'google',
       });
       // The cart is loaded by AuthSyncInitializer after it has merged the guest cart.
-      router.push(readNextFromLocation());
+      onAuthSuccess();
     },
-    [dispatch, router],
+    [dispatch, onAuthSuccess],
   );
 
   // Google keeps the first callback it was given; route it through a ref so it stays current.

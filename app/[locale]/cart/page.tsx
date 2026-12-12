@@ -1,7 +1,6 @@
 'use client';
 
 import { useMemo, useState, useEffect, useRef } from "react";
-import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import type { Language } from "@/types";
 import posthog from "@/lib/posthog-client";
@@ -20,7 +19,6 @@ import {
 } from "@/store/slices/cartsSlice";
 import { localStorageManager } from "@/lib/localStorageManager";
 import { useGuestProducts } from "@/hooks/useGuestProducts";
-import { buildAuthUrl } from "@/lib/auth-redirect";
 import {
   clearPendingPromo,
   normalizePromoCode,
@@ -37,8 +35,10 @@ import FreeShippingBar from "@/components/cart/FreeShippingBar";
 import EmptyCart from "@/components/cart/EmptyCart";
 import PromoCode from "@/components/cart/PromoCode";
 import { intlLocaleFor } from '@/lib/locale-codes';
+import { useAuthModal } from "@/hooks/useAuthModal";
 
 export default function CartPage() {
+  const openAuth = useAuthModal();
   const dispatch = useAppDispatch();
   const { cart, localItems, isLoading } = useAppSelector((state) => state.cart);
   const { isAuthenticated } = useAppSelector((state) => state.auth);
@@ -277,20 +277,22 @@ export default function CartPage() {
                 >
                   {!isAuthenticated && pendingCode && (
                     <span className="mt-2 flex flex-wrap gap-2">
-                      <Link
-                        href={buildAuthUrl("login", lang, "/cart")}
+                      <button
+                        type="button"
+                        onClick={() => openAuth({ view: "login" })}
                         className="inline-flex min-h-11 items-center rounded-xl px-4 font-semibold text-white"
                         style={{ background: BRAND.primary }}
                       >
                         {t("promo_login")}
-                      </Link>
-                      <Link
-                        href={buildAuthUrl("signup", lang, "/cart")}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openAuth({ view: "signup" })}
                         className="inline-flex min-h-11 items-center rounded-xl border px-4 font-semibold"
                         style={{ borderColor: BRAND.primary, color: BRAND.primary }}
                       >
                         {t("promo_signup")}
-                      </Link>
+                      </button>
                     </span>
                   )}
                 </PromoCode>

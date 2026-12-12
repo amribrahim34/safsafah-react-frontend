@@ -6,6 +6,7 @@ import { BRAND } from '@/content/brand';
 import PromoBar from '@/components/header/PromoBar';
 import PromoParamCapture from '@/components/promo/PromoParamCapture';
 import Header from '@/components/header/Header';
+import AuthModal from '@/components/auth/AuthModal';
 import { getSettingsServer } from '@/lib/api/server';
 import { buildOrganizationJsonLd } from '@/lib/seo';
 import { getFixedT } from '@/lib/i18n-helpers';
@@ -67,6 +68,7 @@ export default async function LocaleLayout({ children }: LayoutProps) {
       <Footer brand={BRAND} settings={settings} />
       <BottomTabs />
       <GiftWheel enabled={settings.giftWheelEnabled !== false} />
+      <AuthModal />
     </>
   );
 }

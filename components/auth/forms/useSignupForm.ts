@@ -3,8 +3,8 @@
 import { useState, useCallback, FormEvent } from 'react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { register, clearError } from '@/store/slices/authSlice';
-import { readNextFromLocation } from '@/lib/auth-redirect';
-import { useLocaleRouter, type Locale } from '@/lib/locale-navigation';
+import { useAuthSuccess } from '@/hooks/useAuthSuccess';
+import type { Locale } from '@/lib/locale-navigation';
 import posthog from '@/lib/posthog-client';
 import { trackSignUp } from '@/lib/analytics';
 
@@ -49,7 +49,7 @@ function validateTerms(agree: boolean, isRTL: boolean): string {
 
 export function useSignupForm(locale: Locale) {
   const dispatch = useAppDispatch();
-  const router = useLocaleRouter();
+  const onAuthSuccess = useAuthSuccess();
   const { isLoading, error: authError } = useAppSelector((state) => state.auth);
   const isRTL = locale === 'ar';
 
@@ -142,9 +142,9 @@ export function useSignupForm(locale: Locale) {
       trackSignUp('email');
       // The cart is loaded by AuthSyncInitializer after it has merged the guest cart.
       // A second fetchCart here raced with it and could overwrite the merged cart.
-      router.push(readNextFromLocation());
+      onAuthSuccess();
     }
-  }, [name, email, mobile, password, agree, isRTL, dispatch, router]);
+  }, [name, email, mobile, password, agree, isRTL, dispatch, onAuthSuccess]);
 
   return {
     name,

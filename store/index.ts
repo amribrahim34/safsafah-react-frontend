@@ -13,6 +13,7 @@ import ordersReducer from './slices/ordersSlice';
 import addressesReducer from './slices/addressesSlice';
 import wishlistReducer from './slices/wishlistSlice';
 import beautyProfileReducer from './slices/beautyProfileSlice';
+import authModalReducer from './slices/authModalSlice';
 
 /**
  * Configure and create the Redux store
@@ -26,6 +27,7 @@ export const store = configureStore({
     addresses: addressesReducer,
     wishlist: wishlistReducer,
     beautyProfile: beautyProfileReducer,
+    authModal: authModalReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({

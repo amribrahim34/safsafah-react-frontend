@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { CheckCircle2, UserRound } from 'lucide-react';
 import ProductGrid from '@/components/products/ProductGrid';
 import { BRAND } from '@/content/brand';
-import { buildAuthUrl } from '@/lib/auth-redirect';
+import { useAuthModal } from '@/hooks/useAuthModal';
 import type { BeautyQuestionnaireOptions } from '@/types/models/beauty-profile';
 import { buildResultsQuery, type QuizFormData } from '../_lib/quizState';
 import { useQuizMatches } from '../_hooks/useQuizMatches';
@@ -25,6 +25,7 @@ const primaryLink =
 /** The payoff: the answers as a skin profile, and the products that fit it. */
 export default function QuizResults({ form, options, saved, onRetake }: QuizResultsProps) {
   const { lang, t } = useQuizText();
+  const openAuth = useAuthModal();
   const { matches, retry } = useQuizMatches(form, saved);
 
   const name = (item: { nameAr: string; nameEn: string }) => (lang === 'ar' ? item.nameAr : item.nameEn);
@@ -140,12 +141,13 @@ export default function QuizResults({ form, options, saved, onRetake }: QuizResu
           <div className="min-w-0 flex-1">
             <h3 className="font-bold text-brand-ink">{t('results.guestTitle')}</h3>
             <p className="mt-1 text-sm leading-relaxed text-neutral-700">{t('results.guestDescription')}</p>
-            <Link
-              href={buildAuthUrl('login', lang, `/${lang}/quize`)}
+            <button
+              type="button"
+              onClick={() => openAuth({ view: 'login', reason: t('results.guestDescription') })}
               className="mt-3 inline-flex h-11 items-center rounded-xl border-2 border-brand px-5 text-sm font-semibold text-brand transition-colors hover:bg-brand-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               {t('results.signIn')}
-            </Link>
+            </button>
           </div>
         </section>
       )}

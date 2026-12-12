@@ -9,7 +9,7 @@ import { logger } from '@/lib/logger';
 import axios, { AxiosHeaders, AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { env } from '@/config';
 import type { ApiResponse, ApiError } from '@/types';
-import { buildAuthUrl, shouldRedirectToLoginOn401 } from '@/lib/auth-redirect';
+import { shouldRedirectToLoginOn401 } from '@/lib/auth-redirect';
 
 
 /**
@@ -199,15 +199,12 @@ function createApiClient(): AxiosInstance {
             });
           }
 
-          // Redirect to login page only if not already there, remembering where they were
-          if (typeof window !== 'undefined' && !window.location.pathname.includes('/login')) {
-            const seg = window.location.pathname.split('/')[1];
-            const locale = seg === 'en' ? 'en' : 'ar';
-            window.location.href = buildAuthUrl(
-              'login',
-              locale,
-              window.location.pathname + window.location.search,
-            );
+          // Ask them to sign in again on the same page (the sign-in window), instead of
+          // sending the browser to a login page and losing their place.
+          if (typeof window !== 'undefined' && store) {
+            import('@/store/slices/authModalSlice').then((module) => {
+              store.dispatch(module.openAuthModal({ view: 'login' }));
+            });
           }
         }
       }

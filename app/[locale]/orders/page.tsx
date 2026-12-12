@@ -1,5 +1,9 @@
 'use client';
 
+import { useRequireLogin } from '@/hooks/useRequireLogin';
+import LoginRequired from '@/components/auth/LoginRequired';
+import { useLocale as useAuthGateLocale } from '@/lib/locale-navigation';
+
 import React, { useMemo, useState, useEffect } from 'react';
 import Link from 'next/link';
 import { BRAND } from '@/content/brand';
@@ -86,7 +90,7 @@ const mapApiOrderToUI = (apiOrder: PaginatedOrderItem, lang: string): UIOrder =>
   };
 };
 
-export default function OrdersPage() {
+function OrdersContent() {
   const lang = useLocale();
   useDir();
   const isRTL = lang === 'ar';
@@ -240,4 +244,14 @@ export default function OrdersPage() {
       </main>
     </div>
   );
+}
+
+/** Guests stay on the page and get a sign-in prompt instead of being sent to a login page. */
+export default function OrdersPage() {
+  const { needsLogin } = useRequireLogin();
+  const isRTL = useAuthGateLocale() === 'ar';
+  if (needsLogin) {
+    return <LoginRequired message={isRTL ? 'سجّل دخولك عشان تشوف طلباتك وتتابعها.' : 'Sign in to see and track your orders.'} />;
+  }
+  return <OrdersContent />;
 }

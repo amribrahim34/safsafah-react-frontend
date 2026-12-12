@@ -53,7 +53,7 @@ export function shouldRedirectToLoginOn401(args: {
   const path = (args.url ?? '').split('?')[0];
   // A 401 from a sign-in endpoint means the credentials were refused, not that a session expired:
   // the sign-in page shows the error itself.
-  if (/^\/?auth\/(login|register|google)$/.test(path)) return false;
+  if (/^\/?auth\/(login|register|google|forgot-password|reset-password)$/.test(path)) return false;
   if (args.hadToken) return true;
   return !/^\/?cart(\/|$)/.test(path);
 }
@@ -62,4 +62,9 @@ export function shouldRedirectToLoginOn401(args: {
 export function readNextFromLocation(): string {
   if (typeof window === 'undefined') return '/';
   return safeNextPath(new URLSearchParams(window.location.search).get('next')) ?? '/';
+}
+
+/** True on the /login, /signup and /forgot-password links (with or without the locale prefix). */
+export function isAuthRoutePath(pathname: string): boolean {
+  return /^(\/(ar|en))?\/(login|signup|forgot-password)\/?$/.test(pathname);
 }

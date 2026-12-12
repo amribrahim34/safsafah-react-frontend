@@ -70,7 +70,10 @@ export interface RefreshTokenRequest {
  * Forgot password request payload
  */
 export interface ForgotPasswordRequest {
-  email: string;
+  email?: string;
+  mobile?: string;
+  /** Language of the email and of the link inside it. */
+  locale?: 'ar' | 'en';
 }
 
 /**
@@ -78,6 +81,7 @@ export interface ForgotPasswordRequest {
  */
 export interface ResetPasswordRequest {
   token: string;
+  email: string;
   password: string;
-  passwordConfirmation: string;
+  password_confirmation: string;
 }

@@ -18,6 +18,7 @@ import SearchBar from './SearchBar';
 import ProfileDropdown from './ProfileDropdown';
 import CartDrawer from './CartDrawer';
 import MobileMenuDrawer from './MobileMenuDrawer';
+import { useAuthModal } from '@/hooks/useAuthModal';
 
 interface HeaderProps {
   brand: {
@@ -43,6 +44,7 @@ function SearchParamsSync({ onSync }: { onSync: (query: string) => void }) {
 }
 
 export default function Header({ brand }: HeaderProps) {
+  const openAuth = useAuthModal();
   const router = useRouter();
   const dispatch = useAppDispatch();
   const params = useParams();
@@ -111,7 +113,7 @@ export default function Header({ brand }: HeaderProps) {
     } catch (error) {
       logger.error('Logout failed:', error);
     } finally {
-      router.push(getLocalizedPath('/login', lang));
+      router.push(getLocalizedPath('/', lang));
     }
   };
 
@@ -214,13 +216,14 @@ export default function Header({ brand }: HeaderProps) {
 
             {/* Login — not authenticated */}
             {mounted && !isAuthenticated && (
-              <Link
-                href={getLocalizedPath('/login', lang)}
+              <button
+                type="button"
+                onClick={() => openAuth({ view: 'login' })}
                 className="text-sm font-semibold px-4 py-2 rounded-xl border border-neutral-200 hover:bg-neutral-50 transition-colors whitespace-nowrap order-4"
                 style={{ color: brand.primary }}
               >
                 {t('header.login')}
-              </Link>
+              </button>
             )}
 
             {/* Profile dropdown — authenticated */}

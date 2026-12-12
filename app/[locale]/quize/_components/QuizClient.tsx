@@ -108,6 +108,29 @@ export default function QuizClient({ initialOptions }: QuizClientProps) {
     advanceTimer.current = setTimeout(() => setStep((s) => (s === 0 ? 1 : s)), AUTO_ADVANCE_MS);
   };
 
+  // A guest who signs in from the results (the sign-in window keeps them on this page)
+  // gets the answers saved to the new session straight away.
+  const wasAuthenticated = useRef(isAuthenticated);
+  useEffect(() => {
+    const justSignedIn = isAuthenticated && !wasAuthenticated.current;
+    wasAuthenticated.current = isAuthenticated;
+    if (!justSignedIn || stage !== 'results' || saved || firstInvalidStep(form) !== null) return;
+    submitProfile({
+      skinTypeId: form.skinTypeId as number,
+      skinConcernIds: form.skinConcernIds,
+      allergies: form.allergies.trim(),
+      preferredIngredientIds: form.preferredIngredientIds,
+      avoidedIngredientIds: form.avoidedIngredientIds,
+    })
+      .then(() => {
+        window.sessionStorage.removeItem(DRAFT_STORAGE_KEY);
+        setSaved(true);
+      })
+      .catch(() => {
+        // The guest results stay on screen with the "sign in to save" card; nothing is lost.
+      });
+  }, [isAuthenticated, stage, saved, form, submitProfile]);
+
   const handleSubmit = async () => {
     const invalid = firstInvalidStep(form);
     if (invalid !== null) {
