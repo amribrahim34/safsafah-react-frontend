@@ -34,6 +34,7 @@ import OrderSummary from "@/components/cart/OrderSummary";
 import FreeShippingBar from "@/components/cart/FreeShippingBar";
 import EmptyCart from "@/components/cart/EmptyCart";
 import PromoCode from "@/components/cart/PromoCode";
+import AppliedPromo from "@/components/cart/AppliedPromo";
 import { intlLocaleFor } from '@/lib/locale-codes';
 import { useAuthModal } from "@/hooks/useAuthModal";
 
@@ -266,6 +267,16 @@ export default function CartPage() {
                     onRemove={() => removeItem(it.id)}
                   />
                 ))}
+
+                <AppliedPromo
+                  onRemoved={() => {
+                    // Forget the saved code too, or it would be applied again by itself.
+                    autoApplyTried.current = true;
+                    clearPendingPromo();
+                    setPromoDraft("");
+                    setPromoStatus(null);
+                  }}
+                />
 
                 <PromoCode
                   brand={BRAND}

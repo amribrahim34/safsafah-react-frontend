@@ -23,6 +23,8 @@ export interface CartResponse {
   totalItems: number;
   totalPrice: number;
   discountAmount?: number;
+  /** The code applied to this cart, if any. */
+  promoCode?: string | null;
 }
 
 export interface AddToCartRequest {

@@ -10,12 +10,14 @@ import { useGuestProducts } from '@/hooks/useGuestProducts';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchCart } from '@/store/slices/cartsSlice';
 import { fetchUserProfile } from '@/store/slices/authSlice';
-import { getPendingPromo } from '@/lib/pending-promo';
+import { clearPendingPromo } from '@/lib/pending-promo';
+import { usePendingPromo } from '@/hooks/usePendingPromo';
 import { settingsService, type SiteSettings } from '@/lib/api/services/settings.service';
 import { pointsService, type PointsSummary } from '@/lib/api';
 import FloatingCart from '@/components/appchrome/FloatingCart';
 import EmptyCart from '@/components/cart/EmptyCart';
 import OrderSummary from '@/components/cart/OrderSummary';
+import AppliedPromo from '@/components/cart/AppliedPromo';
 import ErrorToast from '@/components/notifications/ErrorToast';
 import PaymentMethods from './_components/PaymentMethods';
 import PointsRedeem from './_components/PointsRedeem';
@@ -122,7 +124,8 @@ export default function CheckoutQuickPage() {
 
   // The mobile bar's button submits the form through this hidden one.
   const submitBtnRef = useRef<HTMLButtonElement>(null);
-  const pendingPromo = isGuest ? getPendingPromo() : null;
+  const savedPromo = usePendingPromo();
+  const pendingPromo = isGuest ? savedPromo : null;
 
   if (placedOrder) {
     return <OrderPlacedConfirmation lang={lang} order={placedOrder} t={t} fmt={fmt} />;
@@ -168,6 +171,9 @@ export default function CheckoutQuickPage() {
               {t('promoNotice', { code: pendingPromo })}{' '}
               <button type="button" onClick={() => openAuth({ view: 'login' })} className="font-bold underline">
                 {t('promoLogin')}
+              </button>{' '}
+              <button type="button" onClick={clearPendingPromo} className="font-bold text-red-700 underline">
+                {getFixedT(lang, 'cart')('promo_remove')}
               </button>
             </div>
           )}
@@ -205,6 +211,9 @@ export default function CheckoutQuickPage() {
         </section>
 
         <aside className="self-start md:sticky md:top-24 md:max-h-[calc(100vh-6rem)] md:overflow-auto">
+          <div className="mb-3 empty:hidden">
+            <AppliedPromo onRemoved={clearPendingPromo} />
+          </div>
           <OrderSummary
             brand={BRAND}
             fmt={fmt}
