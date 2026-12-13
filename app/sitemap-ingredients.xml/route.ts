@@ -1,17 +1,11 @@
-import { NextResponse } from 'next/server';
-import { buildSeoLandingSitemapEntries, renderUrlSetXml } from '@/lib/sitemap-helpers';
+import { buildSeoLandingSitemapEntries } from '@/lib/sitemap-helpers';
+import { sitemapResponse } from '@/lib/sitemap-response';
 
-export const revalidate = 900;
+// Rendered per request (never prerendered at build time, when the API may be
+// unreachable). API data is cached in lib/sitemap-helpers and the CDN caches
+// good responses via s-maxage; failures answer 503 with no-store.
+export const dynamic = 'force-dynamic';
 
-export async function GET() {
-  const entries = await buildSeoLandingSitemapEntries('ingredient');
-  const xml = renderUrlSetXml(entries);
-
-  return new NextResponse(xml, {
-    status: 200,
-    headers: {
-      'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 'public, s-maxage=900, stale-while-revalidate=3600',
-    },
-  });
+export function GET() {
+  return sitemapResponse('sitemap-ingredients', () => buildSeoLandingSitemapEntries('ingredient'), 900);
 }

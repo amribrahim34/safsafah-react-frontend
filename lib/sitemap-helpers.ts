@@ -1,11 +1,10 @@
-import { logger } from '@/lib/logger';
 import { unstable_cache } from 'next/cache';
 import { field, isRecord, textOrNull } from '@/lib/api/raw';
+import { fetchAllPages, fetchList } from '@/lib/sitemap-fetch';
 
 export const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
 const FALLBACK_PROD_API = 'https://api.safsafah.com/api';
-const SITEMAP_FETCH_TIMEOUT_MS = 15000;
 
 export interface SitemapUrlEntry {
   url: string;
@@ -190,47 +189,8 @@ function mapProduct(p: unknown): ProductSlug {
 }
 
 async function fetchProductsFromApi(baseUrl: string): Promise<ProductSlug[]> {
-  const firstRes = await fetch(`${baseUrl}/products?limit=100&per_page=100&page=1`, {
-    headers: { Accept: 'application/json' },
-    signal: AbortSignal.timeout(SITEMAP_FETCH_TIMEOUT_MS),
-  });
-
-  if (!firstRes.ok) {
-    throw new Error(`Products API responded with ${firstRes.status} (${baseUrl})`);
-  }
-
-  const firstData = await firstRes.json();
-  const rawFirstList: unknown[] = firstData.data ?? [];
-  const products: ProductSlug[] = rawFirstList.map(mapProduct);
-  const lastPage: number = Number(firstData.meta?.last_page) || 1;
-
-  if (lastPage > 1) {
-    const remainingPages = Array.from({ length: lastPage - 1 }, (_, i) => i + 2);
-    const BATCH_SIZE = 3;
-
-    for (let i = 0; i < remainingPages.length; i += BATCH_SIZE) {
-      const batch = remainingPages.slice(i, i + BATCH_SIZE);
-      const batchResults = await Promise.allSettled(
-        batch.map(async (page) => {
-          const res = await fetch(`${baseUrl}/products?limit=100&per_page=100&page=${page}`, {
-            headers: { Accept: 'application/json' },
-            signal: AbortSignal.timeout(SITEMAP_FETCH_TIMEOUT_MS),
-          });
-          if (!res.ok) throw new Error(`Page ${page} failed with ${res.status}`);
-          const json = await res.json();
-          return (json.data ?? []).map(mapProduct) as ProductSlug[];
-        }),
-      );
-
-      for (const res of batchResults) {
-        if (res.status === 'fulfilled') {
-          products.push(...res.value);
-        }
-      }
-    }
-  }
-
-  return products;
+  const items = await fetchAllPages(baseUrl, '/products');
+  return items.map(mapProduct);
 }
 
 const getCachedProductSlugs = unstable_cache(
@@ -249,7 +209,7 @@ const getCachedProductSlugs = unstable_cache(
       throw primaryErr;
     }
   },
-  ['sitemap-products-slugs-v3'],
+  ['sitemap-products-slugs-v4'],
   { revalidate: 3600 },
 );
 
@@ -289,24 +249,11 @@ async function fetchListWithFallback<T>(
   transform: (items: unknown[]) => T[],
 ): Promise<T[]> {
   const primaryApi = normalizeApiUrl(process.env.NEXT_PUBLIC_API_BASE_URL);
-  const attempt = async (baseUrl: string): Promise<T[]> => {
-    const res = await fetch(`${baseUrl}${endpoint}`, {
-      headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(SITEMAP_FETCH_TIMEOUT_MS),
-    });
-    if (!res.ok) {
-      throw new Error(`${endpoint} API responded with ${res.status} (${baseUrl})`);
-    }
-    const json = await res.json();
-    const items = Array.isArray(json) ? json : (json?.data ?? []);
-    return transform(Array.isArray(items) ? items : []);
-  };
-
   try {
-    return await attempt(primaryApi);
+    return transform(await fetchList(primaryApi, endpoint));
   } catch (primaryErr) {
     if (primaryApi !== FALLBACK_PROD_API) {
-      return await attempt(FALLBACK_PROD_API);
+      return transform(await fetchList(FALLBACK_PROD_API, endpoint));
     }
     throw primaryErr;
   }
@@ -314,7 +261,7 @@ async function fetchListWithFallback<T>(
 
 const getCachedCategorySlugs = unstable_cache(
   () => fetchListWithFallback('/categories', flattenCategoryEntries),
-  ['sitemap-category-slugs-v2'],
+  ['sitemap-category-slugs-v3'],
   { revalidate: 3600 },
 );
 
@@ -323,7 +270,7 @@ const getCachedBrandSlugs = unstable_cache(
     fetchListWithFallback('/brands', (items) =>
       items.map(mapCollectionEntry).filter((b): b is CollectionSlugEntry => b !== null),
     ),
-  ['sitemap-brand-slugs-v2'],
+  ['sitemap-brand-slugs-v3'],
   { revalidate: 3600 },
 );
 
@@ -344,50 +291,8 @@ function mapBlogEntry(raw: unknown): BlogSlugEntry | null {
 }
 
 async function fetchBlogsFromApi(baseUrl: string): Promise<BlogSlugEntry[]> {
-  const firstRes = await fetch(`${baseUrl}/blogs?limit=100&per_page=100&page=1`, {
-    headers: { Accept: 'application/json' },
-    signal: AbortSignal.timeout(SITEMAP_FETCH_TIMEOUT_MS),
-  });
-  if (!firstRes.ok) {
-    throw new Error(`Blogs API responded with ${firstRes.status} (${baseUrl})`);
-  }
-
-  const firstData = await firstRes.json();
-  const rawFirstList: unknown[] = firstData.data ?? [];
-  const blogs: BlogSlugEntry[] = rawFirstList
-    .map(mapBlogEntry)
-    .filter((b): b is BlogSlugEntry => b !== null);
-  const lastPage: number = Number(firstData.meta?.last_page) || 1;
-
-  if (lastPage > 1) {
-    const remainingPages = Array.from({ length: lastPage - 1 }, (_, i) => i + 2);
-    const BATCH_SIZE = 3;
-
-    for (let i = 0; i < remainingPages.length; i += BATCH_SIZE) {
-      const batch = remainingPages.slice(i, i + BATCH_SIZE);
-      const batchResults = await Promise.allSettled(
-        batch.map(async (page) => {
-          const res = await fetch(`${baseUrl}/blogs?limit=100&per_page=100&page=${page}`, {
-            headers: { Accept: 'application/json' },
-            signal: AbortSignal.timeout(SITEMAP_FETCH_TIMEOUT_MS),
-          });
-          if (!res.ok) throw new Error(`Blog page ${page} failed with ${res.status}`);
-          const json = await res.json();
-          return (json.data ?? [])
-            .map(mapBlogEntry)
-            .filter((b: BlogSlugEntry | null): b is BlogSlugEntry => b !== null);
-        }),
-      );
-
-      for (const res of batchResults) {
-        if (res.status === 'fulfilled') {
-          blogs.push(...res.value);
-        }
-      }
-    }
-  }
-
-  return blogs;
+  const items = await fetchAllPages(baseUrl, '/blogs');
+  return items.map(mapBlogEntry).filter((b): b is BlogSlugEntry => b !== null);
 }
 
 const getCachedBlogSlugs = unstable_cache(
@@ -402,7 +307,7 @@ const getCachedBlogSlugs = unstable_cache(
       throw primaryErr;
     }
   },
-  ['sitemap-blog-slugs-v3'],
+  ['sitemap-blog-slugs-v4'],
   { revalidate: 300 },
 );
 
@@ -420,7 +325,7 @@ const getCachedIngredientSlugs = unstable_cache(
     fetchListWithFallback('/active-ingredients', (items) =>
       items.map(mapSeoLandingSitemapItem),
     ),
-  ['sitemap-active-ingredients-v1'],
+  ['sitemap-active-ingredients-v2'],
   { revalidate: 900 },
 );
 
@@ -429,7 +334,7 @@ const getCachedConcernSlugs = unstable_cache(
     fetchListWithFallback('/skin-concerns', (items) =>
       items.map(mapSeoLandingSitemapItem),
     ),
-  ['sitemap-skin-concerns-v1'],
+  ['sitemap-skin-concerns-v2'],
   { revalidate: 900 },
 );
 
@@ -451,18 +356,18 @@ function getLatestIsoDate(values: Array<string | undefined>): string | undefined
 export async function buildStoreSitemapEntries(): Promise<SitemapUrlEntry[]> {
   const entries: SitemapUrlEntry[] = [];
 
-  const [productsResult, categoriesResult, brandsResult, blogsResult] =
-    await Promise.allSettled([
-      getCachedProductSlugs(),
-      getCachedCategorySlugs(),
-      getCachedBrandSlugs(),
-      getCachedBlogSlugs(),
-    ]);
+  // Promise.all on purpose: if any source fails the whole sitemap fails, so the
+  // route answers 503 instead of serving only the ~30 static URLs.
+  const [products, categories, brands, blogs] = await Promise.all([
+    getCachedProductSlugs(),
+    getCachedCategorySlugs(),
+    getCachedBrandSlugs(),
+    getCachedBlogSlugs(),
+  ]);
 
-  const products = productsResult.status === 'fulfilled' ? productsResult.value : [];
-  const categories = categoriesResult.status === 'fulfilled' ? categoriesResult.value : [];
-  const brands = brandsResult.status === 'fulfilled' ? brandsResult.value : [];
-  const blogs = blogsResult.status === 'fulfilled' ? blogsResult.value : [];
+  if (products.length === 0) {
+    throw new Error('[sitemap-store] Products API returned no products');
+  }
 
   const latestCatalogUpdate = getLatestIsoDate([
     ...products.map((p) => p.updatedAt),
@@ -624,16 +529,11 @@ export async function buildStoreSitemapEntries(): Promise<SitemapUrlEntry[]> {
 export async function buildSeoLandingSitemapEntries(
   kind: 'ingredient' | 'concern',
 ): Promise<SitemapUrlEntry[]> {
-  let items: SeoLandingSitemapItem[] = [];
-  try {
-    items =
-      kind === 'ingredient'
-        ? await getCachedIngredientSlugs()
-        : await getCachedConcernSlugs();
-  } catch (err) {
-    logger.warn(`[sitemap-${kind}s] Failed to fetch slugs:`, err);
-    return [];
-  }
+  // Errors propagate so the route answers 503 rather than an empty sitemap.
+  const items: SeoLandingSitemapItem[] =
+    kind === 'ingredient'
+      ? await getCachedIngredientSlugs()
+      : await getCachedConcernSlugs();
 
   const segment = kind === 'ingredient' ? 'ingredient' : 'concern';
   const entries: SitemapUrlEntry[] = [];
