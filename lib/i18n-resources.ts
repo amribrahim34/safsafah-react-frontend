@@ -1,5 +1,6 @@
-// Every translation file, imported once. Shared by the React-wired instance (lib/i18n.ts) and
-// the plain instance (lib/i18n-core.ts) that server components use.
+// Every translation file, imported once, for the instance in lib/i18n-core.ts. Translate with
+// getFixedT from lib/i18n-helpers (server and client). react-i18next's useTranslation has no
+// instance behind it here and would show raw keys.
 import enHome from '../locales/en/home.json';
 import arHome from '../locales/ar/home.json';
 import enAbout from '../locales/en/about.json';

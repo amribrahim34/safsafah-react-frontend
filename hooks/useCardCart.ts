@@ -7,7 +7,7 @@ import {
 } from '@/store/slices/cartsSlice';
 import { localStorageManager } from '@/lib/localStorageManager';
 import { showProductToast } from '@/lib/swal';
-import { useTranslation } from 'react-i18next';
+import { getFixedT } from '@/lib/i18n-helpers';
 import { trackAddToCart, type AnalyticsProduct } from '@/lib/analytics';
 
 export function useCardCart(
@@ -15,7 +15,7 @@ export function useCardCart(
   lang: 'ar' | 'en',
   product?: AnalyticsProduct | null,
 ) {
-  const { t } = useTranslation('products');
+  const t = getFixedT(lang, 'products');
   const dispatch = useAppDispatch();
   const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
   const cart = useAppSelector((state) => state.cart.cart);

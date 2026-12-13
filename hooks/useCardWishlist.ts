@@ -5,7 +5,7 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { addToWishlist, removeFromWishlist, toggleLocalItem } from '@/store/slices/wishlistSlice';
 import { localStorageManager } from '@/lib/localStorageManager';
 import { showProductToast } from '@/lib/swal';
-import { useTranslation } from 'react-i18next';
+import { getFixedT } from '@/lib/i18n-helpers';
 import posthog from '@/lib/posthog-client';
 import { trackAddToWishlist, type AnalyticsProduct } from '@/lib/analytics';
 
@@ -15,7 +15,7 @@ export function useCardWishlist(
   lang: 'ar' | 'en',
   product?: AnalyticsProduct,
 ) {
-  const { t } = useTranslation('products');
+  const t = getFixedT(lang, 'products');
   const dispatch = useAppDispatch();
   const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
   const wishlistItems = useAppSelector((state) => state.wishlist.items);
