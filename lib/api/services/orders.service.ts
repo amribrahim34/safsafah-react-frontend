@@ -12,6 +12,7 @@ import type {
   CreateOrderApiRequest,
   GuestOrderRequest,
   GuestOrderResponse,
+  GuestQuote,
   UpdateOrderRequest,
   OrderFilters,
   OrderSearchResult,
@@ -23,6 +24,11 @@ export const ordersService = {
   async guestOrder(data: GuestOrderRequest): Promise<GuestOrderResponse> {
     const response = await post<GuestOrderResponse, GuestOrderRequest>('/orders/guest', data);
     return (response as unknown) as GuestOrderResponse;
+  },
+
+  async guestQuote(data: { promoCode: string; items: GuestOrderRequest['items'] }): Promise<GuestQuote> {
+    const response = await post<GuestQuote, typeof data>('/orders/guest/quote', data);
+    return (response as unknown) as GuestQuote;
   },
 
   async createOrder(orderData: CreateOrderApiRequest): Promise<Order> {

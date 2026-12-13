@@ -28,8 +28,8 @@ export default function PromoBar() {
   const pathname = usePathname();
   const isClient = useIsClient();
 
-  // The landing-page order form has no promo-code field, so advertising a code there only
-  // sends shoppers looking for somewhere to enter it.
+  // Landing pages are where ad traffic comes to order; no banner competes with that. A code
+  // from a promoter link still fills itself into their order form.
   if (isLandingPath(pathname)) return null;
 
   return (

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useScrolledPast } from '@/hooks/useScrolledPast';
 import { AnimatedCtaRing } from '../AnimatedCtaRing';
 import { LandingStickyCta } from '../LandingStickyCta';
+import { useOrderSectionInView } from '../useOrderSectionInView';
 import { pick } from '../pick';
 import type { Bilingual, LandingLang, LandingProductBase } from '../types';
 import { intlLocaleFor } from '@/lib/locale-codes';
@@ -30,6 +31,8 @@ interface LandingStickyBarProps {
   alwaysVisible?: boolean;
   /** Surrounds the call-to-action with an animated attention ring. */
   highlightCta?: boolean;
+  /** For forms with quantity choices or codes, where the bar's unit price would not be the total. */
+  hideOnForm?: boolean;
 }
 
 /** Mobile bottom bar with the price and an order button, shown once the shopper scrolls down. */
@@ -42,11 +45,13 @@ export function LandingStickyBar({
   maximumFractionDigits = 0,
   alwaysVisible = false,
   highlightCta = false,
+  hideOnForm = false,
 }: LandingStickyBarProps) {
+  const formInView = useOrderSectionInView();
   const scrolledPastThreshold = useScrolledPast(SHOW_AFTER_SCROLL_PX);
   const isAr = lang === 'ar';
 
-  if (!isOrderable(product) || (!alwaysVisible && !scrolledPastThreshold)) return null;
+  if (!isOrderable(product) || (!alwaysVisible && !scrolledPastThreshold) || (hideOnForm && formInView)) return null;
 
   const priceFmt = (value: number) =>
     new Intl.NumberFormat(intlLocaleFor(isAr), {

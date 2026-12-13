@@ -12,6 +12,7 @@ import { normalizeEgyptianMobile } from '@/lib/phone';
 import { getOrderErrorMessage, toAuthUser, trackPurchase, type TrackableOrder } from '@/lib/order-helpers';
 import { calculateShipping, type LandingBundle, type LandingLang, type LandingProductMeta } from '../types';
 import { LANDING_ORDER_FORM_ID, useOrderSectionInView } from '../useOrderSectionInView';
+import { useLandingPromo } from './useLandingPromo';
 import { validateOrderFields, type OrderFieldErrors } from './validateOrderFields';
 import { showOrderConfirmation } from './showOrderConfirmation';
 import { getFixedT } from '@/lib/i18n-helpers';
@@ -21,6 +22,13 @@ const FORM_SOURCE = 'landing_express_form';
 
 type BundleKey = 1 | 2 | 3;
 type TextField = 'name' | 'phone' | 'address' | 'notes';
+
+/** API field name -> form field, so a server-side rejection shows under the input it is about. */
+const SERVER_FIELDS: Record<string, keyof OrderFieldErrors> = {
+  customerName: 'name',
+  customerMobile: 'phone',
+  customerAddress: 'address',
+};
 
 interface UseLandingOrderFormParams {
   product: LandingProductMeta;
@@ -42,6 +50,8 @@ export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderF
   });
   const [fieldErrors, setFieldErrors] = useState<OrderFieldErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // The summary banner above the button only makes sense after an attempt to send.
+  const [submitAttempted, setSubmitAttempted] = useState(false);
   // Why the last attempt failed on the server side. Shown inline next to the submit button.
   const [submitError, setSubmitError] = useState<string | null>(null);
 
@@ -76,17 +86,31 @@ export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderF
   // ── Pricing ────────────────────────────────────────────────────────────────
   const currentBundle = bundles ? bundles[selectedBundle] : null;
   const units = currentBundle ? currentBundle.units : 1;
-  const subtotal = currentBundle ? currentBundle.price : product.price;
-  const originalPrice = currentBundle ? currentBundle.originalPrice : product.originalPrice;
-  const shipping = currentBundle ? currentBundle.shipping : calculateShipping(subtotal);
-  const totalPrice = subtotal + Math.max(shipping, 0);
-  const unitPrice = units > 0 ? subtotal / units : product.price;
+  const listSubtotal = currentBundle ? currentBundle.price : product.price;
+  const listShipping = currentBundle ? currentBundle.shipping : calculateShipping(listSubtotal);
+  const promo = useLandingPromo(product.id, units, lang);
+  // With a code, the server's figures replace the page's: it is what will be charged.
+  const subtotal = promo.quote?.subtotal ?? listSubtotal;
+  const shipping = promo.quote?.shipping ?? listShipping;
+  const discount = promo.quote?.discount ?? 0;
+  const originalPrice = promo.quote ? subtotal : currentBundle ? currentBundle.originalPrice : product.originalPrice;
+  const totalPrice = promo.quote?.total ?? subtotal + Math.max(shipping, 0);
+  const unitPrice = units > 0 ? listSubtotal / units : product.price;
 
   const setField = (field: TextField, value: string) => {
     setValues((prev) => ({ ...prev, [field]: value }));
     if (field === 'notes') return;
-    setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
+    // A field already marked wrong is rechecked as the shopper types, so it clears once it is right.
+    setFieldErrors((prev) =>
+      prev[field] ? { ...prev, [field]: validateOrderFields({ ...values, [field]: value }, lang)[field] } : prev,
+    );
     markStarted(field);
+  };
+
+  /** Checks one field when the shopper leaves it. */
+  const validateField = (field: keyof OrderFieldErrors) => {
+    const error = validateOrderFields(values, lang)[field];
+    setFieldErrors((prev) => ({ ...prev, [field]: error }));
   };
 
   const trackOrderAttempt = () => {
@@ -119,11 +143,13 @@ export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderF
   const resetForm = () => {
     setValues({ name: '', phone: '', address: '', notes: '' });
     setSelectedBundle(1);
+    setSubmitAttempted(false);
   };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (isSubmittingRef.current) return;
+    setSubmitAttempted(true);
 
     const errors = validateOrderFields(values, lang);
     const errorFields = Object.keys(errors) as (keyof OrderFieldErrors)[];
@@ -146,6 +172,7 @@ export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderF
     // Local 01XXXXXXXXX form, whatever the shopper typed (Arabic digits, +20, spaces).
     const mobile = normalizeEgyptianMobile(values.phone);
     const customerName = values.name.trim();
+    const promoCode = promo.codeToSend;
 
     try {
       trackOrderAttempt();
@@ -157,7 +184,14 @@ export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderF
         deliveryNotes: values.notes.trim() || undefined,
         paymentType: 'CASH_ON_DELIVERY',
         items: [{ product_id: product.id, quantity: units }],
+        promoCode,
       });
+
+      // With a code, confirm what the server actually charged, not what the page last showed.
+      const placed = result.order as { subtotal?: unknown; discount?: unknown; shipping?: unknown; total?: unknown } | undefined;
+      const charged = promoCode && placed?.total !== undefined
+        ? { subtotal: Number(placed.subtotal), discount: Number(placed.discount), shipping: Number(placed.shipping), total: Number(placed.total) }
+        : { subtotal, discount, shipping, total: totalPrice };
 
       // The guest order creates a session: sign the shopper in and load their cart and profile.
       dispatch(setAuthData({ user: toAuthUser(result.user), token: result.token }));
@@ -167,15 +201,16 @@ export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderF
       posthog.capture('order_placed', {
         product_id: product.id,
         order_id: result.order?.id,
-        cart_total: totalPrice,
+        cart_total: charged.total,
         item_count: units,
+        promo_code: promoCode,
         source: FORM_SOURCE,
       });
 
       trackPurchase({
         order: result.order as TrackableOrder | undefined,
-        fallbackTotal: totalPrice,
-        fallbackShipping: Math.max(shipping, 0),
+        fallbackTotal: charged.total,
+        fallbackShipping: Math.max(charged.shipping, 0),
         fallbackItems: [
           {
             item_id: resolveMerchantItemId(product.id, product.sku),
@@ -193,11 +228,10 @@ export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderF
         customerName,
         mobile,
         units,
-        subtotal,
-        shipping,
-        total: totalPrice,
+        ...charged,
       });
       resetForm();
+      promo.reset();
     } catch (err) {
       const message = getOrderErrorMessage(err, {
         offline: t('useLandingOrderForm.offline'),
@@ -214,9 +248,19 @@ export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderF
         source: FORM_SOURCE,
       });
 
-      // Shown inline above the button (as plain text) instead of in a popup, so it stays
-      // on screen while the shopper fixes the problem.
-      setSubmitError(message);
+      const rejected = err instanceof ApiException ? Object.entries(err.errors ?? {}) : [];
+      const codeError = rejected.find(([key]) => key === 'code')?.[1][0];
+      if (codeError) {
+        promo.reject(codeError);
+        document.getElementById('lg-field-promo')?.focus();
+      } else if (rejected.length > 0 && rejected.every(([key]) => key in SERVER_FIELDS)) {
+        setFieldErrors(Object.fromEntries(rejected.map(([key, messages]) => [SERVER_FIELDS[key], messages[0]])));
+        document.getElementById(`lg-field-${SERVER_FIELDS[rejected[0][0]]}`)?.focus();
+      } else {
+        // Shown inline above the button (as plain text) instead of in a popup, so it stays
+        // on screen while the shopper fixes the problem.
+        setSubmitError(message);
+      }
     } finally {
       isSubmittingRef.current = false;
       setIsSubmitting(false);
@@ -227,14 +271,16 @@ export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderF
     formId: LANDING_ORDER_FORM_ID,
     values,
     setField,
+    promo,
+    validateField,
     fieldErrors,
-    hasFieldErrors: Object.values(fieldErrors).some(Boolean),
+    hasFieldErrors: submitAttempted && Object.values(fieldErrors).some(Boolean),
     submitError,
     alertRef,
     isSubmitting,
     handleSubmit,
     selectedBundle,
     setSelectedBundle,
-    pricing: { subtotal, originalPrice, shipping, totalPrice },
+    pricing: { units, subtotal, originalPrice, shipping, discount, totalPrice },
   };
 }

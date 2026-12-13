@@ -11,6 +11,8 @@ interface OrderPriceSummaryProps {
   originalPrice: number;
   shipping: number;
   totalPrice: number;
+  discount: number;
+  units: number;
 }
 
 /** Product line, shipping and the total to pay on delivery. */
@@ -21,6 +23,8 @@ export function OrderPriceSummary({
   originalPrice,
   shipping,
   totalPrice,
+  discount,
+  units,
 }: OrderPriceSummaryProps) {
   const isAr = lang === 'ar';
   const t = getFixedT(lang, 'landingShared');
@@ -33,6 +37,7 @@ export function OrderPriceSummary({
           <span className="font-bold text-neutral-800">{isAr ? product.nameAr : product.nameEn}</span>
           <div className="text-xs text-neutral-500">
             {isAr ? product.unitLabelAr : product.unitLabelEn}
+            {units > 1 && <span className="font-bold"> × {units}</span>}
           </div>
         </div>
         <div className="text-end">
@@ -58,6 +63,13 @@ export function OrderPriceSummary({
           )}
         </span>
       </div>
+
+      {discount > 0 && (
+        <div className="flex items-center justify-between text-xs sm:text-sm font-bold text-emerald-700">
+          <span>{t('orderPromo.discount')}</span>
+          <span>{money(-discount)}</span>
+        </div>
+      )}
 
       <div className="pt-2 border-t border-teal-100 flex items-center justify-between">
         <span className="font-bold text-neutral-800 text-sm sm:text-base">

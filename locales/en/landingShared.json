@@ -101,5 +101,15 @@
     "outOfStockNotice": "This product is out of stock right now.",
     "unavailableNotice": "This product cannot be ordered right now.",
     "browseProducts": "Browse other products"
+  },
+  "orderPromo": {
+    "label": "Promo code (if you have one)",
+    "apply": "Apply",
+    "checking": "Checking…",
+    "remove": "Remove",
+    "applied": "Code {{code}} applied: you save {{amount}}",
+    "discount": "Promo discount:",
+    "invalid": "This code is not valid.",
+    "couldNotCheck": "We could not check the code. Tap Apply again."
   }
 }

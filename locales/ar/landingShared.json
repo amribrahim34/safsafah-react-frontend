@@ -101,5 +101,15 @@
     "outOfStockNotice": "المنتج خلص من المخزن حاليًا.",
     "unavailableNotice": "المنتج غير متاح للطلب حاليًا.",
     "browseProducts": "تصفحي منتجات تانية"
+  },
+  "orderPromo": {
+    "label": "كود الخصم (لو معاكي)",
+    "apply": "طبّقي",
+    "checking": "بنراجع…",
+    "remove": "شيلي الكود",
+    "applied": "كود {{code}} اتطبّق: وفّرتي {{amount}}",
+    "discount": "خصم الكود:",
+    "invalid": "الكود ده مش صحيح.",
+    "couldNotCheck": "معرفناش نراجع الكود. اضغطي طبّقي تاني."
   }
 }

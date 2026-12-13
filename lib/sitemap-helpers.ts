@@ -175,6 +175,7 @@ const staticRoutes: {
   { path: '/landing/dr-althea-345-relief-cream', lastModified: '2026-11-25T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/landing/cicaplast-baume-b5', lastModified: '2026-11-25T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/landing/vichy-normaderm', lastModified: '2026-11-25T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/landing/karseell-purple-hair-mask', lastModified: '2026-12-14T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/landing/tetra-glow', lastModified: '2026-11-25T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
 ];
 

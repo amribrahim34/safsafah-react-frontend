@@ -27,14 +27,8 @@ export const BundleSelector: React.FC<BundleSelectorProps> = ({
   const isAr = lang === 'ar';
   const t = getFixedT(lang, 'landingShared');
 
-  const unitLabels: Record<1 | 2 | 3, { ar: string; en: string }> = {
-    1: { ar: 'عبوة واحدة (50 جم)', en: '1 Unit (50g)' },
-    2: { ar: 'عبوتان (100 جم)', en: '2 Units (100g)' },
-    3: { ar: '٣ عبوات (150 جم)', en: '3 Units (150g)' },
-  };
-
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+    <div role="radiogroup" className="grid grid-cols-1 sm:grid-cols-3 gap-3">
       {([1, 2, 3] as const).map((b) => {
         const item = bundles[b];
         const isSelected = selected === b;
@@ -45,7 +39,11 @@ export const BundleSelector: React.FC<BundleSelectorProps> = ({
             aria-checked={isSelected}
             tabIndex={0}
             onClick={() => onChange(b)}
-            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onChange(b)}
+            onKeyDown={(e) => {
+              if (e.key !== 'Enter' && e.key !== ' ') return;
+              e.preventDefault();
+              onChange(b);
+            }}
             className={`relative p-4 rounded-2xl border-2 cursor-pointer transition-all select-none ${
               isSelected
                 ? 'border-teal-700 bg-white shadow-md ring-2 ring-teal-700/20'
@@ -68,14 +66,16 @@ export const BundleSelector: React.FC<BundleSelectorProps> = ({
 
             <div className="text-center pt-2">
               <div className="font-bold text-sm sm:text-base text-neutral-900">
-                {isAr ? unitLabels[b].ar : unitLabels[b].en}
+                {isAr ? item.labelAr : item.labelEn}
               </div>
               <div className="mt-2 text-xl font-black text-teal-800">
                 {priceFmt(item.price)}
               </div>
-              <div className="text-xs text-neutral-400 line-through">
-                {priceFmt(item.originalPrice)}
-              </div>
+              {item.originalPrice > item.price && (
+                <div className="text-xs text-neutral-400 line-through">
+                  {priceFmt(item.originalPrice)}
+                </div>
+              )}
               <div className="mt-2 text-[11px] font-medium text-neutral-600">
                 {item.shipping === 0 ? (
                   <span className="text-emerald-700 font-bold">

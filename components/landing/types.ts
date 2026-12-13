@@ -26,6 +26,9 @@ export interface LandingBundle {
   shipping: number;
   badgeAr: string;
   badgeEn: string;
+  /** What the choice is called, e.g. "2 jars". */
+  labelAr: string;
+  labelEn: string;
 }
 
 export interface LandingProductMeta {
@@ -61,6 +64,8 @@ export interface LandingGalleryImage {
   captionEn?: string;
   badgeAr?: string;
   badgeEn?: string;
+  /** A designed image with its own text: the gallery draws no badges over it. */
+  bare?: boolean;
 }
 
 export interface IngredientHighlight {

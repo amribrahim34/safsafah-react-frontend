@@ -7,8 +7,10 @@ import { BundleSelector } from './BundleSelector';
 import { OrderFormAlerts } from './order-form/OrderFormAlerts';
 import { OrderFormField } from './order-form/OrderFormField';
 import { OrderPriceSummary } from './order-form/OrderPriceSummary';
+import { OrderPromoField } from './order-form/OrderPromoField';
 import { useLandingOrderForm } from './order-form/useLandingOrderForm';
-import type { LandingBundle, LandingLang, LandingProductMeta } from './types';
+import { pick } from './pick';
+import type { Bilingual, LandingBundle, LandingLang, LandingProductMeta } from './types';
 import { getFixedT } from '@/lib/i18n-helpers';
 
 export interface LandingGuestOrderFormProps {
@@ -22,6 +24,8 @@ export interface LandingGuestOrderFormProps {
   titleEn?: string;
   subtitleAr?: string;
   subtitleEn?: string;
+  /** Replaces the "discreet package" promise for products that do not need discretion. */
+  packaging?: Bilingual;
 }
 
 /**
@@ -35,6 +39,7 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
   product,
   bundles,
   lang,
+  packaging,
   titleAr = 'اطلبي الآن والدفع عند الاستلام',
   titleEn = 'Order Now with Cash on Delivery',
   subtitleAr = 'املئي البيانات التالية وسنقوم بتوصيل طلبك حتى باب منزلك في تغليف سري ومحكم تماماً.',
@@ -89,6 +94,7 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
                   label={t('landingGuestOrderForm.fullName')}
                   value={values.name}
                   onChange={(value) => form.setField('name', value)}
+                  onBlur={() => form.validateField('name')}
                   error={fieldErrors.name}
                   placeholder={t('landingGuestOrderForm.eGSarahMohamed')}
                   autoComplete="name"
@@ -100,6 +106,7 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
                   label={t('landingGuestOrderForm.phoneNumberWhatsapp')}
                   value={values.phone}
                   onChange={(value) => form.setField('phone', value)}
+                  onBlur={() => form.validateField('phone')}
                   error={fieldErrors.phone}
                   placeholder="01xxxxxxxxx"
                   autoComplete="tel"
@@ -113,6 +120,7 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
                 }
                 value={values.address}
                 onChange={(value) => form.setField('address', value)}
+                  onBlur={() => form.validateField('address')}
                 error={fieldErrors.address}
                 placeholder={
                   t('landingGuestOrderForm.eGCairoMaadiStreet')
@@ -135,6 +143,8 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
                 />
               </div>
             </div>
+
+            <OrderPromoField promo={form.promo} lang={lang} />
 
             <OrderPriceSummary product={product} lang={lang} {...pricing} />
 
@@ -165,7 +175,7 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
               </span>
               <span className="inline-flex items-center gap-1">
                 <Lock className="w-4 h-4 text-teal-600" />
-                {t('landingGuestOrderForm.discreetPackage')}
+                {packaging ? pick(lang, packaging) : t('landingGuestOrderForm.discreetPackage')}
               </span>
               <span className="inline-flex items-center gap-1">
                 <ShieldCheck className="w-4 h-4 text-teal-600" />

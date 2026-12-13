@@ -7,6 +7,7 @@ interface OrderFormFieldProps {
   label: string;
   value: string;
   onChange: (value: string) => void;
+  onBlur: () => void;
   error?: string;
   placeholder: string;
   type?: 'text' | 'tel';
@@ -21,6 +22,7 @@ export function OrderFormField({
   label,
   value,
   onChange,
+  onBlur,
   error,
   placeholder,
   type = 'text',
@@ -41,6 +43,7 @@ export function OrderFormField({
         required
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        onBlur={onBlur}
         placeholder={placeholder}
         aria-invalid={!!error}
         aria-describedby={error ? errorId : undefined}

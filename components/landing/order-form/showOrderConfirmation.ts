@@ -10,13 +10,14 @@ interface OrderConfirmation {
   mobile: string;
   units: number;
   subtotal: number;
+  discount: number;
   shipping: number;
   total: number;
 }
 
 /** The "order confirmed" dialog. SweetAlert is loaded only when an order is actually placed. */
 export async function showOrderConfirmation(order: OrderConfirmation) {
-  const { lang, product, units, subtotal, shipping, total } = order;
+  const { lang, product, units, subtotal, discount, shipping, total } = order;
   const isAr = lang === 'ar';
   const t = getFixedT(lang, 'landingShared');
   const money = (value: number) => formatEgp(value, lang);
@@ -32,6 +33,7 @@ export async function showOrderConfirmation(order: OrderConfirmation) {
         <p><strong>${t('showOrderConfirmation.product')}</strong> ${escapeHtml(isAr ? product.nameAr : product.nameEn)}</p>
         <p><strong>${t('showOrderConfirmation.qty')}</strong> ${units} ${escapeHtml(isAr ? product.unitLabelAr : product.unitLabelEn)}</p>
         <p><strong>${t('showOrderConfirmation.productPrice')}</strong> ${money(subtotal)}</p>
+        ${discount > 0 ? `<p><strong>${t('orderPromo.discount')}</strong> ${money(discount)}</p>` : ''}
         <p><strong>${t('showOrderConfirmation.shipping')}</strong> ${shipping === 0 ? (t('showOrderConfirmation.free')) : money(shipping)}</p>
         <p><strong>${t('showOrderConfirmation.codTotal')}</strong> ${money(total)}</p>
         <hr style="margin:10px 0;border:none;border-top:1px solid #e5e5e5;" />

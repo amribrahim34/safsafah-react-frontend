@@ -146,6 +146,16 @@ export interface GuestOrderRequest {
   deliveryNotes?: string;
   paymentType: 'CASH_ON_DELIVERY' | 'ONLINE';
   items: Array<{ product_id: number; quantity: number }>;
+  promoCode?: string;
+}
+
+/** What a guest would pay with a promo code, as the server would charge it. */
+export interface GuestQuote {
+  code: string;
+  subtotal: number;
+  discount: number;
+  shipping: number;
+  total: number;
 }
 
 export interface GuestOrderResponse {

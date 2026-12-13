@@ -83,7 +83,7 @@ export function LandingGallery({ images, lang, badges }: LandingGalleryProps) {
         onTouchEnd={handleTouchEnd}
       >
         {/* Badges on main image */}
-        <div className="absolute top-2.5 start-2.5 sm:top-3.5 sm:start-3.5 z-10 flex flex-col gap-1 sm:gap-1.5 max-w-[calc(100%-3.25rem)] pointer-events-none">
+        <div className={`${currentImage.bare ? 'hidden' : 'flex'} absolute top-2.5 start-2.5 sm:top-3.5 sm:start-3.5 z-10 flex-col gap-1 sm:gap-1.5 max-w-[calc(100%-3.25rem)] pointer-events-none`}>
           <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-bold tracking-wide uppercase bg-teal-700 text-white shadow-xs w-fit">
             <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
             <span className="truncate">
