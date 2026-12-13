@@ -19,7 +19,7 @@ interface PointsRedeemProps {
 export default function PointsRedeem({ summary, checked, onChange, disabled, t, fmt, brand }: PointsRedeemProps) {
   if (summary.balance <= 0 || summary.pointValue <= 0) return null;
 
-  const { canRedeem, maxRedeemablePoints, maxDiscount } = summary.cart;
+  const { canRedeem, maxRedeemablePoints, maxDiscount, blockedBy } = summary.cart;
 
   return (
     <div className="rounded-3xl border border-neutral-200 p-4">
@@ -29,7 +29,11 @@ export default function PointsRedeem({ summary, checked, onChange, disabled, t, 
         <div className="ms-auto text-sm text-neutral-600">{t('points.balance', { points: summary.balance })}</div>
       </div>
 
-      {canRedeem ? (
+      {blockedBy ? (
+        <div className="text-sm text-neutral-600">
+          {t(blockedBy === 'promo_code' ? 'points.blockedByPromo' : 'points.blockedByDiscount')}
+        </div>
+      ) : canRedeem ? (
         <label className={`flex items-center gap-3 ${disabled ? 'opacity-60' : 'cursor-pointer'}`}>
           <input
             type="checkbox"

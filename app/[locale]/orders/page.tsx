@@ -16,6 +16,7 @@ import type { UIOrder, UIOrderStatus, UIStage, TabCounts } from './_components/_
 
 import OrdersTabs from './_components/OrdersTabs';
 import OrderCard from './_components/OrderCard';
+import OrderDetailsModal from '@/components/orders/OrderDetailsModal';
 import { getFixedT } from '@/lib/i18n-helpers';
 
 // Statuses the backend uses (OrderStatusEnum), grouped the way the tabs show them.
@@ -98,6 +99,7 @@ function OrdersContent() {
 
   const [tab, setTab] = useState('all');
   const [currentPage, setCurrentPage] = useState(0);
+  const [detailsId, setDetailsId] = useState<number | null>(null);
   const pageSize = 10;
 
   const { paginatedOrders, pagination, statusCounts, isLoading } = useAppSelector((state) => state.orders);
@@ -130,6 +132,7 @@ function OrdersContent() {
   };
 
   const orders = mappedOrders.filter(filter);
+  const detailsOrder = paginatedOrders.find((order) => order.id === detailsId);
 
   const countFor = (key: keyof typeof TAB_STATUSES, fallback: number) =>
     statusCounts ? TAB_STATUSES[key].reduce((sum, s) => sum + (statusCounts[s] ?? 0), 0) : fallback;
@@ -200,7 +203,14 @@ function OrdersContent() {
               <>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-5">
                   {orders.map((o) => (
-                    <OrderCard key={o.id} lang={lang} brand={BRAND} order={o} onCancel={handleCancel} />
+                    <OrderCard
+                      key={o.id}
+                      lang={lang}
+                      brand={BRAND}
+                      order={o}
+                      onCancel={handleCancel}
+                      onViewDetails={setDetailsId}
+                    />
                   ))}
                 </div>
 
@@ -242,6 +252,18 @@ function OrdersContent() {
           </div>
         </section>
       </main>
+
+      {detailsOrder && (
+        <OrderDetailsModal
+          order={detailsOrder}
+          brand={BRAND}
+          lang={lang === 'ar' ? 'ar' : 'en'}
+          statusLabel={getFixedT(lang, 'account')(`orders.statuses.${detailsOrder.status.toUpperCase()}`, {
+            defaultValue: detailsOrder.status,
+          })}
+          onClose={() => setDetailsId(null)}
+        />
+      )}
     </div>
   );
 }

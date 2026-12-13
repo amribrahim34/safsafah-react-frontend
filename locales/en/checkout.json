@@ -52,6 +52,8 @@
     "balance": "You have {{points}} points",
     "belowMin": "Points can be used from {{min}} points.",
     "walletNote": "Points can be used with cash on delivery or card.",
+    "blockedByPromo": "Points cannot be combined with a promo code. Remove the code to use your points.",
+    "blockedByDiscount": "Points cannot be used while the cart has discounted products.",
     "summaryRow": "Points discount"
   }
 }

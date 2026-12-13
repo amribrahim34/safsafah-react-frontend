@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import Image from 'next/image';
 import { settingsService } from '@/lib/api/services';
-import { HelpCircle, MessageCircle, FileText, RotateCcw, XCircle, RefreshCcw, Star, Truck } from 'lucide-react';
+import { Eye, HelpCircle, MessageCircle, FileText, RotateCcw, XCircle, RefreshCcw, Star, Truck } from 'lucide-react';
 import type { UIOrder, UIOrderStatus, BrandConfig } from './_types';
 import { createThemedSwal, showProductToast } from '@/lib/swal';
 
@@ -10,6 +10,7 @@ interface OrderCardProps {
   brand: BrandConfig;
   order: UIOrder;
   onCancel?: (rawId: number) => Promise<void>;
+  onViewDetails: (rawId: number) => void;
 }
 
 interface Settings {
@@ -24,12 +25,11 @@ interface RenderActionsParams {
   onCancel?: (rawId: number) => Promise<void>;
   isCanceling: boolean;
   setIsCanceling: (v: boolean) => void;
-  fmt: (n: number) => string;
 }
 
 const STAGES = ['Placed', 'Confirmed', 'Shipped', 'Delivered'];
 
-export default function OrderCard({ lang = 'ar', brand, order, onCancel }: OrderCardProps) {
+export default function OrderCard({ lang = 'ar', brand, order, onCancel, onViewDetails }: OrderCardProps) {
   const isRTL = lang === 'ar';
   const [settings, setSettings] = useState<Settings | null>(null);
   const [isCanceling, setIsCanceling] = useState(false);
@@ -139,7 +139,15 @@ export default function OrderCard({ lang = 'ar', brand, order, onCancel }: Order
 
       {/* actions (contextual) */}
       <div className="mt-2 border-t border-neutral-100 pt-2 grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
-        {renderActions({ order, isRTL, brand, settings, onCancel, isCanceling, setIsCanceling, fmt })}
+        <button
+          type="button"
+          onClick={() => onViewDetails(order.rawId)}
+          className="px-3 py-1 rounded-xl text-white font-semibold text-xs md:text-sm"
+          style={{ background: brand.primary }}
+        >
+          <Eye className="inline w-4 h-4 me-1" aria-hidden="true" /> {isRTL ? 'عرض التفاصيل' : 'View details'}
+        </button>
+        {renderActions({ order, isRTL, brand, settings, onCancel, isCanceling, setIsCanceling })}
         <a
           href={settings?.whatsapp ? `https://wa.me/${settings.whatsapp.replace(/\D/g, '')}` : '#'}
           className="sm:ms-auto inline-flex items-center gap-1 text-[11px] text-neutral-600"
@@ -162,7 +170,7 @@ export default function OrderCard({ lang = 'ar', brand, order, onCancel }: Order
   );
 }
 
-function renderActions({ order, isRTL, brand, settings, onCancel, isCanceling, setIsCanceling, fmt }: RenderActionsParams) {
+function renderActions({ order, isRTL, brand, settings, onCancel, isCanceling, setIsCanceling }: RenderActionsParams) {
   const primary = 'px-3 py-1 rounded-xl text-white font-semibold text-xs md:text-sm';
   const outline = 'px-3 py-1 rounded-xl border font-semibold text-xs md:text-sm';
 
@@ -269,67 +277,7 @@ function renderActions({ order, isRTL, brand, settings, onCancel, isCanceling, s
       );
 
     default:
-      return (
-        <>
-          <button
-            className={primary}
-            style={{ background: brand.primary }}
-            onClick={async () => {
-              const itemsHtml = order.items
-                .map(
-                  (item) => `
-                  <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f3f4f6;font-size:13px;">
-                    <span style="flex:1;text-align:${isRTL ? 'right' : 'left'}">
-                      ${isRTL ? item.name.ar : item.name.en} × ${item.qty}
-                    </span>
-                    <span style="white-space:nowrap;margin-${isRTL ? 'right' : 'left'}:12px;font-weight:600;">
-                      ${fmt(item.price * item.qty)}
-                    </span>
-                  </div>`
-                )
-                .join('');
-
-              const totalsHtml = `
-                <div style="margin-top:10px;padding-top:8px;border-top:2px solid #e5e7eb;font-size:13px;">
-                  <div style="display:flex;justify-content:space-between;padding:3px 0;">
-                    <span>${isRTL ? 'المجموع الفرعي' : 'Subtotal'}</span><span>${fmt(order.subtotal)}</span>
-                  </div>
-                  <div style="display:flex;justify-content:space-between;padding:3px 0;">
-                    <span>${isRTL ? 'الشحن' : 'Shipping'}</span><span>${fmt(order.shipping)}</span>
-                  </div>
-                  ${order.discount > 0 ? `
-                  <div style="display:flex;justify-content:space-between;padding:3px 0;color:#16a34a;">
-                    <span>${isRTL ? 'خصم' : 'Discount'}</span><span>− ${fmt(order.discount)}</span>
-                  </div>` : ''}
-                  <div style="display:flex;justify-content:space-between;padding:5px 0;font-weight:700;font-size:15px;">
-                    <span>${isRTL ? 'الإجمالي' : 'Total'}</span><span>${fmt(order.total)}</span>
-                  </div>
-                </div>`;
-
-              const detailsSwal = await createThemedSwal(isRTL);
-              detailsSwal.fire({
-                title: `${isRTL ? 'طلب رقم' : 'Order'} #${order.id}`,
-                html: `
-                  <div style="direction:${isRTL ? 'rtl' : 'ltr'};text-align:${isRTL ? 'right' : 'left'};">
-                    <div style="margin-bottom:10px;font-size:13px;color:#6b7280;">
-                      📅 ${new Date(order.date).toLocaleDateString(isRTL ? 'ar-EG' : 'en-EG')}
-                      &nbsp;·&nbsp; 📍 ${order.addrShort}
-                      &nbsp;·&nbsp; 💳 ${order.payment}
-                    </div>
-                    <div style="font-weight:600;margin-bottom:6px;">${isRTL ? 'المنتجات' : 'Items'}</div>
-                    ${itemsHtml}
-                    ${totalsHtml}
-                  </div>`,
-                showConfirmButton: false,
-                showCloseButton: true,
-                width: 480,
-              });
-            }}
-          >
-            {isRTL ? 'تفاصيل' : 'Details'}
-          </button>
-        </>
-      );
+      return null;
   }
 }
 

@@ -214,6 +214,9 @@ export interface PaginatedOrderItem {
   tax: number;
   shipping: number;
   discount: number;
+  /** Loyalty points spent on the order, and the EGP they took off the total. */
+  pointsRedeemed?: number;
+  pointsDiscount?: number;
   status: string;
   createdAt: string;
   updatedAt: string;

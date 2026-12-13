@@ -6,14 +6,14 @@ import Link from 'next/link';
 import { X, MapPin, Calendar, Package } from 'lucide-react';
 import { getLocalizedPath } from '@/lib/locale-navigation';
 import type { PaginatedOrderItem } from '@/store/slices/ordersSlice';
-import type { BrandConfig } from './_types';
 
 interface OrderDetailsModalProps {
   order: PaginatedOrderItem;
-  brand: BrandConfig;
+  brand: { primary: string };
   lang: 'ar' | 'en';
   statusLabel: string;
-  viewAllLabel: string;
+  /** Link to all orders; leave out when already on that page. */
+  viewAllLabel?: string;
   onClose: () => void;
 }
 
@@ -42,9 +42,18 @@ export default function OrderDetailsModal({
       maximumFractionDigits: 0,
     }).format(n);
 
+  // Points are worth fractions of a pound: show piasters when an order used them.
+  const fmtExact = (n: number) =>
+    new Intl.NumberFormat(isRTL ? 'ar-EG' : 'en-EG', {
+      style: 'currency',
+      currency: 'EGP',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2,
+    }).format(n);
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center"
+      className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center"
       dir={isRTL ? 'rtl' : 'ltr'}
       role="dialog"
       aria-modal="true"
@@ -159,23 +168,37 @@ export default function OrderDetailsModal({
                 <span>− {fmt(order.discount)}</span>
               </div>
             )}
+            {(order.pointsDiscount ?? 0) > 0 && (
+              <div className="flex justify-between gap-3 text-green-600">
+                <span>
+                  {isRTL
+                    ? `خصم النقاط (استخدمت ${(order.pointsRedeemed ?? 0).toLocaleString('ar-EG')} نقطة)`
+                    : `Points discount (${order.pointsRedeemed ?? 0} points used)`}
+                </span>
+                <span className="shrink-0">− {fmtExact(order.pointsDiscount ?? 0)}</span>
+              </div>
+            )}
             <div className="flex justify-between font-extrabold text-base pt-2 border-t border-neutral-200">
               <span>{isRTL ? 'الإجمالي' : 'Total'}</span>
-              <span>{fmt(order.total)}</span>
+              <span>{fmtExact(order.total)}</span>
             </div>
           </div>
         </div>
 
         {/* Footer */}
         <div className="flex items-center justify-between gap-2 px-5 py-3.5 border-t border-neutral-200 bg-neutral-50">
-          <Link
-            href={getLocalizedPath('/orders', lang)}
-            onClick={onClose}
-            className="text-sm font-semibold hover:underline"
-            style={{ color: brand.primary }}
-          >
-            {viewAllLabel}
-          </Link>
+          {viewAllLabel ? (
+            <Link
+              href={getLocalizedPath('/orders', lang)}
+              onClick={onClose}
+              className="text-sm font-semibold hover:underline"
+              style={{ color: brand.primary }}
+            >
+              {viewAllLabel}
+            </Link>
+          ) : (
+            <span />
+          )}
           <button
             type="button"
             onClick={onClose}

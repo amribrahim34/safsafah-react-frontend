@@ -64,7 +64,7 @@
     "points": "Your points",
     "balance": "Worth",
     "rate": "You earn {{earn}} point per EGP when an order is delivered, and each point is worth {{value}} EGP.",
-    "useAtCheckout": "Use them at checkout from {{min}} points.",
+    "useAtCheckout": "Use them at checkout from {{min}} points. They cannot be combined with a promo code or discounted products.",
     "history": "Recent activity",
     "empty": "No points yet. You start earning when your first order is delivered.",
     "order": "Order #{{id}}",

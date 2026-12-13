@@ -24,6 +24,8 @@ export interface PointsSummary {
     maxRedeemablePoints: number;
     maxDiscount: number;
     canRedeem: boolean;
+    /** Set when another discount in the cart rules points out. */
+    blockedBy?: 'promo_code' | 'discounted_product' | null;
   };
   transactions: PointsTransaction[];
 }

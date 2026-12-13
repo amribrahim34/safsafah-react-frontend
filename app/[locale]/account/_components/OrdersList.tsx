@@ -7,7 +7,7 @@ import { ArrowRight } from 'lucide-react';
 import { getLocalizedPath } from '@/lib/locale-navigation';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchPaginatedOrders, PaginatedOrderItem } from '@/store/slices/ordersSlice';
-import OrderDetailsModal from './OrderDetailsModal';
+import OrderDetailsModal from '@/components/orders/OrderDetailsModal';
 import type { BrandConfig, OrdersListTranslations } from './_types';
 
 interface OrdersListProps {
