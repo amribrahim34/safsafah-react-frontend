@@ -1,45 +1,20 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import ProductThumb from '@/components/ui/ProductThumb';
+import ProductGrid from '@/components/products/ProductGrid';
+import type { ProductCardSource } from '@/components/products/toProductCardProps';
 import { productsService } from '@/lib/api/services/products.service';
-import CartButtonJs from '@/components/products/CartButton';
-import WishlistButtonJs from '@/components/products/WishlistButton';
-import type { Product } from '@/types/models/product';
 import type { BrandConfig, WishlistGridTranslations } from './_types';
-
-const CartButton = CartButtonJs as React.ComponentType<{
-  product: Product;
-  brand: BrandConfig;
-  lang: 'ar' | 'en';
-  onSuccess?: () => void;
-}>;
-
-const WishlistButton = WishlistButtonJs as React.ComponentType<{
-  product: Product;
-  brand: BrandConfig;
-  lang: 'ar' | 'en';
-  initialIsInWishlist?: boolean;
-}>;
 
 interface WishlistGridProps {
   brand: BrandConfig;
-  lang: 'ar' | 'en';
   t: WishlistGridTranslations;
 }
 
-export default function WishlistGrid({ brand, lang, t }: WishlistGridProps) {
-  const isRTL = lang === 'ar';
-  const [items, setItems] = useState<Product[]>([]);
+export default function WishlistGrid({ brand, t }: WishlistGridProps) {
+  const [items, setItems] = useState<ProductCardSource[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  const fmt = (n: number) =>
-    new Intl.NumberFormat(isRTL ? 'ar-EG' : 'en-EG', {
-      style: 'currency',
-      currency: 'EGP',
-      maximumFractionDigits: 0,
-    }).format(n);
 
   useEffect(() => {
     const fetchWishlist = async () => {
@@ -47,7 +22,8 @@ export default function WishlistGrid({ brand, lang, t }: WishlistGridProps) {
         setIsLoading(true);
         setError(null);
         const data = await productsService.getWishlist();
-        setItems(data as unknown as Product[]);
+        // Everything listed here is in the wishlist, so the card shows it that way.
+        setItems((data as unknown as ProductCardSource[]).map((p) => ({ ...p, isInWishlist: true })));
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Failed to load wishlist');
       } finally {
@@ -79,42 +55,7 @@ export default function WishlistGrid({ brand, lang, t }: WishlistGridProps) {
         <p className="text-sm text-neutral-500 text-center py-4">{t.empty}</p>
       )}
 
-      {!isLoading && !error && items.length > 0 && (
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-          {items.map((product) => (
-            <article
-              key={product?.id}
-              className="rounded-2xl border border-neutral-200 overflow-hidden"
-            >
-              <div className="relative h-36 md:h-48 overflow-hidden">
-                <ProductThumb
-                  src={product?.image}
-                  alt={(isRTL ? product?.nameAr : product?.nameEn) ?? ''}
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                  fallback="/placeholder-product.png"
-                />
-              </div>
-
-              <div className="p-3">
-                <div className="text-sm font-semibold line-clamp-2">
-                  {isRTL ? product?.nameAr : product?.nameEn}
-                </div>
-                <div className="text-sm font-extrabold mt-1">{fmt(product?.price)}</div>
-
-                <div className="mt-2 flex gap-2">
-                  <CartButton product={product} brand={brand} lang={lang} />
-                  <WishlistButton
-                    product={product}
-                    brand={brand}
-                    lang={lang}
-                    initialIsInWishlist={true}
-                  />
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      )}
+      {!isLoading && !error && items.length > 0 && <ProductGrid products={items} brand={brand} />}
     </section>
   );
 }

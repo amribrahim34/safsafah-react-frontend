@@ -3,6 +3,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { RotateCcw, SlidersHorizontal } from 'lucide-react';
 import ProductCard from '@/components/products/ProductCard';
+import { toProductCardProps } from '@/components/products/toProductCardProps';
 import { BRAND } from '@/content/brand';
 import type { ListingProduct } from '@/lib/slim-product';
 import { getFixedT } from '@/lib/i18n-helpers';
@@ -379,27 +380,8 @@ export default function SeoLandingProductBrowser({
           {filteredProducts.map((p, index) => (
             <ProductCard
               key={p.id}
-              id={p.id}
-              slugAr={p.slugAr}
-              slugEn={p.slugEn}
-              nameAr={p.nameAr}
-              nameEn={p.nameEn}
-              brandId={p.brand?.id}
-              brandSlug={p.brand?.slug}
-              brandNameAr={p.brand?.nameAr}
-              brandNameEn={p.brand?.nameEn}
-              price={p.price}
-              originalPrice={p.originalPrice}
-              discount={p.discount}
-              discountPercentage={p.discountPercentage}
-              finalPrice={p.finalPrice}
-              rating={p.rating ?? p.averageRating ?? 0}
-              image={p.image}
+              {...toProductCardProps(p)}
               priority={index < 4}
-              isRecommended={p.isRecommended}
-              isInWishlist={p.isInWishlist}
-              inStock={p.inStock}
-              stock={p.stock}
               showStockBadge
               brand={BRAND}
             />

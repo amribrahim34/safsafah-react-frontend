@@ -3,6 +3,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
 import ProductCard from '@/components/products/ProductCard';
+import { toProductCardProps } from '@/components/products/toProductCardProps';
 import { productsService } from '@/lib/api/services/products.service';
 import { BRAND } from '@/content/brand';
 import type { Product } from '@/types/models/product';
@@ -90,22 +91,7 @@ export async function LandingSimilarProducts({
           {products.map((product) => (
             <ProductCard
               key={product.id}
-              id={product.id}
-              slugAr={product.slugAr}
-              slugEn={product.slugEn}
-              nameAr={product.nameAr}
-              nameEn={product.nameEn}
-              brandId={product.brand?.id}
-              brandNameAr={product.brand?.nameAr}
-              brandNameEn={product.brand?.nameEn}
-              price={product.price}
-              originalPrice={product.originalPrice}
-              discount={product.discount}
-              discountPercentage={product.discountPercentage}
-              finalPrice={product.finalPrice}
-              rating={product.averageRating}
-              image={product.image}
-              inStock={product.inStock}
+              {...toProductCardProps(product)}
               brand={BRAND}
             />
           ))}

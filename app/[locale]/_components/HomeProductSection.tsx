@@ -1,4 +1,4 @@
-import ProductGrid from "./ProductGrid";
+import ProductGrid from "@/components/products/ProductGrid";
 import SectionHeader from "./SectionHeader";
 import { getHomeSectionProducts } from "@/lib/api/server/home";
 import type { HomeQueryFilters } from "@/lib/home-links";
@@ -38,7 +38,7 @@ export default async function HomeProductSection({ titleKey, viewAllKey, filters
           viewAllText={t(viewAllKey)}
           viewAllColor={brand.primary}
         />
-        <ProductGrid products={products.map(slimProductForListing)} brand={brand} />
+        <ProductGrid columnsClassName="grid-cols-2 md:grid-cols-4 gap-3" products={products.map(slimProductForListing)} brand={brand} />
       </div>
     </section>
   );

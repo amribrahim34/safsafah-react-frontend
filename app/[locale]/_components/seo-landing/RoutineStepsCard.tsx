@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Check, ShoppingBag, Sparkles } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
@@ -10,6 +9,9 @@ import { localStorageManager } from '@/lib/localStorageManager';
 import { trackAddToCart } from '@/lib/analytics';
 import { showProductToast } from '@/lib/swal';
 import type { SeoLandingRoutineStep } from '@/types/api/seo-landing.types';
+import ProductCard from '@/components/products/ProductCard';
+import { toProductCardProps } from '@/components/products/toProductCardProps';
+import { BRAND } from '@/content/brand';
 import { intlLocaleFor } from '@/lib/locale-codes';
 import { getFixedT } from '@/lib/i18n-helpers';
 
@@ -131,21 +133,6 @@ export default function RoutineStepsCard({
             (isAr ? step.stepLabelAr : step.stepLabelEn)?.trim() ||
             step.stepLabelEn ||
             step.stepLabelAr;
-          const productName =
-            (isAr ? product.nameAr : product.nameEn)?.trim() ||
-            product.nameEn ||
-            product.nameAr;
-          const brandName =
-            (isAr ? product.brand?.nameAr : product.brand?.nameEn)?.trim() ||
-            product.brand?.nameEn ||
-            product.brand?.nameAr;
-          const productSlug =
-            (isAr ? product.slugAr : product.slugEn)?.trim() ||
-            (isAr ? product.slugEn : product.slugAr)?.trim() ||
-            String(product.id);
-          const productUrl = `/${locale}/product/${productSlug}`;
-          const price = Number(product.finalPrice ?? product.price ?? 0);
-
           return (
             <div key={`routine-step-${step.stepNumber}-${product.id}`} className="relative flex flex-col">
               <div className="flex items-center justify-between mb-2">
@@ -168,36 +155,7 @@ export default function RoutineStepsCard({
                 )}
               </div>
 
-              <Link
-                href={productUrl}
-                className="group flex flex-1 flex-col rounded-2xl border border-neutral-200 bg-white p-4 shadow-xs transition-all hover:border-[#007F75] hover:shadow-md"
-              >
-                <div className="relative h-36 w-full mb-3 overflow-hidden rounded-xl bg-neutral-50">
-                  {product.image ? (
-                    <Image
-                      src={product.image}
-                      alt={productName}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-contain p-2 transition-transform group-hover:scale-105"
-                    />
-                  ) : null}
-                </div>
-
-                {brandName && (
-                  <div className="text-xs font-bold text-[#288880] truncate">
-                    {brandName}
-                  </div>
-                )}
-
-                <div className="mt-0.5 text-sm font-bold text-[#2C2C2C] line-clamp-2 group-hover:text-[#007F75]">
-                  {productName}
-                </div>
-
-                <div className="mt-auto pt-3 text-base font-extrabold text-[#2C2C2C]">
-                  {fmt.format(price)}
-                </div>
-              </Link>
+              <ProductCard {...toProductCardProps(product)} brand={BRAND} className="flex-1" />
             </div>
           );
         })}

@@ -1,5 +1,7 @@
 import { createSlice, createAsyncThunk, type PayloadAction } from '@reduxjs/toolkit';
 import { wishlistService } from '@/lib/api';
+import { productsService } from '@/lib/api/services/products.service';
+import { logout } from './authSlice';
 
 /**
  * Wishlist state interface
@@ -20,6 +22,19 @@ const initialState: WishlistState = {
   error: null,
   loadingProductId: null,
 };
+
+/**
+ * Loads the ids in the signed-in shopper's wishlist. Pages rendered on the server do not know
+ * who is looking, so without this their product cards would show saved products as unsaved.
+ */
+export const fetchWishlist = createAsyncThunk('wishlist/fetch', async (_, { rejectWithValue }) => {
+  try {
+    const products = await productsService.getWishlist();
+    return (products as unknown as { id: number }[]).map((product) => product.id);
+  } catch (error) {
+    return rejectWithValue(error instanceof Error ? error.message : 'Failed to fetch wishlist');
+  }
+});
 
 /**
  * Async thunk for adding product to wishlist
@@ -90,6 +105,12 @@ const wishlistSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
+      .addCase(fetchWishlist.fulfilled, (state, action) => {
+        state.items = action.payload;
+      })
+      .addCase(logout.fulfilled, (state) => {
+        state.items = [];
+      })
       // Add to wishlist cases
       .addCase(addToWishlist.pending, (state, action) => {
         state.isLoading = true;

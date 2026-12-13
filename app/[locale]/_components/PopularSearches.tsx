@@ -1,4 +1,4 @@
-import ProductGrid from "./ProductGrid";
+import ProductGrid from "@/components/products/ProductGrid";
 import SectionHeader from "./SectionHeader";
 import { getHomeProductsByIds } from "@/lib/api/server/home";
 import { makeHomeT } from "@/lib/home-t";
@@ -29,7 +29,7 @@ export default async function PopularSearches({ lang, brand }: {
     <section className="bg-neutral-50">
       <div className="px-4 py-8">
         <SectionHeader title={t('homeSections.popular.title')} titleSize="base" />
-        <ProductGrid products={products.map(slimProductForListing)} brand={brand} />
+        <ProductGrid columnsClassName="grid-cols-2 md:grid-cols-4 gap-3" products={products.map(slimProductForListing)} brand={brand} />
       </div>
     </section>
   );

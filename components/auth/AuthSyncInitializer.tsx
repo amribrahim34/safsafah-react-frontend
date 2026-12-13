@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchUserProfile } from '@/store/slices/authSlice';
 import { addToCart, fetchCart, clearLocalCart } from '@/store/slices/cartsSlice';
-import { addToWishlist, clearWishlist } from '@/store/slices/wishlistSlice';
+import { addToWishlist, clearWishlist, fetchWishlist } from '@/store/slices/wishlistSlice';
 import { localStorageManager } from '@/lib/localStorageManager';
 
 export default function AuthSyncInitializer() {
@@ -14,6 +14,11 @@ export default function AuthSyncInitializer() {
   const localCartItems = useAppSelector((state) => state.cart.localItems);
 
   const prevAuth = useRef(isAuthenticated);
+
+  // Already signed in when the site opens. Signing in later is handled below.
+  useEffect(() => {
+    if (prevAuth.current) dispatch(fetchWishlist());
+  }, [dispatch]);
 
   useEffect(() => {
     if (isAuthenticated && !prevAuth.current) {
@@ -44,7 +49,10 @@ export default function AuthSyncInitializer() {
         ).finally(() => {
           dispatch(clearWishlist());
           localStorageManager.clearWishlist();
+          dispatch(fetchWishlist());
         });
+      } else {
+        dispatch(fetchWishlist());
       }
     }
     prevAuth.current = isAuthenticated;

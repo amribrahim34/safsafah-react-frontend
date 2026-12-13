@@ -42,6 +42,8 @@ interface ProductCardProps {
   stock?: number;
   showStockBadge?: boolean;
   className?: string;
+  /** Label shown in the image corner instead of the recommended / discount badge. */
+  badge?: string;
   brand: {
     primary: string;
     dark: string;
@@ -71,6 +73,7 @@ export default function ProductCard({
   stock,
   showStockBadge = false,
   className = "",
+  badge,
   brand,
 }: ProductCardProps) {
   const params = useParams();
@@ -126,7 +129,16 @@ export default function ProductCard({
           ) : null}
         </Link>
 
-        {isRecommended && (
+        {badge && (
+          <div
+            className="absolute top-2 end-2 max-w-[70%] truncate text-white text-xs font-bold px-2 py-1 rounded-full shadow"
+            style={{ backgroundColor: brand.primary }}
+          >
+            {badge}
+          </div>
+        )}
+
+        {!badge && isRecommended && (
           <div
             className="absolute top-2 end-2 flex items-center gap-1 text-white text-xs font-bold px-2 py-1 rounded-full shadow"
             style={{ backgroundColor: brand.primary }}
@@ -136,7 +148,7 @@ export default function ProductCard({
           </div>
         )}
 
-        {!isRecommended && hasDiscount && (
+        {!badge && !isRecommended && hasDiscount && (
           <div className="absolute top-2 end-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-full shadow">
             -{discountPercentage}%
           </div>

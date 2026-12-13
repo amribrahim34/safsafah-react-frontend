@@ -82,7 +82,7 @@ function ProfileContent() {
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] items-start mt-4">
           <div className="space-y-6">
             <OrdersList brand={BRAND} lang={lang} t={ordersT} />
-            <WishlistGrid brand={BRAND} lang={lang} t={wishlistT} />
+            <WishlistGrid brand={BRAND} t={wishlistT} />
             <BeautyProfileCard brand={BRAND} lang={lang} t={beautyT} />
           </div>
 

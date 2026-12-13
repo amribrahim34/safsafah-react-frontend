@@ -1,6 +1,7 @@
 import type { Product } from '@/types/models/product';
 import { BRAND } from '@/content/brand';
 import ProductCard from '@/components/products/ProductCard';
+import { toProductCardProps } from '@/components/products/toProductCardProps';
 
 interface Props {
   products: Product[];
@@ -41,8 +42,6 @@ export default function BlogRecommendedProducts({ products, t }: Props) {
       {/* Product grid */}
       <div className={`grid ${gridColsClass} gap-3 sm:gap-4`}>
         {visibleProducts.map((product, index) => {
-          const rating =
-            product.averageRating ?? (product as Product & { rating?: number }).rating;
           // Hide an odd 3rd card on <lg 2-column grids so mobile never renders an orphan card
           const hideOrphanOnMobile =
             visibleProducts.length === 3 && index === 2 ? 'hidden lg:flex' : '';
@@ -50,24 +49,7 @@ export default function BlogRecommendedProducts({ products, t }: Props) {
           return (
             <ProductCard
               key={product.id}
-              id={product.id}
-              slugAr={product.slugAr}
-              slugEn={product.slugEn}
-              nameAr={product.nameAr}
-              nameEn={product.nameEn}
-              brandId={product.brand?.id}
-              brandSlug={product.brand?.slug}
-              brandNameAr={product.brand?.nameAr}
-              brandNameEn={product.brand?.nameEn}
-              price={product.price}
-              originalPrice={product.originalPrice}
-              discount={product.discount}
-              discountPercentage={product.discountPercentage}
-              finalPrice={product.finalPrice}
-              rating={rating}
-              image={product.image}
-              isInWishlist={product.isInWishlist}
-              inStock={product.inStock}
+              {...toProductCardProps(product)}
               brand={BRAND}
               className={hideOrphanOnMobile}
             />
