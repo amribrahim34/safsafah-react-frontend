@@ -133,7 +133,7 @@ export const ROUTINE_COPY = {
   ],
 };
 
-export const VIDEO_COPY = { title: { ar: 'شوفيه على الشعر', en: 'See it on real hair' } };
+export const VIDEO_COPY = { title: { ar: 'شوفي الماسك في الفيديو', en: 'See the mask on video' } };
 
 export interface LandingVideo {
   /** File under /public, e.g. `/videos/karseell/review-1.mp4`. */
@@ -143,5 +143,26 @@ export interface LandingVideo {
   caption: { ar: string; en: string };
 }
 
-/** Add the customer videos here; the section appears once there is at least one. */
-export const KARSEELL_VIDEOS: LandingVideo[] = [];
+/**
+ * Videos from Karseell's own site. The people in them are not Safsafah customers, so no caption
+ * may call them that. The section disappears if the list is emptied.
+ */
+export const KARSEELL_VIDEOS: LandingVideo[] = [
+  {
+    src: '/videos/karseell/application.mp4',
+    poster: '/videos/karseell/application.jpg',
+    // The very light results in it were bleached first.
+    caption: {
+      ar: 'توزيع الماسك على الشعر. الدرجات الفاتحة جداً محتاجة سحب لون.',
+      en: 'Applying the mask. The very light shades need bleaching first.',
+    },
+  },
+  {
+    src: '/videos/karseell/unboxing.mp4',
+    poster: '/videos/karseell/unboxing.jpg',
+    caption: {
+      ar: 'فتح العبوة وشكل الماسك من جوه (بالإنجليزي).',
+      en: 'Opening the jar and a look at the mask inside.',
+    },
+  },
+];
