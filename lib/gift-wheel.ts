@@ -89,5 +89,21 @@ export const GIFT_WHEEL_STATE_KEY = 'gift_wheel_state';
 export const GIFT_WHEEL_FIRST_SEEN_KEY = 'gift_wheel_first_seen';
 export const GIFT_WHEEL_RESULT_KEY = 'gift_wheel_result';
 
+/**
+ * The saved spin result (JSON) after an order was placed with `usedCode`. A won code works once,
+ * and the wheel replays the saved result without asking the server, so it must stop offering it.
+ * Returns null when there is nothing to change.
+ */
+export function withCodeUsed(saved: string | null, usedCode: string | null | undefined): string | null {
+  if (!saved || !usedCode) return null;
+  try {
+    const result = JSON.parse(saved) as { code?: string | null } | null;
+    if (result?.code?.toUpperCase() !== usedCode.toUpperCase()) return null;
+    return JSON.stringify({ ...result, code: null, code_status: 'used' });
+  } catch {
+    return null;
+  }
+}
+
 /** Seconds after the first visit before the wheel opens by itself. */
 export const AUTO_OPEN_DELAY_MS = 20_000;

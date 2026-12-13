@@ -7,6 +7,7 @@ import { resolveMerchantItemId, type PurchaseItem } from '@/lib/gtmPurchase';
 import { ordersService, ApiException } from '@/lib/api';
 import { localStorageManager } from '@/lib/localStorageManager';
 import { normalizeEgyptianMobile } from '@/lib/phone';
+import { GIFT_WHEEL_RESULT_KEY, withCodeUsed } from '@/lib/gift-wheel';
 import { toAuthUser, trackPurchase, type TrackableOrder } from '@/lib/order-helpers';
 import { useAppDispatch } from '@/store/hooks';
 import { fetchCart, clearLocalCart } from '@/store/slices/cartsSlice';
@@ -210,6 +211,12 @@ export function usePlaceOrder({
       // Signed-in shoppers: refresh the (now empty) server cart. For a guest the sign-in above
       // makes AuthSyncInitializer load the cart and profile.
       if (!isGuest) {
+        try {
+          const updated = withCodeUsed(localStorage.getItem(GIFT_WHEEL_RESULT_KEY), cart?.promoCode);
+          if (updated) localStorage.setItem(GIFT_WHEEL_RESULT_KEY, updated);
+        } catch {
+          /* private mode: nothing was saved to begin with */
+        }
         await dispatch(fetchCart());
         // The points balance changed if points were spent.
         if (usePoints) dispatch(fetchUserProfile());

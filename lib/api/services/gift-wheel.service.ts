@@ -15,6 +15,8 @@ export interface GiftWheelSpinResult {
   slice_index: number | null;
   prize: { id: number | null; label: string; type: 'percent' | 'fixed' | 'none'; value: number | null };
   code: string | null;
+  /** Why a won code is missing: it was already used, or it ran out. */
+  code_status?: 'active' | 'used' | 'expired' | null;
   expires_at: string | null;
   spun_at: string;
   next_spin_at: string;

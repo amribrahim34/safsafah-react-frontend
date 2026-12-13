@@ -104,7 +104,11 @@ export default function GiftWheel({ enabled }: { enabled: boolean }) {
     setError(null);
     setCopied(false);
 
-    const stored = readStoredResult();
+    let stored = readStoredResult();
+    // A result kept from an earlier visit may hold a code that has run out since.
+    if (stored?.code && stored.expires_at && Date.parse(stored.expires_at) < Date.now()) {
+      stored = { ...stored, code: null, code_status: 'expired' };
+    }
     if (stored) {
       setResult(stored);
       setPhase('result');
@@ -407,7 +411,10 @@ export default function GiftWheel({ enabled }: { enabled: boolean }) {
                 {result.won && result.code ? (
                   <>
                     {result.already_spun && (
-                      <p className="text-base font-bold text-brand">{result.prize.label}</p>
+                      <>
+                        <p className="text-base font-bold text-brand">{result.prize.label}</p>
+                        <p className="text-sm text-neutral-700">{t('giftWheel.sameCode')}</p>
+                      </>
                     )}
                     <div className="rounded-2xl border-2 border-dashed border-brand bg-white p-4">
                       <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
@@ -430,7 +437,14 @@ export default function GiftWheel({ enabled }: { enabled: boolean }) {
                   </>
                 ) : (
                   <p className="text-sm text-neutral-700">
-                    {t('giftWheel.lostBody', { date: formatDate(result.next_spin_at) })}
+                    {t(
+                      result.code_status === 'used'
+                        ? 'giftWheel.codeUsed'
+                        : result.code_status === 'expired'
+                          ? 'giftWheel.codeExpired'
+                          : 'giftWheel.lostBody',
+                      { date: formatDate(result.next_spin_at) },
+                    )}
                   </p>
                 )}
 

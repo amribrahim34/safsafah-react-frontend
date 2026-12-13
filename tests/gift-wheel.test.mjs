@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadTs } from './helpers/load-ts.mjs';
 
-const { canAutoOpenOn, showsButtonOn, isUsableEmail, rotationFor, textColorFor } = await loadTs(
+const { canAutoOpenOn, showsButtonOn, isUsableEmail, rotationFor, textColorFor, withCodeUsed } = await loadTs(
   '../lib/gift-wheel.ts',
   import.meta.url,
 );
@@ -49,4 +49,15 @@ test('slice text colour contrasts with its background', () => {
   assert.equal(textColorFor('#237971'), '#FFFFFF');
   assert.equal(textColorFor('#EAF4F2'), '#16302D');
   assert.equal(textColorFor(null), '#16302D');
+});
+
+test('a saved wheel code is no longer offered once an order used it', () => {
+  const saved = JSON.stringify({ won: true, code: 'WHEEL-AB12', next_spin_at: '2030-01-01' });
+  assert.deepEqual(JSON.parse(withCodeUsed(saved, 'wheel-ab12')), {
+    won: true, code: null, code_status: 'used', next_spin_at: '2030-01-01',
+  });
+  assert.equal(withCodeUsed(saved, 'OTHER10'), null);
+  assert.equal(withCodeUsed(saved, null), null);
+  assert.equal(withCodeUsed(null, 'WHEEL-AB12'), null);
+  assert.equal(withCodeUsed('not json', 'WHEEL-AB12'), null);
 });
