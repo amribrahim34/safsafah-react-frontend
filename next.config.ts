@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
   htmlLimitedBots: /.*/,
   images: {
     formats: ['image/avif', 'image/webp'],
+    // Keep resized product images cached for a week (default is 4 hours), so mobile
+    // visitors rarely wait for an on-demand resize of the LCP image.
+    minimumCacheTTL: 604800,
     remotePatterns: [{ hostname: '**' }],
     // The Next image optimizer (/_next/image) is uncached in dev, so a page full
     // of ProductCards fires dozens of on-demand fetch+resize jobs at once and the

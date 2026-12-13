@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { cache } from "react";
 import { notFound } from "next/navigation";
 import { BRAND } from "@/content/brand";
 import { ApiException } from "@/lib/api/client";
@@ -8,11 +7,11 @@ import { getProductMedia } from "@/lib/product-media";
 import { stripHtmlAndDecodeEntities } from "@/lib/seo";
 import { getFixedT } from "@/lib/i18n-helpers";
 import { redirectToCanonicalSlug } from "@/lib/redirect-canonical";
-import { productsService } from "@/lib/api/services/products.service";
+import { getProductBySlugServer, getProductReviewsServer } from "@/lib/api/server/product";
 import type { Language } from "@/types/models/common";
 import type { LocalReview } from "./types";
 
-const getProductCached = cache((slug: string) => productsService.getProductBySlug(slug));
+const getProductCached = getProductBySlugServer;
 
 
 // Page-scoped components
@@ -142,8 +141,7 @@ export default async function ProductPage({
   redirectToCanonicalSlug({ locale, section: "product", requestedSlug: slug, canonicalSlug: canonicalSlug });
 
   const [reviews, categoriesTree] = await Promise.all([
-    productsService
-      .getProductReviews(product.id)
+    getProductReviewsServer(product.id)
       .then((res) => {
         const raw = res as unknown as LocalReview[] | { data: LocalReview[] };
         return Array.isArray(raw) ? raw : (raw.data ?? []);

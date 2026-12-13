@@ -68,8 +68,7 @@ export default async function RootLayout({
         <Providers>{children}</Providers>
         <Script
           src="https://agents.yozo.ai/widgets/yozo-widgets.js?v=1796301639246"
-          strategy="afterInteractive"
-          async
+          strategy="lazyOnload"
         />
       </body>
     </html>
