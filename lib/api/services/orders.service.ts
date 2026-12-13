@@ -97,9 +97,10 @@ export const ordersService = {
    * @param orderId - The order ID
    * @returns Tracking details
    */
-  async getOrderTracking(orderId: string): Promise<OrderTracking> {
-    const response = await get<OrderTracking>(`/orders/${orderId}/tracking`);
-    return response.data;
+  async getOrderTracking(orderId: string): Promise<{ data: OrderTracking | null; stale?: boolean }> {
+    const response = await get<OrderTracking | null>(`/orders/${orderId}/tracking`);
+    // `stale` sits beside `data`: the carrier was unreachable and this is the last known state.
+    return response as unknown as { data: OrderTracking | null; stale?: boolean };
   },
 
   /**

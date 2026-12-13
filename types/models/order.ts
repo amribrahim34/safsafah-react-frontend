@@ -36,22 +36,15 @@ export interface OrderItem {
   review?: string;
 }
 
-export interface OrderTrackingStage {
-  status: string;
-  description: string;
-  timestamp: string;
-  location?: string;
-  notes?: string;
-}
-
+/** A booked parcel as GET /orders/{id}/tracking returns it. */
 export interface OrderTracking {
-  orderId: string;
-  trackingNumber?: string;
-  carrier?: string;
-  carrierUrl?: string;
-  stages: OrderTrackingStage[];
-  estimatedDelivery?: string;
-  actualDelivery?: string;
+  provider: string;
+  status: 'CREATED' | 'IN_TRANSIT' | 'OUT_FOR_DELIVERY' | 'DELIVERED' | 'RETURNED';
+  trackingNumber: string;
+  trackingUrl: string | null;
+  /** Newest first, in the carrier's own words. */
+  events: Array<{ description: string; location: string; at: string | null }>;
+  updatedAt: string | null;
 }
 
 export interface OrderPayment {
@@ -218,6 +211,8 @@ export interface PaginatedOrderItem {
   pointsRedeemed?: number;
   pointsDiscount?: number;
   status: string;
+  /** A courier has this order, so GET /orders/{id}/tracking has something to show. */
+  hasTracking?: boolean;
   createdAt: string;
   updatedAt: string;
   address: {

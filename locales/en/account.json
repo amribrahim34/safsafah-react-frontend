@@ -88,5 +88,21 @@
   },
   "recentlyViewed": {
     "title": "Recently viewed"
+  },
+  "tracking": {
+    "title": "Track your parcel",
+    "number": "Tracking number",
+    "link": "Track on {{provider}}",
+    "stale": "The courier is not responding, so this is the last update we have.",
+    "noEvents": "The courier has not scanned your parcel yet.",
+    "error": "We could not load the tracking.",
+    "retry": "Try again",
+    "returned": "The parcel was returned. Please contact us.",
+    "steps": {
+      "CREATED": "Booked",
+      "IN_TRANSIT": "On the way",
+      "OUT_FOR_DELIVERY": "Out for delivery",
+      "DELIVERED": "Delivered"
+    }
   }
 }

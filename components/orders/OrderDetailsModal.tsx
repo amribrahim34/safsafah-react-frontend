@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { X, MapPin, Calendar, Package } from 'lucide-react';
 import { getLocalizedPath } from '@/lib/locale-navigation';
 import type { PaginatedOrderItem } from '@/store/slices/ordersSlice';
+import ShipmentTracking from './ShipmentTracking';
 
 interface OrderDetailsModalProps {
   order: PaginatedOrderItem;
@@ -114,6 +115,8 @@ export default function OrderDetailsModal({
               </div>
             )}
           </div>
+
+          {order.hasTracking && <ShipmentTracking orderId={order.id} brand={brand} lang={lang} />}
 
           {/* Items */}
           <div>
