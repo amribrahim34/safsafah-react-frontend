@@ -33,7 +33,8 @@ export async function generateMetadata({
     const product = await getProductCached(slug);
     if (!product) notFound();
     const rawTitle = locale === "ar" ? product.nameAr : product.nameEn;
-    const title = rawTitle ? rawTitle.slice(0, 60) : undefined;
+    // The whole name: cutting it dropped the size, so the 30ml and 100ml pages shared a title.
+    const title = rawTitle?.trim() || undefined;
 
     const fallbackDesc = locale === "ar"
       ? `تسوقي ${title || 'هذا المنتج'} من صفصافة. أفضل منتجات العناية والجمال.`
