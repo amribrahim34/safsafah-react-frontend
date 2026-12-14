@@ -1,19 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { X, ShoppingBag } from "lucide-react";
 import { useDispatch } from "react-redux";
 import type { AppDispatch } from "@/store";
 import { setAuthData } from "@/store/slices/authSlice";
 import { ordersService, ApiException } from "@/lib/api";
 import { showProductToast } from "@/lib/swal";
-import { resolveMerchantItemId } from "@/lib/gtmPurchase";
 import { getOrderErrorMessage, toAuthUser, trackPurchase, type TrackableOrder } from "@/lib/order-helpers";
 import { formatEgp } from "@/lib/format-price";
 import posthog from "@/lib/posthog-client";
 import { isValidEgyptianMobile, normalizeEgyptianMobile } from "@/lib/phone";
 import { calculateShipping } from "@/components/landing/types";
 import { trackBeginCheckout, toAnalyticsItem } from "@/lib/analytics";
+import { useAnalyticsItems } from "@/hooks/useAnalyticsItems";
 
 interface GuestOrderModalProps {
   productId: number;
@@ -93,15 +93,17 @@ export default function GuestOrderModal({
   const money = (n: number) => formatEgp(n, lang);
 
   // Opening the quick-order form is the start of checkout; report it once per opening.
+  const lines = useMemo(
+    () => [{ productId, quantity: 1, unitPrice, name: productName }],
+    [productId, unitPrice, productName],
+  );
+  const analyticsItems = useAnalyticsItems(lines);
   const checkoutTrackedRef = useRef(false);
   useEffect(() => {
-    if (checkoutTrackedRef.current) return;
+    if (checkoutTrackedRef.current || !analyticsItems) return;
     checkoutTrackedRef.current = true;
-    trackBeginCheckout(
-      [toAnalyticsItem({ id: productId, nameEn: productName, nameAr: productName, price: unitPrice }, 1)],
-      total ?? unitPrice,
-    );
-  }, [productId, productName, total, unitPrice]);
+    trackBeginCheckout(analyticsItems);
+  }, [analyticsItems]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -137,15 +139,10 @@ export default function GuestOrderModal({
         order: result.order as TrackableOrder | undefined,
         fallbackTotal: 0,
         fallbackShipping: 0,
-        fallbackItems: [
-          {
-            item_id: resolveMerchantItemId(productId),
-            item_name: "",
-            item_brand: "",
-            price: unitPrice ?? 0,
-            quantity: 1,
-          },
+        fallbackItems: analyticsItems ?? [
+          toAnalyticsItem({ id: productId, nameEn: productName, price: unitPrice }, 1),
         ],
+        customer: { name: customerName, phone: customerMobile },
       });
 
       // This path used to skip order_placed, so these orders were missing from the funnel.

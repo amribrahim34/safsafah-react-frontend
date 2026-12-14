@@ -1,13 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FocusEvent, type FormEvent } from 'react';
 import { useAppDispatch } from '@/store/hooks';
 import { setAuthData, fetchUserProfile } from '@/store/slices/authSlice';
 import { fetchCart } from '@/store/slices/cartsSlice';
 import { ordersService, ApiException } from '@/lib/api';
 import posthog from '@/lib/posthog-client';
-import { resolveMerchantItemId } from '@/lib/gtmPurchase';
-import { trackAddToCart, trackBeginCheckout, toAnalyticsItem } from '@/lib/analytics';
+import { trackAddShippingInfo, trackAddToCart, trackBeginCheckout, toAnalyticsItem } from '@/lib/analytics';
+import { landingAnalyticsProduct } from '../landingAnalyticsProduct';
 import { normalizeEgyptianMobile } from '@/lib/phone';
 import { getOrderErrorMessage, toAuthUser, trackPurchase, type TrackableOrder } from '@/lib/order-helpers';
 import { calculateShipping, type LandingBundle, type LandingLang, type LandingProductMeta } from '../types';
@@ -61,6 +61,8 @@ export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderF
   const alertRef = useRef<HTMLDivElement>(null);
   const startedFieldsRef = useRef<Set<string>>(new Set());
   const viewedRef = useRef(false);
+  // The data layer's funnel steps: each is sent once per order attempt.
+  const sentStepsRef = useRef<Set<string>>(new Set());
 
   // ── Funnel analytics (never sends what the shopper typed, only which field) ──────────
   const formInView = useOrderSectionInView();
@@ -97,7 +99,25 @@ export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderF
   const totalPrice = promo.quote?.total ?? subtotal + Math.max(shipping, 0);
   const unitPrice = units > 0 ? listSubtotal / units : product.price;
 
+  const analyticsProduct = () => landingAnalyticsProduct({ ...product, price: unitPrice });
+
+  const once = (step: 'begin_checkout' | 'add_to_cart' | 'add_shipping_info', send: () => void) => {
+    if (sentStepsRef.current.has(step)) return;
+    sentStepsRef.current.add(step);
+    send();
+  };
+
+  const trackFormStart = () =>
+    once('begin_checkout', () => trackBeginCheckout([toAnalyticsItem(analyticsProduct(), units)]));
+
+  /** The first focus on a text input starts checkout; choosing a bundle alone does not. */
+  const handleFormFocus = (e: FocusEvent<HTMLFormElement>) => {
+    if (e.target instanceof HTMLInputElement) trackFormStart();
+  };
+
   const setField = (field: TextField, value: string) => {
+    // Autofill can fill a field that never had focus.
+    trackFormStart();
     setValues((prev) => ({ ...prev, [field]: value }));
     if (field === 'notes') return;
     // A field already marked wrong is rechecked as the shopper types, so it clears once it is right.
@@ -122,22 +142,15 @@ export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderF
       quantity: units,
       source: FORM_SOURCE,
     });
-    const analyticsProduct = {
-      id: product.id,
-      sku: product.sku,
-      nameEn: product.nameEn,
-      nameAr: product.nameAr,
-      brand: product.brand,
-      price: unitPrice,
-    };
-    trackAddToCart(analyticsProduct, units);
+    trackFormStart();
+    once('add_to_cart', () => trackAddToCart(analyticsProduct(), units));
+    once('add_shipping_info', () => trackAddShippingInfo([toAnalyticsItem(analyticsProduct(), units)]));
     posthog.capture('checkout_started', {
       product_id: product.id,
       cart_total: totalPrice,
       item_count: units,
       source: FORM_SOURCE,
     });
-    trackBeginCheckout([toAnalyticsItem(analyticsProduct, units)], totalPrice);
   };
 
   const resetForm = () => {
@@ -211,16 +224,11 @@ export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderF
         order: result.order as TrackableOrder | undefined,
         fallbackTotal: charged.total,
         fallbackShipping: Math.max(charged.shipping, 0),
-        fallbackItems: [
-          {
-            item_id: resolveMerchantItemId(product.id, product.sku),
-            item_name: product.nameEn || product.nameAr,
-            item_brand: product.brand ?? '',
-            price: unitPrice,
-            quantity: units,
-          },
-        ],
+        fallbackItems: [toAnalyticsItem(analyticsProduct(), units)],
+        customer: { name: customerName, phone: mobile },
       });
+      // A second order from this page is a new funnel.
+      sentStepsRef.current.clear();
 
       void showOrderConfirmation({
         lang,
@@ -279,6 +287,7 @@ export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderF
     alertRef,
     isSubmitting,
     handleSubmit,
+    handleFormFocus,
     selectedBundle,
     setSelectedBundle,
     pricing: { units, subtotal, originalPrice, shipping, discount, totalPrice },

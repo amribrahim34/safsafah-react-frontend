@@ -11,15 +11,15 @@ import { trackPageView } from '@/lib/analytics';
 export default function PageViewTracker() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const isFirstRender = useRef(true);
+  // Comparing paths, not counting renders: StrictMode runs the effect twice on the first load.
+  const lastPathRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
     const query = searchParams?.toString();
-    trackPageView(query ? `${pathname}?${query}` : pathname);
+    const path = query ? `${pathname}?${query}` : pathname;
+    const previous = lastPathRef.current;
+    lastPathRef.current = path;
+    if (previous !== null && previous !== path) trackPageView(path);
   }, [pathname, searchParams]);
 
   return null;

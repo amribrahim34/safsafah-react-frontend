@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { LandingGallery } from '@/components/landing/LandingGallery';
 import { LandingPrice } from '@/components/landing/LandingPrice';
@@ -11,7 +11,6 @@ import { useLandingCartActions } from '@/components/landing/useLandingCartAction
 import { pick } from '@/components/landing/pick';
 import Stars from '@/components/ui/Stars';
 import { calculateShipping, type LandingLang } from '@/components/landing/types';
-import { trackViewItem } from '@/lib/analytics';
 import { getFixedT } from '@/lib/i18n-helpers';
 import { isOrderable, type LandingOffer } from '@/lib/landing-offer';
 import type { KARSEELL_PRODUCT } from '../_data/karseellData';
@@ -27,13 +26,8 @@ interface PurpleHeroProps {
 export function PurpleHero({ product, lang }: PurpleHeroProps) {
   const t = getFixedT(lang, 'landingShared');
   const { handleBuyNow } = useLandingCartActions(product, lang);
-  const { id, sku, brand, nameAr, nameEn, price, listed } = product;
+  const { nameAr, nameEn, price } = product;
   const twoJarsShipFree = calculateShipping(price) > 0 && calculateShipping(price * 2) === 0;
-
-  // The ad platforms build their retargeting audiences from this event.
-  useEffect(() => {
-    if (listed) trackViewItem({ id, sku, brand, nameAr, nameEn, price });
-  }, [id, sku, brand, nameAr, nameEn, price, listed]);
 
   return (
     <section className="w-full pt-2 pb-8 sm:pb-12">

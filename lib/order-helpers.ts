@@ -1,10 +1,10 @@
 import { ApiException } from '@/lib/api';
 import {
   mapOrderItemsToPurchaseItems,
-  pushPurchase,
   type OrderItemLike,
   type PurchaseItem,
 } from '@/lib/gtmPurchase';
+import { pushPurchase, type CustomerDetails } from '@/lib/analytics';
 import type { User } from '@/types';
 import type { ApiUserProfile } from '@/types/models/user';
 
@@ -41,6 +41,8 @@ interface TrackPurchaseParams {
   fallbackShipping: number;
   /** Used when the API response has no line items. */
   fallbackItems: PurchaseItem[];
+  /** What the shopper typed in the order form, sent as `user_data`. */
+  customer: CustomerDetails;
 }
 
 /**
@@ -54,6 +56,7 @@ export function trackPurchase({
   fallbackTotal,
   fallbackShipping,
   fallbackItems,
+  customer,
 }: TrackPurchaseParams): { total: number; shipping: number } {
   const total = numberOr(order?.total, fallbackTotal);
   const shipping = numberOr(order?.shipping, fallbackShipping);
@@ -65,6 +68,7 @@ export function trackPurchase({
     total,
     shipping,
     items,
+    customer,
   });
 
   return { total, shipping };

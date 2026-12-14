@@ -1,22 +1,9 @@
-declare global {
-  interface Window {
-    dataLayer?: unknown[];
-  }
-}
-
 export interface PurchaseItem {
   item_id: string;
   item_name: string;
   item_brand: string;
   price: number;
   quantity: number;
-}
-
-export interface PushPurchaseParams {
-  orderId: string | number | null | undefined;
-  total: number;
-  shipping: number;
-  items: PurchaseItem[];
 }
 
 export interface OrderItemBrandLike {
@@ -40,16 +27,13 @@ export interface OrderItemLike {
   product?: OrderItemProductLike | null;
 }
 
-const STORAGE_KEY_PREFIX = 'gtm_purchase_sent:';
-const sentOrderIds = new Set<string>();
-
-function toMoneyFloat(value: unknown): number {
+export function toMoneyFloat(value: unknown): number {
   const num = Number(value);
   if (!Number.isFinite(num)) return 0;
   return Number(num.toFixed(2));
 }
 
-function toPositiveInt(value: unknown): number {
+export function toPositiveInt(value: unknown): number {
   const num = Math.trunc(Number(value));
   return Number.isFinite(num) && num > 0 ? num : 1;
 }
@@ -114,80 +98,4 @@ export function mapOrderItemsToPurchaseItems(
 
     return [mapProductToEcommerceItem(product, toPositiveInt(item.quantity), item.unitPrice)];
   });
-}
-
-function hasAlreadySent(orderId: string): boolean {
-  if (sentOrderIds.has(orderId)) {
-    return true;
-  }
-
-  try {
-    if (window.sessionStorage.getItem(`${STORAGE_KEY_PREFIX}${orderId}`) === '1') {
-      sentOrderIds.add(orderId);
-      return true;
-    }
-  } catch {
-    // Ignore storage access errors in restricted browser contexts.
-  }
-
-  return false;
-}
-
-function markAsSent(orderId: string): void {
-  sentOrderIds.add(orderId);
-
-  try {
-    window.sessionStorage.setItem(`${STORAGE_KEY_PREFIX}${orderId}`, '1');
-  } catch {
-    // Ignore storage access errors in restricted browser contexts.
-  }
-}
-
-/**
- * Pushes a single GA4/Google Ads `purchase` event with cart items to `window.dataLayer`.
- * Guarded per `orderId` across React strict mode, re-renders, and retries.
- */
-export function pushPurchase({
-  orderId,
-  total,
-  shipping,
-  items,
-}: PushPurchaseParams): boolean {
-  if (typeof window === 'undefined') {
-    return false;
-  }
-
-  if (orderId === undefined || orderId === null) {
-    return false;
-  }
-
-  const normalizedOrderId = String(orderId).trim();
-  if (!normalizedOrderId || hasAlreadySent(normalizedOrderId)) {
-    return false;
-  }
-
-  const normalizedItems: PurchaseItem[] = items.map((item) => ({
-    item_id: String(item.item_id),
-    item_name: String(item.item_name),
-    item_brand: String(item.item_brand ?? ''),
-    price: toMoneyFloat(item.price),
-    quantity: toPositiveInt(item.quantity),
-  }));
-
-  markAsSent(normalizedOrderId);
-
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ ecommerce: null });
-  window.dataLayer.push({
-    event: 'purchase',
-    ecommerce: {
-      transaction_id: normalizedOrderId,
-      value: toMoneyFloat(total),
-      currency: 'EGP',
-      shipping: toMoneyFloat(shipping),
-      items: normalizedItems,
-    },
-  });
-
-  return true;
 }

@@ -10,10 +10,12 @@ file `safsafah-gtm-container.json` next to this README.
 |---|---|---|---|---|
 | `gtm.js` (All Pages) | first page load | page_view (Google tag) | PageView | PageView |
 | `virtual_page_view` | client-side route change | (enhanced measurement) | PageView | PageView |
-| `view_item` | product page | view_item | ViewContent | ViewContent |
+| `view_item` | product page, landing pages | view_item | ViewContent | ViewContent |
 | `add_to_cart` | any add to cart | add_to_cart | AddToCart | AddToCart |
 | `add_to_wishlist` | wishlist add | add_to_wishlist | AddToWishlist | AddToWishlist |
-| `begin_checkout` | cart "checkout", landing form, quick order | begin_checkout | InitiateCheckout | InitiateCheckout |
+| `view_cart` | cart page | view_cart | – | – |
+| `begin_checkout` | checkout page opens, first touch of the landing form, quick order opens | begin_checkout | InitiateCheckout | InitiateCheckout |
+| `add_shipping_info` | valid delivery details submitted | add_shipping_info | – | – |
 | `add_payment_info` | checkout submitted (cod / card / wallet) | add_payment_info | AddPaymentInfo | AddPaymentInfo |
 | `purchase` | order placed (once per order id) | purchase | Purchase | Purchase |
 | `sign_up` | account created (email or Google) | sign_up | CompleteRegistration | CompleteRegistration |
@@ -25,7 +27,11 @@ file `safsafah-gtm-container.json` next to this README.
 Ecommerce events carry `ecommerce.currency` (`EGP`), `ecommerce.value` and
 `ecommerce.items[]` (`item_id` in Google Merchant feed format: SKU, or `P<product id>`).
 Pixels use `item_id` as the content id. `purchase` also has `ecommerce.transaction_id`,
-used as the deduplication event id (`order_<id>`).
+used as the deduplication event id (`order_<id>`), and, next to `ecommerce`, `user_data`
+(`phone_number` in E.164, `first_name`) from the order form for ad platform matching. The
+container file does not read `user_data` yet.
+
+`virtual_page_view` carries `page_path`, `page_location` and `page_title`.
 
 ## Import (about 5 minutes)
 

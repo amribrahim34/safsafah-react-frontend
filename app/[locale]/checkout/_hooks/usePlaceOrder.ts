@@ -13,7 +13,7 @@ import { useAppDispatch } from '@/store/hooks';
 import { fetchCart, clearLocalCart } from '@/store/slices/cartsSlice';
 import { createOrder } from '@/store/slices/ordersSlice';
 import { setAuthData, fetchUserProfile } from '@/store/slices/authSlice';
-import { trackAddPaymentInfo } from '@/lib/analytics';
+import { trackAddPaymentInfo, trackAddShippingInfo, type AnalyticsItem } from '@/lib/analytics';
 import type { CartResponse, Order } from '@/types';
 import type { CreateOrderApiRequest } from '@/types/models/order';
 import type { AddressResponse } from '@/types/models/common';
@@ -39,6 +39,8 @@ interface UsePlaceOrderParams {
   isGuest: boolean;
   cart: CartResponse | null;
   guestLines: GuestLine[];
+  /** The cart as analytics items; null until the product details have loaded. */
+  analyticsItems: AnalyticsItem[] | null;
   pricing: { subtotal: number; discount: number; shipping: number; total: number; itemCount: number };
   payment: PaymentMethod;
   formData: CheckoutFormData;
@@ -62,6 +64,7 @@ export function usePlaceOrder({
   isGuest,
   cart,
   guestLines,
+  analyticsItems,
   pricing,
   payment,
   formData,
@@ -83,6 +86,7 @@ export function usePlaceOrder({
   // Closes the gap between the tap and `isSubmitting` becoming true, so a double tap cannot
   // place two orders.
   const submittingRef = useRef(false);
+  const shippingTrackedRef = useRef(false);
 
   const placeOrder = async (e: FormEvent) => {
     e.preventDefault();
@@ -91,7 +95,7 @@ export function usePlaceOrder({
     if (!validateAll()) return;
 
     // The same lines are reported with the order if the API response has no items.
-    const checkoutItems: PurchaseItem[] = isGuest
+    const checkoutItems: PurchaseItem[] = analyticsItems ?? (isGuest
       ? guestLines.map((l) => ({
           item_id: resolveMerchantItemId(l.productId),
           item_name: l.name,
@@ -105,15 +109,17 @@ export function usePlaceOrder({
           item_brand: '',
           price: item.quantity > 0 ? item.subtotal / item.quantity : item.productPrice,
           quantity: item.quantity,
-        }));
-    trackAddPaymentInfo(payment, checkoutItems, total);
+        })));
+    if (!shippingTrackedRef.current) {
+      shippingTrackedRef.current = true;
+      trackAddShippingInfo(checkoutItems);
+    }
+    trackAddPaymentInfo(payment, checkoutItems);
 
     if (payment === "wallet") {
       const walletParams = new URLSearchParams({
         lang,
         total: total.toString(),
-        mobile: formData.mobile,
-        fullName: formData.fullName,
         orderRef: `SFS-${Date.now()}`,
         walletNumber: walletNumber,
       });
@@ -206,6 +212,7 @@ export function usePlaceOrder({
         fallbackTotal: total,
         fallbackShipping: shipping,
         fallbackItems: checkoutItems,
+        customer: { name: formData.fullName, phone: mobile },
       });
 
       // Signed-in shoppers: refresh the (now empty) server cart. For a guest the sign-in above

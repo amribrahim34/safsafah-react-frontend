@@ -14,6 +14,11 @@ export interface LandingOffer {
   originalPrice: number;
   /** Whole percent off, 0 when there is no running discount. */
   discountPercentage: number;
+  /**
+   * How the backend names the product. Analytics uses it so item ids match the product feed
+   * and the order the API returns; page copy does not.
+   */
+  catalog?: { sku?: string; brand?: string; nameEn?: string };
 }
 
 export const UNLISTED_OFFER: LandingOffer = {
@@ -27,14 +32,22 @@ export const UNLISTED_OFFER: LandingOffer = {
 /** Reads `GET /products/{id}`. Returns null when the response has no usable price. */
 export function offerFromApiProduct(raw: unknown): LandingOffer | null {
   if (typeof raw !== 'object' || raw === null) return null;
-  const { price, finalPrice, inStock } = raw as Record<string, unknown>;
+  const { price, finalPrice, inStock, sku, brand, nameEn } = raw as Record<string, unknown>;
 
   const originalPrice = Number(price);
   const current = Number(finalPrice ?? price);
   if (!(originalPrice > 0) || !(current > 0)) return null;
 
   const discounted = current < originalPrice;
+  const text = (value: unknown) => (typeof value === 'string' && value.trim() ? value.trim() : undefined);
+  const catalog = {
+    sku: text(sku),
+    brand: text((brand as { nameEn?: unknown } | null | undefined)?.nameEn),
+    nameEn: text(nameEn),
+  };
+
   return {
+    ...(Object.values(catalog).some(Boolean) ? { catalog } : {}),
     listed: true,
     inStock: inStock !== false,
     price: current,

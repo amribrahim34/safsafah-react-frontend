@@ -7,12 +7,13 @@ import { addToCart, addLocalCartItem } from '@/store/slices/cartsSlice';
 import { localStorageManager } from '@/lib/localStorageManager';
 import { showProductToast } from '@/lib/swal';
 import posthog from '@/lib/posthog-client';
-import { trackAddToCart, trackBeginCheckout, toAnalyticsItem } from '@/lib/analytics';
+import { trackAddToCart } from '@/lib/analytics';
+import { landingAnalyticsProduct } from './landingAnalyticsProduct';
 import { LANDING_ORDER_SECTION_ID } from './useOrderSectionInView';
 import type { LandingLang, LandingProductBase } from './types';
 import { getFixedT } from '@/lib/i18n-helpers';
 
-type CartProduct = Pick<LandingProductBase, 'id' | 'nameAr' | 'nameEn' | 'price'>;
+type CartProduct = Pick<LandingProductBase, 'id' | 'nameAr' | 'nameEn' | 'price' | 'catalog'>;
 
 /**
  * Cart behaviour for a landing page hero.
@@ -51,7 +52,7 @@ export function useLandingCartActions(product: CartProduct, lang: LandingLang) {
         price: product.price,
         quantity,
       });
-      trackAddToCart(product, quantity);
+      trackAddToCart(landingAnalyticsProduct(product), quantity);
 
       document.dispatchEvent(new CustomEvent('open-mini-cart'));
       return true;
@@ -86,7 +87,6 @@ export function useLandingCartActions(product: CartProduct, lang: LandingLang) {
       item_count: 1,
       source: 'landing_hero_buy_now',
     });
-    trackBeginCheckout([toAnalyticsItem(product, 1)], product.price);
     scrollToOrderForm();
   };
 

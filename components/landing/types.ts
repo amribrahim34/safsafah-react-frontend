@@ -34,7 +34,6 @@ export interface LandingBundle {
 export interface LandingProductMeta {
   /** Backend product id — MUST match a valid product in the API */
   id: number;
-  sku?: string;
   brand?: string;
   nameAr: string;
   nameEn: string;
@@ -43,6 +42,8 @@ export interface LandingProductMeta {
   /** Used for the order confirmation copy */
   unitLabelAr: string;
   unitLabelEn: string;
+  /** See `LandingOffer.catalog`. */
+  catalog?: LandingOffer['catalog'];
 }
 
 export type LandingLang = 'ar' | 'en';

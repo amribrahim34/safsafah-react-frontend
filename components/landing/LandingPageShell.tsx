@@ -4,6 +4,8 @@ import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import { BRAND } from '@/content/brand';
 import { buildLandingJsonLd, type LandingPageConfig } from '@/lib/landing-seo';
 import type { LandingLang, LandingProductBase } from './types';
+import { LandingViewTracker } from './LandingViewTracker';
+import { landingAnalyticsProduct } from './landingAnalyticsProduct';
 import { getFixedT } from '@/lib/i18n-helpers';
 
 interface LandingPageShellProps {
@@ -34,6 +36,8 @@ export function LandingPageShell({ config, lang, children }: LandingPageShellPro
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
         />
       ))}
+
+      {config.product.listed && <LandingViewTracker product={landingAnalyticsProduct(config.product)} />}
 
       <main className="min-h-screen bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">

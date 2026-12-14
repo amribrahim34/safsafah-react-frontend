@@ -28,6 +28,8 @@ import { useCheckoutPricing } from './_hooks/useCheckoutPricing';
 import { useCheckoutForm } from './_hooks/useCheckoutForm';
 import { usePlaceOrder } from './_hooks/usePlaceOrder';
 import { useAuthModal } from '@/hooks/useAuthModal';
+import { useCartAnalyticsItems } from '@/hooks/useCartAnalyticsItems';
+import { trackBeginCheckout } from '@/lib/analytics';
 
 export default function CheckoutQuickPage() {
   const openAuth = useAuthModal();
@@ -68,6 +70,14 @@ export default function CheckoutQuickPage() {
 
   const { products: guestProducts, loading: guestLoading } = useGuestProducts(localItems, isGuest);
   const basePricing = useCheckoutPricing({ lang, isGuest, localItems, guestProducts, cart });
+  const analyticsItems = useCartAnalyticsItems({ isGuest, localItems, guestProducts, guestLoading, cart });
+  const checkoutTracked = useRef(false);
+  useEffect(() => {
+    if (checkoutTracked.current || !analyticsItems) return;
+    checkoutTracked.current = true;
+    trackBeginCheckout(analyticsItems);
+  }, [analyticsItems]);
+
   const fmt = (amount: number) => formatEgp(amount, lang);
   const fmtExact = (amount: number) => formatEgp(amount, lang, 2);
 
@@ -109,6 +119,7 @@ export default function CheckoutQuickPage() {
     isGuest,
     cart,
     guestLines: pricing.guestLines,
+    analyticsItems,
     pricing,
     payment: form.payment,
     formData: form.formData,

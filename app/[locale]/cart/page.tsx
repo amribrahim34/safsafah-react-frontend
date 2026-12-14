@@ -4,7 +4,8 @@ import { useMemo, useState, useEffect, useRef } from "react";
 import { useParams, useRouter } from "next/navigation";
 import type { Language } from "@/types";
 import posthog from "@/lib/posthog-client";
-import { trackBeginCheckout, toAnalyticsItem } from "@/lib/analytics";
+import { trackViewCart } from "@/lib/analytics";
+import { useCartAnalyticsItems } from "@/hooks/useCartAnalyticsItems";
 import { BRAND } from "@/content/brand";
 import { useDir } from "@/hooks/useDir";
 import { getFixedT } from "@/lib/i18n-helpers";
@@ -70,6 +71,20 @@ export default function CartPage() {
   useEffect(() => {
     if (isAuthenticated) dispatch(fetchCart());
   }, [dispatch, isAuthenticated]);
+
+  const analyticsItems = useCartAnalyticsItems({
+    isGuest: !isAuthenticated,
+    localItems,
+    guestProducts,
+    guestLoading,
+    cart,
+  });
+  const viewCartTracked = useRef(false);
+  useEffect(() => {
+    if (viewCartTracked.current || !analyticsItems) return;
+    viewCartTracked.current = true;
+    trackViewCart(analyticsItems);
+  }, [analyticsItems]);
 
   const items = useMemo(() => {
     if (isAuthenticated) {
@@ -222,15 +237,6 @@ export default function CartPage() {
       cart_total: total,
       item_count: items.length,
     });
-    trackBeginCheckout(
-      items.map((item) =>
-        toAnalyticsItem(
-          { id: item.productId, nameEn: item.name.en, nameAr: item.name.ar, price: item.price },
-          item.qty,
-        ),
-      ),
-      total,
-    );
     router.push(`/${locale}/checkout`);
   };
 

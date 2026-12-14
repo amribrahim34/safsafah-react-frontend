@@ -6,9 +6,7 @@ import type { Bilingual, LandingBundle, LandingLang, LandingProductBase } from '
 import { isOrderable } from '@/lib/landing-offer';
 
 interface LandingOrderSectionProps {
-  product: Pick<LandingProductBase, 'id' | 'nameAr' | 'nameEn' | 'price' | 'originalPrice' | 'listed' | 'inStock' | 'discountPercentage'> & {
-    /** Sent with the purchase event so it matches the product feed. */
-    sku?: string;
+  product: Pick<LandingProductBase, 'id' | 'nameAr' | 'nameEn' | 'price' | 'originalPrice' | 'listed' | 'inStock' | 'discountPercentage' | 'catalog'> & {
     brand?: string;
   };
   lang: LandingLang;
@@ -29,8 +27,8 @@ export function LandingOrderSection({ product, lang, unitLabel, subtitle, bundle
     <LandingGuestOrderForm
       product={{
         id: product.id,
-        sku: product.sku,
         brand: product.brand,
+        catalog: product.catalog,
         nameAr: product.nameAr,
         nameEn: product.nameEn,
         price: product.price,
