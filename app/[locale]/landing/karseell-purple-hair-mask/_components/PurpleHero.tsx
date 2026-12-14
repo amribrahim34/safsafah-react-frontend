@@ -9,12 +9,14 @@ import { LandingReassuranceRow } from '@/components/landing/LandingReassuranceRo
 import { LandingStockBadge } from '@/components/landing/LandingStockBadge';
 import { useLandingCartActions } from '@/components/landing/useLandingCartActions';
 import { pick } from '@/components/landing/pick';
+import Stars from '@/components/ui/Stars';
 import { calculateShipping, type LandingLang } from '@/components/landing/types';
 import { trackViewItem } from '@/lib/analytics';
 import { getFixedT } from '@/lib/i18n-helpers';
 import { isOrderable, type LandingOffer } from '@/lib/landing-offer';
 import type { KARSEELL_PRODUCT } from '../_data/karseellData';
-import { HERO_COPY } from '../_data/karseellCopy';
+import { HERO_COPY, HERO_RATING } from '../_data/karseellCopy';
+import { NOON_RATING, NOON_RATING_COUNT } from '../_data/karseellReviews';
 
 interface PurpleHeroProps {
   product: typeof KARSEELL_PRODUCT & LandingOffer;
@@ -50,6 +52,15 @@ export function PurpleHero({ product, lang }: PurpleHeroProps) {
               {pick(lang, HERO_COPY.headline)}
             </h1>
             <p className="mt-1.5 text-sm text-neutral-500">{lang === 'ar' ? nameAr : nameEn}</p>
+            <a
+              href="#customer-reviews-section"
+              className="mt-1 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-neutral-800 underline-offset-4 hover:underline"
+            >
+              <Stars rating={NOON_RATING} size="sm" />
+              <span>
+                <bdi>{NOON_RATING}</bdi> {pick(lang, HERO_RATING.from)} <bdi>{NOON_RATING_COUNT}</bdi> {pick(lang, HERO_RATING.label)}
+              </span>
+            </a>
           </div>
 
           <div className="flex items-center justify-between gap-3 flex-wrap">

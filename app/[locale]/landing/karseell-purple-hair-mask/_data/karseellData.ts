@@ -10,22 +10,16 @@ import type { LandingPageConfig } from '@/lib/landing-seo';
 
 const IMAGES = '/products/karseell-purple-mask';
 
-/** Shown beside the label claims, not in the gallery. */
-export const LABEL_IMAGE = {
-  id: 'label',
-  src: `${IMAGES}/label.jpg`,
-  altAr: 'المكتوب على ملصق العبوة عن استخدام الماسك',
-  altEn: 'Close-up of the claims printed on the label',
-};
-
 /** The plain packshot, for places too small for an advert: the sticky bar. */
 export const jarImage = (product: LandingProductContent) => product.images.find((i) => i.id === 'jar')!;
 
 /**
  * Written content only. Price and stock come from the backend (product 453).
  *
- * Every claim here is printed on the jar or written in the catalog description. There are no
- * reviews or ratings because the product has none yet.
+ * Every claim here is printed on the jar or written in the catalog description, except "paraben
+ * free": the jar's front says it, but retailers' ingredient lists include methyl and propyl
+ * parabens, so it is left out until the back label is checked. The product has no reviews of our
+ * own; the Noon ones are in karseellReviews.ts.
  */
 export const KARSEELL_PRODUCT: LandingProductContent & { sku: string; brand: string } = {
   id: 453,
@@ -79,10 +73,10 @@ export const KARSEELL_PRODUCT: LandingProductContent & { sku: string; brand: str
   ],
   ingredients: [],
   reviews: [],
-  highlightsAr: ['يقلّل الاصفرار في الشعر الأشقر', 'يرطّب ويسيب الشعر ناعم ولامع', 'خالي من السلفات والبارابين'],
-  highlightsEn: ['Tones down yellow in blonde hair', 'Leaves hair soft and shiny', 'Sulfate and paraben free'],
-  safetyBadgesAr: ['خالي من السلفات', 'خالي من الفوسفات', 'خالي من البارابين'],
-  safetyBadgesEn: ['Sulfate free', 'Phosphate free', 'Paraben free'],
+  highlightsAr: ['يقلّل الاصفرار في الشعر الأشقر', 'يرطّب ويسيب الشعر ناعم ولامع', 'خالي من السلفات والفوسفات'],
+  highlightsEn: ['Tones down yellow in blonde hair', 'Leaves hair soft and shiny', 'Sulfate and phosphate free'],
+  safetyBadgesAr: ['خالي من السلفات', 'خالي من الفوسفات'],
+  safetyBadgesEn: ['Sulfate free', 'Phosphate free'],
   faqs: [
     {
       id: 'dye',
@@ -127,6 +121,32 @@ export const KARSEELL_PRODUCT: LandingProductContent & { sku: string; brand: str
       questionEn: 'Will it stain my hands?',
       answerAr: 'ممكن، لأنه فيه صبغة بنفسجية. البسي جوانتي أو اغسلي إيدك على طول بعد ما توزعيه.',
       answerEn: 'It can, because of the violet pigment. Wear gloves or wash your hands right after applying.',
+    },
+    {
+      id: 'purple',
+      category: 'results',
+      questionAr: 'هيخلّي شعري بنفسجي أو رمادي؟',
+      questionEn: 'Will it turn my hair purple or grey?',
+      answerAr:
+        'مع الوقت المكتوب ومرة أو مرتين في الأسبوع، الهدف إنه يهدّي الأصفر بس. لو سبتيه كتير أو كررتيه كتير، ممكن يسيب لمسة بنفسجي على الشعر الفاتح جداً، وبتقل مع الغسيل.',
+      answerEn:
+        'Used for the stated time once or twice a week, it is meant to calm yellow only. Leaving it too long or using it too often can leave a violet tint on very light hair, which fades with washing.',
+    },
+    {
+      id: 'first',
+      category: 'safety',
+      questionAr: 'أجرّبه إزاي أول مرة؟',
+      questionEn: 'How should I try it the first time?',
+      answerAr: 'جرّبيه على خصلة صغيرة من ورا لمدة 5 دقايق واشطفيها. لو الدرجة عجبتك، وزّعيه على باقي الشعر.',
+      answerEn: 'Try it on a small hidden strand for 5 minutes and rinse. If you like the tone, apply it to the rest.',
+    },
+    {
+      id: 'white',
+      category: 'results',
+      questionAr: 'بيغطّي الشعر الأبيض أو الشيب؟',
+      questionEn: 'Does it cover grey or white hair?',
+      answerAr: 'لا. مش صبغة ومش بيغطّي. على الشعر الأبيض أو الرمادي بيقلّل الصفار اللي فيه بس.',
+      answerEn: 'No. It is not a dye and covers nothing. On white or grey hair it only reduces the yellow cast.',
     },
     {
       id: 'delivery',

@@ -27,8 +27,8 @@ export function ShadeCheck({ lang, productId, orderable }: ShadeCheckProps) {
 
   return (
     <section className="bg-teal-900 text-white py-12 sm:py-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-5">
-        <fieldset className="lg:col-span-3">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6">
+        <fieldset>
           <legend className="text-2xl sm:text-3xl font-black">{pick(lang, SHADE_COPY.title)}</legend>
           <p className="mt-2 text-sm text-teal-200">{pick(lang, SHADE_COPY.prompt)}</p>
 
@@ -92,26 +92,6 @@ export function ShadeCheck({ lang, productId, orderable }: ShadeCheckProps) {
           </div>
         </fieldset>
 
-        <div className="lg:col-span-2 lg:border-s lg:border-white/15 lg:ps-10">
-          <h3 className="text-xl font-extrabold">{pick(lang, SHADE_COPY.wheelTitle)}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-teal-100">{pick(lang, SHADE_COPY.wheel)}</p>
-          <div className="mt-6 flex items-start justify-between gap-2 text-center text-xs font-semibold">
-            {[
-              { color: '#e9c25a', label: SHADE_COPY.yellow, sign: '+' },
-              { color: '#8250c4', label: SHADE_COPY.violet, sign: '=' },
-              { color: '#e4dccb', label: SHADE_COPY.neutral, sign: '' },
-            ].map(({ color, label, sign }) => (
-              <React.Fragment key={label.en}>
-                <div className="w-20">
-                  <span className="mx-auto block h-16 w-16 rounded-full" style={{ backgroundColor: color }} aria-hidden="true" />
-                  <span className="mt-2 block">{pick(lang, label)}</span>
-                </div>
-                {sign && <span className="mt-4 text-2xl text-teal-200" aria-hidden="true">{sign}</span>}
-              </React.Fragment>
-            ))}
-          </div>
-          <p className="mt-5 text-xs leading-relaxed text-teal-200">{pick(lang, SHADE_COPY.illustration)}</p>
-        </div>
       </div>
     </section>
   );

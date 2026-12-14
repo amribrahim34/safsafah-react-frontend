@@ -12,6 +12,8 @@ export interface LandingTestimonialsContent {
   distribution: { stars: number; percent: number }[];
   /** The site the ratings and reviews were collected on. Shown to shoppers: they are not ours. */
   source: Bilingual;
+  /** Context shown under the reviews. */
+  note?: Bilingual;
 }
 
 interface LandingTestimonialsProps {
@@ -133,6 +135,12 @@ export function LandingTestimonials({
             </div>
           ))}
         </div>
+
+        {content.note && (
+          <p className="mx-auto mt-5 max-w-3xl text-center text-sm leading-relaxed text-neutral-600">
+            {isAr ? content.note.ar : content.note.en}
+          </p>
+        )}
       </div>
     </section>
   );
