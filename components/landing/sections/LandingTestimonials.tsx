@@ -8,8 +8,8 @@ import { getFixedT } from '@/lib/i18n-helpers';
 export interface LandingTestimonialsContent {
   eyebrow: Bilingual;
   title: Bilingual;
-  /** Share of ratings per star count, in percent. */
-  distribution: { stars: number; percent: number }[];
+  /** Share of ratings per star count, in percent. Without it only the average is shown. */
+  distribution?: { stars: number; percent: number }[];
   /** The site the ratings and reviews were collected on. Shown to shoppers: they are not ours. */
   source: Bilingual;
   /** Context shown under the reviews. */
@@ -46,9 +46,21 @@ export function LandingTestimonials({
           {t('landingTestimonials.fromSource', { source })}
         </p>
 
-        <div className="max-w-3xl mx-auto mb-10 rounded-3xl bg-stone-50/80 border border-neutral-200/80 p-5 sm:p-6 shadow-2xs">
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-            <div className="sm:col-span-5 text-center sm:border-e border-neutral-200 sm:pe-5">
+        <div
+          className={`${content.distribution ? 'max-w-3xl' : 'max-w-sm'} mx-auto mb-10 rounded-3xl bg-stone-50/80 border border-neutral-200/80 p-5 sm:p-6 shadow-2xs`}
+        >
+          <div
+            className={
+              content.distribution ? 'grid grid-cols-1 sm:grid-cols-12 gap-5 items-center' : undefined
+            }
+          >
+            <div
+              className={
+                content.distribution
+                  ? 'sm:col-span-5 text-center sm:border-e border-neutral-200 sm:pe-5'
+                  : 'text-center'
+              }
+            >
               <div className="text-4xl font-black text-neutral-900 tabular-nums" dir="ltr">
                 {rating.toFixed(1)} <span className="text-lg font-bold text-neutral-400">/ 5</span>
               </div>
@@ -60,35 +72,41 @@ export function LandingTestimonials({
               </p>
             </div>
 
-            <div className="sm:col-span-7 space-y-1.5">
-              {content.distribution.map((row) => (
-                <div key={row.stars} className="flex items-center gap-2.5 text-xs">
-                  <span
-                    className="w-8 text-end font-bold text-neutral-700 tabular-nums shrink-0"
-                    dir="ltr"
-                  >
-                    {row.stars} ★
-                  </span>
-                  <div className="flex-1 h-2 rounded-full bg-neutral-200/80 overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-teal-700"
-                      style={{ width: `${row.percent}%` }}
-                    />
+            {content.distribution && (
+              <div className="sm:col-span-7 space-y-1.5">
+                {content.distribution.map((row) => (
+                  <div key={row.stars} className="flex items-center gap-2.5 text-xs">
+                    <span
+                      className="w-8 text-end font-bold text-neutral-700 tabular-nums shrink-0"
+                      dir="ltr"
+                    >
+                      {row.stars} ★
+                    </span>
+                    <div className="flex-1 h-2 rounded-full bg-neutral-200/80 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-teal-700"
+                        style={{ width: `${row.percent}%` }}
+                      />
+                    </div>
+                    <span
+                      className="w-9 text-end font-semibold text-neutral-500 tabular-nums shrink-0"
+                      dir="ltr"
+                    >
+                      {row.percent}%
+                    </span>
                   </div>
-                  <span
-                    className="w-9 text-end font-semibold text-neutral-500 tabular-nums shrink-0"
-                    dir="ltr"
-                  >
-                    {row.percent}%
-                  </span>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
-        {/* Horizontal snap strip on mobile, 2/3-column grid from md up. */}
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 md:overflow-visible">
+        {/* Horizontal snap strip on mobile, a grid from md up: two reviews are centred, more fill 3 columns. */}
+        <div
+          className={`flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 -mx-4 px-4 md:px-0 md:pb-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible ${
+            reviews.length === 2 ? 'md:max-w-3xl md:mx-auto' : 'md:mx-0 lg:grid-cols-3'
+          }`}
+        >
           {reviews.map((review) => (
             <div
               key={review.id}
