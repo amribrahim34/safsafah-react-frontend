@@ -5,6 +5,19 @@ import { shouldNoIndex } from '@/lib/seo';
 const locales = ['ar', 'en'];
 const defaultLocale = 'ar';
 
+/** True when the Accept header prefers Markdown over HTML (e.g. `Accept: text/markdown`). */
+function wantsMarkdown(request: NextRequest): boolean {
+  const accept = request.headers.get('accept')?.toLowerCase() ?? '';
+  if (!accept.includes('text/markdown')) return false;
+  const q = (type: string) => {
+    const part = accept.split(',').find((p) => p.trim().startsWith(type));
+    if (!part) return -1;
+    const m = part.match(/;\s*q=([0-9.]+)/);
+    return m ? Number(m[1]) : 1;
+  };
+  return q('text/markdown') >= q('text/html');
+}
+
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -18,6 +31,21 @@ export function middleware(request: NextRequest) {
     pathname.includes('.')
   ) {
     return NextResponse.next();
+  }
+
+  // Agents that ask for Markdown get a Markdown rendering of the page instead of HTML.
+  if (wantsMarkdown(request)) {
+    const cleanPath = pathname.replace(/\/+$/, '');
+    const pagePath = locales.some((l) => cleanPath === `/${l}` || cleanPath.startsWith(`/${l}/`))
+      ? cleanPath
+      : `/${defaultLocale}${cleanPath}`;
+    const target = request.nextUrl.clone();
+    target.pathname = '/api/markdown';
+    target.search = '';
+    // The route handler sees the original URL after a rewrite, so pass the page path in a header.
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set('x-markdown-path', pagePath);
+    return NextResponse.rewrite(target, { request: { headers: requestHeaders } });
   }
 
   // Check if the pathname already has a locale
