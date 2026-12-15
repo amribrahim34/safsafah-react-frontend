@@ -326,6 +326,9 @@ export function buildOrganizationJsonLd(settings: SiteSettings) {
       url: `${BASE_URL}/safsafah-logo1.png`,
     },
     ...(sameAs.length ? { sameAs } : {}),
+    // Top-level contact fields so agents that don't walk into contactPoint still find them.
+    ...(settings.email ? { email: settings.email } : {}),
+    ...(telephone ? { telephone } : {}),
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',
@@ -340,5 +343,30 @@ export function buildOrganizationJsonLd(settings: SiteSettings) {
     },
     hasShippingService: buildEgyptShippingService(),
     hasMerchantReturnPolicy: buildReturnPolicy(),
+  };
+}
+
+/**
+ * Builds the site-wide schema.org/WebSite JSON-LD node, linked to the organization via `@id`,
+ * with a SearchAction pointing at the catalog search.
+ */
+export function buildWebSiteJsonLd(locale: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${BASE_URL}#website`,
+    name: 'Safsafah',
+    alternateName: 'صفصافة',
+    url: BASE_URL,
+    inLanguage: ['ar', 'en'],
+    publisher: { '@id': `${BASE_URL}#organization` },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${BASE_URL}/${locale === 'en' ? 'en' : 'ar'}/catalog?searchQuery={search_term_string}`,
+      },
+      'query-input': 'required name=search_term_string',
+    },
   };
 }

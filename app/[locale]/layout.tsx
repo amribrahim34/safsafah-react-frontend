@@ -8,7 +8,7 @@ import PromoParamCapture from '@/components/promo/PromoParamCapture';
 import Header from '@/components/header/Header';
 import AuthModal from '@/components/auth/AuthModal';
 import { getSettingsServer } from '@/lib/api/server';
-import { buildOrganizationJsonLd } from '@/lib/seo';
+import { buildOrganizationJsonLd, buildWebSiteJsonLd } from '@/lib/seo';
 import { getFixedT } from '@/lib/i18n-helpers';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
@@ -49,16 +49,17 @@ type LayoutProps = {
   }>;
 };
 
-export default async function LocaleLayout({ children }: LayoutProps) {
+export default async function LocaleLayout({ children, params }: LayoutProps) {
+  const { locale } = await params;
   const settings = await getSettingsServer();
-  const organizationJsonLd = buildOrganizationJsonLd(settings);
+  const siteJsonLd = [buildOrganizationJsonLd(settings), buildWebSiteJsonLd(locale)];
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(organizationJsonLd).replace(/</g, '\\u003c'),
+          __html: JSON.stringify(siteJsonLd).replace(/</g, '\\u003c'),
         }}
       />
       <PromoParamCapture />

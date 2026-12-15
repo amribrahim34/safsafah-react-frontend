@@ -29,6 +29,12 @@ export default function FooterBrand({ about, color, settings }: FooterBrandProps
     },
   ];
 
+  // Machine-readable contact links (tel:/mailto:) so agents and phones can act on them.
+  const phoneDigits = settings?.mobile?.replace(/\D/g, '') || '';
+  const phoneE164 = phoneDigits ? (phoneDigits.startsWith('0') ? `+2${phoneDigits}` : `+${phoneDigits}`) : '';
+  const phoneHref = phoneE164 ? `tel:${phoneE164}` : '';
+  const phoneLabel = phoneE164;
+
   return (
     <div>
       <div className="flex items-center gap-3">
@@ -63,6 +69,24 @@ export default function FooterBrand({ about, color, settings }: FooterBrandProps
               ),
           )}
         </div>
+      )}
+      {(phoneHref || settings?.email) && (
+        <ul className="mt-4 space-y-1 text-sm text-neutral-600">
+          {phoneHref && (
+            <li>
+              <a href={phoneHref} dir="ltr" className="hover:underline">
+                {phoneLabel}
+              </a>
+            </li>
+          )}
+          {settings?.email && (
+            <li>
+              <a href={`mailto:${settings.email}`} className="hover:underline">
+                {settings.email}
+              </a>
+            </li>
+          )}
+        </ul>
       )}
     </div>
   );
