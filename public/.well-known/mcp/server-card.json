@@ -1,0 +1,40 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "name": "safsafah",
+  "title": "Safsafah Store",
+  "description": "Read-only catalog of Safsafah (صفصافة), an Egyptian skincare and cosmetics store: search products, get product details and store policies. Prices in EGP.",
+  "serverInfo": {
+    "name": "safsafah",
+    "title": "Safsafah Store",
+    "version": "1.0.0"
+  },
+  "websiteUrl": "https://safsafah.com",
+  "iconUrl": "https://safsafah.com/safsafah-logo1.png",
+  "endpoint": "https://safsafah.com/api/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://safsafah.com/api/mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://safsafah.com/api/mcp"
+    }
+  ],
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "tools": [
+    { "name": "search_products", "title": "Search products", "description": "Search products by keyword, price range or sale status." },
+    { "name": "get_product_details", "title": "Get product details", "description": "Price, stock, rating and description for one product by id or slug." },
+    { "name": "get_store_info", "title": "Get store info", "description": "Contact details, delivery window, cash on delivery, returns and policy links." }
+  ]
+}

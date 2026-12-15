@@ -36,6 +36,18 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Pages can also be served as Markdown (see middleware.ts), so caches must key on Accept.
+        source: '/:locale(ar|en)/:path*',
+        headers: [{ key: 'Vary', value: 'Accept' }],
+      },
+      {
+        source: '/.well-known/mcp/:path*',
+        headers: [
+          { key: 'Content-Type', value: 'application/json; charset=utf-8' },
+          { key: 'Access-Control-Allow-Origin', value: '*' },
+        ],
+      },
+      {
         source: '/llms.txt',
         headers: [
           {
