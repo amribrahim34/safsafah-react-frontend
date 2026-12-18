@@ -24,10 +24,6 @@ interface ProductCardProps {
   slugEn?: string;
   nameAr: string;
   nameEn: string;
-  brandId?: number;
-  brandSlug?: string | null;
-  brandNameAr?: string;
-  brandNameEn?: string;
   price: number;
   originalPrice?: number;
   discount?: number;
@@ -57,9 +53,6 @@ export default function ProductCard({
   slugEn,
   nameAr,
   nameEn,
-  brandSlug,
-  brandNameAr,
-  brandNameEn,
   price,
   originalPrice,
   discountPercentage,
@@ -167,29 +160,9 @@ export default function ProductCard({
       </div>
 
       <div className="p-2 sm:p-3 flex flex-col flex-1 min-w-0">
-        {/* Brand name */}
-        {(brandNameAr || brandNameEn) && (
-          brandSlug ? (
-            <Link
-              href={getLocalizedPath(`/brand/${brandSlug}`, lang)}
-              className="block truncate max-w-full text-xs lg:text-base font-bold mb-0.5 hover:underline"
-              style={{ color: brand.primary }}
-            >
-              {lang === "ar" ? brandNameAr : brandNameEn}
-            </Link>
-          ) : (
-            <div
-              className="truncate max-w-full text-xs lg:text-base font-bold mb-0.5"
-              style={{ color: brand.primary }}
-            >
-              {lang === "ar" ? brandNameAr : brandNameEn}
-            </div>
-          )
-        )}
-
         {/* Name */}
         <div className="flex-1 min-w-0">
-          <Link href={productUrl} className="text-xs lg:text-base font-bold line-clamp-2 break-words">
+          <Link href={productUrl} className="text-base font-normal line-clamp-2 break-words">
             {lang === "ar" ? nameAr : nameEn}
           </Link>
         </div>
