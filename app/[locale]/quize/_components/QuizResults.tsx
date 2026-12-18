@@ -108,7 +108,7 @@ export default function QuizResults({ form, options, saved, onRetake }: QuizResu
         {matches.status === 'loading' && (
           <div role="status" aria-busy="true" className="animate-pulse">
             <span className="sr-only">{t('results.loadingProducts')}</span>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-4">
               {[0, 1, 2, 3].map((i) => (
                 <div key={i}>
                   <div className="aspect-square rounded-xl bg-neutral-100" />
@@ -137,7 +137,7 @@ export default function QuizResults({ form, options, saved, onRetake }: QuizResu
           <ProductGrid
             products={matches.products}
             brand={BRAND}
-            columnsClassName="grid-cols-2 md:grid-cols-4 gap-3"
+            columnsClassName="grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3"
           />
         )}
 

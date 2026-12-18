@@ -71,7 +71,7 @@ function CatalogPageContent() {
   return (
     <div className="min-h-screen bg-white text-neutral-900">
       {/* Page title + sort */}
-      <section className="max-w-7xl mx-auto px-4 pt-6">
+      <section className="max-w-7xl mx-auto px-2.5 sm:px-4 pt-6">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl md:text-3xl font-extrabold">
             {isRTL ? 'المنتجات' : 'Products'}
@@ -86,7 +86,7 @@ function CatalogPageContent() {
       </section>
 
       {/* Filters + Results */}
-      <section className="max-w-7xl mx-auto px-4 py-4">
+      <section className="max-w-7xl mx-auto px-2.5 sm:px-4 py-4">
         {/* Mobile filter button */}
         <div className="md:hidden mb-4">
           <button

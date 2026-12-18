@@ -30,7 +30,7 @@ export default async function HomeProductSection({ titleKey, viewAllKey, filters
 
   return (
     <section className="bg-neutral-50">
-      <div className="px-4 py-8">
+      <div className="px-2 sm:px-3 lg:px-4 py-8">
         <SectionHeader
           title={t(titleKey)}
           titleSize="base"
@@ -38,7 +38,7 @@ export default async function HomeProductSection({ titleKey, viewAllKey, filters
           viewAllText={t(viewAllKey)}
           viewAllColor={brand.primary}
         />
-        <ProductGrid columnsClassName="grid-cols-2 md:grid-cols-4 gap-3" products={products.map(slimProductForListing)} brand={brand} />
+        <ProductGrid columnsClassName="grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3" products={products.map(slimProductForListing)} brand={brand} />
       </div>
     </section>
   );

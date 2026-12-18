@@ -23,9 +23,9 @@ export default async function NewArrivals({ brand, lang }: NewArrivalsProps) {
 
   return (
     <section className="bg-neutral-50">
-      <div className="px-4 py-8">
+      <div className="px-2 sm:px-3 lg:px-4 py-8">
         <SectionHeader title={t('newArrivals.title')} titleSize="base" viewAllHref={getLocalizedPath('/catalog', lang)} viewAllText={t('newArrivals.viewAll')} viewAllColor={brand.primary} />
-        <ProductGrid columnsClassName="grid-cols-2 md:grid-cols-4 gap-3" products={products} brand={brand} />
+        <ProductGrid columnsClassName="grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3" products={products} brand={brand} />
       </div>
     </section>
   );

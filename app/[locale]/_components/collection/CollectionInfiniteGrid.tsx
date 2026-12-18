@@ -168,7 +168,7 @@ export default function CollectionInfiniteGrid({
       <ProductGrid
         products={products}
         brand={brand}
-        columnsClassName="grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"
+        columnsClassName="grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3"
         eagerCount={4}
       />
 

@@ -17,7 +17,7 @@ interface ProductGridProps {
 export default function ProductGrid({
   products,
   brand,
-  columnsClassName = "grid-cols-2 md:grid-cols-3 gap-3",
+  columnsClassName = "grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3",
   eagerCount = 0,
 }: ProductGridProps) {
   return (

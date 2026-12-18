@@ -60,7 +60,7 @@ export default async function Home({ params }: PageProps) {
 
   return (
     <ClientWrapper lang={lang} className="">
-      <section className="mx-2 lg:mx-10">
+      <section className="mx-1 sm:mx-2 lg:mx-5">
         <h1 className="sr-only">
           {t('homePage.safsafahPremiumSkincareCosmetics')}
         </h1>
@@ -77,7 +77,7 @@ export default async function Home({ params }: PageProps) {
         />
       </section>
       <MoreBanners />
-      <section className="mx-2 lg:mx-10">
+      <section className="mx-1 sm:mx-2 lg:mx-5">
         <NewArrivals brand={BRAND} lang={lang} />
         <section id="categories">
           <CategoriesSection lang={lang} />
@@ -93,7 +93,7 @@ export default async function Home({ params }: PageProps) {
           t('homePage.haveASkinConcernWe')
         }
       />
-      <section className="mx-2 lg:mx-10">
+      <section className="mx-1 sm:mx-2 lg:mx-5">
         <HomeProductSection
           titleKey="homeSections.category18.title"
           viewAllKey="homeSections.category18.viewAll"
@@ -124,7 +124,7 @@ export default async function Home({ params }: PageProps) {
           t('homePage.yourCompleteRoutineIn3')
         }
       />
-      <section className="mx-2 lg:mx-10">
+      <section className="mx-1 sm:mx-2 lg:mx-5">
         <HomeProductSection
           titleKey="homeSections.category9.title"
           viewAllKey="homeSections.category9.viewAll"

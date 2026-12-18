@@ -162,42 +162,44 @@ export default function ProductCard({
       <div className="p-2 sm:p-3 flex flex-col flex-1 min-w-0">
         {/* Name */}
         <div className="flex-1 min-w-0">
-          <Link href={productUrl} className="text-base font-normal line-clamp-2 break-words">
+          <Link href={productUrl} className="text-base font-normal leading-snug line-clamp-2 break-words">
             {lang === "ar" ? nameAr : nameEn}
           </Link>
         </div>
 
         {/* Stars + price + cart */}
-        <div className="mt-auto pt-2 min-w-0">
+        <div className="mt-auto pt-1 min-w-0">
           {/* Stars + Stock status */}
-          <div className="flex items-center justify-between gap-2 mb-1 min-h-[16px]">
-            <div className="flex items-center gap-1 text-amber-500">
-              {rating ? (
-                <>
-                  <Star className="w-4 h-4 fill-current" />
-                  <span className="ms-1 text-xs text-neutral-600">{rating}</span>
-                </>
-              ) : null}
+          {(Boolean(rating) || showStockBadge || isOutOfStock) && (
+            <div className="flex items-center justify-between gap-2 mb-1">
+              <div className="flex items-center gap-1 text-amber-500">
+                {rating ? (
+                  <>
+                    <Star className="w-4 h-4 fill-current" />
+                    <span className="ms-1 text-xs text-neutral-600">{rating}</span>
+                  </>
+                ) : null}
+              </div>
+              {(showStockBadge || isOutOfStock) && (
+                <span
+                  className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                    isOutOfStock
+                      ? "bg-neutral-100 text-neutral-500"
+                      : "bg-[#8DA78A]/15 text-[#288880]"
+                  }`}
+                >
+                  {isOutOfStock
+                    ? t('productCard.outOfStock')
+                    : t('productCard.inStock')}
+                </span>
+              )}
             </div>
-            {(showStockBadge || isOutOfStock) && (
-              <span
-                className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                  isOutOfStock
-                    ? "bg-neutral-100 text-neutral-500"
-                    : "bg-[#8DA78A]/15 text-[#288880]"
-                }`}
-              >
-                {isOutOfStock
-                  ? t('productCard.outOfStock')
-                  : t('productCard.inStock')}
-              </span>
-            )}
-          </div>
+          )}
 
           <div className="flex flex-wrap justify-between items-center gap-1 min-w-0">
             {/* Price */}
             <div className="flex flex-col min-w-0">
-              <div className="text-sm lg:text-base font-bold leading-tight">{priceFmt}</div>
+              <div className="text-lg font-bold leading-tight">{priceFmt}</div>
               {hasDiscount && (
                 <div className="flex items-center gap-1 min-w-0">
                   <span className="text-xs text-neutral-500 line-through">{originalPriceFmt}</span>
