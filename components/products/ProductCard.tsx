@@ -106,15 +106,15 @@ export default function ProductCard({
       style={borderStyle}
     >
       {/* Product image */}
-      <div className="relative h-36 sm:h-56">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-neutral-50">
         <Link href={productUrl} className="block w-full h-full">
           {image ? (
             <Image
               src={image}
               alt={lang === "ar" ? nameAr : nameEn}
               fill
-              sizes="(max-width: 768px) 50vw, 25vw"
-              className="object-contain"
+              sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+              className="object-cover object-center scale-110"
               priority={priority}
               fetchPriority={priority ? "high" : undefined}
               loading={priority ? undefined : "lazy"}
@@ -196,39 +196,38 @@ export default function ProductCard({
             </div>
           )}
 
-          <div className="flex flex-wrap justify-between items-center gap-1 min-w-0">
-            {/* Price */}
-            <div className="flex flex-col min-w-0">
-              <div className="text-lg font-bold leading-tight">{priceFmt}</div>
-              {hasDiscount && (
-                <div className="flex items-center gap-1 min-w-0">
-                  <span className="text-xs text-neutral-500 line-through">{originalPriceFmt}</span>
-                </div>
-              )}
-            </div>
+          {/* Price + discount */}
+          <div className="flex items-baseline flex-wrap gap-x-2 gap-y-0.5 min-w-0 mb-2">
+            <div className="text-lg font-bold leading-tight">{priceFmt}</div>
+            {hasDiscount && (
+              <span className="text-xs text-neutral-500 line-through">{originalPriceFmt}</span>
+            )}
+          </div>
 
-            <div className="flex items-center gap-1 min-w-0 ms-auto shrink-0">
-              {!isAuthenticated && !isOutOfStock && (
-                <button
-                  onClick={() => setGuestModalOpen(true)}
-                  aria-label={t('productCard.orderNowWithoutAnAccount')}
-                  className="min-h-11 rounded-lg text-white px-3 hover:opacity-90 transition-opacity bg-brand-terracotta text-xs font-semibold whitespace-nowrap shrink-0"
-                >
-                  {/* <CreditCard className="w-4 h-4" /> */}
-                  {/* <ShoppingBag className="w-4 h-4" /> */}
-                  {t('productCard.orderNow')}
-                </button>
-              )}
+          {/* Action buttons row */}
+          <div
+            className={`grid gap-1 sm:gap-1.5 min-w-0 ${
+              !isAuthenticated && !isOutOfStock ? "grid-cols-2" : "grid-cols-1"
+            }`}
+          >
+            {!isAuthenticated && !isOutOfStock && (
+              <button
+                onClick={() => setGuestModalOpen(true)}
+                aria-label={t('productCard.orderNowWithoutAnAccount')}
+                className="w-full min-w-0 min-h-11 rounded-lg text-white px-1 sm:px-2.5 hover:opacity-90 transition-opacity bg-brand-terracotta text-[11px] sm:text-xs font-semibold whitespace-nowrap flex items-center justify-center"
+              >
+                {t('productCard.orderNow')}
+              </button>
+            )}
 
-              <AddToCartButton
-                variant="card"
-                productId={id}
-                analyticsProduct={{ id, nameAr, nameEn, price: displayPrice }}
-                outOfStock={isOutOfStock}
-                brand={brand}
-                lang={lang}
-              />
-            </div>
+            <AddToCartButton
+              variant="card"
+              productId={id}
+              analyticsProduct={{ id, nameAr, nameEn, price: displayPrice }}
+              outOfStock={isOutOfStock}
+              brand={brand}
+              lang={lang}
+            />
           </div>
         </div>
       </div>

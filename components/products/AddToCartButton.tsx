@@ -28,6 +28,7 @@ interface AddToCartButtonProps {
   outOfStock?: boolean;
   /** Details for analytics when only the product ID is needed for cart behavior. */
   analyticsProduct?: AnalyticsProduct;
+  className?: string;
   onSuccess?: () => void;
 }
 
@@ -45,6 +46,7 @@ export default function AddToCartButton({
   variant,
   outOfStock,
   analyticsProduct,
+  className = "",
   onSuccess,
 }: AddToCartButtonProps) {
   const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
@@ -91,7 +93,7 @@ export default function AddToCartButton({
     }
   };
 
-  // ─── Card variant — compact, icon-only ──────────────────────────────────────
+  // ─── Card variant — compact button with icon + short label ──────────────────
   if (variant === "card") {
     if (isOutOfStock) {
       return (
@@ -99,9 +101,10 @@ export default function AddToCartButton({
           type="button"
           disabled
           aria-label={langKey === "ar" ? "غير متوفر" : "Out of stock"}
-          className="rounded-lg bg-neutral-200 text-neutral-400 min-h-11 min-w-11 px-2.5 flex items-center justify-center shrink-0 cursor-not-allowed"
+          className={`w-full min-w-0 rounded-lg bg-neutral-200 text-neutral-400 min-h-11 px-1.5 sm:px-2.5 flex items-center justify-center gap-1 text-[11px] sm:text-xs font-semibold whitespace-nowrap cursor-not-allowed ${className}`.trim()}
         >
-          <ShoppingCart className="w-4 h-4" />
+          <ShoppingCart className="w-3.5 h-3.5 shrink-0" />
+          <span>{langKey === "ar" ? "غير متوفر" : "Out of stock"}</span>
         </button>
       );
     }
@@ -110,13 +113,11 @@ export default function AddToCartButton({
       return (
         <Link
           href={getLocalizedPath("/cart", langKey)}
-          className="flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg text-white px-2.5 text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
+          className={`flex w-full min-w-0 min-h-11 items-center justify-center gap-0.5 sm:gap-1 rounded-lg text-white px-1 sm:px-2.5 text-[11px] sm:text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap ${className}`.trim()}
           style={{ background: "#4E6B4B" }}
         >
-          <Check className="w-4 h-4 shrink-0" />
-          <span className="hidden sm:inline">
-            {langKey === "ar" ? "في السلة" : "In Cart"}
-          </span>
+          <Check className="w-3.5 h-3.5 shrink-0" />
+          <span>{langKey === "ar" ? "في السلة" : "In Cart"}</span>
         </Link>
       );
     }
@@ -126,10 +127,17 @@ export default function AddToCartButton({
         onClick={handleAdd}
         disabled={addLoading}
         aria-label={langKey === "ar" ? "أضِف إلى السلة" : "Add to cart"}
-        className="rounded-lg text-white min-h-11 min-w-11 px-2.5 hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center shrink-0"
+        className={`w-full min-w-0 rounded-lg text-white min-h-11 px-1 sm:px-2.5 hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-0.5 sm:gap-1 text-[11px] sm:text-xs font-semibold whitespace-nowrap ${className}`.trim()}
         style={{ background: brand.primary }}
       >
-        {addLoading ? "..." : <ShoppingCart className="w-4 h-4" />}
+        {addLoading ? (
+          "..."
+        ) : (
+          <>
+            <ShoppingCart className="w-3.5 h-3.5 shrink-0" />
+            <span>{langKey === "ar" ? "+ السلة" : "+ Cart"}</span>
+          </>
+        )}
       </button>
     );
   }
