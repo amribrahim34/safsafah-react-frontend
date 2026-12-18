@@ -28,8 +28,8 @@ export const getHomeProductsServer = cache((query: string) =>
   fetchList<Product>(`/products?${query}`, ['home-products']),
 );
 
-export function getHomeSectionProducts(filters: HomeQueryFilters) {
-  return getHomeProductsServer(buildHomeProductQuery(filters));
+export function getHomeSectionProducts(filters: HomeQueryFilters, limit = 6) {
+  return getHomeProductsServer(buildHomeProductQuery(filters, limit));
 }
 
 /** Hand-picked products by id, in the given order. Missing and out-of-stock ones are skipped. */

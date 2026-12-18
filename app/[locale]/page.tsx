@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { BRAND } from "@/content/brand";
 import { buildAlternates } from "@/lib/seo";
-import { getBrandsServer } from "@/lib/api/server/brands";
-import { getCategoriesTreeServer } from "@/lib/api/server/collections";
-import { collectionViewAllPath, findSlugById } from "@/lib/home-links";
-// import { COPY } from "@/content/copy";
+import { getAllBrandsServer, getCategoriesTreeServer } from "@/lib/api/server/collections";
+import { resolveHomeProductSections } from "@/lib/home-links";
 
 import ClientWrapper from "@/components/ClientWrapper";
 import MoreBanners from "./_components/MoreBanners";
@@ -14,7 +12,6 @@ import BestSellers from "./_components/BestSellers";
 import CategoriesSection from "./_components/CategoriesSection";
 import BrandsSection from "./_components/BrandsSection";
 import HomeProductSection from "./_components/HomeProductSection";
-import PopularSearches from "./_components/PopularSearches";
 import ShopByType from "./_components/ShopByType";
 import TrustSignals from "@/components/trust/TrustSignals";
 import SourcingCallout from "@/components/trust/SourcingCallout";
@@ -48,15 +45,26 @@ export default async function Home({ params }: PageProps) {
 
   // "View all" links go to the indexable /brand and /category pages, so the homepage passes
   // link equity to them. They fall back to the noindex /catalog filter only if no slug is known.
-  const [brands, categoryTree] = await Promise.all([getBrandsServer(), getCategoriesTreeServer()]);
-  const brandPath = (id: number) => collectionViewAllPath('brand', id, brands.find((b) => b.id === id)?.slug);
-  const categoryPath = (id: number) => collectionViewAllPath('category', id, findSlugById(categoryTree, id));
-  const leylakPath = brandPath(2);
-  const cosrxPath = brandPath(4);
-  const category9Path = categoryPath(9);
-  const category18Path = categoryPath(18);
-  const category22Path = categoryPath(22);
-  const category33Path = categoryPath(33);
+  const [brands, categoryTree] = await Promise.all([
+    getAllBrandsServer(),
+    getCategoriesTreeServer(),
+  ]);
+  const sections = resolveHomeProductSections(brands, categoryTree);
+
+  const renderSection = (key: keyof typeof sections) => {
+    const section = sections[key];
+    return (
+      <HomeProductSection
+        key={section.key}
+        titleKey={section.titleKey}
+        viewAllKey={section.viewAllKey}
+        filters={section.filters}
+        viewAllPath={section.viewAllPath}
+        lang={lang}
+        brand={BRAND}
+      />
+    );
+  };
 
   return (
     <ClientWrapper lang={lang} className="">
@@ -66,23 +74,19 @@ export default async function Home({ params }: PageProps) {
         </h1>
         {/* Reassurance for first-time buyers: official distributors, cash on delivery, returns, delivery time */}
         <TrustSignals variant="strip" lang={lang} className="mt-4 mb-2" />
-        {/* Server-rendered content */}
-        <HomeProductSection
-          titleKey="homeSections.brandLeylak.title"
-          viewAllKey="homeSections.brandLeylak.viewAll"
-          filters={{ brandIds: [2] }}
-          viewAllPath={leylakPath}
-          lang={lang}
-          brand={BRAND}
-        />
+        {/* 1. مرطبات الشتاء */}
+        {renderSection('winterMoisturizers')}
+        <NewArrivals brand={BRAND} lang={lang} />
       </section>
       <MoreBanners />
       <section className="mx-1 sm:mx-2 lg:mx-5">
-        <NewArrivals brand={BRAND} lang={lang} />
         <section id="categories">
           <CategoriesSection lang={lang} />
         </section>
-        <PopularSearches lang={lang} brand={BRAND} />
+        {/* 2. واقي الشمس */}
+        {renderSection('sunscreen')}
+        {/* 3. الأكثر طلباً من أنوا (Anua) */}
+        {renderSection('anua')}
       </section>
       <ResponsiveBanner
         id="banner_1"
@@ -94,26 +98,20 @@ export default async function Home({ params }: PageProps) {
         }
       />
       <section className="mx-1 sm:mx-2 lg:mx-5">
-        <HomeProductSection
-          titleKey="homeSections.category18.title"
-          viewAllKey="homeSections.category18.viewAll"
-          filters={{ categoryIds: [18] }}
-          viewAllPath={category18Path}
-          lang={lang}
-          brand={BRAND}
-        />
-        <HomeProductSection
-          titleKey="homeSections.category33.title"
-          viewAllKey="homeSections.category33.viewAll"
-          filters={{ categoryIds: [33] }}
-          viewAllPath={category33Path}
-          lang={lang}
-          brand={BRAND}
-        />
+        {/* 4. غسولات الوجه */}
+        {renderSection('facialCleansers')}
+        {/* 5. التونر */}
+        {renderSection('toners')}
+        {/* 6. السيروم والأمبول */}
+        {renderSection('serumsAmpoules')}
         <SourcingCallout lang={lang} className="mt-6" />
         <section id="brands">
           <BrandsSection lang={lang} />
         </section>
+        {/* 7. ماسكات وعلاجات الشعر */}
+        {renderSection('hairTreatments')}
+        {/* 8. منتجات أدفانسد كلينيكالز (Advanced Clinicals) */}
+        {renderSection('advancedClinicals')}
       </section>
       <ResponsiveBanner
         id="banner_2"
@@ -125,39 +123,18 @@ export default async function Home({ params }: PageProps) {
         }
       />
       <section className="mx-1 sm:mx-2 lg:mx-5">
-        <HomeProductSection
-          titleKey="homeSections.category9.title"
-          viewAllKey="homeSections.category9.viewAll"
-          filters={{ categoryIds: [9] }}
-          viewAllPath={category9Path}
-          lang={lang}
-          brand={BRAND}
-        />
+        {/* 9. العناية بمنطقة العين */}
+        {renderSection('eyeCare')}
         <ShopByType lang={lang} />
-        <HomeProductSection
-          titleKey="homeSections.brandCosrx.title"
-          viewAllKey="homeSections.brandCosrx.viewAll"
-          filters={{ brandIds: [4] }}
-          viewAllPath={cosrxPath}
-          lang={lang}
-          brand={BRAND}
-        />
-        <HomeProductSection
-          titleKey="homeSections.category22.title"
-          viewAllKey="homeSections.category22.viewAll"
-          filters={{ categoryIds: [22] }}
-          viewAllPath={category22Path}
-          lang={lang}
-          brand={BRAND}
-        />
+        {/* 10. علاج الحبوب */}
+        {renderSection('acneCare')}
+        {/* 11. بوكسات ومجموعات العناية */}
+        {renderSection('skincareSets')}
+        {/* 12. ترطيب الجسم */}
+        {renderSection('bodyMoisturizers')}
         <section id="bestsellers">
           <BestSellers brand={BRAND} lang={lang} />
         </section>
-        
-        
-
-        {/* <Newsletter brand={BRAND} lang={lang} copy={COPY[lang as keyof typeof COPY]} /> */}
-
       </section>
     </ClientWrapper>
   );

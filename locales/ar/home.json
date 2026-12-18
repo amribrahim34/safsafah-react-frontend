@@ -113,14 +113,20 @@
     "viewAll": "المزيد"
   },
   "homeSections": {
-    "brandLeylak": { "title": "منتجات ليلاك", "viewAll": "المزيد" },
-    "category33": { "title": "المرطبات", "viewAll": "المزيد" },
-    "category9": { "title": "العناية بالشعر", "viewAll": "المزيد" },
-    "brandCosrx": { "title": "تسوق COSRX", "viewAll": "المزيد" },
     "popular": { "title": "الأكثر بحثًا على جوجل" },
     "byType": { "title": "تسوق حسب نوع المنتج", "skin": "العناية بالبشرة", "hair": "منتجات الشعر", "body": "العناية الشخصية" },
-    "category18": { "title": "منتجات الحماية من الشمس", "viewAll": "المزيد" },
-    "category22": { "title": "ميك اب", "viewAll": "المزيد" }
+    "winterMoisturizers": { "title": "مرطبات الشتاء", "viewAll": "عرض الكل" },
+    "sunscreen": { "title": "واقي الشمس", "viewAll": "عرض الكل" },
+    "anua": { "title": "الأكثر طلباً من أنوا (Anua)", "viewAll": "عرض الكل" },
+    "facialCleansers": { "title": "غسولات الوجه", "viewAll": "عرض الكل" },
+    "toners": { "title": "التونر", "viewAll": "عرض الكل" },
+    "serumsAmpoules": { "title": "السيروم والأمبول", "viewAll": "عرض الكل" },
+    "hairTreatments": { "title": "ماسكات وعلاجات الشعر", "viewAll": "عرض الكل" },
+    "advancedClinicals": { "title": "منتجات أدفانسد كلينيكالز (Advanced Clinicals)", "viewAll": "عرض الكل" },
+    "eyeCare": { "title": "العناية بمنطقة العين", "viewAll": "عرض الكل" },
+    "acneCare": { "title": "علاج الحبوب", "viewAll": "عرض الكل" },
+    "skincareSets": { "title": "بوكسات ومجموعات العناية", "viewAll": "عرض الكل" },
+    "bodyMoisturizers": { "title": "ترطيب الجسم", "viewAll": "عرض الكل" }
   },
   "testimonials": {
     "title": "قالوا عنّا (مصريين)",

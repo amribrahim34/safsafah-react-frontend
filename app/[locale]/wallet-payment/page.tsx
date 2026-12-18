@@ -4,7 +4,6 @@ import React, { useEffect, useState, Suspense } from "react";
 import { useRouter, useSearchParams, useParams } from "next/navigation";
 import { getFixedT } from "@/lib/i18n-helpers";
 import { BRAND } from "@/content/brand";
-import PromoBar from "@/components/header/PromoBar";
 import FloatingCart from "@/components/appchrome/FloatingCart";
 import { settingsService, type SiteSettings } from '@/lib/api/services';
 import type { Language } from '@/types/models/common';
@@ -64,7 +63,6 @@ function WalletPaymentContent() {
 
   return (
     <div className="min-h-screen bg-white text-neutral-900" dir={dirFor(lang === 'ar')}>
-      <PromoBar  />
       <main className="max-w-3xl mx-auto px-4 py-6">
         <h1 className="text-2xl md:text-3xl font-extrabold mb-1">
           {t('title')}

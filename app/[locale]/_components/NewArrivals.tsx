@@ -1,4 +1,4 @@
-import ProductGrid from "@/components/products/ProductGrid";
+import ProductSlider from "@/components/products/ProductSlider";
 import SectionHeader from "./SectionHeader";
 import { getNewArrivalsServer } from "@/lib/api/server/home";
 import { getLocalizedPath } from '@/lib/localized-path';
@@ -21,11 +21,13 @@ export default async function NewArrivals({ brand, lang }: NewArrivalsProps) {
     return null;
   }
 
+  const title = t('newArrivals.title');
+
   return (
     <section className="bg-neutral-50">
       <div className="px-2 sm:px-3 lg:px-4 py-8">
-        <SectionHeader title={t('newArrivals.title')} titleSize="base" viewAllHref={getLocalizedPath('/catalog', lang)} viewAllText={t('newArrivals.viewAll')} viewAllColor={brand.primary} />
-        <ProductGrid columnsClassName="grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3" products={products} brand={brand} />
+        <SectionHeader title={title} titleSize="base" viewAllHref={getLocalizedPath('/catalog', lang)} viewAllText={t('newArrivals.viewAll')} viewAllColor={brand.primary} />
+        <ProductSlider products={products} brand={brand} lang={lang} label={title} />
       </div>
     </section>
   );

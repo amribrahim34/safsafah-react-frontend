@@ -113,14 +113,20 @@
     "viewAll": "View all"
   },
   "homeSections": {
-    "brandLeylak": { "title": "Shop Leylak", "viewAll": "View all" },
-    "category33": { "title": "Moisturizers", "viewAll": "View all" },
-    "category9": { "title": "Hair Care", "viewAll": "View all" },
-    "brandCosrx": { "title": "Shop COSRX", "viewAll": "View all" },
     "popular": { "title": "Popular on Google" },
     "byType": { "title": "Shop by product type", "skin": "Skincare", "hair": "Hair care", "body": "Personal care" },
-    "category18": { "title": "SPF Products", "viewAll": "View all" },
-    "category22": { "title": "Makeup", "viewAll": "View all" }
+    "winterMoisturizers": { "title": "Winter Moisturizers", "viewAll": "View All" },
+    "sunscreen": { "title": "Sunscreen", "viewAll": "View All" },
+    "anua": { "title": "Most Popular from Anua", "viewAll": "View All" },
+    "facialCleansers": { "title": "Facial Cleansers", "viewAll": "View All" },
+    "toners": { "title": "Toners", "viewAll": "View All" },
+    "serumsAmpoules": { "title": "Serums & Ampoules", "viewAll": "View All" },
+    "hairTreatments": { "title": "Hair Masks & Treatments", "viewAll": "View All" },
+    "advancedClinicals": { "title": "Advanced Clinicals Products", "viewAll": "View All" },
+    "eyeCare": { "title": "Eye Care", "viewAll": "View All" },
+    "acneCare": { "title": "Acne Care", "viewAll": "View All" },
+    "skincareSets": { "title": "Skincare Sets & Kits", "viewAll": "View All" },
+    "bodyMoisturizers": { "title": "Body Moisturizers", "viewAll": "View All" }
   },
   "testimonials": {
     "title": "What Egyptians say",

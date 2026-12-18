@@ -3,7 +3,6 @@ import BottomTabs from '@/components/appchrome/BottomTabs';
 import Footer from '@/components/footer/Footer';
 import GiftWheel from '@/components/giftwheel/GiftWheel';
 import { BRAND } from '@/content/brand';
-import PromoBar from '@/components/header/PromoBar';
 import PromoParamCapture from '@/components/promo/PromoParamCapture';
 import Header from '@/components/header/Header';
 import AuthModal from '@/components/auth/AuthModal';
@@ -63,7 +62,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
         }}
       />
       <PromoParamCapture />
-      <PromoBar  />
       <Header brand={BRAND} />
       {children}
       <Footer brand={BRAND} settings={settings} />
