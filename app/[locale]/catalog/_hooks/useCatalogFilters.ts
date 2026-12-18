@@ -5,7 +5,7 @@ import { fetchProducts, fetchAllFilters } from '@/store/slices/productsSlice';
 import type { Product, ProductFilters } from '@/types';
 import type { Locale } from '@/lib/locale-navigation';
 import type { FilterState } from '@/components/catalog/filters/Filters';
-import { buildCatalogQuery, parseCatalogUrl } from '../_lib/catalogUrl';
+import { buildCatalogQuery, parseCatalogUrl, type CatalogDraftFilters } from '../_lib/catalogUrl';
 import type { FilterPill } from '@/types/api/catalog-filters.types';
 import { buildFilterPills } from '../_lib/filterPills';
 
@@ -24,7 +24,7 @@ export function useCatalogFilters(lang: Locale) {
   const filterGenerationRef = useRef(0);
   const infinitePageRef = useRef(1);
 
-  const { total, catalogFilters, isLoading, isLoadingCatalogFilters, error } = useAppSelector(
+  const { total, catalogFilters, isLoading, isLoadingCatalogFilters, isLoadingFilters, error } = useAppSelector(
     (state) => state.products,
   );
 
@@ -171,6 +171,57 @@ export function useCatalogFilters(lang: Locale) {
     [searchParams, router, lang],
   );
 
+  const applyUrlOverrides = useCallback(
+    (overrides: Partial<CatalogDraftFilters>) => {
+      const query = buildCatalogQuery({
+        searchQuery: urlState.searchQuery,
+        brandIds: urlState.brandIds,
+        categoryIds: urlState.categoryIds,
+        skinTypeIds: urlState.skinTypeIds,
+        skinConcernIds: urlState.skinConcernIds,
+        productType: urlState.productType,
+        priceRange: urlState.priceRange,
+        recommended: urlState.recommended,
+        onSale: urlState.onSale,
+        ...overrides,
+      });
+      router.push(query ? `/${lang}/catalog?${query}` : `/${lang}/catalog`, { scroll: false });
+    },
+    [urlState, router, lang],
+  );
+
+  const toggleSkinTypeImmediate = useCallback(
+    (id: number) => {
+      const nextIds = urlState.skinTypeIds.includes(id)
+        ? urlState.skinTypeIds.filter((item) => item !== id)
+        : [...urlState.skinTypeIds, id];
+      applyUrlOverrides({ skinTypeIds: nextIds });
+    },
+    [urlState.skinTypeIds, applyUrlOverrides],
+  );
+
+  const clearSkinTypesImmediate = useCallback(() => {
+    if (urlState.skinTypeIds.length > 0) {
+      applyUrlOverrides({ skinTypeIds: [] });
+    }
+  }, [urlState.skinTypeIds.length, applyUrlOverrides]);
+
+  const toggleSkinConcernImmediate = useCallback(
+    (id: number) => {
+      const nextIds = urlState.skinConcernIds.includes(id)
+        ? urlState.skinConcernIds.filter((item) => item !== id)
+        : [...urlState.skinConcernIds, id];
+      applyUrlOverrides({ skinConcernIds: nextIds });
+    },
+    [urlState.skinConcernIds, applyUrlOverrides],
+  );
+
+  const clearSkinConcernsImmediate = useCallback(() => {
+    if (urlState.skinConcernIds.length > 0) {
+      applyUrlOverrides({ skinConcernIds: [] });
+    }
+  }, [urlState.skinConcernIds.length, applyUrlOverrides]);
+
   const clearAllFilters = useCallback(() => pushCatalog(''), [pushCatalog]);
 
   const clearFilter = useCallback(
@@ -254,11 +305,18 @@ export function useCatalogFilters(lang: Locale) {
     hasMore,
     loadMore,
     isLoadingCatalogFilters,
+    isLoadingFilters,
     error,
     applyFilters,
     clearAllFilters,
     clearFilter,
     handleSortChange,
+    activeSkinTypeIds: urlState.skinTypeIds,
+    activeSkinConcernIds: urlState.skinConcernIds,
+    toggleSkinTypeImmediate,
+    clearSkinTypesImmediate,
+    toggleSkinConcernImmediate,
+    clearSkinConcernsImmediate,
     filterPills,
     handlePillRemove,
     isFilterDrawerOpen,

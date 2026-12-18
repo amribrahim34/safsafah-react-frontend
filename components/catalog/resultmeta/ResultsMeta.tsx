@@ -4,11 +4,17 @@ interface ResultsMetaProps {
   lang: string;
   count: number;
   total: number;
+  className?: string;
 }
 
-export default function ResultsMeta({ lang, count, total }: ResultsMetaProps) {
+export default function ResultsMeta({
+  lang,
+  count,
+  total,
+  className = 'mb-3 text-sm text-neutral-600',
+}: ResultsMetaProps) {
   return (
-    <div className="mb-3 text-sm text-neutral-600">
+    <div className={className}>
       {getFixedT(lang, 'catalog')('resultsMeta.showing', { count, total })}
     </div>
   );

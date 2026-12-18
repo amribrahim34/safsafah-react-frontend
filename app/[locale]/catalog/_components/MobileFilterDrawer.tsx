@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import Filters from '@/components/catalog/filters/Filters';
 import type { FilterState } from '@/components/catalog/filters/Filters';
 import type { CatalogFilterLists } from '@/types/api/catalog-filters.types';
+import { getFixedT } from '@/lib/i18n-helpers';
 
 interface MobileFilterDrawerProps {
   isOpen: boolean;
@@ -11,6 +12,8 @@ interface MobileFilterDrawerProps {
   catalogFilters: CatalogFilterLists;
   filterState: FilterState;
   onApply: () => void;
+  onClearAll?: () => void;
+  hasActiveFilters?: boolean;
 }
 
 export default function MobileFilterDrawer({
@@ -21,8 +24,11 @@ export default function MobileFilterDrawer({
   catalogFilters,
   filterState,
   onApply,
+  onClearAll,
+  hasActiveFilters = false,
 }: MobileFilterDrawerProps) {
   const isRTL = lang === 'ar';
+  const t = getFixedT(lang, 'catalog');
 
   useEffect(() => {
     if (isOpen) {
@@ -64,9 +70,23 @@ export default function MobileFilterDrawer({
         <div className="flex flex-col h-full">
           {/* Header */}
           <div className="flex items-center justify-between p-4 border-b border-neutral-200 flex-shrink-0">
-            <h3 className="text-lg font-bold">
-              {isRTL ? 'الفلاتر' : 'Filters'}
-            </h3>
+            <div className="flex items-center gap-3">
+              <h3 className="text-lg font-bold">
+                {t('filters.title')}
+              </h3>
+              {hasActiveFilters && onClearAll && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onClearAll();
+                  }}
+                  className="rounded-lg border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-bold text-red-600 transition-colors hover:bg-red-100"
+                >
+                  {t('catalogPage.clearAll')}
+                </button>
+              )}
+            </div>
             <button
               type="button"
               onClick={onClose}

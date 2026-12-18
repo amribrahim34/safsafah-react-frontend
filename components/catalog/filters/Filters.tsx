@@ -73,16 +73,24 @@ export default function Filters({ lang, brandTokens, priceMin, priceMax, catalog
     setter(arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v]);
 
 
-  // Flatten categories for display (parent + children)
+  // Flatten categories for display (parent + children), skipping children that also appear at the top level
   const getAllCategories = (categories: FilterOption[]): { cat: FilterOption; isChild: boolean; parentName?: string }[] => {
+    const nestedChildIds = new Set<number>();
+    categories.forEach(cat => {
+      cat.children?.forEach(child => nestedChildIds.add(child.id));
+    });
+
+    const seenIds = new Set<number>();
     const result: { cat: FilterOption; isChild: boolean; parentName?: string }[] = [];
     categories.forEach(cat => {
+      if (nestedChildIds.has(cat.id) || seenIds.has(cat.id)) return;
+      seenIds.add(cat.id);
       result.push({ cat, isChild: false });
-      if (cat.children && cat.children.length > 0) {
-        cat.children.forEach(child => {
-          result.push({ cat: child, isChild: true, parentName: lang === "ar" ? cat.nameAr : cat.nameEn });
-        });
-      }
+      cat.children?.forEach(child => {
+        if (seenIds.has(child.id)) return;
+        seenIds.add(child.id);
+        result.push({ cat: child, isChild: true, parentName: lang === "ar" ? cat.nameAr : cat.nameEn });
+      });
     });
     return result;
   };

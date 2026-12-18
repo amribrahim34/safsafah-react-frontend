@@ -96,7 +96,15 @@
   },
   "catalogPage": {
     "shopAllProducts": "تسوقي جميع المنتجات",
-    "browseAllSkincareAndBeauty": "تصفحي جميع منتجات العناية بالبشرة والتجميل من صفصافة. فلاتر متقدمة حسب النوع، الماركة، ونوع البشرة."
+    "browseAllSkincareAndBeauty": "تصفحي جميع منتجات العناية بالبشرة والتجميل من صفصافة. فلاتر متقدمة حسب النوع، الماركة، ونوع البشرة.",
+    "products": "المنتجات",
+    "loadingProducts": "جاري التحميل...",
+    "noMoreProducts": "لا توجد منتجات أخرى",
+    "skinTypesLabel": "نوع البشرة",
+    "skinConcernsLabel": "مشاكل البشرة",
+    "allOption": "الكل",
+    "moreFilters": "عرض المزيد من الفلاتر",
+    "clearAll": "مسح الكل"
   },
   "collectionFaq": {
     "frequentlyAskedQuestions": "الأسئلة الشائعة"

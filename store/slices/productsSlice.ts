@@ -153,6 +153,15 @@ export const fetchCatalogFilters = createAsyncThunk<
   }
 });
 
+function dedupeFilterOptions(options: FilterOption[]): FilterOption[] {
+  const seen = new Set<number>();
+  return options.filter((option) => {
+    if (seen.has(option.id)) return false;
+    seen.add(option.id);
+    return true;
+  });
+}
+
 /**
  * Async thunk for fetching all filter options
  */
@@ -170,16 +179,17 @@ export const fetchAllFilters = createAsyncThunk<
   { rejectValue: string }
 >('products/fetchAllFilters', async (_, { rejectWithValue }) => {
   try {
-    // Hair lists are optional: an API from before the hair split has no such endpoints, and the
-    // catalog then simply shows no hair groups.
-    const optional = (request: Promise<FilterOption[]>) => request.catch((): FilterOption[] => []);
+    // Each filter list degrades to [] on failure so one broken endpoint (e.g. brands or hair
+    // tables not yet migrated) never wipes out the rest of the catalog filters.
+    const optional = (request: Promise<FilterOption[]>) =>
+      request.then(dedupeFilterOptions).catch((): FilterOption[] => []);
     const [activeIngredients, brands, categories, skinConcerns, skinTypes, hairConcerns, hairTypes] =
       await Promise.all([
-        productsService.getActiveIngredients(),
-        productsService.getBrands(),
-        productsService.getCategories(),
-        productsService.getSkinConcerns('skin'),
-        productsService.getSkinTypes('skin'),
+        optional(productsService.getActiveIngredients()),
+        optional(productsService.getBrands()),
+        optional(productsService.getCategories()),
+        optional(productsService.getSkinConcerns('skin')),
+        optional(productsService.getSkinTypes('skin')),
         optional(productsService.getHairConcerns()),
         optional(productsService.getHairTypes()),
       ]);
@@ -309,7 +319,6 @@ const productsSlice = createSlice({
     builder
       .addCase(fetchCatalogFilters.pending, (state) => {
         state.isLoadingCatalogFilters = true;
-        state.error = null;
       })
       .addCase(fetchCatalogFilters.fulfilled, (state, action) => {
         state.isLoadingCatalogFilters = false;
@@ -321,18 +330,15 @@ const productsSlice = createSlice({
           hairTypes: [],
           hairConcerns: [],
         };
-        state.error = null;
       })
-      .addCase(fetchCatalogFilters.rejected, (state, action) => {
+      .addCase(fetchCatalogFilters.rejected, (state) => {
         state.isLoadingCatalogFilters = false;
-        state.error = action.payload || 'Failed to fetch catalog filters';
       });
 
     // Fetch all filters
     builder
       .addCase(fetchAllFilters.pending, (state) => {
         state.isLoadingFilters = true;
-        state.error = null;
       })
       .addCase(fetchAllFilters.fulfilled, (state, action) => {
         state.isLoadingFilters = false;
@@ -351,11 +357,9 @@ const productsSlice = createSlice({
           hairTypes: action.payload.hairTypes || [],
           hairConcerns: action.payload.hairConcerns || [],
         };
-        state.error = null;
       })
-      .addCase(fetchAllFilters.rejected, (state, action) => {
+      .addCase(fetchAllFilters.rejected, (state) => {
         state.isLoadingFilters = false;
-        state.error = action.payload || 'Failed to fetch filters';
       });
   },
 });

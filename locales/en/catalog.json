@@ -96,7 +96,15 @@
   },
   "catalogPage": {
     "shopAllProducts": "Shop All Products",
-    "browseAllSkincareAndBeauty": "Browse all skincare and beauty products at Safsafah. Advanced filters by category, brand, and skin type."
+    "browseAllSkincareAndBeauty": "Browse all skincare and beauty products at Safsafah. Advanced filters by category, brand, and skin type.",
+    "products": "Products",
+    "loadingProducts": "Loading...",
+    "noMoreProducts": "No more products",
+    "skinTypesLabel": "Skin type",
+    "skinConcernsLabel": "Skin concern",
+    "allOption": "All",
+    "moreFilters": "More filters",
+    "clearAll": "Clear all"
   },
   "collectionFaq": {
     "frequentlyAskedQuestions": "Frequently Asked Questions"

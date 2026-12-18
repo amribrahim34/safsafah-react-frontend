@@ -4,13 +4,14 @@ import { Suspense, useEffect, useRef } from 'react';
 import { useLocale } from '@/lib/locale-navigation';
 import { useDir } from '@/hooks/useDir';
 import { BRAND } from '@/content/brand';
+import { getFixedT } from '@/lib/i18n-helpers';
 import ProductGrid from '@/components/products/ProductGrid';
 import FloatingCart from '@/components/appchrome/FloatingCart';
-import SortBar from '@/components/catalog/sortbar/SortBar';
 import ResultsMeta from '@/components/catalog/resultmeta/ResultsMeta';
 import FilterPillBar from '@/components/catalog/filters/FilterPillBar';
 
 import { useCatalogFilters } from '../_hooks/useCatalogFilters';
+import MobileQuickFilters from './MobileQuickFilters';
 import MobileFilterDrawer from './MobileFilterDrawer';
 import DesktopFilterSidebar from './DesktopFilterSidebar';
 import CatalogLoading from './CatalogLoading';
@@ -25,7 +26,7 @@ export default function CatalogClient() {
 
 function CatalogPageContent() {
   const locale = useLocale();
-  const isRTL = locale === 'ar';
+  const t = getFixedT(locale, 'catalog');
   useDir();
 
   const {
@@ -36,17 +37,22 @@ function CatalogPageContent() {
     isLoading,
     isInitialLoading,
     isLoadingMore,
+    isLoadingFilters,
     hasMore,
     loadMore,
     error,
     applyFilters,
     clearAllFilters,
-    handleSortChange,
     filterPills,
     handlePillRemove,
     isFilterDrawerOpen,
     setIsFilterDrawerOpen,
-    sortValue,
+    activeSkinTypeIds,
+    activeSkinConcernIds,
+    toggleSkinTypeImmediate,
+    clearSkinTypesImmediate,
+    toggleSkinConcernImmediate,
+    clearSkinConcernsImmediate,
   } = useCatalogFilters(locale);
 
   const sentinelRef = useRef<HTMLDivElement>(null);
@@ -68,40 +74,50 @@ function CatalogPageContent() {
     return () => observer.disconnect();
   }, [hasMore, isLoading, loadMore]);
 
+  const extraActiveCount = filterPills.filter(
+    (pill) => pill.key !== 'skinTypeIds' && pill.key !== 'skinConcernIds',
+  ).length;
+
   return (
-    <div className="min-h-screen bg-white text-neutral-900">
-      {/* Page title + sort */}
-      <section className="max-w-7xl mx-auto px-2.5 sm:px-4 pt-6">
-        <div className="flex items-center justify-between">
-          <h1 className="text-2xl md:text-3xl font-extrabold">
-            {isRTL ? 'المنتجات' : 'Products'}
+    <div className="flex min-h-screen flex-col bg-white text-neutral-900">
+      {/* Mobile quick filters directly below the search bar */}
+      <MobileQuickFilters
+        lang={locale}
+        brand={BRAND}
+        skinTypes={catalogFilters.skinTypes}
+        skinConcerns={catalogFilters.skinConcerns}
+        selectedSkinTypeIds={activeSkinTypeIds}
+        selectedSkinConcernIds={activeSkinConcernIds}
+        isLoadingFilters={isLoadingFilters}
+        extraActiveCount={extraActiveCount}
+        totalActiveCount={filterPills.length}
+        onToggleSkinType={toggleSkinTypeImmediate}
+        onClearSkinTypes={clearSkinTypesImmediate}
+        onToggleSkinConcern={toggleSkinConcernImmediate}
+        onClearSkinConcerns={clearSkinConcernsImmediate}
+        onOpenDrawer={() => setIsFilterDrawerOpen(true)}
+        onClearAll={clearAllFilters}
+      />
+
+      {/* Page title (and inline mobile results count) */}
+      <section className="mx-auto w-full max-w-7xl px-2.5 pt-3 sm:px-4 md:pt-6">
+        <div className="flex items-baseline justify-between gap-2">
+          <h1 className="text-xl font-extrabold md:text-3xl">
+            {t('catalogPage.products')}
           </h1>
-          <SortBar
-            lang={locale}
-            sort={sortValue}
-            onChange={handleSortChange}
-            brand={BRAND}
-          />
+          {!isInitialLoading && !error && (
+            <ResultsMeta
+              lang={locale}
+              count={products.length}
+              total={total}
+              className="text-xs text-neutral-500 md:hidden"
+            />
+          )}
         </div>
       </section>
 
       {/* Filters + Results */}
-      <section className="max-w-7xl mx-auto px-2.5 sm:px-4 py-4">
-        {/* Mobile filter button */}
-        <div className="md:hidden mb-4">
-          <button
-            onClick={() => setIsFilterDrawerOpen(true)}
-            className="w-full py-3 px-4 rounded-xl border-2 font-semibold transition-all hover:shadow-md flex items-center justify-center gap-2"
-            style={{ borderColor: BRAND.primary, color: BRAND.primary }}
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
-            </svg>
-            {isRTL ? 'الفلاتر' : 'Filters'}
-            {filterPills.length > 0 && ` (${filterPills.length})`}
-          </button>
-        </div>
-
+      <section className="mx-auto w-full max-w-7xl px-2.5 py-3 sm:px-4 md:py-4">
         <MobileFilterDrawer
           isOpen={isFilterDrawerOpen}
           onClose={() => setIsFilterDrawerOpen(false)}
@@ -110,6 +126,8 @@ function CatalogPageContent() {
           catalogFilters={catalogFilters}
           filterState={filterState}
           onApply={applyFilters}
+          onClearAll={clearAllFilters}
+          hasActiveFilters={filterPills.length > 0}
         />
 
         <div className="grid md:grid-cols-[280px_1fr] gap-6">
@@ -124,7 +142,7 @@ function CatalogPageContent() {
           <main>
             {isInitialLoading && (
               <div className="text-center py-10">
-                <p className="text-lg">{isRTL ? 'جاري التحميل...' : 'Loading...'}</p>
+                <p className="text-lg">{t('catalogPage.loadingProducts')}</p>
               </div>
             )}
 
@@ -136,7 +154,12 @@ function CatalogPageContent() {
 
             {!isInitialLoading && !error && (
               <>
-                <ResultsMeta lang={locale} count={products.length} total={total} />
+                <ResultsMeta
+                  lang={locale}
+                  count={products.length}
+                  total={total}
+                  className="hidden md:block mb-3 text-sm text-neutral-600"
+                />
                 <FilterPillBar
                   pills={filterPills}
                   onClear={handlePillRemove}
@@ -157,7 +180,7 @@ function CatalogPageContent() {
 
                 {!hasMore && products.length > 0 && (
                   <p className="text-center text-sm text-neutral-500 py-6">
-                    {isRTL ? 'لا توجد منتجات أخرى' : 'No more products'}
+                    {t('catalogPage.noMoreProducts')}
                   </p>
                 )}
               </>
