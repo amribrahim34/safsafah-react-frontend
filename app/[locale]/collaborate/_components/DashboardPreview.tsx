@@ -28,7 +28,7 @@ export default function DashboardPreview({
   t: CollaborateCopy['dashboard'];
   lang: 'ar' | 'en';
 }) {
-  const nf = new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-US');
+  const nf = new Intl.NumberFormat(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US');
   const money = (n: number) => `${nf.format(n)} ${t.currency}`;
 
   const stats = [

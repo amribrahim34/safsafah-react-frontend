@@ -3,7 +3,7 @@ import type { SiteSettings } from '@/lib/api/services/settings.service';
 import type { NormalizedFaqEntry } from '@/types/api/collection.types';
 import type { Product } from '@/types/models/product';
 import { stripHtmlTags } from '@/lib/api/server/collections';
-import { intlLocaleFor } from '@/lib/locale-codes';
+import { inLanguageFor } from '@/lib/locale-codes';
 import { getFixedT } from '@/lib/i18n-helpers';
 
 const BASE_URL =
@@ -99,7 +99,7 @@ export function buildCollectionJsonLd({
       '@id': websiteId,
       url: BASE_URL,
       name: t('buildCollectionJsonLd.safsafah'),
-      inLanguage: intlLocaleFor(isAr),
+      inLanguage: inLanguageFor(isAr),
       publisher: { '@id': organizationId },
     },
     {
@@ -108,7 +108,7 @@ export function buildCollectionJsonLd({
       name,
       description,
       url: pageUrl,
-      inLanguage: intlLocaleFor(isAr),
+      inLanguage: inLanguageFor(isAr),
       isPartOf: { '@id': websiteId },
       breadcrumb: { '@id': breadcrumbId },
       mainEntity: { '@id': itemListId },

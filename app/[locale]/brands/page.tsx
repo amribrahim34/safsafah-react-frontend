@@ -6,7 +6,7 @@ import FloatingCart from '@/components/appchrome/FloatingCart';
 import { BRAND } from '@/content/brand';
 import { buildAlternates, buildOrganizationJsonLd } from '@/lib/seo';
 import { getAllBrandsResultServer, getSettingsServer } from '@/lib/api/server';
-import { dirFor, intlLocaleFor, ogLocaleFor } from '@/lib/locale-codes';
+import { dirFor, inLanguageFor, intlLocaleFor, ogLocaleFor } from '@/lib/locale-codes';
 import { getFixedT } from '@/lib/i18n-helpers';
 
 const BASE_URL =
@@ -94,7 +94,7 @@ export default async function BrandsHubPage({ params }: PageProps) {
         '@id': websiteId,
         url: BASE_URL,
         name: t('brandsPage.safsafah'),
-        inLanguage: intlLocaleFor(isAr),
+        inLanguage: inLanguageFor(isAr),
         publisher: { '@id': orgId },
       },
       {
@@ -102,7 +102,7 @@ export default async function BrandsHubPage({ params }: PageProps) {
         '@id': `${pageUrl}#webpage`,
         name: heading,
         url: pageUrl,
-        inLanguage: intlLocaleFor(isAr),
+        inLanguage: inLanguageFor(isAr),
         isPartOf: { '@id': websiteId },
         breadcrumb: { '@id': breadcrumbId },
         mainEntity: { '@id': itemListId },

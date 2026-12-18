@@ -25,7 +25,7 @@ export default function OrdersList({ brand, lang, t }: OrdersListProps) {
   );
 
   const fmt = (n: number) =>
-    new Intl.NumberFormat(isRTL ? 'ar-EG' : 'en-EG', {
+    new Intl.NumberFormat(isRTL ? 'ar-EG-u-nu-latn' : 'en-EG', {
       style: 'currency',
       currency: 'EGP',
       maximumFractionDigits: 0,
@@ -70,7 +70,7 @@ export default function OrdersList({ brand, lang, t }: OrdersListProps) {
               <div className="flex items-center justify-between gap-3">
                 <div className="text-sm font-semibold">#{order.id}</div>
                 <div className="text-xs text-neutral-600">
-                  {new Date(order.createdAt).toLocaleDateString(isRTL ? 'ar-EG' : 'en-EG')}
+                  {new Date(order.createdAt).toLocaleDateString(isRTL ? 'ar-EG-u-nu-latn' : 'en-EG')}
                 </div>
               </div>
 

@@ -231,7 +231,7 @@ export const VICHY_NORMADERM_DATA: VichyNormadermProductData = {
       titleAr: 'حلو جداً بس دخلوه تدريجياً للبشرة الحساسة',
       titleEn: 'Great formula — introduce gradually for sensitive skin',
       commentAr:
-        'حلو جدا بس اي حد بشرته حساسه يدخله تدريجي عشان فيه مواد فعاله كتير الاحسن تستعمله مرتين او ٣ ف الاسبوع بس و ياريت تحطوا منه كميه صغيره.',
+        'حلو جدا بس اي حد بشرته حساسه يدخله تدريجي عشان فيه مواد فعاله كتير الاحسن تستعمله مرتين او 3 ف الاسبوع بس و ياريت تحطوا منه كميه صغيره.',
       commentEn:
         'Very effective, though anyone with sensitive skin should introduce it gradually because it contains active ingredients—start 2–3 times a week and only use a small amount.',
       verified: true,

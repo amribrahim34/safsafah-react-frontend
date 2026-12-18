@@ -39,7 +39,7 @@ export default function OrderCard({ lang = 'ar', brand, order, onCancel, onViewD
   }, []);
 
   const fmt = (n: number) =>
-    new Intl.NumberFormat(isRTL ? 'ar-EG' : 'en-EG', {
+    new Intl.NumberFormat(isRTL ? 'ar-EG-u-nu-latn' : 'en-EG', {
       style: 'currency',
       currency: 'EGP',
       maximumFractionDigits: 0,
@@ -70,7 +70,7 @@ export default function OrderCard({ lang = 'ar', brand, order, onCancel, onViewD
       <div className="flex items-center gap-2">
         <div className="text-sm font-semibold truncate">#{order.id}</div>
         <div className="text-[11px] text-neutral-600">
-          {new Date(order.date).toLocaleDateString(isRTL ? 'ar-EG' : 'en-EG')}
+          {new Date(order.date).toLocaleDateString(isRTL ? 'ar-EG-u-nu-latn' : 'en-EG')}
         </div>
         <div className="ml-auto text-sm md:text-base font-extrabold">{fmt(order.total)}</div>
       </div>
@@ -284,7 +284,7 @@ function renderActions({ order, isRTL, brand, settings, onCancel, isCanceling, s
 function toLocalDate(iso: string, isRTL: boolean): string {
   if (!iso) return '';
   const d = new Date(iso);
-  return d.toLocaleDateString(isRTL ? 'ar-EG' : 'en-GB', {
+  return d.toLocaleDateString(isRTL ? 'ar-EG-u-nu-latn' : 'en-GB', {
     weekday: 'short',
     day: '2-digit',
     month: 'short',

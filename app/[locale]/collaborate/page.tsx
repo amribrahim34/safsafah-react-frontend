@@ -44,7 +44,7 @@ export default async function CollaboratePage({ params }: { params: Promise<{ lo
   const lang = asLang(locale);
   const dir = dirFor(lang === 'ar');
   const t = getCollaborateCopy(lang);
-  const nf = new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-US');
+  const nf = new Intl.NumberFormat(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US');
 
   const settings = await getSettingsServer().catch(() => null);
   const whatsapp = settings?.whatsapp?.replace(/\D/g, '') ?? '';

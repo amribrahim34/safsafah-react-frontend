@@ -203,7 +203,7 @@ export function formatBlogDate(dateStr: string, locale: string, short = false): 
   if (!dateStr) return '';
   const parsed = new Date(dateStr);
   if (Number.isNaN(parsed.getTime())) return dateStr;
-  return new Intl.DateTimeFormat(locale === 'ar' ? 'ar-EG' : 'en-US', {
+  return new Intl.DateTimeFormat(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US', {
     year: short ? undefined : 'numeric',
     month: short ? 'short' : 'long',
     day: 'numeric',

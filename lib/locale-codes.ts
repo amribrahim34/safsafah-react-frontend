@@ -10,8 +10,9 @@ export const dirFor = (isAr: boolean): 'rtl' | 'ltr' => (isAr ? 'rtl' : 'ltr');
 /** Open Graph `og:locale` value. */
 export const ogLocaleFor = (isAr: boolean): 'ar_EG' | 'en_US' => (isAr ? 'ar_EG' : 'en_US');
 
-/** `Intl` / `toLocaleString` locale for prices and dates shown to Egyptian shoppers. */
-export const intlLocaleFor = (isAr: boolean): 'ar-EG' | 'en-EG' => (isAr ? 'ar-EG' : 'en-EG');
+/** `Intl` / `toLocaleString` locale for prices, counts, and dates using Western/Latin digits (0-9). */
+export const intlLocaleFor = (isAr: boolean): 'ar-EG-u-nu-latn' | 'en-EG' =>
+  isAr ? 'ar-EG-u-nu-latn' : 'en-EG';
 
 /** `inLanguage` value in schema.org JSON-LD. */
-export const inLanguageFor = (isAr: boolean): 'ar-EG' | 'en-EG' => intlLocaleFor(isAr);
+export const inLanguageFor = (isAr: boolean): 'ar-EG' | 'en-EG' => (isAr ? 'ar-EG' : 'en-EG');

@@ -47,7 +47,7 @@ export default async function HowWeChooseSuppliers({ params }: { params: Promise
   const phone = siteSettings?.mobile || null;
 
   const updated = new Date('2026-12-11').toLocaleDateString(
-    lang === 'ar' ? 'ar-EG' : 'en-GB',
+    lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB',
     { day: '2-digit', month: 'short', year: 'numeric' }
   );
 
@@ -83,7 +83,7 @@ export default async function HowWeChooseSuppliers({ params }: { params: Promise
                     className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#007F75] text-white font-extrabold"
                     aria-hidden="true"
                   >
-                    {(i + 1).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US')}
+                    {(i + 1).toLocaleString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US')}
                   </span>
                   <div>
                     <div className="font-bold">{step.title}</div>

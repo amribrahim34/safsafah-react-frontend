@@ -269,7 +269,7 @@ export default function GiftWheel({ enabled }: { enabled: boolean }) {
 
   const formatDate = (iso: string | null) =>
     iso
-      ? new Intl.DateTimeFormat(locale === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'long' }).format(
+      ? new Intl.DateTimeFormat(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long' }).format(
           new Date(iso),
         )
       : '';

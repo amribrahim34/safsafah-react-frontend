@@ -41,7 +41,7 @@ export default async function RefundPolicy({ params }: { params: Promise<{ local
   const siteSettings = await getSettingsServer();
 
   const updated = new Date('2025-01-01').toLocaleDateString(
-    lang === 'ar' ? 'ar-EG' : 'en-GB',
+    lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB',
     { day: '2-digit', month: 'short', year: 'numeric' }
   );
 

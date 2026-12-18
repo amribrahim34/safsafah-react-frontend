@@ -43,7 +43,7 @@ export default async function PrivacyPolicy({ params }: { params: Promise<{ loca
   const siteSettings = await getSettingsServer();
 
   const updated = new Date('2026-12-12').toLocaleDateString(
-    lang === 'ar' ? 'ar-EG' : 'en-GB',
+    lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB',
     { day: '2-digit', month: 'short', year: 'numeric' }
   );
 

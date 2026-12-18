@@ -9,8 +9,8 @@
   },
   "landingGuestOrderForm": {
     "expressCheckoutNoLoginNeeded": "طلب سريع بدون تسجيل دخول",
-    "stepChooseOffer": "١. اختاري العرض المناسب لكِ:",
-    "stepContactDelivery": "٢. بيانات التواصل والتوصيل:",
+    "stepChooseOffer": "1. اختاري العرض المناسب لكِ:",
+    "stepContactDelivery": "2. بيانات التواصل والتوصيل:",
     "contactDeliveryDetails": "بيانات التواصل والتوصيل:",
     "fullName": "الاسم بالكامل *",
     "eGSarahMohamed": "مثال: سارة محمد",

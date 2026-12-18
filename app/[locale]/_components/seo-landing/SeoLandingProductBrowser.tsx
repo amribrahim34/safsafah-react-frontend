@@ -186,7 +186,7 @@ export default function SeoLandingProductBrowser({
               className="text-base sm:text-lg font-extrabold text-[#2C2C2C]"
             >
               {isAr
-                ? `المنتجات المتوفرة (${displayCount.toLocaleString('ar-EG')})`
+                ? `المنتجات المتوفرة (${displayCount.toLocaleString('ar-EG-u-nu-latn')})`
                 : `Available Products (${displayCount.toLocaleString('en-EG')})`}
             </h2>
           </div>

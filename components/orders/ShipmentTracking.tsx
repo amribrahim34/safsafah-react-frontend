@@ -68,7 +68,7 @@ export default function ShipmentTracking({ orderId, brand, lang }: ShipmentTrack
 
   const reached = STEPS.indexOf(tracking.status as (typeof STEPS)[number]);
   const formatDate = (value: string) =>
-    new Date(value).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-EG', { dateStyle: 'medium', timeStyle: 'short' });
+    new Date(value).toLocaleString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-EG', { dateStyle: 'medium', timeStyle: 'short' });
 
   return (
     <section className="rounded-2xl border border-neutral-200 p-3 space-y-3">

@@ -37,7 +37,7 @@ export default function OrderDetailsModal({
   }, [onClose]);
 
   const fmt = (n: number) =>
-    new Intl.NumberFormat(isRTL ? 'ar-EG' : 'en-EG', {
+    new Intl.NumberFormat(isRTL ? 'ar-EG-u-nu-latn' : 'en-EG', {
       style: 'currency',
       currency: 'EGP',
       maximumFractionDigits: 0,
@@ -45,7 +45,7 @@ export default function OrderDetailsModal({
 
   // Points are worth fractions of a pound: show piasters when an order used them.
   const fmtExact = (n: number) =>
-    new Intl.NumberFormat(isRTL ? 'ar-EG' : 'en-EG', {
+    new Intl.NumberFormat(isRTL ? 'ar-EG-u-nu-latn' : 'en-EG', {
       style: 'currency',
       currency: 'EGP',
       minimumFractionDigits: 0,
@@ -98,7 +98,7 @@ export default function OrderDetailsModal({
           <div className="rounded-2xl bg-neutral-50 border border-neutral-200 p-3 space-y-1.5 text-xs sm:text-sm text-neutral-700">
             <div className="flex items-center gap-2">
               <Calendar className="w-4 h-4 text-neutral-500 shrink-0" aria-hidden="true" />
-              <span>{new Date(order.createdAt).toLocaleDateString(isRTL ? 'ar-EG' : 'en-EG')}</span>
+              <span>{new Date(order.createdAt).toLocaleDateString(isRTL ? 'ar-EG-u-nu-latn' : 'en-EG')}</span>
             </div>
             {order.address?.details && (
               <div className="flex items-start gap-2">
@@ -175,7 +175,7 @@ export default function OrderDetailsModal({
               <div className="flex justify-between gap-3 text-green-600">
                 <span>
                   {isRTL
-                    ? `خصم النقاط (استخدمت ${(order.pointsRedeemed ?? 0).toLocaleString('ar-EG')} نقطة)`
+                    ? `خصم النقاط (استخدمت ${(order.pointsRedeemed ?? 0).toLocaleString('ar-EG-u-nu-latn')} نقطة)`
                     : `Points discount (${order.pointsRedeemed ?? 0} points used)`}
                 </span>
                 <span className="shrink-0">− {fmtExact(order.pointsDiscount ?? 0)}</span>

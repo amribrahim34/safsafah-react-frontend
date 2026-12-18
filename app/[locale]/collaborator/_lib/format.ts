@@ -1,6 +1,6 @@
 import type { Locale } from '@/lib/localized-path';
 
-const intlLocale = (lang: Locale) => (lang === 'ar' ? 'ar-EG' : 'en-US');
+const intlLocale = (lang: Locale) => (lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US');
 
 export const formatNumber = (value: number, lang: Locale) =>
   new Intl.NumberFormat(intlLocale(lang), { maximumFractionDigits: 2 }).format(value);

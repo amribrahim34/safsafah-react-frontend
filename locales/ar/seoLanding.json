@@ -19,7 +19,7 @@
     "routineInCartViewCart": "الروتين في السلة — عرض السلة",
     "addingFullRoutine": "جاري إضافة الروتين...",
     "takeTheSkinQuizFor": "خذي اختبار البشرة لروتين مخصص",
-    "routineTitle": "روتين {{entityName}} في ٣ خطوات"
+    "routineTitle": "روتين {{entityName}} في 3 خطوات"
   },
   "seoLandingFaq": {
     "frequentlyAskedQuestions": "الأسئلة الشائعة"
@@ -58,9 +58,9 @@
     "allHairTypes": "كل أنواع الشعر",
     "priceRangeEgp": "نطاق السعر (ج.م)",
     "all": "الكل",
-    "priceUnder300": "أقل من ٣٠٠",
-    "price300To600": "٣٠٠ – ٦٠٠",
-    "priceOver600": "+٦٠٠",
+    "priceUnder300": "أقل من 300",
+    "price300To600": "300 – 600",
+    "priceOver600": "+600",
     "minPriceEgp": "الحد الأدنى للسعر",
     "min": "من",
     "maxPriceEgp": "الحد الأقصى للسعر",

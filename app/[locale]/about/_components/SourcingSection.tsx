@@ -36,7 +36,7 @@ export default function SourcingSection({ brand, lang }: SourcingSectionProps) {
                   style={{ background: brand.primary }}
                   aria-hidden="true"
                 >
-                  {(i + 1).toLocaleString(lang === "ar" ? "ar-EG" : "en-US")}
+                  {(i + 1).toLocaleString(lang === "ar" ? "ar-EG-u-nu-latn" : "en-US")}
                 </span>
                 <div className="font-bold text-sm">{step.title}</div>
               </div>
