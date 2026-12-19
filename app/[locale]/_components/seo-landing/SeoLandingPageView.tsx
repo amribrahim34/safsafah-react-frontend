@@ -1,5 +1,6 @@
 import Breadcrumbs, { type BreadcrumbItem } from '@/components/ui/Breadcrumbs';
 import FloatingCart from '@/components/appchrome/FloatingCart';
+import ShareButtons from '@/components/share/ShareButtons';
 import { BRAND } from '@/content/brand';
 import { stripHtmlAndDecodeEntities } from '@/lib/seo';
 import type { SiteSettings } from '@/lib/api/services/settings.service';
@@ -123,9 +124,18 @@ export default function SeoLandingPageView({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-14">
         {/* Compact Above-the-Fold Hero */}
         <header className="rounded-2xl border border-[#288880]/15 bg-[#FAF7F2] px-4 py-4 sm:px-6 sm:py-5">
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#2C2C2C] leading-snug">
-            {h1Text}
-          </h1>
+          <div className="flex items-start justify-between gap-3">
+            <h1 className="min-w-0 text-xl sm:text-2xl md:text-3xl font-extrabold text-[#2C2C2C] leading-snug">
+              {h1Text}
+            </h1>
+            <ShareButtons
+              variant="menu"
+              title={h1Text}
+              locale={locale}
+              url={`/${locale}/${segment}/${canonicalSlug}`}
+              className="flex-shrink-0"
+            />
+          </div>
           <p className="mt-2 max-w-3xl text-xs sm:text-sm leading-relaxed text-[#2C2C2C]/80">
             {heroIntro}
           </p>

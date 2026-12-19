@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Breadcrumbs, { type BreadcrumbItem } from '@/components/ui/Breadcrumbs';
 import FloatingCart from '@/components/appchrome/FloatingCart';
+import ShareButtons from '@/components/share/ShareButtons';
 import { BRAND } from '@/content/brand';
 import type {
   CollectionFilterOptions,
@@ -107,9 +108,11 @@ export default function CollectionPageView({
             </div>
           )}
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-neutral-900">
+          <h1 className="min-w-0 flex-1 text-2xl sm:text-3xl font-extrabold text-neutral-900">
             {heading}
           </h1>
+
+          <ShareButtons variant="menu" title={heading} locale={locale} url={basePath} className="flex-shrink-0" />
         </div>
 
         {/* 2. Visible breadcrumb */}

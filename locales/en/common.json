@@ -144,5 +144,15 @@
     "or": "or",
     "messenger": "Message us on Messenger",
     "close": "Close chat window"
+  },
+  "shareButtons": {
+    "share": "Share",
+    "copy": "Copy link",
+    "copied": "Link copied!",
+    "more": "More options",
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "facebook": "Facebook",
+    "x": "X (Twitter)"
   }
 }

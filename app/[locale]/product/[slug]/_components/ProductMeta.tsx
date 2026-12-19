@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Stars from "@/components/ui/Stars";
+import ShareButtons from "@/components/share/ShareButtons";
 import ProductBadges from "./ProductBadges";
 import ShowReviewsButton from "./ShowReviewsButton";
 import type { Product } from '@/types/models/product';
@@ -62,7 +63,10 @@ export default function ProductMeta({ product, brand, lang, reviews = [] }: Prod
         )
       )}
 
-      <h1 className="text-2xl md:text-3xl font-extrabold leading-snug md:leading-snug">{title}</h1>
+      <div className="flex items-start justify-between gap-3">
+        <h1 className="min-w-0 text-2xl md:text-3xl font-extrabold leading-snug md:leading-snug">{title}</h1>
+        <ShareButtons variant="menu" title={title ?? ""} locale={lang} className="mt-1 flex-shrink-0" />
+      </div>
 
       {hasReviews && (
         <div className="mt-3 flex items-center gap-2 flex-wrap">

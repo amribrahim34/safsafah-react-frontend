@@ -28,7 +28,7 @@ import BlogPostHero from './_components/BlogPostHero';
 import BlogPostContent from './_components/BlogPostContent';
 import BlogPostSidebar from './_components/BlogPostSidebar';
 import BlogPostTocClient from './_components/BlogPostTocClient';
-import BlogPostShareButtons from './_components/BlogPostShareButtons';
+import ShareButtons from '@/components/share/ShareButtons';
 import BlogPostRelatedPosts from './_components/BlogPostRelatedPosts';
 import { redirectToCanonicalSlug } from '@/lib/redirect-canonical';
 import { ogLocaleFor } from '@/lib/locale-codes';
@@ -200,7 +200,7 @@ export default async function BlogPostPage({ params }: { params: PageParams }) {
             />
 
             <div className="lg:hidden mt-10 pt-8 border-t border-neutral-100">
-              <BlogPostShareButtons url={articleUrl} title={articleTitle} locale={locale} />
+              <ShareButtons url={articleUrl} title={articleTitle} locale={locale} showHeading />
             </div>
           </div>
 

@@ -1,6 +1,6 @@
 import type { TocItem } from '../_lib/parseToc';
 import BlogPostTocClient from './BlogPostTocClient';
-import BlogPostShareButtons from './BlogPostShareButtons';
+import ShareButtons from '@/components/share/ShareButtons';
 
 interface Props {
   tocItems: TocItem[];
@@ -26,10 +26,11 @@ export default function BlogPostSidebar({
 
       {/* Share buttons */}
       <div className="bg-white rounded-2xl border border-neutral-100 p-6">
-        <BlogPostShareButtons
+        <ShareButtons
           url={articleUrl}
           title={articleTitle}
           locale={locale}
+          showHeading
         />
       </div>
     </aside>
