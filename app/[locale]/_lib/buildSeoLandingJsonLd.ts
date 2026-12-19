@@ -161,7 +161,7 @@ export function buildSeoLandingHubJsonLd({
   name: string;
   description: string;
   locale: string;
-  routePath: '/ingredients' | '/concerns';
+  routePath: '/ingredients' | '/concerns' | '/routines';
   breadcrumbs: BreadcrumbItem[];
   items: Array<{ name: string; href: string }>;
   settings: SiteSettings;

@@ -1,0 +1,102 @@
+{
+  "frequency": {
+    "daily": "Every day",
+    "every_other_day": "Every other day",
+    "times_per_week": "{{times}} times a week",
+    "weekly": "Once a week",
+    "as_needed": "As needed"
+  },
+  "period": {
+    "am": "Morning",
+    "pm": "Evening",
+    "both": "Morning & evening"
+  },
+  "hub": {
+    "home": "Home",
+    "breadcrumb": "Breadcrumb",
+    "heading": "Skincare & Haircare Routines",
+    "intro": "Ready-made routines from Safsafah: the right products in the right order, with exactly when, how often and how much to use. Pick the one that matches your skin or hair and add it to your cart in one tap.",
+    "filterTarget": "Skin or hair",
+    "all": "All",
+    "skin": "Skin",
+    "hair": "Hair",
+    "filterType": "Skin or hair type",
+    "filterConcern": "Concern",
+    "anyType": "Any type",
+    "anyConcern": "Any concern",
+    "noResults": "No routines match these filters yet.",
+    "noResultsEmpty": "No routines are available right now. Check back soon.",
+    "clearFilters": "Show all routines",
+    "quizTitle": "Not sure which one fits you?",
+    "quizDescription": "Take the quick quiz and we will match you with the right routine.",
+    "quizCta": "Take the quiz"
+  },
+  "card": {
+    "steps": "{{steps}} steps",
+    "total": "Routine total",
+    "view": "View routine",
+    "results": "Results",
+    "forAllTypes": "Suits every type"
+  },
+  "page": {
+    "home": "Home",
+    "routines": "Routines",
+    "breadcrumb": "Breadcrumb",
+    "steps": "Steps",
+    "total": "Total price",
+    "results": "Expected results",
+    "madeFor": "Made for",
+    "targets": "Helps with",
+    "fallbackIntro": "A step-by-step {{name}} with the products, the order and the exact way to use each one.",
+    "empty": "This routine has no available steps right now."
+  },
+  "schedule": {
+    "title": "Your routine, step by step",
+    "tabs": "Routine schedule",
+    "morning": "Morning",
+    "morningHint": "Every morning",
+    "evening": "Evening",
+    "eveningHint": "Every evening",
+    "extras": "Weekly extras",
+    "extrasHint": "Not every day: use these when the schedule says"
+  },
+  "step": {
+    "number": "Step {{number}}",
+    "optional": "Optional",
+    "amount": "Amount: {{amount}}",
+    "wait": "Wait {{minutes}} min before the next step",
+    "howTo": "How to use",
+    "careful": "Careful"
+  },
+  "dosDonts": {
+    "dos": "Do",
+    "donts": "Don't"
+  },
+  "cart": {
+    "add": "Add full routine to cart ({{price}})",
+    "adding": "Adding routine...",
+    "added": "Routine added to cart",
+    "inCart": "Routine in cart — view cart",
+    "someUnavailable": "Out of stock, so not added to your cart: {{missing}}",
+    "noneAvailable": "These products are out of stock right now."
+  },
+  "faq": {
+    "title": "Frequently asked questions"
+  },
+  "related": {
+    "title": "Routines for {{name}}",
+    "viewAll": "All routines"
+  },
+  "quiz": {
+    "title": "Routines for you",
+    "subtitle": "Step-by-step routines that match your answers.",
+    "viewAll": "See all routines"
+  },
+  "metadata": {
+    "siteName": "Safsafah",
+    "fallbackTitle": "{{name}} | Safsafah Egypt",
+    "fallbackDescription": "{{name}}: the products, the order and exactly how and when to use each one, with fast delivery and cash on delivery in Egypt.",
+    "hubTitle": "Skincare & Haircare Routines in Egypt | Safsafah",
+    "hubDescription": "Step-by-step skincare and haircare routines by skin type and concern: the right products, when to use them and how often, with fast delivery and cash on delivery in Egypt."
+  }
+}

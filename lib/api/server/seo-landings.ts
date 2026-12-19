@@ -21,13 +21,13 @@ import { field, isRecord, records, text, textOrNull, type RawRecord } from '@/li
 
 export const SEO_LANDING_PRODUCT_LIMIT = 100;
 
-type FetchApiOptions = {
+export type FetchApiOptions = {
   revalidate?: number;
   tags?: string[];
   cache?: RequestCache;
 };
 
-async function fetchSeoApiJson<T>(
+export async function fetchSeoApiJson<T>(
   path: string,
   { revalidate = 900, tags, cache: fetchCache }: FetchApiOptions = {},
 ): Promise<FetchDetailResult<T>> {

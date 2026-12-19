@@ -1,12 +1,8 @@
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Check, ShoppingBag, Sparkles } from 'lucide-react';
-import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { addLocalCartItem, addToCart } from '@/store/slices/cartsSlice';
-import { localStorageManager } from '@/lib/localStorageManager';
-import { trackAddToCart } from '@/lib/analytics';
+import { useAddProductsToCart } from '@/hooks/useAddProductsToCart';
 import { showProductToast } from '@/lib/swal';
 import type { SeoLandingRoutineStep } from '@/types/api/seo-landing.types';
 import ProductCard from '@/components/products/ProductCard';
@@ -27,11 +23,9 @@ export default function RoutineStepsCard({
   locale,
 }: RoutineStepsCardProps) {
   const orderedSteps = steps.slice(0, 3);
-  const dispatch = useAppDispatch();
-  const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
-  const cart = useAppSelector((state) => state.cart.cart);
-  const localItems = useAppSelector((state) => state.cart.localItems);
-  const [isAddingAll, setIsAddingAll] = useState(false);
+  const { isAdding: isAddingAll, allInCart, addAll } = useAddProductsToCart(
+    orderedSteps.map((step) => step.product),
+  );
 
   if (orderedSteps.length === 0) return null;
 
@@ -48,50 +42,9 @@ export default function RoutineStepsCard({
     0,
   );
 
-  const allInCart = orderedSteps.every(
-    (step) =>
-      cart?.items?.some((item) => item.productId === step.product.id) ||
-      localItems.some((item) => item.productId === step.product.id),
-  );
-
   const handleAddFullRoutine = async () => {
-    if (isAddingAll || allInCart) return;
-    setIsAddingAll(true);
-
-    try {
-      if (isAuthenticated) {
-        for (const step of orderedSteps) {
-          const alreadyInServerCart = cart?.items?.some(
-            (item) => item.productId === step.product.id,
-          );
-          if (!alreadyInServerCart) {
-            await dispatch(
-              addToCart({ productId: step.product.id, quantity: 1 }),
-            ).unwrap();
-            trackAddToCart(step.product, 1);
-          }
-        }
-      } else {
-        const currentItems = localStorageManager.getCartItems();
-        for (const step of orderedSteps) {
-          const existing = currentItems.find((i) => i.productId === step.product.id);
-          if (!existing) {
-            currentItems.push({ productId: step.product.id, quantity: 1 });
-            dispatch(addLocalCartItem(step.product.id));
-            trackAddToCart(step.product, 1);
-          }
-        }
-        localStorageManager.setCartItems(currentItems);
-      }
-
-      showProductToast(
-        t('routineStepsCard.fullRoutineAddedToCart'),
-        isAr,
-      );
-    } catch {
-      // Errors are captured in the cart slice
-    } finally {
-      setIsAddingAll(false);
+    if (await addAll()) {
+      showProductToast(t('routineStepsCard.fullRoutineAddedToCart'), isAr);
     }
   };
 

@@ -51,3 +51,4 @@ export {
   evaluateSeoLandingIndexability,
 } from './seo-landings';
 
+export { getRoutinesListServer, getRoutineDetailServer, routinesQuery } from './routines';

@@ -16,6 +16,7 @@ import {
 } from '../_lib/quizState';
 import { useQuizMatches } from '../_hooks/useQuizMatches';
 import { useQuizText } from '../_hooks/useQuizText';
+import RoutineMatches from './RoutineMatches';
 import StickyBar from './StickyBar';
 
 interface QuizResultsProps {
@@ -153,6 +154,8 @@ export default function QuizResults({ form, options, saved, onRetake }: QuizResu
           </div>
         )}
       </section>
+
+      <RoutineMatches form={form} />
 
       {!saved && (
         <section className="mt-8 flex items-start gap-3 rounded-2xl border border-neutral-200 p-4">

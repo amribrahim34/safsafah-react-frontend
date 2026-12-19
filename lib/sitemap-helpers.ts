@@ -339,6 +339,15 @@ const getCachedConcernSlugs = unstable_cache(
   { revalidate: 900 },
 );
 
+const getCachedRoutineSlugs = unstable_cache(
+  () =>
+    fetchListWithFallback('/routines?limit=50', (items) =>
+      items.map(mapSeoLandingSitemapItem),
+    ),
+  ['sitemap-routines-v1'],
+  { revalidate: 900 },
+);
+
 function getLatestIsoDate(values: Array<string | undefined>): string | undefined {
   let latestMs = -Infinity;
   let latestIso: string | undefined;
@@ -528,16 +537,35 @@ export async function buildStoreSitemapEntries(): Promise<SitemapUrlEntry[]> {
 }
 
 export async function buildSeoLandingSitemapEntries(
-  kind: 'ingredient' | 'concern',
+  kind: 'ingredient' | 'concern' | 'routine',
 ): Promise<SitemapUrlEntry[]> {
   // Errors propagate so the route answers 503 rather than an empty sitemap.
   const items: SeoLandingSitemapItem[] =
     kind === 'ingredient'
       ? await getCachedIngredientSlugs()
-      : await getCachedConcernSlugs();
+      : kind === 'routine'
+        ? await getCachedRoutineSlugs()
+        : await getCachedConcernSlugs();
 
-  const segment = kind === 'ingredient' ? 'ingredient' : 'concern';
+  const segment = kind;
   const entries: SitemapUrlEntry[] = [];
+
+  // The routines list is only worth listing once at least one routine is.
+  if (kind === 'routine' && items.some((item) => item.isIndexable)) {
+    const enUrl = `${BASE_URL}/en/routines`;
+    const arUrl = `${BASE_URL}/ar/routines`;
+    const alternates = buildLocaleAlternates(arUrl, enUrl, 'en-first');
+    const latest = getLatestIsoDate(items.map((item) => item.updatedAt));
+    for (const url of [enUrl, arUrl]) {
+      entries.push({
+        url,
+        ...(latest ? { lastModified: latest } : {}),
+        changeFrequency: 'weekly',
+        priority: 0.8,
+        ...(alternates ? { alternates } : {}),
+      });
+    }
+  }
 
   for (const item of items) {
     if (!item.isIndexable) continue;

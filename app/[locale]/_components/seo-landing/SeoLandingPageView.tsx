@@ -6,6 +6,7 @@ import { stripHtmlAndDecodeEntities } from '@/lib/seo';
 import type { SiteSettings } from '@/lib/api/services/settings.service';
 import type { SeoLandingDetail, SeoLandingKind } from '@/types/api/seo-landing.types';
 import type { Product } from '@/types/models/product';
+import type { RoutineSummary } from '@/types/api/routine.types';
 import { buildSeoLandingJsonLd } from '@/app/[locale]/_lib/buildSeoLandingJsonLd';
 import FeaturedTopPicksStrip from './FeaturedTopPicksStrip';
 import SeoLandingProductBrowser from './SeoLandingProductBrowser';
@@ -13,6 +14,7 @@ import { slimProductForListing } from '@/lib/slim-product';
 import EditorialBuyingGuide from './EditorialBuyingGuide';
 import IngredientLayeringGuide from './IngredientLayeringGuide';
 import RoutineStepsCard from './RoutineStepsCard';
+import RelatedRoutinesStrip from '@/app/[locale]/_components/routine/RelatedRoutinesStrip';
 import SeoLandingFaq from './SeoLandingFaq';
 import { dirFor, intlLocaleFor } from '@/lib/locale-codes';
 import { getFixedT } from '@/lib/i18n-helpers';
@@ -25,6 +27,8 @@ interface SeoLandingPageViewProps {
   locale: 'ar' | 'en';
   canonicalSlug: string;
   settings: SiteSettings;
+  /** Routines for this concern (concern pages only). */
+  routines?: RoutineSummary[];
 }
 
 function buildFallbackHeroIntro(
@@ -52,6 +56,7 @@ export default function SeoLandingPageView({
   locale,
   canonicalSlug,
   settings,
+  routines = [],
 }: SeoLandingPageViewProps) {
   const isAr = locale === 'ar';
   const t = getFixedT(locale, 'seoLanding');
@@ -173,6 +178,10 @@ export default function SeoLandingPageView({
           entityName={displayName}
           locale={locale}
         />
+
+        {kind === 'concern' && (
+          <RelatedRoutinesStrip routines={routines} name={displayName} locale={locale} />
+        )}
 
         <SeoLandingFaq faqs={faqs} locale={locale} />
       </div>

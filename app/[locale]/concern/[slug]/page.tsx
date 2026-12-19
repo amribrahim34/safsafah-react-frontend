@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
   getConcernDetailServer,
+  getRoutinesListServer,
   getSettingsServer,
   resolveSeoLandingSlug,
 } from '@/lib/api/server';
@@ -55,6 +56,10 @@ export default async function ConcernDetailPage({ params }: PageProps) {
   const canonicalSlug = resolveSeoLandingSlug(entity, lang, slug);
   redirectToCanonicalSlug({ locale, section: 'concern', requestedSlug: slug, canonicalSlug });
 
+  // A few routines for this concern. A failing routines API just leaves the strip out.
+  const routinesResult = await getRoutinesListServer({ skinConcernIds: [entity.id], limit: 3 });
+  const routines = routinesResult.status === 'ok' ? routinesResult.data : [];
+
   return (
     <SeoLandingPageView
       kind="concern"
@@ -64,6 +69,7 @@ export default async function ConcernDetailPage({ params }: PageProps) {
       locale={lang}
       canonicalSlug={canonicalSlug}
       settings={settings}
+      routines={routines}
     />
   );
 }

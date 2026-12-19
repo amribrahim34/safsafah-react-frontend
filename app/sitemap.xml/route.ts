@@ -8,6 +8,7 @@ export async function GET() {
     { loc: `${BASE_URL}/sitemap-store.xml` },
     { loc: `${BASE_URL}/sitemap-ingredients.xml` },
     { loc: `${BASE_URL}/sitemap-concerns.xml` },
+    { loc: `${BASE_URL}/sitemap-routines.xml` },
   ]);
 
   return new NextResponse(xml, {

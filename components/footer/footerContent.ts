@@ -28,6 +28,7 @@ export const QUICK_LINKS: FooterLink[] = [
   { path: '/brands', label: { ar: 'العلامات التجارية', en: 'Brands' } },
   { path: '/ingredients', label: { ar: 'المكونات الفعالة', en: 'Ingredients' } },
   { path: '/concerns', label: { ar: 'مشاكل البشرة', en: 'Skin Concerns' } },
+  { path: '/routines', label: { ar: 'الروتينات', en: 'Routines' } },
   { path: '/blog', label: { ar: 'المدونة', en: 'Blog' } },
   { path: '/quize', label: { ar: 'اختبار البشرة', en: 'Skin Quiz' }, authOnly: true },
   { path: '/about', label: { ar: 'من نحن', en: 'About Us' } },

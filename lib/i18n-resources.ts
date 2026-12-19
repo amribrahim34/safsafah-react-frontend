@@ -25,12 +25,14 @@ import enCommon from '../locales/en/common.json';
 import enProductUi from '../locales/en/productUi.json';
 import enLandingShared from '../locales/en/landingShared.json';
 import enSeoLanding from '../locales/en/seoLanding.json';
+import enRoutines from '../locales/en/routines.json';
 import arBlog from '../locales/ar/blog.json';
 import arCatalog from '../locales/ar/catalog.json';
 import arCommon from '../locales/ar/common.json';
 import arProductUi from '../locales/ar/productUi.json';
 import arLandingShared from '../locales/ar/landingShared.json';
 import arSeoLanding from '../locales/ar/seoLanding.json';
+import arRoutines from '../locales/ar/routines.json';
 
 const resources = {
   en: {
@@ -49,6 +51,7 @@ const resources = {
     productUi: enProductUi,
     landingShared: enLandingShared,
     seoLanding: enSeoLanding,
+    routines: enRoutines,
   },
   ar: {
     home: arHome,
@@ -66,10 +69,11 @@ const resources = {
     productUi: arProductUi,
     landingShared: arLandingShared,
     seoLanding: arSeoLanding,
+    routines: arRoutines,
   },
 };
 
-export const namespaces = ['home', 'about', 'contact', 'account', 'quize', 'checkout', 'cart', 'walletPayment', 'products', 'blog', 'catalog', 'common', 'productUi', 'landingShared', 'seoLanding'];
+export const namespaces = ['home', 'about', 'contact', 'account', 'quize', 'checkout', 'cart', 'walletPayment', 'products', 'blog', 'catalog', 'common', 'productUi', 'landingShared', 'seoLanding', 'routines'];
 
 export const baseOptions = {
   resources,
