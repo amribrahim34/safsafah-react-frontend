@@ -95,6 +95,8 @@ export interface LandingReview {
   verified: boolean;
   highlightAr?: string;
   highlightEn?: string;
+  /** Where the review was written, when it differs from the section's main source. */
+  source?: Bilingual;
 }
 
 export interface LandingFaqItem {

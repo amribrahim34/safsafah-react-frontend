@@ -14,6 +14,10 @@ export interface LandingTestimonialsContent {
   source: Bilingual;
   /** Context shown under the reviews. */
   note?: Bilingual;
+  /** Ratings from other sites, shown under the main average. Each counts every rating there. */
+  alsoRated?: { source: Bilingual; rating: number; count: number }[];
+  /** Names every site the reviews come from, for the notice above them. Defaults to `source`. */
+  bannerSource?: Bilingual;
 }
 
 interface LandingTestimonialsProps {
@@ -36,6 +40,7 @@ export function LandingTestimonials({
   const formattedCount = ratingCount.toLocaleString('en-US');
   const t = getFixedT(lang, 'landingShared');
   const source = isAr ? content.source.ar : content.source.en;
+  const bannerSource = content.bannerSource ? (isAr ? content.bannerSource.ar : content.bannerSource.en) : source;
 
   return (
     <section className="py-14 bg-white border-t border-neutral-100" id="customer-reviews-section">
@@ -43,7 +48,7 @@ export function LandingTestimonials({
         <LandingSectionHeader lang={lang} eyebrow={content.eyebrow} title={content.title} />
 
         <p className="mx-auto mb-4 max-w-3xl rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-center text-xs sm:text-sm font-semibold text-amber-900">
-          {t('landingTestimonials.fromSource', { source })}
+          {t('landingTestimonials.fromSource', { source: bannerSource })}
         </p>
 
         <div
@@ -70,6 +75,15 @@ export function LandingTestimonials({
               <p className="mt-2 text-xs font-semibold text-neutral-600">
                 {t('landingTestimonials.ratingsOnSource', { count: formattedCount, source })}
               </p>
+              {content.alsoRated?.map((other) => (
+                <p key={other.source.en} className="mt-1 text-xs font-semibold text-neutral-600">
+                  <bdi className="tabular-nums">{other.rating.toFixed(1)} ★</bdi> ·{' '}
+                  {t('landingTestimonials.ratingsOnSource', {
+                    count: other.count.toLocaleString('en-US'),
+                    source: isAr ? other.source.ar : other.source.en,
+                  })}
+                </p>
+              ))}
             </div>
 
             {content.distribution && (
@@ -147,7 +161,9 @@ export function LandingTestimonials({
                   </div>
                 </div>
                 <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md shrink-0">
-                  {t('landingTestimonials.verifiedWithSource', { source })}
+                  {t('landingTestimonials.verifiedWithSource', {
+                    source: review.source ? (isAr ? review.source.ar : review.source.en) : source,
+                  })}
                 </span>
               </div>
             </div>

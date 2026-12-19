@@ -177,6 +177,8 @@ const staticRoutes: {
   { path: '/landing/vichy-normaderm', lastModified: '2026-11-25T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/landing/karseell-purple-hair-mask', lastModified: '2026-12-14T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/landing/tetra-glow', lastModified: '2026-11-25T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/landing/anua-azelaic-acid-serum', lastModified: '2026-12-20T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/landing/cosrx-salicylic-acid-cleanser', lastModified: '2026-12-20T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
 ];
 
 // ─── Fetchers with production fallback ────────────────────────────────────────

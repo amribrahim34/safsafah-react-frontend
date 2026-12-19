@@ -1,0 +1,344 @@
+import type { CSSProperties } from 'react';
+import {
+  FREE_SHIPPING_THRESHOLD,
+  STANDARD_SHIPPING_COST,
+  type LandingProductContent,
+} from '@/components/landing/types';
+import type { LandingFitCheckContent } from '@/components/landing/sections/LandingFitCheck';
+import type { LandingIngredientsContent } from '@/components/landing/sections/LandingIngredientsPanel';
+import type { LandingSalesHeroCopy } from '@/components/landing/sections/LandingSalesHero';
+import type { LandingUsageContent } from '@/components/landing/sections/LandingUsageSteps';
+import type { LandingVideoItem } from '@/components/landing/sections/LandingVideos';
+import { offerPriceText } from '@/lib/landing-offer';
+import type { LandingPageConfig } from '@/lib/landing-seo';
+
+const IMAGES = '/products/cosrx-salicylic-cleanser';
+
+/** The plain packshot, for places too small for an advert: the sticky bar. */
+export const packImage = (product: LandingProductContent) => product.images.find((i) => i.id === 'pack')!;
+
+/**
+ * The red of the tube's label in place of the site's teal, inside this page only. Tailwind v4
+ * colours are CSS variables, so the shared price, form, FAQ and sticky bar follow along. 700 and
+ * up keep white text above 4.5:1.
+ */
+export const RED_THEME = {
+  '--color-teal-50': '#fdf4f3',
+  '--color-teal-100': '#fbe5e3',
+  '--color-teal-200': '#f6c8c5',
+  '--color-teal-300': '#ee9f9b',
+  '--color-teal-400': '#e56f6e',
+  '--color-teal-500': '#d84a4c',
+  '--color-teal-600': '#c4353a',
+  '--color-teal-700': '#a52a30',
+  '--color-teal-800': '#852128',
+  '--color-teal-900': '#5c161c',
+} as CSSProperties;
+
+/**
+ * Written content only. Price and stock come from the backend (product 78).
+ *
+ * Claims follow the tube ("botanical ingredients and 0.5% salicylic acid ... whisk away impurities
+ * and excess sebum") and the catalog description. Reviewers disagree on how gentle it is, so the
+ * page says who should go slowly instead of repeating "non-drying". No reviews of our own yet.
+ */
+export const COSRX_PRODUCT: LandingProductContent & { sku: string; brand: string } = {
+  id: 78,
+  sku: 'CSRX0002',
+  brand: 'COSRX',
+  slug: 'cosrx-salicylic-acid-cleanser',
+  nameAr: 'كوزركس غسول يومي بحمض الساليسيليك لتنقية البشرة وتقليل الحبوب 150 مل',
+  nameEn: 'COSRX Salicylic Acid Daily Gentle Cleanser 150ml',
+  taglineAr: 'غسول رغوي كوري بـ 0.5% حمض ساليسيليك ومكونات نباتية لتنضيف المسام والدهون الزيادة.',
+  taglineEn: 'A Korean foaming cleanser with 0.5% salicylic acid and botanical ingredients for pores and excess oil.',
+  size: '150 ml',
+  rating: 0,
+  ratingCount: 0,
+  images: [
+    {
+      id: 'pack',
+      src: `${IMAGES}/pack.jpg`,
+      altAr: 'أنبوبة غسول كوزركس بحمض الساليسيليك 150 مل',
+      altEn: 'COSRX Salicylic Acid Daily Gentle Cleanser 150 ml tube',
+      captionAr: 'الأنبوبة 150 مل',
+      captionEn: '150 ml tube',
+    },
+    {
+      id: 'tube',
+      src: `${IMAGES}/tube.jpg`,
+      altAr: 'أنبوبة الغسول واقفة على خلفية حمراء',
+      altEn: 'The cleanser tube standing on a red backdrop',
+      captionAr: 'من صور كوزركس الرسمية',
+      captionEn: 'From COSRX',
+      bare: true,
+    },
+    {
+      id: 'foam',
+      src: `${IMAGES}/foam.jpg`,
+      altAr: 'الأنبوبة وجنبها رغوة الغسول',
+      altEn: 'The tube with a swipe of the cleanser foam',
+      captionAr: 'الرغوة',
+      captionEn: 'The foam',
+      bare: true,
+    },
+    {
+      id: 'texture',
+      src: `${IMAGES}/texture.jpg`,
+      altAr: 'قوام غسول كوزركس الأبيض الكريمي',
+      altEn: 'The creamy white texture of the cleanser',
+      captionAr: 'القوام',
+      captionEn: 'The texture',
+      bare: true,
+    },
+    {
+      id: 'open',
+      src: `${IMAGES}/open.jpg`,
+      altAr: 'أنبوبتين من الغسول، واحدة منهم غطاها مفتوح',
+      altEn: 'Two cleanser tubes, one with the cap open',
+      captionAr: 'الغطاء قلاب',
+      captionEn: 'Flip cap',
+      bare: true,
+    },
+  ],
+  ingredients: [],
+  reviews: [],
+  highlightsAr: ['ينضّف المسام ويشيل الدهون الزيادة', 'يقلّل الحبوب والرؤوس السوداء', 'تركيبة لطيفة للاستخدام اليومي'],
+  highlightsEn: ['Cleans pores and removes excess oil', 'Helps with breakouts and blackheads', 'A gentle formula for daily use'],
+  safetyBadgesAr: ['0.5% حمض ساليسيليك'],
+  safetyBadgesEn: ['0.5% salicylic acid'],
+  faqs: [
+    {
+      id: 'dry',
+      category: 'safety',
+      questionAr: 'هل بينشّف البشرة؟',
+      questionEn: 'Will it dry out my skin?',
+      answerAr:
+        'مصمم للاستخدام اليومي وللبشرة الدهنية والمختلطة. لكن في ناس بتحس بشد، خصوصاً أصحاب البشرة الجافة أو الحساسة. ابدئي بمرة في اليوم (بالليل مثلاً)، وحطي مرطب بعده. لو حسيتي بشد أو حرقان، قلّلي المرات أو اغسليه وسيبيه على الوش أقل.',
+      answerEn:
+        'It is made for daily use and for oily and combination skin, but some people feel tightness, especially with dry or sensitive skin. Start with once a day (evening), follow with moisturiser, and cut back if you feel tight or a sting.',
+    },
+    {
+      id: 'often',
+      category: 'usage',
+      questionAr: 'أستخدمه كام مرة في اليوم؟',
+      questionEn: 'How often should I use it?',
+      answerAr: 'مرة أو مرتين في اليوم. لو أول مرة تستخدمي حمض الساليسيليك، ابدئي بمرة بالليل.',
+      answerEn: 'Once or twice a day. If this is your first time with salicylic acid, start with once in the evening.',
+    },
+    {
+      id: 'how',
+      category: 'usage',
+      questionAr: 'أستخدمه إزاي؟',
+      questionEn: 'How do I use it?',
+      answerAr: 'كمية صغيرة على وش مبلول، دلّكي بلطف لحد ما يعمل رغوة لحوالي 20 لـ 30 ثانية، بعيد عن العينين، واشطفي كويس.',
+      answerEn: 'A small amount on a wet face, massage gently into a foam for about 20 to 30 seconds, avoiding the eyes, then rinse well.',
+    },
+    {
+      id: 'acids',
+      category: 'usage',
+      questionAr: 'أستخدمه مع سيروم أحماض أو ريتينول؟',
+      questionEn: 'Can I use it with acid serums or retinol?',
+      answerAr: 'ممكن، بس متبدأيش كل المنتجات القوية مع بعض. غسول بحمض ساليسيليك يوميا + سيروم تقشير كمان ممكن يكون كتير على بعض البشرات. دخّلي منتج واحد جديد في المرة وراقبي بشرتك.',
+      answerEn: 'You can, but do not start every strong product at once. A daily salicylic cleanser plus an exfoliating serum can be a lot for some skin. Add one new product at a time and watch how your skin responds.',
+    },
+    {
+      id: 'sunscreen',
+      category: 'safety',
+      questionAr: 'محتاجة واقي شمس؟',
+      questionEn: 'Do I need sunscreen?',
+      answerAr: 'أيوه، خصوصاً مع أي منتج فيه أحماض. واقي الشمس خطوة أساسية كل صباح.',
+      answerEn: 'Yes, especially with any product that contains acids. Sunscreen is a daily morning must.',
+    },
+    {
+      id: 'results',
+      category: 'results',
+      questionAr: 'هشوف نتيجة بعد قد إيه؟',
+      questionEn: 'How soon will I see results?',
+      answerAr: 'الغسول بيشتغل على تنضيف المسام والدهون من أول استخدام، لكن تقليل الحبوب بياخد وقت واستمرار. اديله كام أسبوع قبل ما تحكمي. وحمض الساليسيليك في غسول بيتشطف بسرعة، فتأثيره أخف من سيروم أو علاج.',
+      answerEn: 'It cleans pores and oil from the first wash, but fewer breakouts take weeks of regular use. Salicylic acid in a cleanser is rinsed off quickly, so its effect is milder than a leave-on serum or a treatment.',
+    },
+    {
+      id: 'pregnancy',
+      category: 'safety',
+      questionAr: 'ينفع مع الحمل أو الرضاعة؟ ولو بشرتي مجروحة؟',
+      questionEn: 'Is it okay when pregnant, or on broken skin?',
+      answerAr: 'استشيري دكتورك الأول في الحمل أو الرضاعة. وبلاش على جلد مجروح أو متهيج أو محروق من الشمس. ولو عندك حساسية من حمض الساليسيليك أو الأسبرين، متستخدميهوش.',
+      answerEn: 'Ask your doctor first if you are pregnant or breastfeeding. Keep it off broken, irritated or sunburnt skin, and skip it if you are allergic to salicylic acid or aspirin.',
+    },
+    {
+      id: 'original',
+      category: 'safety',
+      questionAr: 'هل المنتج أصلي؟',
+      questionEn: 'Is it original?',
+      answerAr: 'أيوه. بنشتري كل براند من الوكيل الرسمي ليه في مصر، وبنشرح إزاي بنتأكد في صفحة "إزاي بنختار الموردين".',
+      answerEn: 'Yes. We buy every brand from its official distributor in Egypt, and we explain how we check on the "How we choose our suppliers" page.',
+    },
+    {
+      id: 'delivery',
+      category: 'shipping',
+      questionAr: 'التوصيل بياخد قد إيه والشحن بكام؟',
+      questionEn: 'How long is delivery and what does shipping cost?',
+      answerAr: `من 3 لـ 7 أيام لكل محافظات مصر، والدفع عند الاستلام. الشحن ${STANDARD_SHIPPING_COST} جنيه، ومجاني للطلبات من ${FREE_SHIPPING_THRESHOLD} جنيه.`,
+      answerEn: `3 to 7 days to every governorate in Egypt, paid in cash on delivery. Shipping is ${STANDARD_SHIPPING_COST} EGP, free on orders from ${FREE_SHIPPING_THRESHOLD} EGP.`,
+    },
+    {
+      id: 'returns',
+      category: 'shipping',
+      questionAr: 'لو عايزة أرجّعه؟',
+      questionEn: 'Can I return it?',
+      answerAr: 'تقدري ترجّعيه خلال 14 يوم من الاستلام طول ما الأنبوبة مقفولة ومختومة ومش مستخدمة.',
+      answerEn: 'Yes, within 14 days of delivery, as long as the tube is unopened, sealed and unused.',
+    },
+  ],
+};
+
+export const HERO_COPY: LandingSalesHeroCopy = {
+  headline: {
+    ar: 'غسول بحمض الساليسيليك لتنضيف المسام وتقليل الحبوب',
+    en: 'Salicylic acid cleanser for clearer pores and fewer breakouts',
+  },
+  lede: {
+    ar: 'غسول رغوي كوري بـ 0.5% حمض ساليسيليك ومكونات نباتية. بيشيل الدهون الزيادة والشوائب من على وشك في دقيقة، وتنفع كل يوم.',
+    en: 'A Korean foaming cleanser with 0.5% salicylic acid and botanical ingredients. It lifts away excess oil and impurities in a minute and is made for daily use.',
+  },
+  points: [
+    { ar: 'ينضّف المسام ويشيل الدهون الزيادة', en: 'Cleans pores and removes excess oil' },
+    { ar: 'يقلّل الحبوب والرؤوس السوداء', en: 'Helps with breakouts and blackheads' },
+    { ar: 'تركيبة لطيفة للاستخدام اليومي', en: 'A gentle formula for daily use' },
+  ],
+  badgePrimary: { ar: 'للبشرة الدهنية والمعرّضة للحبوب', en: 'For oily, acne-prone skin' },
+  badgeSecondary: { ar: '150 مل، ساليسيليك 0.5%', en: '150 ml, 0.5% salicylic acid' },
+  packaging: { ar: 'تغليف آمن', en: 'Packed securely' },
+};
+
+export const FIT_CONTENT: LandingFitCheckContent = {
+  title: { ar: 'هل الغسول ده مناسب لبشرتك؟', en: 'Is this cleanser right for your skin?' },
+  goodTitle: { ar: 'مناسب ليكي لو', en: 'A good fit if' },
+  good: [
+    { ar: 'بشرتك دهنية أو مختلطة', en: 'Your skin is oily or combination' },
+    { ar: 'بتعاني من الحبوب أو الرؤوس السوداء أو المسام المسدودة', en: 'You deal with breakouts, blackheads or clogged pores' },
+    { ar: 'عايزة غسول واحد تستخدميه كل يوم', en: 'You want one cleanser for every day' },
+    { ar: 'بتحبي الغسول الرغوي', en: 'You like a foaming cleanser' },
+  ],
+  badTitle: { ar: 'خدي بالك لو', en: 'Go slowly if' },
+  bad: [
+    { ar: 'بشرتك جافة أو حساسة جداً: ابدئي بمرة كل يومين وراقبي', en: 'Your skin is dry or very sensitive: start every other day and watch' },
+    { ar: 'جلدك مجروح أو متهيج أو محروق من الشمس', en: 'Your skin is broken, irritated or sunburnt' },
+    { ar: 'عندك حساسية من حمض الساليسيليك أو الأسبرين', en: 'You are allergic to salicylic acid or aspirin' },
+    { ar: 'حامل أو بترضّعي ولسه مسألتيش دكتورك', en: 'You are pregnant or breastfeeding and have not asked your doctor' },
+  ],
+};
+
+export const INGREDIENTS_CONTENT: LandingIngredientsContent = {
+  title: { ar: 'إيه اللي جواه؟', en: 'What is inside' },
+  intro: {
+    ar: 'مكتوب على الأنبوبة: تركيبة بمكونات نباتية و0.5% حمض ساليسيليك. دي أهم المكونات في الغسول.',
+    en: 'The tube says it is formulated with botanical ingredients and 0.5% salicylic acid. These are the key ingredients.',
+  },
+  items: [
+    {
+      name: { ar: 'Salicylic Acid 0.5%', en: 'Salicylic Acid 0.5%' },
+      role: { ar: 'ينضّف المسام', en: 'Clears pores' },
+      body: { ar: 'حمض BHA بيدخل في المسام ويذيب الدهون والخلايا الميتة اللي بتسدّها.', en: 'A BHA that gets into pores and helps dissolve the oil and dead cells that block them.' },
+    },
+    {
+      name: { ar: 'Willow Bark Water', en: 'Willow Bark Water' },
+      role: { ar: 'مكوّن نباتي', en: 'Botanical' },
+      body: { ar: 'ماء مستخلص من لحاء شجر الصفصاف، الشجرة اللي حمض الساليسيليك واخد اسمه منها.', en: 'Water from willow bark, the plant source salicylic acid is named after.' },
+    },
+    {
+      name: { ar: 'Tea Tree Leaf Oil', en: 'Tea Tree Leaf Oil' },
+      role: { ar: 'للبشرة المعرّضة للحبوب', en: 'For acne-prone skin' },
+      body: { ar: 'زيت شجرة الشاي، معروف باستخدامه في منتجات الحبوب.', en: 'Tea tree oil, a familiar ingredient in products for breakouts.' },
+    },
+    {
+      name: { ar: 'Glycerin', en: 'Glycerin' },
+      role: { ar: 'يخفّف الجفاف', en: 'Eases dryness' },
+      body: { ar: 'مرطّب بيساعد البشرة تفضل مرتاحة بعد الغسيل.', en: 'A humectant that helps skin feel comfortable after washing.' },
+    },
+  ],
+};
+
+export const USAGE_CONTENT: LandingUsageContent = {
+  title: { ar: 'طريقة الاستخدام', en: 'How to use it' },
+  steps: [
+    { title: { ar: 'بلّلي وشك', en: 'Wet your face' }, body: { ar: 'بمية فاترة، مش سخنة.', en: 'With lukewarm water, not hot.' } },
+    { title: { ar: 'كمية صغيرة', en: 'A small amount' }, body: { ar: 'دلّكي بلطف لحد ما يعمل رغوة.', en: 'Massage gently into a foam.' } },
+    { title: { ar: '20 لـ 30 ثانية', en: '20 to 30 seconds' }, body: { ar: 'ركّزي على منطقة T والمناطق اللي بتطلع فيها حبوب. بعيد عن العينين.', en: 'Focus on the T-zone and breakout areas. Keep away from the eyes.' } },
+    { title: { ar: 'اشطفي كويس', en: 'Rinse well' }, body: { ar: 'وحطي مرطب، وواقي شمس الصبح.', en: 'Then moisturiser, and sunscreen in the morning.' } },
+  ],
+  tipsTitle: { ar: 'خدي بالك', en: 'Good to know' },
+  tips: [
+    { ar: 'ابدئي بمرة في اليوم، وزوّدي لمرتين لو بشرتك مرتاحة.', en: 'Start with once a day and go to twice if your skin is comfortable.' },
+    { ar: 'لو حسيتي بشد أو احمرار، قلّلي المرات.', en: 'If you feel tightness or redness, use it less often.' },
+    { ar: 'الغسول بيتشطف بسرعة، فتأثيره أخف من السيروم. استمري كام أسبوع قبل ما تحكمي.', en: 'A cleanser is rinsed off quickly, so it is milder than a serum. Give it a few weeks before you judge.' },
+  ],
+};
+
+/**
+ * YouTube reviews, checked for embedding on 2026-12-20. They are independent creators: none is a
+ * Safsafah customer or partner, so no caption may say so. Influencer clips from Safsafah's own
+ * collaborators go first in the list, as `kind: 'drive'` (Google Drive "Anyone with the link"
+ * file ID) or `kind: 'file'` (a file under /public/videos).
+ */
+export const COSRX_VIDEOS: LandingVideoItem[] = [
+  {
+    kind: 'youtube',
+    id: 'h94RDY3l8E0',
+    title: 'Cosrx salicylic acid daily gentle cleanser Review',
+    creator: 'Hebo miho',
+    caption: { ar: 'ريفيو بالعربي عن الغسول.', en: 'A full review in Arabic.' },
+  },
+  {
+    kind: 'youtube',
+    id: 'vPyXzK2spGA',
+    title: 'Cosrx salicylic acid daily gentle cleanser honest review | 3 months review',
+    creator: 'Skincare Li',
+    caption: { ar: 'تجربة 3 شهور مع الغسول (بالإنجليزي).', en: 'Three months with the cleanser.' },
+  },
+  {
+    kind: 'youtube',
+    id: 'RZIeLOliyuo',
+    title: 'How to use COSRX Salicylic Acid Daily Gentle Cleanser',
+    creator: 'Melissa Van Dijk',
+    caption: { ar: 'إزاي تستخدميه خطوة بخطوة (بالإنجليزي).', en: 'How to use it, step by step.' },
+  },
+];
+
+export const VIDEOS_COPY = {
+  title: { ar: 'شوفي مراجعات حقيقية قبل ما تطلبي', en: 'Watch real reviews before you order' },
+  note: {
+    ar: 'دي فيديوهات من صنّاع محتوى مستقلين على يوتيوب، مش عملاء صفصافة. الآراء بتاعتهم وبتختلف من بشرة لبشرة.',
+    en: 'These are independent YouTube creators, not Safsafah customers. Opinions are theirs and results vary by skin.',
+  },
+};
+
+export const FINAL_COPY = {
+  title: { ar: 'وش أنضف كل يوم', en: 'A cleaner face, every day' },
+  body: { ar: '150 مل، ساليسيليك 0.5%.', en: '150 ml. 0.5% salicylic acid.' },
+};
+
+export const COSRX_LANDING: LandingPageConfig<typeof COSRX_PRODUCT> = {
+  product: COSRX_PRODUCT,
+  path: '/landing/cosrx-salicylic-acid-cleanser',
+  seo: {
+    // The locale layout appends the store name.
+    title: (isAr) => (isAr ? 'كوزركس غسول حمض الساليسيليك للحبوب 150 مل' : 'COSRX Salicylic Acid Daily Gentle Cleanser 150ml'),
+    description: (isAr, offer) =>
+      isAr
+        ? `غسول كوزركس اليومي بحمض الساليسيليك${offerPriceText(offer, isAr)}. غسول رغوي كوري بـ 0.5% ساليسيليك لتنضيف المسام وتقليل الحبوب والرؤوس السوداء. الدفع عند الاستلام وتوصيل لكل المحافظات خلال 3 إلى 7 أيام.`
+        : `COSRX Salicylic Acid Daily Gentle Cleanser${offerPriceText(offer, isAr)}. A Korean foaming cleanser with 0.5% salicylic acid for clearer pores, fewer breakouts and blackheads. Cash on delivery to every governorate in Egypt, 3 to 7 days.`,
+    keywords: (isAr) =>
+      isAr
+        ? ['غسول كوزركس', 'كوزركس ساليسيليك', 'غسول حمض الساليسيليك', 'غسول للحبوب', 'غسول للبشرة الدهنية', 'سعر غسول كوزركس في مصر', 'cosrx salicylic acid cleanser']
+        : ['cosrx salicylic acid cleanser', 'cosrx daily gentle cleanser', 'salicylic acid cleanser egypt', 'acne cleanser', 'oily skin cleanser', 'cosrx egypt'],
+    fallbackImage: `${IMAGES}/tube.jpg`,
+    imageType: 'image/jpeg',
+  },
+  schema: { brand: 'COSRX', sku: 'CSRX0002', mpn: 'CSRX0002' },
+  breadcrumb: {
+    category: { ar: 'العناية بالبشرة', en: 'Skincare' },
+    schemaLabel: { ar: 'غسول كوزركس بحمض الساليسيليك', en: 'COSRX Salicylic Acid Cleanser' },
+    label: { ar: 'غسول كوزركس بحمض الساليسيليك', en: 'COSRX Salicylic Acid Cleanser' },
+  },
+};
