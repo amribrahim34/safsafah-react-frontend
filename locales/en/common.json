@@ -124,5 +124,25 @@
     "unavailable": "The gift wheel isn't available right now.",
     "error": "Something went wrong. Please try again.",
     "wheelLabel": "Gift wheel with {{count}} prizes"
+  },
+  "chatWidget": {
+    "launcher": "Chat with us",
+    "teaser": "Need help? Chat with us 👋",
+    "teaserClose": "Dismiss",
+    "title": "Safsafah",
+    "subtitle": "Customer care team",
+    "greeting": "Welcome to Safsafah 👋 Write your question and we will continue on WhatsApp.",
+    "messageLabel": "Your message",
+    "placeholder": "Type your message here...",
+    "quickPrice": "I want a product's price",
+    "quickOrder": "I want to track my order",
+    "quickSkin": "Recommend something for my skin",
+    "defaultMessage": "Hello Safsafah, I have a question.",
+    "pageLabel": "Page link:",
+    "pageNote": "We will send the link of the page you are on.",
+    "sendWhatsapp": "Start the chat on WhatsApp",
+    "or": "or",
+    "messenger": "Message us on Messenger",
+    "close": "Close chat window"
   }
 }

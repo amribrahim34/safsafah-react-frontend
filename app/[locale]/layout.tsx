@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import BottomTabs from '@/components/appchrome/BottomTabs';
 import Footer from '@/components/footer/Footer';
+import ChatWidget from '@/components/chat/ChatWidget';
 import GiftWheel from '@/components/giftwheel/GiftWheel';
 import { BRAND } from '@/content/brand';
 import PromoParamCapture from '@/components/promo/PromoParamCapture';
@@ -67,6 +68,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       <Footer brand={BRAND} settings={settings} />
       <BottomTabs />
       <GiftWheel enabled={settings.giftWheelEnabled !== false} />
+      <ChatWidget whatsapp={settings.whatsapp} facebook={settings.facebook} />
       <AuthModal />
     </>
   );
