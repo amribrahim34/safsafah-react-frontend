@@ -48,6 +48,14 @@ test('a guest 401 on a cart call is not a session expiry', () => {
   assert.equal(shouldRedirectToLoginOn401({ hadToken: false, url: '/cart/items?x=1' }), false);
 });
 
+test('a guest 401 on the quiz questions never opens the sign-in window', () => {
+  assert.equal(shouldRedirectToLoginOn401({ hadToken: false, url: '/beauty-questionnaire' }), false);
+  assert.equal(shouldRedirectToLoginOn401({ hadToken: false, url: 'beauty-questionnaire?x=1' }), false);
+  // Saving the profile does need an account, and an expired token still means sign in again.
+  assert.equal(shouldRedirectToLoginOn401({ hadToken: false, url: '/beauty-profile' }), true);
+  assert.equal(shouldRedirectToLoginOn401({ hadToken: true, url: '/beauty-questionnaire' }), true);
+});
+
 test('a 401 from a sign-in endpoint stays on the page', () => {
   assert.equal(shouldRedirectToLoginOn401({ hadToken: false, url: '/auth/google' }), false);
   assert.equal(shouldRedirectToLoginOn401({ hadToken: true, url: '/auth/google' }), false);

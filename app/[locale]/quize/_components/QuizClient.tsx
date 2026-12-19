@@ -9,7 +9,6 @@ import type { BeautyQuestionnaireOptions } from '@/types/models/beauty-profile';
 import { useBeautyProfileSubmit, useBeautyQuestionnaire } from '../_hooks/useBeautyQuestionnaire';
 import { useQuizText } from '../_hooks/useQuizText';
 import {
-  DRAFT_STORAGE_KEY,
   EMPTY_FORM,
   activeBranch,
   buildProfileRequest,
@@ -33,6 +32,7 @@ import {
   type QuizFormData,
   type QuizStep,
 } from '../_lib/quizState';
+import { clearDraft, readDraftRaw, writeDraftRaw } from '../_lib/draftStorage';
 import BranchStep from './BranchStep';
 import IngredientsStep from './IngredientsStep';
 import QuizError from './QuizError';
@@ -93,9 +93,9 @@ export default function QuizClient({ initialOptions }: QuizClientProps) {
     advanceTimer.current = null;
   }, []);
 
-  // Bring back answers from before a refresh, or before the shopper went off to sign in.
+  // Bring back answers from an earlier visit, a refresh, or before the shopper went off to sign in.
   useEffect(() => {
-    const draft = parseDraft(window.sessionStorage.getItem(DRAFT_STORAGE_KEY));
+    const draft = parseDraft(readDraftRaw());
     if (draft && hasAnswers(draft.form)) {
       // Reading browser storage once on mount is what this effect is for.
       // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -119,10 +119,7 @@ export default function QuizClient({ initialOptions }: QuizClientProps) {
   useEffect(() => {
     if (!restored || restoredStep !== null || (stage === 'results' && saved)) return;
     if (hasAnswers(rawForm)) {
-      window.sessionStorage.setItem(
-        DRAFT_STORAGE_KEY,
-        serializeDraft({ step: steps[step] ?? steps[0], form: rawForm }),
-      );
+      writeDraftRaw(serializeDraft({ step: steps[step] ?? steps[0], form: rawForm }));
     }
   }, [restored, restoredStep, rawForm, step, steps, stage, saved]);
 
@@ -173,7 +170,7 @@ export default function QuizClient({ initialOptions }: QuizClientProps) {
     if (!justSignedIn || stage !== 'results' || saved || firstInvalidStep(steps, form) !== null) return;
     submitProfile(buildProfileRequest(form))
       .then(() => {
-        window.sessionStorage.removeItem(DRAFT_STORAGE_KEY);
+        clearDraft();
         setSaved(true);
       })
       .catch(() => {
@@ -198,7 +195,7 @@ export default function QuizClient({ initialOptions }: QuizClientProps) {
     try {
       // The skin quiz saves the skin half of the profile, the hair quiz the hair half.
       await submitProfile(buildProfileRequest(form));
-      window.sessionStorage.removeItem(DRAFT_STORAGE_KEY);
+      clearDraft();
       setSaved(true);
       setStage('results');
     } catch {
@@ -207,7 +204,7 @@ export default function QuizClient({ initialOptions }: QuizClientProps) {
   };
 
   const handleRetake = () => {
-    window.sessionStorage.removeItem(DRAFT_STORAGE_KEY);
+    clearDraft();
     clearAdvanceTimer();
     resetSubmit();
     setForm(EMPTY_FORM);

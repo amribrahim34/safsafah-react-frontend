@@ -54,6 +54,9 @@ export function shouldRedirectToLoginOn401(args: {
   // A 401 from a sign-in endpoint means the credentials were refused, not that a session expired:
   // the sign-in page shows the error itself.
   if (/^\/?auth\/(login|register|google|forgot-password|reset-password)$/.test(path)) return false;
+  // The quiz questions are public. A guest who gets refused is not an expired session: never
+  // wipe anything or pop the sign-in window over a quiz they are allowed to take.
+  if (!args.hadToken && /^\/?beauty-questionnaire$/.test(path)) return false;
   if (args.hadToken) return true;
   return !/^\/?cart(\/|$)/.test(path);
 }
