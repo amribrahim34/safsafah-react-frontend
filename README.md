@@ -1,6 +1,6 @@
 # Safsafah — Bilingual Beauty Storefront (Next.js)
 
-The customer-facing website for **Safsafah**, a skincare & beauty e-commerce store for Arabic and English markets. Built with the Next.js App Router, server-rendered for SEO, fully RTL-aware, and backed by the [Safsafah Laravel API](../safsafah-laravel).
+The customer-facing website for **Safsafah**, a skincare, haircare & beauty e-commerce store for Arabic and English markets. Built with the Next.js App Router, server-rendered for SEO, fully RTL-aware, and backed by the [Safsafah Laravel API](../safsafah-laravel).
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
@@ -13,13 +13,22 @@ The customer-facing website for **Safsafah**, a skincare & beauty e-commerce sto
 ## Highlights
 
 - **Locale-prefixed routing (`/ar`, `/en`)** — middleware 301-redirects unlocalized URLs to the default locale (Arabic), strips trailing slashes so duplicate URLs never reach Google's index, and passes the locale to server components via an `x-locale` header.
-- **SEO-first architecture** — server-rendered pages, canonical + hreflang tags, JSON-LD structured data, dynamic sitemaps (store, ingredients, concerns), `robots.ts`, and an `X-Robots-Tag: noindex` policy for utility and filtered pages.
-- **Content-led landing pages** — dedicated pages for brands, categories, **active ingredients** and **skin concerns**, plus a blog and campaign landing pages for featured products.
-- **Personalization** — a skin quiz builds a beauty profile (skin type and concerns) that is synced to the backend.
-- **Full shopping flow** — catalog with multi-facet filters (category, brand, skin type, concern, ingredient, price, sale), product pages with an image/video gallery and lightbox, cart (guest and logged-in), wishlist, promo codes, checkout, order history, saved addresses.
-- **Analytics & marketing** — PostHog (proxied through `/ingest` to avoid ad-blockers), Google Tag Manager purchase events, Facebook Pixel page views.
-- **AI-agent readiness** — publishes an [`llms.txt`](public/llms.txt) and registers **WebMCP tools** (`search_products`, `get_product_details`, `get_catalog_filters`, `get_cart`, `add_to_cart`, `navigate_to_page`) so in-browser AI agents can browse and shop through typed tool calls.
-- **Performance tuning** — AVIF/WebP image pipeline, inlined critical CSS, legacy polyfills stripped from the client bundle, `standalone` output for slim deployments.
+- **SEO-first architecture** — server-rendered pages, canonical + hreflang tags, JSON-LD structured data (`OnlineStore`, `WebSite` with a catalog `SearchAction`, products, routines), dynamic sitemaps, `robots.ts`, and an `X-Robots-Tag: noindex` policy for utility and filtered pages.
+- **Content-led landing pages** — dedicated pages for brands, categories, **active ingredients**, **skin concerns** and **routines**, plus a blog and six campaign landing pages (Vichy Normaderm, Cicaplast Baume B5, Dr. Althea 345, Beauty of Joseon, Tetra Glow and the **Karseell purple hair mask**).
+- **Routines** — `/routines` hub with skin/hair, type and concern filters, and `/routine/[slug]` pages with the steps grouped into morning, evening and weekly extras, how-often / how-much / wait chips, warnings, Do/Don't lists, an FAQ and a one-tap **"add the whole routine to cart"**. Concern pages get a "Routines for this concern" strip and the quiz results show matching routines.
+- **Skin & hair quiz** — a sticky mobile flow with a skin branch and a **hair branch**, auto-advance, a results screen with a profile card and matched products, and ranking from the backend when signed in. Guests never hit a login wall: the questions load publicly and answers are kept in `localStorage` (and saved to the profile when they sign in).
+- **Full shopping flow** — catalog with multi-facet filters (category, brand, skin/hair type, concern, ingredient, price, sale), product pages with an image/video gallery, lightbox and in-stock / out-of-stock state, cart (guest and logged-in), wishlist, promo codes (with a Remove button), **guest checkout**, order history with details and **parcel tracking**, saved addresses.
+- **Accounts** — login, sign-up and forgot-password share one window (a centered modal on desktop, a bottom drawer on mobile); **Continue with Google**; a reset-password page; guests are never redirected away, they get a sign-in prompt in place.
+- **Loyalty points** — the account page shows balance, EGP value, earn/spend rules and recent movements; at checkout signed-in shoppers can spend points (and see why they can't when the cart has a promo code or a discounted product).
+- **Gift wheel** — a floating gift button opens a spin-to-win dialog; the code is saved as the pending promo and applied at the cart. The wheel never offers a used or expired code again.
+- **Collaborator program** — a public `/collaborate` page and application form, plus a dashboard where an approved collaborator sees their code, commission rate, delivered-order earnings and payouts.
+- **Share buttons** — one shared `ShareButtons` component (copy link, WhatsApp, Telegram, Facebook, X and the native share sheet on phones) on product, brand, category, ingredient, concern, routine and blog pages, with a GA4 `share` event.
+- **Chat widget** — a floating WhatsApp / Messenger button with a welcome window; the typed message and current page link open `wa.me`. Numbers and page URLs come from the site settings.
+- **Trust & policy pages** — supplier sourcing page ("how we choose suppliers"), shared trust signals on home, product, cart and checkout, a store-wide return policy, shipping policy (3–7 days) and a privacy policy that covers Google sign-in.
+- **Analytics through Google Tag Manager** — the code only pushes GA4-style events to the `dataLayer` (`lib/analytics.ts`: `view_item`, `add_to_cart`, `view_cart`, `begin_checkout`, `add_shipping_info`, `purchase`, `sign_up`, `search`, `share`, …). GA4, Google Ads, Meta Pixel and TikTok Pixel are tags inside GTM — an importable container lives in [`gtm/`](gtm). `purchase` is de-duplicated per order and carries `user_data` (E.164 phone, first name); item ids use the backend SKU, matching the product feed. PostHog runs on the side, proxied through `/ingest` to avoid ad-blockers.
+- **AI-agent readiness** — publishes [`llms.txt`](public/llms.txt), registers in-browser **WebMCP tools** (`search_products`, `get_product_details`, `get_catalog_filters`, `get_cart`, `add_to_cart`, `navigate_to_page`), exposes a read-only **remote MCP server** at `/api/mcp` (`search_products`, `get_product_details`, `get_store_info`) described by `/.well-known/mcp/server-card.json`, and answers `Accept: text/markdown` with a Markdown rendering of the page.
+- **Performance tuning** — AVIF/WebP image pipeline with a 7-day image cache, product data served from Next's data cache, lazy-loaded lightbox / promo marquee / third-party widgets, streamed related products, legacy polyfills stripped, `standalone` output for slim deployments.
+- **One product card everywhere** — every product list (catalog, wishlist, home sections, routines, landing and blog pages) renders the same `ProductCard`, so a change is made once.
 
 ---
 
@@ -28,13 +37,14 @@ The customer-facing website for **Safsafah**, a skincare & beauty e-commerce sto
 | Area | Choice |
 |---|---|
 | Framework | Next.js 16 (App Router, middleware, route handlers), React 19 |
-| Language | TypeScript |
+| Language | TypeScript (no `any`, 0 lint errors) |
 | Styling | Tailwind CSS 4, Typography plugin, Framer Motion, Swiper |
-| State | Redux Toolkit (`auth`, `carts`, `products`, `wishlist`, `orders`, `addresses`, `beautyProfile` slices) |
-| i18n | i18next / react-i18next with `ar` and `en` resource bundles |
-| HTTP | Axios client with typed service modules |
+| State | Redux Toolkit (`auth`, `authModal`, `carts`, `products`, `wishlist`, `orders`, `addresses`, `beautyProfile` slices) |
+| i18n | i18next with `ar` and `en` namespaced bundles; a server-safe `getFixedT` for server components |
+| HTTP | Axios client with typed service modules and a server-side fetch layer |
 | Validation / env | Zod, `@t3-oss/env-core` |
-| Analytics | PostHog (client + server), GTM, Facebook Pixel |
+| Analytics | Google Tag Manager (dataLayer), PostHog (client + server) |
+| Testing | Node's built-in test runner (`node --test`) |
 | Deployment | `output: 'standalone'`, PM2 (`ecosystem.config.js`) |
 
 ---
@@ -45,8 +55,8 @@ The customer-facing website for **Safsafah**, a skincare & beauty e-commerce sto
 Browser ──► Next.js middleware ──► app/[locale]/…  (Server Components + metadata)
               │ locale redirect        │
               │ trailing-slash 301     ├─ components/   (UI, client islands)
-              │ x-locale / robots hdr  ├─ store/        (Redux Toolkit slices)
-                                       ├─ lib/api/      (Axios client + typed services)
+              │ Markdown negotiation   ├─ store/        (Redux Toolkit slices)
+              │ x-locale / robots hdr  ├─ lib/api/      (Axios client + typed services)
                                        └─ lib/seo.ts    (canonical, hreflang, noindex rules)
                                                 │
                                                 ▼
@@ -55,27 +65,36 @@ Browser ──► Next.js middleware ──► app/[locale]/…  (Server Compone
 
 ```
 app/
-├── [locale]/          Pages: catalog, product, category, brand(s), ingredient(s),
-│                      concern(s), blog, cart, checkout, orders, account, skin-quiz, landing/*
-├── api/               Route handlers
-├── sitemap*.xml/      Dynamic sitemap routes (store, ingredients, concerns)
+├── [locale]/          Pages: catalog, product, category, brand(s), ingredient(s), concern(s),
+│                      routine(s), blog, cart, checkout, orders, account, skin-quiz, collaborate,
+│                      collaborator, login/signup/forgot/reset-password, policies, landing/*
+├── api/               Route handlers: mcp (MCP server), markdown, brands
+├── sitemap*.xml/      Dynamic sitemaps: store, ingredients, concerns, routines
 └── robots.ts
-components/            header, footer, home, catalog, product_details, cart, quiz, ui, webmcp …
+components/            header, footer, home, catalog, product_details, products, cart, orders, auth,
+                       quiz, giftwheel, chat, share, trust, promo, landing, webmcp, ui …
 store/slices/          Redux state per domain
 lib/
 ├── api/               Axios client, services and server-side fetchers
 ├── seo.ts             SEO helpers (noindex rules, metadata)
-├── i18n*.ts           Locale helpers
+├── analytics.ts       dataLayer helpers (pushEcommerce, GA4 events)
+├── i18n-core.ts       Server-safe i18next instance (i18n.ts is the React-wired one)
 ├── webmcp.ts          WebMCP tool definitions for AI agents
-└── posthog-*.ts · gtmPurchase.ts · fbpixel.ts
-locales/{ar,en}/       Translation bundles
+├── routines*.ts       Routine normalizing, hub filters and add-to-cart helpers
+└── sitemap-*.ts       Retrying, all-or-nothing sitemap fetching
+locales/{ar,en}/       Translation bundles (common, catalog, productUi, landingShared, quiz, routines …)
+gtm/                   Importable GTM container + setup steps
+tests/                 Unit tests (quiz state, gift wheel, share, chat links, sitemap fetch, locale parity …)
 types/                 Shared API and domain types
 ```
 
 **Design notes**
-- SEO-critical pages are rendered on the server; interactive pieces (cart, filters, quiz) are client components.
-- Direction (`rtl`/`ltr`) is derived from the locale through a `useDir` hook and the root layout.
+- SEO-critical pages are rendered on the server; interactive pieces (cart, filters, quiz, wheel) are client components.
+- Direction (`rtl`/`ltr`) is derived from the locale through a `useDir` hook and the root layout; locale codes live in `lib/locale-codes.ts`.
 - The backend negotiates language through the `Accept-Language` header (`ar` / `en`).
+- **Never serve a partial sitemap** — sitemap routes are `force-dynamic`, retry every page of every source, and answer `503` + `no-store` + `Retry-After` if anything still fails, rather than caching a half-empty file.
+- Landing pages take price and availability from the backend and share their sections, SEO and cart logic; their copy sits in per-component `_data/*Copy.ts` files.
+- UI text lives in locale files (a parity test checks that `ar` and `en` have the same keys and that every `t('group.key')` exists).
 
 ---
 
@@ -95,12 +114,15 @@ npm run dev        # http://localhost:3000  → redirects to /ar
 | `NEXT_PUBLIC_API_TIMEOUT` | Request timeout in ms |
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL used for SEO and sitemaps |
 | `NEXT_PUBLIC_APP_NAME` / `NEXT_PUBLIC_APP_ENV` | App metadata |
+| `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | Enables "Continue with Google" (the button is hidden when empty) |
 
 ```bash
-npm run dev        # development server
-npm run build      # production build (webpack)
-npm start          # serve the production build
-npm run lint       # ESLint
+npm run dev             # development server (add ?debug_dl=1 to print dataLayer pushes)
+npm run build           # production build (webpack)
+npm start               # serve the production build
+npm run lint            # ESLint
+npm test                # unit tests
+npm run check:redirects # verify the redirect map
 ```
 
 ### Deployment
@@ -119,5 +141,6 @@ Builds to Next.js `standalone` output and runs under PM2 on port 3010 (see [ecos
 - Production SEO engineering on the App Router (redirect policy, hreflang, sitemaps, structured data)
 - Bilingual RTL/LTR UX with locale-aware routing and data
 - Typed API layer and predictable global state with Redux Toolkit
-- Analytics integration, performance tuning and deployment-ready builds
-- Forward-looking features such as `llms.txt` and WebMCP agent tools
+- GTM-driven analytics with a clean, tested dataLayer, plus performance tuning and deployment-ready builds
+- Conversion features: guest checkout, loyalty points, gift wheel, collaborator links, routines
+- Forward-looking features such as `llms.txt`, WebMCP tools, an MCP server and Markdown for agents
