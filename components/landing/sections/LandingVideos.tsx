@@ -47,7 +47,10 @@ function VideoCard({ video, lang }: { video: LandingVideoItem; lang: LandingLang
     video.kind === 'youtube'
       ? `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&playsinline=1`
       : `https://drive.google.com/file/d/${video.id}/preview`;
-  const poster = video.kind === 'youtube' ? `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg` : video.poster;
+  const poster =
+    video.kind === 'youtube'
+      ? `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`
+      : (video.poster ?? `https://drive.google.com/thumbnail?id=${video.id}&sz=w400`);
 
   return (
     <div className={`${vertical ? 'aspect-[9/16]' : 'aspect-video'} relative w-full overflow-hidden rounded-2xl bg-neutral-900`}>
@@ -89,11 +92,11 @@ export function LandingVideos({ lang, title, note, videos }: LandingVideosProps)
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-2xl sm:text-3xl font-black text-teal-900 text-balance">{pick(lang, title)}</h2>
         {note && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-neutral-600">{pick(lang, note)}</p>}
-        <div className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 md:grid md:grid-cols-3 md:overflow-visible">
+        <div className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3">
           {videos.map((video) => (
             <figure
               key={video.kind === 'file' ? video.src : video.id}
-              className={`${video.kind !== 'youtube' && video.vertical ? 'w-60' : 'w-[85%]'} shrink-0 snap-start md:w-auto`}
+              className={`${video.kind !== 'youtube' && video.vertical ? 'w-56 sm:w-60' : 'w-[85%] sm:w-96'} shrink-0 snap-start`}
             >
               <VideoCard video={video} lang={lang} />
               <figcaption className="mt-2 text-sm leading-relaxed text-neutral-700">

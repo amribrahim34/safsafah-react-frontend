@@ -20,8 +20,10 @@ import {
 } from '@/lib/landing-seo';
 import { isOrderable } from '@/lib/landing-offer';
 import {
+  COSRX_CREATOR_VIDEOS,
   COSRX_LANDING,
   COSRX_VIDEOS,
+  CREATOR_VIDEOS_COPY,
   FINAL_COPY,
   FIT_CONTENT,
   HERO_COPY,
@@ -60,6 +62,12 @@ export default async function CosrxSalicylicCleanserLandingPage({ params }: Land
         <LandingFitCheck lang={lang} content={FIT_CONTENT} />
         <LandingIngredientsPanel lang={lang} content={INGREDIENTS_CONTENT} />
         <LandingUsageSteps lang={lang} content={USAGE_CONTENT} />
+        <LandingVideos
+          lang={lang}
+          title={CREATOR_VIDEOS_COPY.title}
+          note={CREATOR_VIDEOS_COPY.note}
+          videos={COSRX_CREATOR_VIDEOS}
+        />
         <LandingVideos lang={lang} title={VIDEOS_COPY.title} note={VIDEOS_COPY.note} videos={COSRX_VIDEOS} />
         <LandingTestimonials
           reviews={COSRX_REVIEWS}

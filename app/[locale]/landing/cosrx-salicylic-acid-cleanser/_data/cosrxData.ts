@@ -276,11 +276,22 @@ export const USAGE_CONTENT: LandingUsageContent = {
 };
 
 /**
- * YouTube reviews, checked for embedding on 2026-12-20. They are independent creators: none is a
- * Safsafah customer or partner, so no caption may say so. Influencer clips from Safsafah's own
- * collaborators go first in the list, as `kind: 'drive'` (Google Drive "Anyone with the link"
- * file ID) or `kind: 'file'` (a file under /public/videos).
+ * The creator TikTok comes from Safsafah's Google Drive (shared as "Anyone with the link"; the ID
+ * is the part after /d/). It is vertical, and its content has not been reviewed by us, so the
+ * caption says only what it is. YouTube reviews were checked for embedding on 2026-12-20. None of
+ * these creators is a Safsafah customer, so no caption may call them one.
  */
+export const COSRX_CREATOR_VIDEOS: LandingVideoItem[] = [
+  {
+    kind: 'drive',
+    id: '1ffnQt8dUCI6nj9lGrgZsOjlAbB0qDR9k',
+    poster: '/videos/posters/ofelia_skincare.jpg',
+    vertical: true,
+    creator: '@ofelia_skincare · TikTok',
+    caption: { ar: 'تجربتها مع الغسول على تيك توك.', en: 'Their experience with the cleanser, from TikTok.' },
+  },
+];
+
 export const COSRX_VIDEOS: LandingVideoItem[] = [
   {
     kind: 'youtube',
@@ -304,6 +315,14 @@ export const COSRX_VIDEOS: LandingVideoItem[] = [
     caption: { ar: 'إزاي تستخدميه خطوة بخطوة (بالإنجليزي).', en: 'How to use it, step by step.' },
   },
 ];
+
+export const CREATOR_VIDEOS_COPY = {
+  title: { ar: 'صانعة محتوى جرّبت الغسول', en: 'A creator tries the cleanser' },
+  note: {
+    ar: 'فيديو من تيك توك. الرأي رأيها، والنتيجة بتختلف من بشرة لبشرة.',
+    en: 'A video from TikTok. The opinion is theirs, and results vary from skin to skin.',
+  },
+};
 
 export const VIDEOS_COPY = {
   title: { ar: 'شوفي مراجعات حقيقية قبل ما تطلبي', en: 'Watch real reviews before you order' },

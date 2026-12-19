@@ -295,11 +295,32 @@ export const USAGE_CONTENT: LandingUsageContent = {
 };
 
 /**
- * YouTube reviews, checked for embedding on 2026-12-20. They are independent creators: none is a
- * Safsafah customer or partner, so no caption may say so. Influencer clips from Safsafah's own
- * collaborators go first in the list, as `kind: 'drive'` (Google Drive "Anyone with the link"
- * file ID) or `kind: 'file'` (a file under /public/videos).
+ * Videos in two strips. Creator TikToks come from Safsafah's Google Drive folder "Anua videos"
+ * (every file shared as "Anyone with the link"; the ID is the part after /d/). They are
+ * vertical. We have not shown their content to a reviewer: captions say only what they are.
+ * YouTube reviews were checked for embedding on 2026-12-20. None of these creators is a Safsafah
+ * customer, so no caption may call them one.
  */
+const tiktok = (id: string, handle: string): LandingVideoItem => ({
+  kind: 'drive',
+  id,
+  // A saved still, so the strip never waits on Google's thumbnail service.
+  poster: `/videos/posters/${handle}.jpg`,
+  vertical: true,
+  creator: `@${handle} · TikTok`,
+  caption: { ar: 'تجربتها مع السيروم على تيك توك.', en: 'Their experience with the serum, from TikTok.' },
+});
+
+export const ANUA_CREATOR_VIDEOS: LandingVideoItem[] = [
+  tiktok('1DXZsBxsgRMNfR8lQUSE9Pa4rxRNEVAbc', 'enjyelmasryy'),
+  tiktok('1dI6T51KGe4JWWTnpG8Dqbtm14AGg-00R', 'kamimeii'),
+  tiktok('1qyIvKSNKPFbg_5g86PuYAGnV_wxxG_vq', 'mariamelgameel'),
+  tiktok('1zfpB5MuYm8nXZ3r-ojBcZmCZF1vqJY1c', 'rawhankhaled'),
+  tiktok('1qaTgG1Hcz5wBqR0QoqGNuRDzWRbkmIkf', 'shahedhakie0'),
+  tiktok('1PN1HxrxkYCtreznk6c72S6vsvJQ43IDA', 'sophi_papaya'),
+  tiktok('1MPEwS53_4fi7WOOCsrRBVDxVq4yld5xF', 'yourfavdouaa'),
+];
+
 export const ANUA_VIDEOS: LandingVideoItem[] = [
   {
     kind: 'youtube',
@@ -323,6 +344,14 @@ export const ANUA_VIDEOS: LandingVideoItem[] = [
     caption: { ar: 'تجربة ومراجعة للسيروم (بالإنجليزي).', en: 'A trial and review of the serum.' },
   },
 ];
+
+export const CREATOR_VIDEOS_COPY = {
+  title: { ar: 'صنّاع محتوى جرّبوا السيروم', en: 'Creators try the serum' },
+  note: {
+    ar: 'فيديوهات من تيك توك. الآراء بتاعتهم، والنتيجة بتختلف من بشرة لبشرة.',
+    en: 'Videos from TikTok. The opinions are theirs, and results vary from skin to skin.',
+  },
+};
 
 export const VIDEOS_COPY = {
   title: { ar: 'شوفي مراجعات حقيقية قبل ما تطلبي', en: 'Watch real reviews before you order' },

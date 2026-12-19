@@ -20,8 +20,10 @@ import {
 } from '@/lib/landing-seo';
 import { isOrderable } from '@/lib/landing-offer';
 import {
+  ANUA_CREATOR_VIDEOS,
   ANUA_LANDING,
   ANUA_VIDEOS,
+  CREATOR_VIDEOS_COPY,
   FINAL_COPY,
   FIT_CONTENT,
   GREEN_THEME,
@@ -60,6 +62,12 @@ export default async function AnuaAzelaicSerumLandingPage({ params }: LandingPag
         <LandingFitCheck lang={lang} content={FIT_CONTENT} />
         <LandingIngredientsPanel lang={lang} content={INGREDIENTS_CONTENT} />
         <LandingUsageSteps lang={lang} content={USAGE_CONTENT} />
+        <LandingVideos
+          lang={lang}
+          title={CREATOR_VIDEOS_COPY.title}
+          note={CREATOR_VIDEOS_COPY.note}
+          videos={ANUA_CREATOR_VIDEOS}
+        />
         <LandingVideos lang={lang} title={VIDEOS_COPY.title} note={VIDEOS_COPY.note} videos={ANUA_VIDEOS} />
         <LandingTestimonials
           reviews={ANUA_REVIEWS}
