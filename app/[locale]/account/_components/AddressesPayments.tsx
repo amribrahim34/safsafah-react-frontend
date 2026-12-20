@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchAddresses } from '@/store/slices/addressesSlice';
+import { getLocalizedPath } from '@/lib/localized-path';
 import type { BrandConfig, AddressesTranslations } from './_types';
 
 interface AddressesPaymentsProps {
@@ -12,7 +13,7 @@ interface AddressesPaymentsProps {
   t: AddressesTranslations;
 }
 
-export default function AddressesPayments({ t }: AddressesPaymentsProps) {
+export default function AddressesPayments({ lang, t }: AddressesPaymentsProps) {
   const dispatch = useAppDispatch();
   const { addresses = [], isLoading, error } = useAppSelector(
     (state) => state.addresses || {}
@@ -56,7 +57,7 @@ export default function AddressesPayments({ t }: AddressesPaymentsProps) {
       )}
 
       <div className="mt-2 flex gap-2">
-        <Link href="/addresses" className="px-3 py-1.5 rounded-xl border text-sm">
+        <Link href={getLocalizedPath('/addresses', lang)} className="px-3 py-1.5 rounded-xl border text-sm">
           {t.manage}
         </Link>
       </div>

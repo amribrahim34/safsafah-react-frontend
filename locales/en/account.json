@@ -57,7 +57,29 @@
     "error": "Error loading addresses",
     "empty": "No saved addresses",
     "manage": "Manage addresses",
-    "fallback": "📍 Address"
+    "fallback": "📍 Address",
+    "page": {
+      "title": "My addresses",
+      "back": "Back to my account",
+      "add": "Add address",
+      "edit": "Edit",
+      "delete": "Delete",
+      "save": "Save address",
+      "saving": "Saving...",
+      "cancel": "Cancel",
+      "nameLabel": "Label (optional)",
+      "namePlaceholder": "Home, Work...",
+      "detailsLabel": "Address",
+      "detailsPlaceholder": "Governorate, area, street, building, floor, apartment",
+      "notesLabel": "Delivery notes (optional)",
+      "detailsRequired": "Please enter the address",
+      "saveError": "We could not save the address. Please try again.",
+      "deleteError": "We could not delete the address. Please try again.",
+      "confirmDelete": "Delete this address?",
+      "yes": "Yes, delete",
+      "no": "Keep it",
+      "loginMessage": "Sign in to manage your addresses."
+    }
   },
   "rewards": {
     "title": "Rewards & points",

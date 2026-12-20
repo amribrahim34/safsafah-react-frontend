@@ -9,13 +9,19 @@ import { get, post, put, patch, del, apiClient } from '../client';
 import type { ApiUserProfile } from '@/types/models/user';
 import type {
   User,
-  Address,
   AddressResponse,
   ApiResponse,
   UpdateProfileRequest,
   ChangePasswordRequest,
   NotificationPreferences,
 } from '@/types';
+
+/** What the address form sends. Only the details are required. */
+export interface AddressInput {
+  name?: string | null;
+  details: string;
+  notes?: string | null;
+}
 
 export const usersService = {
   /**
@@ -62,49 +68,37 @@ export const usersService = {
    */
   async getAddresses(): Promise<AddressResponse[]> {
     const response = await get<AddressResponse[]>('/profile/addresses');
-    // Backend returns addresses array directly, not wrapped in ApiResponse
-    return response as unknown as AddressResponse[];
+    // The backend wraps the list as { data: [...] } (an API resource collection).
+    return Array.isArray(response) ? response : (response?.data ?? []);
   },
 
   /**
-   * Adds a new address
+   * Saves a new address
    * @param address - Address data
    * @returns Created address
    */
-  async addAddress(address: Omit<Address, 'id'>): Promise<Address> {
-    const response = await post<Address>('/users/me/addresses', address);
+  async addAddress(address: AddressInput): Promise<AddressResponse> {
+    const response = await post<AddressResponse, AddressInput>('/profile/addresses', address);
     return response.data;
   },
 
   /**
    * Updates an existing address
    * @param addressId - The address ID
-   * @param address - Updated address data
+   * @param address - Fields to change
    * @returns Updated address
    */
-  async updateAddress(addressId: string, address: Partial<Address>): Promise<Address> {
-    const response = await put<Address>(`/users/me/addresses/${addressId}`, address);
+  async updateAddress(addressId: number, address: Partial<AddressInput>): Promise<AddressResponse> {
+    const response = await put<AddressResponse, Partial<AddressInput>>(`/profile/addresses/${addressId}`, address);
     return response.data;
   },
 
   /**
    * Deletes an address
    * @param addressId - The address ID to delete
-   * @returns Success response
    */
-  async deleteAddress(addressId: string): Promise<void> {
-    const response = await del<void>(`/users/me/addresses/${addressId}`);
-    return response.data;
-  },
-
-  /**
-   * Sets an address as default
-   * @param addressId - The address ID to set as default
-   * @returns Updated address
-   */
-  async setDefaultAddress(addressId: string): Promise<Address> {
-    const response = await post<Address>(`/users/me/addresses/${addressId}/set-default`);
-    return response.data;
+  async deleteAddress(addressId: number): Promise<void> {
+    await del<void>(`/profile/addresses/${addressId}`);
   },
 
   /**

@@ -52,7 +52,7 @@ export default function FooterBrand({ about, color, settings }: FooterBrandProps
       </div>
       <p className="mt-4 text-neutral-600 text-sm leading-relaxed">{about}</p>
       {settings && (
-        <div className="flex gap-1 mt-4">
+        <div className="flex gap-2 mt-4">
           {socials.map(
             ({ label, href, Icon }) =>
               href && (
@@ -62,9 +62,9 @@ export default function FooterBrand({ about, color, settings }: FooterBrandProps
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="hover:bg-neutral-200 rounded-full p-1.5 transition-colors"
+                  className="hover:bg-neutral-200 rounded-full p-2.5 transition-colors"
                 >
-                  <Icon className="w-5 h-5" style={{ color }} />
+                  <Icon className="w-8 h-8" style={{ color }} />
                 </a>
               ),
           )}

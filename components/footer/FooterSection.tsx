@@ -10,10 +10,10 @@ interface FooterSectionProps {
 }
 
 /**
- * A titled footer column. On mobile it collapses (open by default so the links stay visible and
- * crawlable); on desktop it is always open.
+ * A titled footer column. On mobile it starts collapsed (the links are still in the page, just
+ * hidden, so they stay crawlable); on desktop it is always open.
  */
-export default function FooterSection({ title, children, defaultOpen = true }: FooterSectionProps) {
+export default function FooterSection({ title, children, defaultOpen = false }: FooterSectionProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
   return (

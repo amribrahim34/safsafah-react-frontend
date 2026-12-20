@@ -18,6 +18,7 @@ export const NOINDEX_PATHS = new Set([
   '/forgot-password',
   '/reset-password',
   '/account',
+  '/addresses',
   '/orders',
   '/wallet-payment',
   '/quize',
