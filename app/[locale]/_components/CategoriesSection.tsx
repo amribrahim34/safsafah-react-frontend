@@ -1,7 +1,6 @@
-import Image from "next/image";
-import Link from "next/link";
 import { getHomeCategoriesServer } from "@/lib/api/server/home";
 import SectionHeader from "./SectionHeader";
+import CategoriesCarousel from "./CategoriesCarousel";
 import { env } from "@/config/env";
 import { getLocalizedPath } from '@/lib/localized-path';
 import { getFixedT } from '@/lib/i18n-helpers';
@@ -26,43 +25,22 @@ export default async function CategoriesSection({ lang }: { lang: 'ar' | 'en' })
   return (
     <section className="mx-auto px-4 py-4">
       <SectionHeader title={t('categoriesSection.shopByCategory')} titleSize="base" viewAllHref={getLocalizedPath('/catalog', lang)} viewAllText={t('categoriesSection.viewAll')} />
-      <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
-        {categories.map((category) => {
-          const categoryName = lang === "ar" ? category.nameAr : category.nameEn;
-          const imageUrl = getImageUrl(category.image);
+      <CategoriesCarousel
+        lang={lang}
+        label={t('categoriesSection.shopByCategory')}
+        noImageText={t('categoriesSection.noImage')}
+        items={categories.map((category) => {
           const categoryHref = category.slug
             ? `/category/${category.slug}`
             : `/catalog?categoryIds=${category.id}`;
-
-          return (
-            <Link
-              key={category.id}
-              href={getLocalizedPath(categoryHref, lang)}
-              className="relative rounded-2xl overflow-hidden border border-neutral-200 h-28 lg:h-44"
-            >
-              {imageUrl ? (
-                <Image
-                  src={imageUrl}
-                  alt={categoryName}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 33vw, 16vw"
-                />
-              ) : (
-                <div className="w-full h-44 bg-neutral-200 flex items-center justify-center">
-                  <span className="text-neutral-400">
-                    {t('categoriesSection.noImage')}
-                  </span>
-                </div>
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-              <div className="absolute bottom-3 inset-x-3 text-white font-semibold text-sm lg:text-lg">
-                {categoryName}
-              </div>
-            </Link>
-          );
+          return {
+            id: category.id,
+            name: lang === "ar" ? category.nameAr : category.nameEn,
+            href: getLocalizedPath(categoryHref, lang),
+            imageUrl: getImageUrl(category.image),
+          };
         })}
-      </div>
+      />
     </section>
   );
 }
