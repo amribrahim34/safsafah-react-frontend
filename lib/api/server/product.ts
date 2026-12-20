@@ -46,3 +46,25 @@ export const getProductReviewsServer = cache(async (productId: string | number):
     ['reviews'],
   );
 });
+
+const SIMILAR_REVALIDATE_SECONDS = 600;
+
+/**
+ * Products to show under a product page ("similar products"), best match first.
+ * Never throws: a failed request just means the section is left out of the page.
+ */
+export const getSimilarProductsServer = cache(
+  async (productId: string | number, limit = 10): Promise<Product[]> => {
+    try {
+      const json = (await fetchProductApi(
+        `/products/${productId}/similar?limit=${limit}`,
+        SIMILAR_REVALIDATE_SECONDS,
+        ['products'],
+      )) as { data?: Product[] } | Product[];
+      const list = Array.isArray(json) ? json : json.data;
+      return Array.isArray(list) ? list : [];
+    } catch {
+      return [];
+    }
+  },
+);

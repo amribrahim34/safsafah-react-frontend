@@ -94,7 +94,9 @@
   "productPage": {
     "siteName": "Safsafah | صفصافة",
     "home": "الرئيسية",
-    "breadcrumbLabel": "مسار التنقل"
+    "breadcrumbLabel": "مسار التنقل",
+    "similarProducts": "منتجات مشابهة",
+    "similarViewAll": "عرض الكل"
   },
   "giftWheel": {
     "launcher": "لف عجلة الهدايا",

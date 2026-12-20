@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { BRAND } from "@/content/brand";
 import { ApiException } from "@/lib/api/client";
@@ -20,6 +21,7 @@ import ProductDescription from "./_components/ProductDescription";
 import ProductHero from "./_components/ProductHero";
 import ProductJsonLd from "./_components/ProductJsonLd";
 import ProductPageClient from "./_components/ProductPageClient";
+import SimilarProducts from "./_components/SimilarProducts";
 import { ogLocaleFor } from '@/lib/locale-codes';
 
 // ─── Metadata ─────────────────────────────────────────────────────────────────
@@ -193,6 +195,10 @@ export default async function ProductPage({
       {/* Client chrome — analytics, reviews toggle, sticky bar, modals */}
       <ProductPageClient product={product} reviews={reviews} brand={BRAND} lang={lang} />
 
+      {/* Similar products come from their own request; stream them in so the page isn't held up. */}
+      <Suspense fallback={null}>
+        <SimilarProducts productId={product.id} brand={BRAND} lang={lang} />
+      </Suspense>
     </main>
   );
 }

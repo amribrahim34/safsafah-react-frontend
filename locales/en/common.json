@@ -94,7 +94,9 @@
   "productPage": {
     "siteName": "Safsafah",
     "home": "Home",
-    "breadcrumbLabel": "Breadcrumb"
+    "breadcrumbLabel": "Breadcrumb",
+    "similarProducts": "Similar products",
+    "similarViewAll": "View all"
   },
   "giftWheel": {
     "launcher": "Spin the gift wheel",
