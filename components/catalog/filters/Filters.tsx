@@ -31,6 +31,8 @@ export interface FilterState {
   setProductType: (productType: ProductType | '') => void;
   recommended: boolean;
   setRecommended: (recommended: boolean) => void;
+  inStockOnly: boolean;
+  setInStockOnly: (inStockOnly: boolean) => void;
 }
 
 interface BrandTokens {
@@ -59,10 +61,11 @@ export default function Filters({ lang, brandTokens, priceMin, priceMax, catalog
     skinConcernIds, setSkinConcernIds,
     productType, setProductType,
     recommended, setRecommended,
+    inStockOnly, setInStockOnly,
   } = state;
 
   const [open, setOpen] = useState({
-    brand: true, category: true, price: true, sale: true, recommended: true, tags: false,
+    availability: true, brand: true, category: true, price: true, sale: true, recommended: true, tags: false,
     productType: true, skinType: false, skinConcern: false, hairType: false, hairConcern: false,
   });
   const toggle = (k: keyof typeof open) => setOpen(o => ({ ...o, [k]: !o[k] }));
@@ -133,6 +136,20 @@ export default function Filters({ lang, brandTokens, priceMin, priceMax, catalog
           placeholder={t('filters.search')}
         />
       </div>
+
+      {/* Availability: first, so it is not buried under the long brand and category lists */}
+      <FilterGroup title={t('filters.availability')} open={open.availability} onToggle={() => toggle("availability")}>
+        <label className="flex items-center gap-2 cursor-pointer hover:bg-neutral-50 p-2 rounded transition-colors">
+          <input
+            type="checkbox"
+            checked={inStockOnly}
+            onChange={e => setInStockOnly(e.target.checked)}
+            className="rounded border-neutral-300 w-4 h-4 cursor-pointer"
+            style={{ accentColor: brandTokens.primary }}
+          />
+          <span className="text-sm">{t('filters.onlyInStock')}</span>
+        </label>
+      </FilterGroup>
 
       {/* Brand */}
       {catalogFilters.brands.length > 0 && (

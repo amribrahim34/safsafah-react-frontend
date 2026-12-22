@@ -28,7 +28,9 @@
     "min": "الحد الأدنى",
     "max": "الحد الأقصى",
     "onlyDiscounted": "خصومات فقط",
-    "onlyRecommended": "المنتجات الموصى بها فقط"
+    "onlyRecommended": "المنتجات الموصى بها فقط",
+    "availability": "التوفر",
+    "onlyInStock": "المنتجات المتوفرة فقط"
   },
   "filterPills": {
     "search": "بحث",
@@ -41,6 +43,7 @@
     "productType": "القسم",
     "recommended": "موصى به",
     "discountOnly": "خصومات فقط",
+    "inStockOnly": "المتوفر فقط",
     "egp": "ج.م"
   },
   "collectionControls": {

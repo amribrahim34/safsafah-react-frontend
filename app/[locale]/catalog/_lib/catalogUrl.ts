@@ -28,6 +28,7 @@ export interface CatalogUrlState {
   sortValue: string;
   recommended: boolean;
   onSale: boolean;
+  inStockOnly: boolean;
   priceRange: [number, number];
 }
 
@@ -49,6 +50,7 @@ export function parseCatalogUrl(params: URLSearchParams): CatalogUrlState {
   const sortOrder = params.get('sortOrder');
   const recommended = params.get('recommended') === 'true';
   const onSale = params.get('sale') === 'true';
+  const inStockOnly = params.get('inStock') === 'true';
 
   const brandIds = parseIds(params.get('brandIds'));
   const categoryIds = parseIds(params.get('categoryIds') || params.get('categoryId'));
@@ -70,6 +72,7 @@ export function parseCatalogUrl(params: URLSearchParams): CatalogUrlState {
       sortOrder: sortOrder as 'asc' | 'desc' | undefined,
       recommended: recommended ? true : undefined,
       sale: onSale ? true : undefined,
+      inStock: inStockOnly ? true : undefined,
     },
     searchQuery: searchQuery ?? '',
     brandIds,
@@ -80,6 +83,7 @@ export function parseCatalogUrl(params: URLSearchParams): CatalogUrlState {
     sortValue: sortBy || 'relevance',
     recommended,
     onSale,
+    inStockOnly,
     priceRange:
       minPrice || maxPrice
         ? [minPrice ? Number(minPrice) : 0, maxPrice ? Number(maxPrice) : 0]
@@ -99,6 +103,7 @@ export interface CatalogDraftFilters {
   priceRange: [number, number];
   recommended: boolean;
   onSale: boolean;
+  inStockOnly?: boolean;
 }
 
 /** The query string that applies the filter panel's values. */
@@ -119,6 +124,7 @@ export function buildCatalogQuery(draft: CatalogDraftFilters): string {
     maxPrice: hasPriceChanged ? validMax : undefined,
     recommended: draft.recommended || undefined,
     sale: draft.onSale || undefined,
+    inStock: draft.inStockOnly || undefined,
   };
 
   const params = new URLSearchParams();

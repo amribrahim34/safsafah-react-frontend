@@ -28,7 +28,9 @@
     "min": "Min",
     "max": "Max",
     "onlyDiscounted": "Only discounted",
-    "onlyRecommended": "Only recommended"
+    "onlyRecommended": "Only recommended",
+    "availability": "Availability",
+    "onlyInStock": "In-stock products only"
   },
   "filterPills": {
     "search": "Search",
@@ -41,6 +43,7 @@
     "productType": "Product Type",
     "recommended": "Recommended",
     "discountOnly": "Discount only",
+    "inStockOnly": "In stock only",
     "egp": "EGP"
   },
   "collectionControls": {

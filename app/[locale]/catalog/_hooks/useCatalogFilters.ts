@@ -42,6 +42,7 @@ export function useCatalogFilters(lang: Locale) {
   const [selectedProductType, setSelectedProductType] = useState(urlState.productType);
   const [onSale, setOnSale] = useState(urlState.onSale);
   const [recommended, setRecommended] = useState(urlState.recommended);
+  const [inStockOnly, setInStockOnly] = useState(urlState.inStockOnly);
   const [priceRange, setPriceRange] = useState<[number, number]>(urlState.priceRange);
   const [sortValue, setSortValue] = useState(urlState.sortValue);
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
@@ -60,6 +61,7 @@ export function useCatalogFilters(lang: Locale) {
     setSelectedProductType(urlState.productType);
     setOnSale(urlState.onSale);
     setRecommended(urlState.recommended);
+    setInStockOnly(urlState.inStockOnly);
     setPriceRange(urlState.priceRange);
     setSortValue(urlState.sortValue);
   }
@@ -136,6 +138,7 @@ export function useCatalogFilters(lang: Locale) {
         priceRange,
         recommended,
         onSale,
+        inStockOnly,
       })}`,
     );
   }, [
@@ -150,6 +153,7 @@ export function useCatalogFilters(lang: Locale) {
     priceRange,
     recommended,
     onSale,
+    inStockOnly,
   ]);
 
   const handleSortChange = useCallback(
@@ -183,6 +187,7 @@ export function useCatalogFilters(lang: Locale) {
         priceRange: urlState.priceRange,
         recommended: urlState.recommended,
         onSale: urlState.onSale,
+        inStockOnly: urlState.inStockOnly,
         ...overrides,
       });
       router.push(query ? `/${lang}/catalog?${query}` : `/${lang}/catalog`, { scroll: false });
@@ -279,6 +284,8 @@ export function useCatalogFilters(lang: Locale) {
       setProductType: setSelectedProductType,
       recommended,
       setRecommended,
+      inStockOnly,
+      setInStockOnly,
     }),
     [
       searchQuery,
@@ -291,6 +298,7 @@ export function useCatalogFilters(lang: Locale) {
       selectedSkinConcernIds,
       selectedProductType,
       recommended,
+      inStockOnly,
     ],
   );
 

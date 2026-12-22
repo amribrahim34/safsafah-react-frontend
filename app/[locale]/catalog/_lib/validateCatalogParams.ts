@@ -97,6 +97,12 @@ export function parseAndValidateCatalogParams(
     if (rawSale === 'true' || rawSale === '1') filters.sale = true;
   }
 
+  const rawInStock = firstValue(searchParams.inStock);
+  if (rawInStock !== undefined) {
+    if (!['true', 'false', '1', '0'].includes(rawInStock)) return null;
+    if (rawInStock === 'true' || rawInStock === '1') filters.inStock = true;
+  }
+
   const rawRecommended = firstValue(searchParams.recommended);
   if (rawRecommended !== undefined) {
     if (!['true', 'false', '1', '0'].includes(rawRecommended)) return null;

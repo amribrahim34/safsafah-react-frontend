@@ -161,6 +161,8 @@ export interface ProductFilters {
   sortOrder?: 'asc' | 'desc';
   recommended?: boolean;
   sale?: boolean;
+  /** Leaves sold-out products out. */
+  inStock?: boolean;
   /** Hair type and concern ids still go in skinTypeIds / skinConcernIds (they share tables). */
   productType?: ProductType;
 }

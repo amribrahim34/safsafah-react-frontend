@@ -80,6 +80,16 @@ test('buildCatalogQuery writes the productType only when one is chosen', () => {
   assert.equal(query.get('skinTypeIds'), '9');
 });
 
+test('the in-stock filter is off by default and survives a round trip through the URL', () => {
+  const off = parseCatalogUrl(new URLSearchParams(''));
+  assert.equal(off.inStockOnly, false);
+  assert.equal(off.baseFilters.inStock, undefined);
+
+  const on = parseCatalogUrl(new URLSearchParams(buildCatalogQuery({ ...draft, inStockOnly: true })));
+  assert.equal(on.inStockOnly, true);
+  assert.equal(on.baseFilters.inStock, true);
+});
+
 test('the quiz results link survives a round trip through the catalog URL', () => {
   const state = parseCatalogUrl(new URLSearchParams('productType=skin&skinTypeIds=2&skinConcernIds=4%2C7&recommended=true'));
   assert.equal(state.productType, 'skin');

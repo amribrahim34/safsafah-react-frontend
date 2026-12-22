@@ -105,6 +105,9 @@ export function buildFilterPills(
   if (filters.sale) {
     pills.push({ key: 'sale', label: t('filterPills.discountOnly'), value: true });
   }
+  if (filters.inStock) {
+    pills.push({ key: 'inStock', label: t('filterPills.inStockOnly'), value: true });
+  }
   if (filters.minPrice || filters.maxPrice) {
     const min = filters.minPrice || 0;
     const max = filters.maxPrice || DEFAULT_PRICE_RANGE[1];

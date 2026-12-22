@@ -50,6 +50,9 @@ export const productsService = {
     if (typeof params.sale === 'boolean') {
       params.sale = params.sale ? 1 : 0;
     }
+    if (typeof params.inStock === 'boolean') {
+      params.inStock = params.inStock ? 1 : 0;
+    }
     const response = (await get<Product[]>('/products', params)) as unknown as PaginatedProductsResponse;
 
     return {
