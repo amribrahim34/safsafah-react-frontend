@@ -5,6 +5,7 @@ import { BRAND } from "@/content/brand";
 import { ApiException } from "@/lib/api/client";
 import { getCategoriesTreeServer, resolveProductCategoryTrail } from "@/lib/api/server";
 import { getProductMedia } from "@/lib/product-media";
+import { getProductFaqs } from "@/lib/product-faqs";
 import { stripHtmlAndDecodeEntities } from "@/lib/seo";
 import { getFixedT } from "@/lib/i18n-helpers";
 import { redirectToCanonicalSlug } from "@/lib/redirect-canonical";
@@ -18,6 +19,7 @@ const getProductCached = getProductBySlugServer;
 // Page-scoped components
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import ProductDescription from "./_components/ProductDescription";
+import ProductFaq from "./_components/ProductFaq";
 import ProductHero from "./_components/ProductHero";
 import ProductJsonLd from "./_components/ProductJsonLd";
 import ProductPageClient from "./_components/ProductPageClient";
@@ -191,6 +193,8 @@ export default async function ProductPage({
         descriptionEn={product.descriptionEn}
         lang={lang}
       />
+
+      <ProductFaq faqs={getProductFaqs(product, lang)} lang={lang} />
 
       {/* Client chrome — analytics, reviews toggle, sticky bar, modals */}
       <ProductPageClient product={product} reviews={reviews} brand={BRAND} lang={lang} />

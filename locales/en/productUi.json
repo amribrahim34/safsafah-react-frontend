@@ -27,6 +27,9 @@
     "fullDetails": "Full Details",
     "productDescription": "Product Description"
   },
+  "productFaq": {
+    "title": "Frequently Asked Questions"
+  },
   "productMeta": {
     "ratings": "ratings",
     "sku": "SKU: ",

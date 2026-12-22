@@ -2,6 +2,7 @@ import { buildOfferShippingDetails, stripHtmlAndDecodeEntities } from "@/lib/seo
 import { buildReturnPolicy } from "@/lib/return-policy";
 import { getProductMedia } from "@/lib/product-media";
 import { parseProductVideoUrl } from "@/lib/product-video";
+import { getProductFaqs } from "@/lib/product-faqs";
 import type { Product, ProductCategory, ProductMedia } from "@/types/models/product";
 import type { LocalReview } from "../types";
 import { getFixedT } from '@/lib/i18n-helpers';
@@ -243,6 +244,7 @@ export function buildProductJsonLd({
   const categoryName =
     locale === "ar" ? leafCategory?.nameAr : leafCategory?.nameEn;
   const gtinFields = resolveProductGtin(product);
+  const faqs = getProductFaqs(product, locale);
 
   // ─── Reviews + rating ────────────────────────────────────────────────────
   // Google requires a POSITIVE ratingValue/reviewCount for AggregateRating —
@@ -375,6 +377,18 @@ export function buildProductJsonLd({
         ...(productVideoObject ? { video: productVideoObject } : {}),
       },
       breadcrumb,
+      ...(faqs.length
+        ? [
+            {
+              "@type": "FAQPage",
+              mainEntity: faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: { "@type": "Answer", text: faq.answer },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 }

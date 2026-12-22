@@ -27,6 +27,9 @@
     "fullDetails": "التفاصيل الكاملة",
     "productDescription": "وصف المنتج"
   },
+  "productFaq": {
+    "title": "الأسئلة الشائعة"
+  },
   "productMeta": {
     "ratings": "تقييم",
     "sku": "رمز المنتج: ",

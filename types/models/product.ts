@@ -57,6 +57,11 @@ export interface ProductCareConcern {
   is_indexable?: boolean | null;
 }
 
+export interface ProductFaq {
+  question: string;
+  answer: string;
+}
+
 export interface Product {
   id: number;
   slugAr?: string;
@@ -65,6 +70,9 @@ export interface Product {
   nameEn: string;
   descriptionAr?: string;
   descriptionEn?: string;
+  /** Sent for a single product only, not in listings. */
+  faqsAr?: ProductFaq[] | null;
+  faqsEn?: ProductFaq[] | null;
   category?: ProductCategory;
   categories?: ProductCategory[];
   brand: ProductBrand;
