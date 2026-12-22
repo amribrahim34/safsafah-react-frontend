@@ -73,6 +73,10 @@ export interface Product {
   /** Sent for a single product only, not in listings. */
   faqsAr?: ProductFaq[] | null;
   faqsEn?: ProductFaq[] | null;
+  /** The Arabic <title> built from the short names; null until both are saved. */
+  seoTitleAr?: string | null;
+  seoNameEn?: string | null;
+  metaDescriptionAr?: string | null;
   category?: ProductCategory;
   categories?: ProductCategory[];
   brand: ProductBrand;

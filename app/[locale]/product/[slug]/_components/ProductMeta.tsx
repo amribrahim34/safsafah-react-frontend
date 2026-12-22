@@ -66,7 +66,14 @@ export default function ProductMeta({ product, brand, lang, reviews = [] }: Prod
       )}
 
       <div className="flex items-start justify-between gap-3">
-        <h1 className="min-w-0 text-2xl md:text-3xl font-extrabold leading-snug md:leading-snug">{title}</h1>
+        <div className="min-w-0">
+          <h1 className="text-2xl md:text-3xl font-extrabold leading-snug md:leading-snug">{title}</h1>
+          {lang === "ar" && product.seoNameEn && (
+            <p className="mt-1 text-sm text-neutral-500">
+              <bdi lang="en">{product.seoNameEn}</bdi>
+            </p>
+          )}
+        </div>
         <ShareButtons variant="menu" title={title ?? ""} locale={lang} className="mt-1 flex-shrink-0" />
       </div>
 

@@ -6,6 +6,7 @@ import { ApiException } from "@/lib/api/client";
 import { getCategoriesTreeServer, resolveProductCategoryTrail } from "@/lib/api/server";
 import { getProductMedia } from "@/lib/product-media";
 import { getProductFaqs } from "@/lib/product-faqs";
+import { buildMetaDescription } from "@/lib/meta-description";
 import { stripHtmlAndDecodeEntities } from "@/lib/seo";
 import { getFixedT } from "@/lib/i18n-helpers";
 import { redirectToCanonicalSlug } from "@/lib/redirect-canonical";
@@ -46,8 +47,13 @@ export async function generateMetadata({
       : `Shop ${title || 'this product'} at Safsafah. Premium beauty and skincare products.`;
 
     const rawDesc = locale === "ar" ? product.descriptionAr : product.descriptionEn;
-    const cleanDesc = stripHtmlAndDecodeEntities(rawDesc).slice(0, 155).trim();
-    const description = cleanDesc || fallbackDesc;
+    const cleanDesc = stripHtmlAndDecodeEntities(rawDesc);
+    const description =
+      locale === "ar"
+        ? product.metaDescriptionAr?.trim() || buildMetaDescription(cleanDesc) || fallbackDesc
+        : cleanDesc.slice(0, 155).trim() || fallbackDesc;
+    // Already carries the brand suffix when it fits, so the layout template must not add one.
+    const seoTitle = locale === "ar" ? product.seoTitleAr?.trim() : undefined;
 
     const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://safsafah.com").replace(/\/+$/, "");
     const arSlug = product.slugAr?.trim() || slug;
@@ -61,7 +67,7 @@ export async function generateMetadata({
       "";
 
     return {
-      title: title ?? undefined,
+      title: seoTitle ? { absolute: seoTitle } : title,
       description: description ?? undefined,
       alternates: {
         canonical: productUrl,
