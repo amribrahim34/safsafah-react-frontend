@@ -34,6 +34,8 @@ export function LandingGallery({ images, lang, badges }: LandingGalleryProps) {
   const t = getFixedT(lang, 'landingShared');
 
   const currentImage = images[activeIndex] || images[0];
+  // Past six photos a side rail runs taller than the image, so phones get a swipeable row under it.
+  const manyImages = images.length > 6;
 
   const openLightbox = () => {
     setLightboxRequested(true);
@@ -75,10 +77,10 @@ export function LandingGallery({ images, lang, badges }: LandingGalleryProps) {
   }));
 
   return (
-    <div className="w-full select-none flex flex-row items-start gap-2 sm:flex-col sm:items-stretch sm:gap-0">
+    <div className={`w-full select-none flex gap-2 sm:flex-col sm:items-stretch sm:gap-0 ${manyImages ? 'flex-col' : 'flex-row items-start'}`}>
       {/* Main Image Container */}
       <div
-        className="flex-1 min-w-0 relative group bg-gradient-to-b from-stone-50 via-white to-neutral-50 rounded-2xl sm:rounded-3xl overflow-hidden border border-neutral-100 shadow-sm transition-all duration-300 hover:shadow-md"
+        className={`${manyImages ? '' : 'flex-1'} min-w-0 relative group bg-gradient-to-b from-stone-50 via-white to-neutral-50 rounded-2xl sm:rounded-3xl overflow-hidden border border-neutral-100 shadow-sm transition-all duration-300 hover:shadow-md`}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
@@ -184,7 +186,9 @@ export function LandingGallery({ images, lang, badges }: LandingGalleryProps) {
       {/* Thumbnails Strip: Vertical side rail on mobile, grid underneath on sm+ */}
       {images.length > 1 && (
         <div
-          className={`flex flex-col gap-2 w-16 min-[420px]:w-[72px] shrink-0 sm:mt-3 sm:w-full sm:grid sm:gap-3 ${
+          className={`flex gap-2 shrink-0 sm:mt-3 sm:w-full sm:grid sm:gap-3 sm:overflow-visible ${
+            manyImages ? 'w-full overflow-x-auto p-1' : 'flex-col w-16 min-[420px]:w-[72px]'
+          } ${
             images.length === 2
               ? 'sm:grid-cols-2 sm:max-w-xs sm:mx-auto'
               : images.length >= 4
@@ -199,7 +203,7 @@ export function LandingGallery({ images, lang, badges }: LandingGalleryProps) {
                 key={img.id}
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                className={`relative w-full aspect-square rounded-xl sm:rounded-2xl overflow-hidden border-2 transition-all duration-200 text-start group/thumb ${
+                className={`relative ${manyImages ? 'w-16 shrink-0 sm:w-full' : 'w-full'} aspect-square rounded-xl sm:rounded-2xl overflow-hidden border-2 transition-all duration-200 text-start group/thumb ${
                   isSelected
                     ? 'border-teal-700 ring-2 ring-teal-700/20 shadow-sm scale-[1.02]'
                     : 'border-neutral-200 hover:border-neutral-300 opacity-70 hover:opacity-100'

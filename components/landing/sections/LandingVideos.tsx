@@ -10,8 +10,11 @@ export type LandingVideoItem = {
   caption: Bilingual;
   /** Who made it, shown under the caption. */
   creator: string;
+  /** The original post. When given, the creator's name links to it. */
+  creatorUrl?: string;
 } & (
-  | { kind: 'youtube'; id: string; title: string }
+  // `start` is the second the product comes up, in a video that covers more than one.
+  | { kind: 'youtube'; id: string; title: string; start?: number }
   // A file in /public, e.g. an influencer clip.
   | { kind: 'file'; src: string; poster: string; vertical?: boolean }
   // A file shared on Google Drive ("Anyone with the link"): its ID is the part after /d/.
@@ -45,7 +48,7 @@ function VideoCard({ video, lang }: { video: LandingVideoItem; lang: LandingLang
   const label = video.kind === 'youtube' ? video.title : pick(lang, video.caption);
   const src =
     video.kind === 'youtube'
-      ? `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&playsinline=1`
+      ? `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&playsinline=1${video.start ? `&start=${video.start}` : ''}`
       : `https://drive.google.com/file/d/${video.id}/preview`;
   const poster =
     video.kind === 'youtube'
@@ -102,7 +105,13 @@ export function LandingVideos({ lang, title, note, videos }: LandingVideosProps)
               <figcaption className="mt-2 text-sm leading-relaxed text-neutral-700">
                 {pick(lang, video.caption)}
                 <span className="mt-0.5 block text-xs text-neutral-500" dir="auto">
-                  {video.creator}
+                  {video.creatorUrl ? (
+                    <a href={video.creatorUrl} target="_blank" rel="noopener noreferrer nofollow" className="underline underline-offset-2 hover:text-neutral-800">
+                      {video.creator}
+                    </a>
+                  ) : (
+                    video.creator
+                  )}
                 </span>
               </figcaption>
             </figure>
