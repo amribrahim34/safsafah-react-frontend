@@ -163,7 +163,7 @@ export function buildLandingJsonLd(config: LandingPageConfig<LandingProductBase>
       availability: product.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       itemCondition: 'https://schema.org/NewCondition',
       hasMerchantReturnPolicy: buildReturnPolicy(),
-      shippingDetails: buildOfferShippingDetails(),
+      shippingDetails: buildOfferShippingDetails(product.price),
       seller: { '@type': 'Organization', name: 'Safsafah', url: base },
     },
     // No aggregateRating or review here on purpose: the ratings shown on these pages were collected

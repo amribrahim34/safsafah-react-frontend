@@ -355,9 +355,7 @@ export function buildProductJsonLd({
             url: siteUrl,
           },
           hasMerchantReturnPolicy: buildReturnPolicy(),
-          // Reference the organization-level Egypt-only ShippingService via @id
-          // (50 EGP under 2,000 EGP, free 2,000+ EGP, 0–1 day handling, 3–7 day transit).
-          shippingDetails: buildOfferShippingDetails(),
+          shippingDetails: buildOfferShippingDetails(product.finalPrice ?? product.price),
         },
         ...(hasRating
           ? {

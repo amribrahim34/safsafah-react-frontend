@@ -1,6 +1,11 @@
 import type { Metadata } from 'next';
 import type { SiteSettings } from '@/lib/api/services/settings.service';
 import { buildReturnPolicy } from './return-policy';
+import {
+  buildOfferShippingDetails as buildShippingDetails,
+  EGYPT_STANDARD_SHIPPING_FEE,
+  EGYPT_FREE_SHIPPING_THRESHOLD,
+} from './offer-shipping';
 import { HANDLING_DAYS, TRANSIT_DAYS, TOTAL_DELIVERY_DAYS } from './shipping-times';
 
 const BASE_URL =
@@ -194,8 +199,6 @@ export const EGYPT_SHIPPING_SERVICE_ID = `${BASE_URL}#egypt_standard_shipping`;
 
 const EGYPT_COUNTRY_CODE = 'EG';
 const EGYPT_CURRENCY = 'EGP';
-const EGYPT_STANDARD_SHIPPING_FEE = 50;
-const EGYPT_FREE_SHIPPING_THRESHOLD = 2000;
 
 const EGYPT_HANDLING_DAYS = [
   'https://schema.org/Sunday',
@@ -285,17 +288,9 @@ function buildEgyptShippingService() {
   };
 }
 
-/**
- * Builds an OfferShippingDetails reference pointing to the organization-wide
- * Egypt-only ShippingService via `@id` per Google Merchant Listing guidelines.
- */
-export function buildOfferShippingDetails() {
-  return {
-    '@type': 'OfferShippingDetails',
-    hasShippingService: {
-      '@id': EGYPT_SHIPPING_SERVICE_ID,
-    },
-  };
+/** OfferShippingDetails for a product offer priced at `price` EGP. */
+export function buildOfferShippingDetails(price: number) {
+  return buildShippingDetails(price, HANDLING_DAYS, TRANSIT_DAYS);
 }
 
 /**
@@ -343,7 +338,7 @@ export function buildOrganizationJsonLd(settings: SiteSettings) {
       name: 'Egypt',
     },
     hasShippingService: buildEgyptShippingService(),
-    hasMerchantReturnPolicy: buildReturnPolicy(),
+    hasMerchantReturnPolicy: { ...buildReturnPolicy(), returnPolicyCountry: EGYPT_COUNTRY_CODE },
   };
 }
 
