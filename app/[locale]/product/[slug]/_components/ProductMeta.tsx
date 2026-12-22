@@ -39,6 +39,7 @@ export default function ProductMeta({ product, brand, lang, reviews = [] }: Prod
     Number.isFinite(rating) &&
     rating > 0;
   const sku = product.sku?.trim();
+  const gtin = product.gtin?.trim();
 
   const priceFmt = new Intl.NumberFormat(
     intlLocaleFor(lang === "ar"),
@@ -117,6 +118,12 @@ export default function ProductMeta({ product, brand, lang, reviews = [] }: Prod
       {sku && (
         <div className="mt-2 text-xs text-neutral-500">
           {t('productMeta.sku')}{sku}
+        </div>
+      )}
+
+      {gtin && (
+        <div className={`${sku ? "mt-1" : "mt-2"} text-xs text-neutral-500`}>
+          {t('productMeta.gtin')}{gtin}
         </div>
       )}
 

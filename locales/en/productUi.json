@@ -30,6 +30,7 @@
   "productMeta": {
     "ratings": "ratings",
     "sku": "SKU: ",
+    "gtin": "GTIN: ",
     "inStock": "In stock",
     "outOfStock": "Out of stock"
   },

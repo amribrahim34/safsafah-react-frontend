@@ -30,6 +30,7 @@
   "productMeta": {
     "ratings": "تقييم",
     "sku": "رمز المنتج: ",
+    "gtin": "الباركود (GTIN): ",
     "inStock": "متوفر",
     "outOfStock": "غير متوفر"
   },
