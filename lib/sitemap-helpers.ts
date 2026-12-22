@@ -171,17 +171,6 @@ const staticRoutes: {
   { path: '/privacy-policy', lastModified: '2026-12-12T00:00:00.000Z', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/collaborate', lastModified: '2026-12-11T00:00:00.000Z', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/how-we-choose-suppliers', lastModified: '2026-12-11T00:00:00.000Z', changeFrequency: 'monthly', priority: 0.5 },
-  { path: '/landing/beauty-of-joseon-relief-sun-aqua-fresh', lastModified: '2026-11-25T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/landing/dr-althea-345-relief-cream', lastModified: '2026-11-25T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/landing/cicaplast-baume-b5', lastModified: '2026-11-25T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/landing/vichy-normaderm', lastModified: '2026-11-25T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/landing/karseell-purple-hair-mask', lastModified: '2026-12-14T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/landing/tetra-glow', lastModified: '2026-11-25T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/landing/anua-azelaic-acid-serum', lastModified: '2026-12-20T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/landing/cosrx-salicylic-acid-cleanser', lastModified: '2026-12-20T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/landing/medicube-deep-vita-c-pad', lastModified: '2026-12-22T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/landing/cerave-moisturizing-cream', lastModified: '2026-12-22T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/landing/bioderma-sebium-hydra', lastModified: '2026-12-22T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
 ];
 
 // ─── Fetchers with production fallback ────────────────────────────────────────
