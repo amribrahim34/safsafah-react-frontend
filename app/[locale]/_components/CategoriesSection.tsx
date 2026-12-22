@@ -4,6 +4,7 @@ import CategoriesCarousel from "./CategoriesCarousel";
 import { env } from "@/config/env";
 import { getLocalizedPath } from '@/lib/localized-path';
 import { getFixedT } from '@/lib/i18n-helpers';
+import { localizedName } from '@/lib/localized-name';
 
 export default async function CategoriesSection({ lang }: { lang: 'ar' | 'en' }) {
   const t = getFixedT(lang, 'common');
@@ -35,7 +36,7 @@ export default async function CategoriesSection({ lang }: { lang: 'ar' | 'en' })
             : `/catalog?categoryIds=${category.id}`;
           return {
             id: category.id,
-            name: lang === "ar" ? category.nameAr : category.nameEn,
+            name: localizedName(category, lang),
             href: getLocalizedPath(categoryHref, lang),
             imageUrl: getImageUrl(category.image),
           };

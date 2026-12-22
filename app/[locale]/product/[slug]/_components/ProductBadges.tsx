@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Product } from '@/types/models/product';
 import { getFixedT } from '@/lib/i18n-helpers';
+import { localizedName } from '@/lib/localized-name';
 
 interface ProductBadgesProps {
   product: Product;
@@ -67,7 +68,7 @@ export default function ProductBadges({ product, lang }: ProductBadgesProps) {
           label={t('productBadges.activeIngredients')}
         >
           {activeIngredients!.map((ingredient) => {
-            const label = locale === 'ar' ? ingredient.nameAr : ingredient.nameEn;
+            const label = localizedName(ingredient, locale);
             const isIndexable =
               (ingredient.isIndexable ?? ingredient.is_indexable) === true;
             const slug = resolveItemSlug(ingredient, locale);
@@ -115,10 +116,7 @@ export default function ProductBadges({ product, lang }: ProductBadgesProps) {
               );
             }
 
-            const label =
-              (locale === 'ar' ? concern.nameAr : concern.nameEn) ||
-              concern.nameEn ||
-              concern.nameAr;
+            const label = localizedName(concern, locale);
             const isIndexable =
               (concern.isIndexable ?? concern.is_indexable) === true;
             const slug = resolveItemSlug(concern, locale);
@@ -157,7 +155,7 @@ export default function ProductBadges({ product, lang }: ProductBadgesProps) {
               key={skinType.id}
               className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-neutral-100 text-neutral-700 border border-neutral-200"
             >
-              {locale === 'ar' ? skinType.nameAr : skinType.nameEn}
+              {localizedName(skinType, locale)}
             </span>
           ))}
         </BadgeSection>

@@ -3,6 +3,7 @@
 import { RotateCcw, SlidersHorizontal } from 'lucide-react';
 import { getFixedT } from '@/lib/i18n-helpers';
 import type { FilterOption } from '@/types/api/catalog-filters.types';
+import { localizedName } from '@/lib/localized-name';
 
 interface BrandTokens {
   primary: string;
@@ -43,7 +44,7 @@ interface ChipFilterRowProps {
 const SKELETON_WIDTHS = ['w-14', 'w-20', 'w-24', 'w-16', 'w-20'];
 
 const getOptionLabel = (option: FilterOption, isRTL: boolean): string =>
-  (isRTL ? option.nameAr || option.name_ar : option.nameEn || option.name_en) ?? '';
+  localizedName(option, isRTL ? 'ar' : 'en');
 
 /** Single horizontal scroll strip of filter chips with an "All" reset pill. */
 const ChipFilterRow = ({

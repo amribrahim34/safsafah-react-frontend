@@ -5,6 +5,7 @@ import SectionHeader from "./SectionHeader";
 import { env } from "@/config/env";
 import { getLocalizedPath } from '@/lib/localized-path';
 import { getFixedT } from '@/lib/i18n-helpers';
+import { localizedName } from '@/lib/localized-name';
 
 export default async function BrandsSection({ lang }: { lang: 'ar' | 'en' }) {
   const t = getFixedT(lang, 'common');
@@ -28,7 +29,7 @@ export default async function BrandsSection({ lang }: { lang: 'ar' | 'en' }) {
       <SectionHeader title={t('brandsSection.shopByBrand')} viewAllHref={getLocalizedPath('/brands', lang)} viewAllText={t('brandsSection.viewAll')} titleSize="base" />
       <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
         {brands.map((brand) => {
-          const brandName = lang === "ar" ? brand.nameAr : brand.nameEn;
+          const brandName = localizedName(brand, lang);
           const logoUrl = getImageUrl(brand.logo);
           const brandHref = brand.slug
             ? `/brand/${brand.slug}`

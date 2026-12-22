@@ -6,6 +6,7 @@ import { getProductFaqs } from "@/lib/product-faqs";
 import type { Product, ProductCategory, ProductMedia } from "@/types/models/product";
 import type { LocalReview } from "../types";
 import { getFixedT } from '@/lib/i18n-helpers';
+import { localizedName } from '@/lib/localized-name';
 
 const MAX_JSONLD_IMAGES = 10;
 
@@ -242,7 +243,7 @@ export function buildProductJsonLd({
       : resolveInlineCategoryChain(primaryCategory, product.categories);
   const leafCategory = resolvedCategories[resolvedCategories.length - 1] ?? primaryCategory;
   const categoryName =
-    locale === "ar" ? leafCategory?.nameAr : leafCategory?.nameEn;
+    leafCategory ? localizedName(leafCategory, locale) : undefined;
   const gtinFields = resolveProductGtin(product);
   const faqs = getProductFaqs(product, locale);
 
@@ -292,7 +293,7 @@ export function buildProductJsonLd({
   );
 
   const categoryBreadcrumbItems = resolvedCategories.map((cat, idx) => {
-    const catName = (locale === "ar" ? cat.nameAr : cat.nameEn)?.trim() || cat.nameEn || cat.nameAr;
+    const catName = localizedName(cat, locale);
     const catUrl = cat.slug
       ? `${siteUrl}/${locale}/category/${cat.slug}`
       : `${siteUrl}/${locale}/catalog?categoryIds=${cat.id}`;

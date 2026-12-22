@@ -4,6 +4,7 @@ import type {
   FilterOptionItem,
 } from '@/types/api/collection.types';
 import { getFixedT } from '@/lib/i18n-helpers';
+import { localizedName } from '@/lib/localized-name';
 
 export interface CheckboxOption {
   id: number;
@@ -29,7 +30,7 @@ export function dedupeOptionsById(items: FilterOptionItem[]): FilterOptionItem[]
 
 /** Turns plain option items into checkbox rows with a label for the current language. */
 export function toCheckboxOptions(items: FilterOptionItem[], isAr: boolean): CheckboxOption[] {
-  return items.map((item) => ({ id: item.id, label: isAr ? item.nameAr : item.nameEn }));
+  return items.map((item) => ({ id: item.id, label: localizedName(item, isAr ? 'ar' : 'en') }));
 }
 
 /** Parents followed by their children, skipping children that also appear at the top level. */
@@ -46,11 +47,11 @@ export function flattenCategoryOptions(categories: FilterOptionItem[], isAr: boo
   for (const cat of categories) {
     if (nestedChildIds.has(cat.id) || seenIds.has(cat.id)) continue;
     seenIds.add(cat.id);
-    result.push({ id: cat.id, label: isAr ? cat.nameAr : cat.nameEn, isChild: false });
+    result.push({ id: cat.id, label: localizedName(cat, isAr ? 'ar' : 'en'), isChild: false });
     for (const child of cat.children ?? []) {
       if (seenIds.has(child.id)) continue;
       seenIds.add(child.id);
-      result.push({ id: child.id, label: isAr ? child.nameAr : child.nameEn, isChild: true });
+      result.push({ id: child.id, label: localizedName(child, isAr ? 'ar' : 'en'), isChild: true });
     }
   }
   return result;
@@ -120,7 +121,7 @@ export function buildActivePills({
   };
   const optionLabel = (items: FilterOptionItem[]) => (id: number) => {
     const match = items.find((item) => item.id === id);
-    return match ? (isAr ? match.nameAr : match.nameEn) : undefined;
+    return match ? localizedName(match, isAr ? 'ar' : 'en') : undefined;
   };
 
   if (mode === 'category') {

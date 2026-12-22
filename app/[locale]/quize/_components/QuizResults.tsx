@@ -18,6 +18,7 @@ import { useQuizMatches } from '../_hooks/useQuizMatches';
 import { useQuizText } from '../_hooks/useQuizText';
 import RoutineMatches from './RoutineMatches';
 import StickyBar from './StickyBar';
+import { localizedName } from '@/lib/localized-name';
 
 interface QuizResultsProps {
   form: QuizFormData;
@@ -39,7 +40,7 @@ export default function QuizResults({ form, options, saved, onRetake }: QuizResu
   const { matches, retry } = useQuizMatches(form, saved, withProductType);
   const isHair = activeBranch(form) === 'hair';
 
-  const name = (item: { nameAr: string; nameEn: string }) => (lang === 'ar' ? item.nameAr : item.nameEn);
+  const name = (item: { nameAr: string; nameEn: string }) => localizedName(item, lang);
   const typeId = selectedTypeId(form);
   const concernIds = selectedConcernIds(form);
   const type = (isHair ? options.hairTypes : options.skinTypes).find((s) => s.id === typeId);

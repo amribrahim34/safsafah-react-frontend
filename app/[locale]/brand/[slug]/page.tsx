@@ -25,6 +25,7 @@ import type { BreadcrumbItem } from '@/components/ui/Breadcrumbs';
 import { redirectToCanonicalSlug } from '@/lib/redirect-canonical';
 import { pagePath, parsePageParam, totalPages } from '@/lib/pagination';
 import { getFixedT } from '@/lib/i18n-helpers';
+import { localizedName } from '@/lib/localized-name';
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -72,7 +73,6 @@ export async function generateMetadata({
 export default async function BrandPage({ params, searchParams }: PageProps) {
   const { locale, slug } = await params;
   const lang = locale === 'en' ? 'en' : 'ar';
-  const isAr = lang === 'ar';
   const t = getFixedT(lang, 'catalog');
   const query = parseCollectionQueryState(await searchParams);
 
@@ -132,8 +132,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
     products = pageProducts;
   }
 
-  const brandName =
-    (isAr ? brand.nameAr : brand.nameEn)?.trim() || brand.nameEn || brand.nameAr;
+  const brandName = localizedName(brand, lang);
 
   const breadcrumbs: BreadcrumbItem[] = [
     { label: t('brandPage.home'), href: `/${lang}` },
@@ -145,7 +144,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
     .filter((b) => Boolean(b.slug))
     .map((b) => ({
       id: b.id,
-      name: (isAr ? b.nameAr : b.nameEn)?.trim() || b.nameEn || b.nameAr,
+      name: localizedName(b, lang),
       href: `/${lang}/brand/${b.slug}`,
       image: b.logo,
       count: b.productsCount,

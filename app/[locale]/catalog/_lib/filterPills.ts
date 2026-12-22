@@ -1,9 +1,10 @@
 import type { CatalogFilterLists, FilterOption, FilterPill } from '@/types/api/catalog-filters.types';
 import { DEFAULT_PRICE_RANGE, type BaseFilters } from './catalogUrl';
 import { getFixedT } from '@/lib/i18n-helpers';
+import { localizedName } from '@/lib/localized-name';
 
 function optionName(option: FilterOption, isAr: boolean): string | undefined {
-  return isAr ? option.nameAr || option.name_ar : option.nameEn || option.name_en;
+  return localizedName(option, isAr ? 'ar' : 'en') || undefined;
 }
 
 function findCategoryName(categories: FilterOption[], id: number, isAr: boolean): string | null {

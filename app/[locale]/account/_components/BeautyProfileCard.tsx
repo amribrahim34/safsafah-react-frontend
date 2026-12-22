@@ -6,6 +6,7 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchBeautyProfile } from '@/store/slices/beautyProfileSlice';
 import { getLocalizedPath } from '@/lib/locale-navigation';
 import type { BrandConfig, BeautyProfileTranslations } from './_types';
+import { localizedName } from '@/lib/localized-name';
 
 interface BeautyProfileCardProps {
   brand: BrandConfig;
@@ -48,7 +49,7 @@ export default function BeautyProfileCard({ brand, lang, t }: BeautyProfileCardP
     );
   }
 
-  const skinTypeLabel = isRTL ? profile.skinType?.nameAr : profile.skinType?.nameEn;
+  const skinTypeLabel = profile.skinType ? localizedName(profile.skinType, isRTL ? 'ar' : 'en') : undefined;
   // The hair half exists once the hair quiz has been saved. A profile can hold either or both.
   const hairType = profile.hairType ?? null;
   const hairConcerns = profile.hairConcerns ?? [];
@@ -83,7 +84,7 @@ export default function BeautyProfileCard({ brand, lang, t }: BeautyProfileCardP
                   className="px-3 py-1.5 rounded-xl border text-sm text-white"
                   style={{ background: brand.primary }}
                 >
-                  {isRTL ? concern.nameAr : concern.nameEn}
+                  {localizedName(concern, isRTL ? 'ar' : 'en')}
                 </span>
               ))}
             </div>
@@ -98,7 +99,7 @@ export default function BeautyProfileCard({ brand, lang, t }: BeautyProfileCardP
                 className="px-3 py-1.5 rounded-xl border text-sm text-white"
                 style={{ background: brand.primary }}
               >
-                {isRTL ? hairType.nameAr : hairType.nameEn}
+                {localizedName(hairType, isRTL ? 'ar' : 'en')}
               </span>
             </div>
           </div>
@@ -114,7 +115,7 @@ export default function BeautyProfileCard({ brand, lang, t }: BeautyProfileCardP
                   className="px-3 py-1.5 rounded-xl border text-sm text-white"
                   style={{ background: brand.primary }}
                 >
-                  {isRTL ? concern.nameAr : concern.nameEn}
+                  {localizedName(concern, isRTL ? 'ar' : 'en')}
                 </span>
               ))}
             </div>
@@ -127,7 +128,7 @@ export default function BeautyProfileCard({ brand, lang, t }: BeautyProfileCardP
             <div className="flex flex-wrap gap-2">
               {profile.preferredIngredients.map((ingredient) => (
                 <span key={ingredient.id} className="px-3 py-1.5 rounded-xl border text-sm">
-                  {isRTL ? ingredient.nameAr : ingredient.nameEn}
+                  {localizedName(ingredient, isRTL ? 'ar' : 'en')}
                 </span>
               ))}
             </div>
@@ -143,7 +144,7 @@ export default function BeautyProfileCard({ brand, lang, t }: BeautyProfileCardP
                   key={ingredient.id}
                   className="px-3 py-1.5 rounded-xl border text-sm text-red-500 border-red-200"
                 >
-                  {isRTL ? ingredient.nameAr : ingredient.nameEn}
+                  {localizedName(ingredient, isRTL ? 'ar' : 'en')}
                 </span>
               ))}
             </div>

@@ -5,6 +5,7 @@ import { getFixedT } from '@/lib/i18n-helpers';
 import { formatEgp } from '@/lib/format-price';
 import { pickText, routineSlug } from '@/lib/routines';
 import type { RoutineSummary } from '@/types/api/routine.types';
+import { localizedName } from '@/lib/localized-name';
 
 interface RoutineCardProps {
   routine: RoutineSummary;
@@ -15,7 +16,7 @@ interface RoutineCardProps {
 export default function RoutineCard({ routine, locale }: RoutineCardProps) {
   const isAr = locale === 'ar';
   const t = getFixedT(locale, 'routines');
-  const name = pickText(routine.nameEn, routine.nameAr, locale);
+  const name = localizedName(routine, locale);
   const intro = pickText(routine.heroIntroEn, routine.heroIntroAr, locale);
   const results = pickText(routine.expectedResultsEn, routine.expectedResultsAr, locale);
   const slug = routineSlug(routine, locale);
@@ -52,7 +53,7 @@ export default function RoutineCard({ routine, locale }: RoutineCardProps) {
           <ul className="mt-3 flex flex-wrap gap-1.5">
             {concerns.map((concern) => (
               <li key={concern.id} className="rounded-full bg-[#FAF7F2] px-2.5 py-1 text-xs font-semibold text-[#2C2C2C]/80">
-                {pickText(concern.nameEn, concern.nameAr, locale)}
+                {localizedName(concern, locale)}
               </li>
             ))}
           </ul>

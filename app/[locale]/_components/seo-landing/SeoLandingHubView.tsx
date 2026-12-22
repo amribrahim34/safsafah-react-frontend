@@ -9,6 +9,7 @@ import type { SeoLandingKind, SeoLandingSummary } from '@/types/api/seo-landing.
 import { buildSeoLandingHubJsonLd } from '@/app/[locale]/_lib/buildSeoLandingJsonLd';
 import { dirFor, intlLocaleFor } from '@/lib/locale-codes';
 import { getFixedT } from '@/lib/i18n-helpers';
+import { localizedName } from '@/lib/localized-name';
 
 interface SeoLandingHubViewProps {
   kind: SeoLandingKind;
@@ -50,7 +51,7 @@ export default function SeoLandingHubView({
   });
 
   const jsonLdItems = indexableItems.map((item) => ({
-    name: (isAr ? item.nameAr : item.nameEn)?.trim() || item.nameEn || item.nameAr,
+    name: localizedName(item, locale),
     href: `/${locale}/${segment}/${resolveSeoLandingSlug(item, locale)}`,
   }));
 

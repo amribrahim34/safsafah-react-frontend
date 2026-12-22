@@ -6,11 +6,12 @@ import { BRAND } from '@/content/brand';
 import { getFixedT } from '@/lib/i18n-helpers';
 import { dirFor } from '@/lib/locale-codes';
 import { distinctAttributes, hasHubFilters, hubHref, type RoutineHubFilters } from '@/lib/routine-hub';
-import { pickText, routineSlug } from '@/lib/routines';
+import { routineSlug } from '@/lib/routines';
 import type { SiteSettings } from '@/lib/api/services/settings.service';
 import type { RoutineSummary } from '@/types/api/routine.types';
 import { buildSeoLandingHubJsonLd } from '@/app/[locale]/_lib/buildSeoLandingJsonLd';
 import RoutineCard from './RoutineCard';
+import { localizedName } from '@/lib/localized-name';
 
 interface RoutineHubViewProps {
   /** Every routine for the chosen skin or hair target, before the type and concern filters. */
@@ -57,7 +58,7 @@ export default function RoutineHubView({ routines, visible, filters, locale, set
     items: visible
       .filter((routine) => routineSlug(routine, locale))
       .map((routine) => ({
-        name: pickText(routine.nameEn, routine.nameAr, locale),
+        name: localizedName(routine, locale),
         href: `/${locale}/routine/${routineSlug(routine, locale)}`,
       })),
     settings,
@@ -100,7 +101,7 @@ export default function RoutineHubView({ routines, visible, filters, locale, set
                 </Chip>
                 {types.map((type) => (
                   <Chip key={type.id} href={hubHref(locale, { ...filters, typeId: type.id })} active={filters.typeId === type.id}>
-                    {pickText(type.nameEn, type.nameAr, locale)}
+                    {localizedName(type, locale)}
                   </Chip>
                 ))}
               </div>
@@ -116,7 +117,7 @@ export default function RoutineHubView({ routines, visible, filters, locale, set
                 </Chip>
                 {concerns.map((concern) => (
                   <Chip key={concern.id} href={hubHref(locale, { ...filters, concernId: concern.id })} active={filters.concernId === concern.id}>
-                    {pickText(concern.nameEn, concern.nameAr, locale)}
+                    {localizedName(concern, locale)}
                   </Chip>
                 ))}
               </div>

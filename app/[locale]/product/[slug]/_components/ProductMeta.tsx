@@ -7,6 +7,7 @@ import type { Product } from '@/types/models/product';
 import type { BrandColors, LocalReview } from '../types';
 import { intlLocaleFor } from '@/lib/locale-codes';
 import { getFixedT } from '@/lib/i18n-helpers';
+import { localizedName } from '@/lib/localized-name';
 
 interface ProductMetaProps {
   product: Product;
@@ -18,7 +19,7 @@ interface ProductMetaProps {
 export default function ProductMeta({ product, brand, lang, reviews = [] }: ProductMetaProps) {
   const t = getFixedT(lang, 'productUi');
   const title     = lang === "ar" ? product.nameAr     : product.nameEn;
-  const brandName = lang === "ar" ? product.brand?.nameAr : product.brand?.nameEn;
+  const brandName = product.brand ? localizedName(product.brand, lang) : '';
   const price     = typeof product.price === "number" ? product.price : 0;
   const finalPrice = typeof product.finalPrice === "number" ? product.finalPrice : price;
   const originalPrice = typeof product.originalPrice === "number" ? product.originalPrice : price;

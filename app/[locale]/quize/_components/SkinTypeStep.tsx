@@ -4,6 +4,7 @@ import type { SkinType } from '@/types';
 import type { QuizBranch } from '../_lib/quizState';
 import { useQuizText } from '../_hooks/useQuizText';
 import ChoiceOption from './ChoiceOption';
+import { localizedName } from '@/lib/localized-name';
 
 interface SkinTypeStepProps {
   /** Skin types, or hair types on the hair branch (same shape, same table). */
@@ -46,7 +47,7 @@ export default function SkinTypeStep({
             onChange={() => onSelect(skinType.id)}
             description={lang === 'ar' ? skinType.descriptionAr : skinType.descriptionEn}
           >
-            {lang === 'ar' ? skinType.nameAr : skinType.nameEn}
+            {localizedName(skinType, lang)}
           </ChoiceOption>
         ))}
       </div>

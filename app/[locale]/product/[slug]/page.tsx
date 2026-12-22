@@ -25,6 +25,7 @@ import ProductJsonLd from "./_components/ProductJsonLd";
 import ProductPageClient from "./_components/ProductPageClient";
 import SimilarProducts from "./_components/SimilarProducts";
 import { ogLocaleFor } from '@/lib/locale-codes';
+import { localizedName } from '@/lib/localized-name';
 
 // ─── Metadata ─────────────────────────────────────────────────────────────────
 export async function generateMetadata({
@@ -160,7 +161,7 @@ export default async function ProductPage({
   const breadcrumbItems = [
     { label: t('productPage.home'), href: `/${locale}` },
     ...categoryTrail.map((cat) => ({
-      label: (lang === "ar" ? cat.nameAr : cat.nameEn)?.trim() || cat.nameEn || cat.nameAr || "",
+      label: localizedName(cat, lang),
       href: cat.slug
         ? `/${locale}/category/${cat.slug}`
         : `/${locale}/catalog?categoryIds=${cat.id}`,

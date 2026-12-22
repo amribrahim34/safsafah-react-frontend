@@ -5,6 +5,7 @@ import { collectionViewAllPath } from "@/lib/home-links";
 import { getLocalizedPath } from "@/lib/localized-path";
 import { makeHomeT } from "@/lib/home-t";
 import type { CategorySeoItem } from "@/types";
+import { localizedName } from '@/lib/localized-name';
 
 /** Sub-category ids per group, in the order they are shown. */
 const GROUPS = [
@@ -49,7 +50,7 @@ export default async function ShopByType({ lang }: { lang: 'ar' | 'en' }) {
                     href={getLocalizedPath(collectionViewAllPath('category', category.id, category.slug), lang)}
                     className="flex h-full min-h-12 items-center justify-center rounded-xl border border-neutral-200 bg-white px-3 py-3 text-center text-sm font-semibold text-neutral-800 transition-colors hover:border-teal-500 hover:text-teal-800"
                   >
-                    {lang === 'ar' ? category.nameAr : category.nameEn}
+                    {localizedName(category, lang)}
                   </Link>
                 </li>
               ))}

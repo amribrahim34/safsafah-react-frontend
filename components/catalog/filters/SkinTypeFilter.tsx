@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { localizedName } from '@/lib/localized-name';
 
 interface SkinType {
   id: number;
@@ -68,10 +69,7 @@ export default function SkinTypeFilter({
             style={{ accentColor: brandTokens.primary }}
           />
           <span className="text-sm">
-            {lang === 'ar' 
-              ? (skinType.nameAr || skinType.name_ar) 
-              : (skinType.nameEn || skinType.name_en)
-            }
+            {localizedName(skinType, lang)}
           </span>
         </label>
       ))}

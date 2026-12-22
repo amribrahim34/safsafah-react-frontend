@@ -5,6 +5,7 @@ import { Search, X } from 'lucide-react';
 import { ALLERGIES_MAX, filterByName, type QuizBranch } from '../_lib/quizState';
 import { useQuizText } from '../_hooks/useQuizText';
 import ChoiceOption from './ChoiceOption';
+import { localizedName } from '@/lib/localized-name';
 
 interface IngredientsStepProps {
   ingredients: { id: number; nameAr: string; nameEn: string }[];
@@ -39,7 +40,7 @@ export default function IngredientsStep({
   const isAvoid = tab === 'avoided';
   const selected = isAvoid ? selectedAvoided : selectedPreferred;
   const onToggle = isAvoid ? onToggleAvoided : onTogglePreferred;
-  const nameOf = (i: { nameAr: string; nameEn: string }) => (lang === 'ar' ? i.nameAr : i.nameEn);
+  const nameOf = (i: { nameAr: string; nameEn: string }) => localizedName(i, lang);
   const visible = filterByName(ingredients, query);
   const nearLimit = allergies.length >= ALLERGIES_MAX * 0.9;
 

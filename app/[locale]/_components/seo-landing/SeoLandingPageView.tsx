@@ -18,6 +18,7 @@ import RelatedRoutinesStrip from '@/app/[locale]/_components/routine/RelatedRout
 import SeoLandingFaq from './SeoLandingFaq';
 import { dirFor, intlLocaleFor } from '@/lib/locale-codes';
 import { getFixedT } from '@/lib/i18n-helpers';
+import { localizedName } from '@/lib/localized-name';
 
 interface SeoLandingPageViewProps {
   kind: SeoLandingKind;
@@ -64,10 +65,7 @@ export default function SeoLandingPageView({
   const segment = kind === 'ingredient' ? 'ingredient' : 'concern';
   const hubPath = kind === 'ingredient' ? `/${locale}/ingredients` : `/${locale}/concerns`;
 
-  const displayName =
-    (isAr ? entity.nameAr : entity.nameEn)?.trim() ||
-    entity.nameEn ||
-    entity.nameAr;
+  const displayName = localizedName(entity, locale);
 
   const h1Text =
     kind === 'ingredient'

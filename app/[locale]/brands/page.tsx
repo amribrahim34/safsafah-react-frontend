@@ -8,6 +8,7 @@ import { buildAlternates, buildOrganizationJsonLd } from '@/lib/seo';
 import { getAllBrandsResultServer, getSettingsServer } from '@/lib/api/server';
 import { dirFor, inLanguageFor, intlLocaleFor, ogLocaleFor } from '@/lib/locale-codes';
 import { getFixedT } from '@/lib/i18n-helpers';
+import { localizedName } from '@/lib/localized-name';
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
@@ -125,7 +126,7 @@ export default async function BrandsHubPage({ params }: PageProps) {
           '@type': 'ListItem',
           position: index + 1,
           url: `${BASE_URL}/${lang}/brand/${brand.slug}`,
-          name: (isAr ? brand.nameAr : brand.nameEn) || brand.nameEn || brand.nameAr,
+          name: localizedName(brand, lang),
         })),
       },
     ],

@@ -8,6 +8,7 @@ import SkinConcernFilter from "./SkinConcernFilter";
 import type { CatalogFilterLists, FilterOption } from '@/types/api/catalog-filters.types';
 import type { ProductType } from '@/types/models/product';
 import { getFixedT } from '@/lib/i18n-helpers';
+import { localizedName } from '@/lib/localized-name';
 
 export interface FilterState {
   q: string;
@@ -92,7 +93,7 @@ export default function Filters({ lang, brandTokens, priceMin, priceMax, catalog
       cat.children?.forEach(child => {
         if (seenIds.has(child.id)) return;
         seenIds.add(child.id);
-        result.push({ cat: child, isChild: true, parentName: lang === "ar" ? cat.nameAr : cat.nameEn });
+        result.push({ cat: child, isChild: true, parentName: localizedName(cat, lang) });
       });
     });
     return result;
@@ -164,7 +165,7 @@ export default function Filters({ lang, brandTokens, priceMin, priceMax, catalog
                   className="rounded border-neutral-300 w-4 h-4 cursor-pointer"
                   style={{ accentColor: brandTokens.primary }}
                 />
-                <span className="text-sm">{lang === "ar" ? brand.nameAr : brand.nameEn}</span>
+                <span className="text-sm">{localizedName(brand, lang)}</span>
               </label>
             ))}
           </div>
@@ -188,7 +189,7 @@ export default function Filters({ lang, brandTokens, priceMin, priceMax, catalog
                   style={{ accentColor: brandTokens.primary }}
                 />
                 <span className="text-sm">
-                  {lang === "ar" ? cat.nameAr : cat.nameEn}
+                  {localizedName(cat, lang)}
                   {isChild && <span className="text-neutral-400 text-xs ms-1">({parentName})</span>}
                 </span>
               </label>

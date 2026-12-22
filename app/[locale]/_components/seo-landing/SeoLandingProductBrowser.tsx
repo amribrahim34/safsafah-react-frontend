@@ -7,6 +7,7 @@ import { toProductCardProps } from '@/components/products/toProductCardProps';
 import { BRAND } from '@/content/brand';
 import type { ListingProduct } from '@/lib/slim-product';
 import { getFixedT } from '@/lib/i18n-helpers';
+import { localizedName } from '@/lib/localized-name';
 
 interface SeoLandingProductBrowserProps {
   products: ListingProduct[];
@@ -53,14 +54,14 @@ export default function SeoLandingProductBrowser({
       for (const cat of cats) {
         if (!cat || typeof cat.id !== 'number') continue;
         const label =
-          (isAr ? cat.nameAr : cat.nameEn)?.trim() || cat.nameEn || cat.nameAr;
+          localizedName(cat, locale);
         if (label && !map.has(cat.id)) {
           map.set(cat.id, label);
         }
       }
     }
     return Array.from(map.entries()).map(([id, label]) => ({ id, label }));
-  }, [products, isAr]);
+  }, [products, locale]);
 
   // Skin types come from skin and body products, hair types from hair products: each list only
   // holds its own values, so a page with both kinds of product shows both filters.
@@ -71,7 +72,7 @@ export default function SeoLandingProductBrowser({
         for (const st of pick(product) ?? []) {
           if (!st || typeof st.id !== 'number') continue;
           const label =
-            (isAr ? st.nameAr : st.nameEn)?.trim() || st.nameEn || st.nameAr;
+            localizedName(st, locale);
           if (label && !map.has(st.id)) {
             map.set(st.id, label);
           }
@@ -79,7 +80,7 @@ export default function SeoLandingProductBrowser({
       }
       return Array.from(map.entries()).map(([id, label]) => ({ id, label }));
     },
-    [products, isAr],
+    [products, locale],
   );
   const skinTypeOptions = useMemo(() => typeOptionsFrom((p) => p.skinTypes), [typeOptionsFrom]);
   const hairTypeOptions = useMemo(() => typeOptionsFrom((p) => p.hairTypes), [typeOptionsFrom]);

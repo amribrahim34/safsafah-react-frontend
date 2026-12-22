@@ -6,6 +6,7 @@ import type {
   SeoLandingPairItem,
 } from '@/types/api/seo-landing.types';
 import { getFixedT } from '@/lib/i18n-helpers';
+import { localizedName } from '@/lib/localized-name';
 
 interface IngredientLayeringGuideProps {
   pairsWellWith: SeoLandingPairItem[];
@@ -56,7 +57,7 @@ export default function IngredientLayeringGuide({
               {pairsWellWith.map((item, idx) => {
                 const ing = item.ingredient;
                 const name = ing
-                  ? (isAr ? ing.nameAr : ing.nameEn)?.trim() || ing.nameEn || ing.nameAr
+                  ? localizedName(ing, locale)
                   : '';
                 const reason = (isAr ? item.reasonAr : item.reasonEn)?.trim() || item.reasonEn || item.reasonAr;
                 const slug = ing ? resolveSeoLandingSlug(ing, locale) : '';
@@ -106,14 +107,8 @@ export default function IngredientLayeringGuide({
             <div className="space-y-3">
               {avoidMixingWith.map((item, idx) => {
                 const name =
-                  (isAr ? item.nameAr : item.nameEn)?.trim() ||
-                  item.nameEn ||
-                  item.nameAr ||
-                  (item.ingredient
-                    ? isAr
-                      ? item.ingredient.nameAr
-                      : item.ingredient.nameEn
-                    : '');
+                  localizedName(item, locale) ||
+                  (item.ingredient ? localizedName(item.ingredient, locale) : '');
                 const reason = (isAr ? item.reasonAr : item.reasonEn)?.trim() || item.reasonEn || item.reasonAr;
 
                 return (

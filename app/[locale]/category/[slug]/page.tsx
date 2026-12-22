@@ -27,6 +27,7 @@ import type { BreadcrumbItem } from '@/components/ui/Breadcrumbs';
 import { redirectToCanonicalSlug } from '@/lib/redirect-canonical';
 import { pagePath, parsePageParam, totalPages } from '@/lib/pagination';
 import { getFixedT } from '@/lib/i18n-helpers';
+import { localizedName } from '@/lib/localized-name';
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -74,7 +75,6 @@ export async function generateMetadata({
 export default async function CategoryPage({ params, searchParams }: PageProps) {
   const { locale, slug } = await params;
   const lang = locale === 'en' ? 'en' : 'ar';
-  const isAr = lang === 'ar';
   const t = getFixedT(lang, 'catalog');
   const query = parseCollectionQueryState(await searchParams);
 
@@ -135,19 +135,13 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
     products = pageProducts;
   }
 
-  const categoryName =
-    (isAr ? category.nameAr : category.nameEn)?.trim() ||
-    category.nameEn ||
-    category.nameAr;
+  const categoryName = localizedName(category, lang);
 
   const ancestors = findCategoryAncestors(tree, canonicalSlug, category.id);
   const breadcrumbs: BreadcrumbItem[] = [
     { label: t('categoryPage.home'), href: `/${lang}` },
     ...ancestors.map((ancestor) => ({
-      label:
-        (isAr ? ancestor.nameAr : ancestor.nameEn)?.trim() ||
-        ancestor.nameEn ||
-        ancestor.nameAr,
+      label: localizedName(ancestor, lang),
       href: ancestor.slug
         ? `/${lang}/category/${ancestor.slug}`
         : `/${lang}/catalog?categoryIds=${ancestor.id}`,
@@ -160,7 +154,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
     .filter((c) => Boolean(c.slug))
     .map((c) => ({
       id: c.id,
-      name: (isAr ? c.nameAr : c.nameEn)?.trim() || c.nameEn || c.nameAr,
+      name: localizedName(c, lang),
       href: `/${lang}/category/${c.slug}`,
       image: c.image,
       count: c.productsCount,

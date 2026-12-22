@@ -4,6 +4,7 @@ import type { SkinConcern } from '@/types';
 import { toggleId, type QuizBranch } from '../_lib/quizState';
 import { useQuizText } from '../_hooks/useQuizText';
 import ChoiceOption from './ChoiceOption';
+import { localizedName } from '@/lib/localized-name';
 
 interface SkinConcernsStepProps {
   /** Skin concerns, or hair concerns on the hair branch (same shape, same table). */
@@ -44,7 +45,7 @@ export default function SkinConcernsStep({
             checked={selectedConcerns.includes(concern.id)}
             onChange={() => onChange(toggleId(selectedConcerns, concern.id))}
           >
-            {lang === 'ar' ? concern.nameAr : concern.nameEn}
+            {localizedName(concern, lang)}
           </ChoiceOption>
         ))}
       </div>

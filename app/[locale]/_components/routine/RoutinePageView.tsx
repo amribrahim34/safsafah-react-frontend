@@ -15,6 +15,7 @@ import SeoLandingFaq from '@/app/[locale]/_components/seo-landing/SeoLandingFaq'
 import AddRoutineToCartButton from './AddRoutineToCartButton';
 import RoutineDosDonts from './RoutineDosDonts';
 import RoutineSchedule from './RoutineSchedule';
+import { localizedName } from '@/lib/localized-name';
 
 interface RoutinePageViewProps {
   routine: RoutineDetail;
@@ -27,7 +28,7 @@ interface RoutinePageViewProps {
 export default function RoutinePageView({ routine, locale, canonicalSlug, settings }: RoutinePageViewProps) {
   const isAr = locale === 'ar';
   const t = getFixedT(locale, 'routines');
-  const name = pickText(routine.nameEn, routine.nameAr, locale);
+  const name = localizedName(routine, locale);
   const intro =
     stripHtmlAndDecodeEntities(pickText(routine.heroIntroEn, routine.heroIntroAr, locale)) ||
     t('page.fallbackIntro', { name });
@@ -60,8 +61,8 @@ export default function RoutinePageView({ routine, locale, canonicalSlug, settin
     ...(results ? [{ Icon: Timer, label: t('page.results'), value: results, wide: true }] : []),
   ];
 
-  const typeNames = routine.skinTypes.map((type) => pickText(type.nameEn, type.nameAr, locale));
-  const concernNames = routine.skinConcerns.map((concern) => pickText(concern.nameEn, concern.nameAr, locale));
+  const typeNames = routine.skinTypes.map((type) => localizedName(type, locale));
+  const concernNames = routine.skinConcerns.map((concern) => localizedName(concern, locale));
 
   return (
     <main className="min-h-screen bg-white text-[#2C2C2C]" dir={dirFor(isAr)}>
