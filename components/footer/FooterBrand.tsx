@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { FaFacebook, FaInstagram, FaTiktok, FaWhatsapp } from 'react-icons/fa6';
 import type { IconType } from 'react-icons';
 import type { SiteSettings } from '@/lib/api/services/settings.service';
+import { trackChat } from '@/lib/chat-tracking';
 import logo from '../../assets/safsafah-logo1.png';
 
 interface FooterBrandProps {
@@ -62,6 +63,7 @@ export default function FooterBrand({ about, color, settings }: FooterBrandProps
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
+                  onClick={label === 'WhatsApp' ? () => trackChat('chat_start', 'whatsapp') : undefined}
                   className="hover:bg-neutral-200 rounded-full p-2.5 transition-colors"
                 >
                   <Icon className="w-8 h-8" style={{ color }} />

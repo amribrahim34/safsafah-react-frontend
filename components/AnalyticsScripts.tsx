@@ -9,6 +9,9 @@ type AnalyticsWindow = Window & {
   __gtmStarted?: boolean;
 };
 
+/** How long after `load` GTM waits for a first interaction before loading anyway. */
+const GTM_FALLBACK_DELAY_MS = 1500;
+
 /**
  * Loads Google Tag Manager, the only tracking script in the code. GA4, Google Ads,
  * Meta Pixel and TikTok Pixel are tags inside the GTM container and read the events
@@ -33,7 +36,7 @@ export default function AnalyticsScripts() {
       script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
       script.async = true;
       document.head.appendChild(script);
-    });
+    }, GTM_FALLBACK_DELAY_MS);
   }, []);
 
   return null;

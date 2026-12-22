@@ -1,6 +1,9 @@
 import { ApiException } from '@/lib/api';
 import {
   mapOrderItemsToPurchaseItems,
+  resolvePurchaseTotal,
+  toAmount,
+  type OrderAmountsLike,
   type OrderItemLike,
   type PurchaseItem,
 } from '@/lib/gtmPurchase';
@@ -9,9 +12,8 @@ import type { User } from '@/types';
 import type { ApiUserProfile } from '@/types/models/user';
 
 /** The order fields the tracking code reads; the API returns more. */
-export interface TrackableOrder {
+export interface TrackableOrder extends OrderAmountsLike {
   id?: string | number;
-  total?: number | string;
   shipping?: number | string;
   items?: OrderItemLike[];
 }
@@ -28,11 +30,6 @@ export function toAuthUser(apiUser: ApiUserProfile): User {
     addresses: apiUser.addresses,
   };
 }
-
-const numberOr = (value: unknown, fallback: number): number => {
-  const parsed = Number(value);
-  return Number.isFinite(parsed) ? parsed : fallback;
-};
 
 interface TrackPurchaseParams {
   order: TrackableOrder | null | undefined;
@@ -58,11 +55,11 @@ export function trackPurchase({
   fallbackItems,
   customer,
 }: TrackPurchaseParams): { total: number; shipping: number } {
-  const total = numberOr(order?.total, fallbackTotal);
-  const shipping = numberOr(order?.shipping, fallbackShipping);
+  const shipping = toAmount(order?.shipping) ?? fallbackShipping;
 
   const itemsFromApi = mapOrderItemsToPurchaseItems(order?.items);
   const items = itemsFromApi.length > 0 ? itemsFromApi : fallbackItems;
+  const total = resolvePurchaseTotal({ order, fallbackTotal, shipping, items: fallbackItems });
   pushPurchase({
     orderId: order?.id,
     total,

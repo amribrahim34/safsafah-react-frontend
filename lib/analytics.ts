@@ -7,7 +7,7 @@
  *
  * Events: view_item, add_to_cart, add_to_wishlist, view_cart, begin_checkout, add_shipping_info,
  * add_payment_info, purchase, sign_up, login, search, virtual_page_view (route changes after the
- * first page).
+ * first page). The chat events are in `lib/chat-tracking.ts`.
  * Every ecommerce event goes through `pushEcommerce` and carries `ecommerce.currency` (EGP),
  * `ecommerce.value` and `ecommerce.items[]` (item_id in Merchant feed format, item_name,
  * item_brand, price, quantity).
@@ -22,6 +22,7 @@ import {
   type PurchaseItem,
 } from '@/lib/gtmPurchase';
 import { normalizeEgyptianMobile } from '@/lib/phone';
+import { logger } from '@/lib/logger';
 
 declare global {
   interface Window {
@@ -173,18 +174,23 @@ function claimPurchase(orderId: string): boolean {
   return true;
 }
 
-/** A placed order. Sent once per order id. */
+/**
+ * A placed order. Sent once per order id. An order without an id or a positive total is still
+ * sent (a lost sale is worse than an imperfect one) and logged.
+ */
 export function pushPurchase({ orderId, total, shipping, items, customer }: PushPurchaseParams): boolean {
   if (typeof window === 'undefined') return false;
   const id = String(orderId ?? '').trim();
-  if (!id || !claimPurchase(id)) return false;
+  if (id && !claimPurchase(id)) return false;
+  const value = toMoneyFloat(total);
+  if (!id || value <= 0) logger.warn('Purchase reported with incomplete data', { orderId: id, value });
 
   const userData = customer ? toUserData(customer) : {};
   pushEcommerce(
     'purchase',
     {
-      transaction_id: id,
-      value: toMoneyFloat(total),
+      ...(id ? { transaction_id: id } : {}),
+      value,
       currency: CURRENCY,
       shipping: toMoneyFloat(shipping),
       items: items.map((item) => ({

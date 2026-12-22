@@ -1,5 +1,6 @@
 import { Phone, Mail } from 'lucide-react';
 import { SiWhatsapp } from 'react-icons/si';
+import { trackChat } from '@/lib/chat-tracking';
 import { BRAND } from '@/content/brand';
 import type { SiteSettings } from '@/lib/api/services';
 
@@ -24,6 +25,7 @@ export default function ContactCards({ t, siteSettings }: ContactCardsProps) {
     <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
       <a
         href={whatsapp ? `https://wa.me/${whatsapp}` : '#'}
+        onClick={whatsapp ? () => trackChat('chat_start', 'whatsapp') : undefined}
         className="rounded-2xl border border-neutral-200 p-4 flex items-center gap-3 bg-neutral-50 hover:bg-neutral-100 transition"
       >
         <div className="shrink-0 rounded-xl p-2 border">

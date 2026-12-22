@@ -99,3 +99,51 @@ export function mapOrderItemsToPurchaseItems(
     return [mapProductToEcommerceItem(product, toPositiveInt(item.quantity), item.unitPrice)];
   });
 }
+
+/** Reads an API amount (number or formatted string such as "1,250.00"); null when there is none. */
+export function toAmount(value: unknown): number | null {
+  const text = typeof value === 'string' ? value.replace(/[^\d.-]/g, '') : value;
+  if (text === '' || text === null || text === undefined) return null;
+  const num = Number(text);
+  return Number.isFinite(num) ? num : null;
+}
+
+/** The amounts of a placed order, as the API may send them. */
+export interface OrderAmountsLike {
+  total?: number | string | null;
+  subtotal?: number | string | null;
+  discount?: number | string | null;
+  pointsDiscount?: number | string | null;
+  items?: ReadonlyArray<OrderItemLike>;
+}
+
+interface ResolvePurchaseTotalParams {
+  order: OrderAmountsLike | null | undefined;
+  /** What the page showed the shopper. */
+  fallbackTotal: number;
+  shipping: number;
+  /** The lines the page ordered, priced after product discounts. */
+  items: ReadonlyArray<{ price: number; quantity: number }>;
+}
+
+const lineTotal = (lines: ReadonlyArray<{ price: unknown; quantity: unknown }>): number =>
+  lines.reduce((sum: number, line) => sum + (toAmount(line.price) ?? 0) * (toAmount(line.quantity) ?? 0), 0);
+
+/**
+ * The order total to report: the server's `total`, else items + shipping - discount from the
+ * server's figures (its item prices are before discounts), else the page's total, else the
+ * page's items plus shipping. Returns 0 only when none of these is above 0.
+ */
+export function resolvePurchaseTotal({ order, fallbackTotal, shipping, items }: ResolvePurchaseTotalParams): number {
+  const serverGross =
+    toAmount(order?.subtotal) ||
+    lineTotal((order?.items ?? []).map((item) => ({ price: item.unitPrice, quantity: item.quantity })));
+  const serverTotal = serverGross
+    ? serverGross + shipping - (toAmount(order?.discount) ?? 0) - (toAmount(order?.pointsDiscount) ?? 0)
+    : 0;
+  const pageItems = lineTotal(items);
+
+  const candidates = [toAmount(order?.total), serverTotal, fallbackTotal, pageItems ? pageItems + shipping : 0];
+  const total = candidates.find((amount) => amount !== null && amount > 0) ?? 0;
+  return toMoneyFloat(total);
+}

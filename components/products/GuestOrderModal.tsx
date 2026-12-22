@@ -137,8 +137,8 @@ export default function GuestOrderModal({
 
       const { total: resolvedTotal } = trackPurchase({
         order: result.order as TrackableOrder | undefined,
-        fallbackTotal: 0,
-        fallbackShipping: 0,
+        fallbackTotal: total ?? 0,
+        fallbackShipping: shipping ?? 0,
         fallbackItems: analyticsItems ?? [
           toAnalyticsItem({ id: productId, nameEn: productName, price: unitPrice }, 1),
         ],

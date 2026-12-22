@@ -33,6 +33,34 @@ container file does not read `user_data` yet.
 
 `virtual_page_view` carries `page_path`, `page_location` and `page_title`.
 
+## The published container differs from this file
+
+Checked 2026-12-22 (published version 5): the Meta tag in GTM is the Facebook Pixel gallery
+template with "Use GA4 ecommerce" on, not the `Meta - Events` tag in this file. In that mode the
+template reads top-level `value` / `currency` (gtag-style), not `ecommerce.value`, so every Meta
+`Purchase` is sent without value or currency. To fix it in GTM:
+
+1. **Variables** → New → Custom JavaScript, named `JS - Meta ecommerce properties` (use the
+   container's own names for the `ecommerce.*` data layer variables):
+
+   ```js
+   function () {
+     var names = /^(view_item|add_to_cart|add_to_wishlist|begin_checkout|add_payment_info|purchase)$/;
+     var value = Number({{DLV - ecommerce.value}});
+     if (!names.test({{Event}}) || !(value > 0)) { return undefined; }
+     var items = {{DLV - ecommerce.items}} || [];
+     var ids = [];
+     for (var i = 0; i < items.length; i++) { ids.push(String(items[i].item_id)); }
+     var props = { value: value, currency: {{DLV - ecommerce.currency}} || 'EGP', content_ids: ids, content_type: 'product' };
+     var orderId = {{DLV - ecommerce.transaction_id}};
+     if ({{Event}} === 'purchase' && orderId) { props.order_id = String(orderId); }
+     return props;
+   }
+   ```
+
+2. Open the Meta pixel tag → **Object Properties** → **Load Properties From Variable** → pick it.
+3. **Preview**, check `Purchase` in Meta Events Manager → Test events, then **Publish**.
+
 ## Import (about 5 minutes)
 
 1. tagmanager.google.com → container **GTM-PNDN4S2Z** → **Admin** → **Import Container**.

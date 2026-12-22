@@ -11,6 +11,7 @@ import {
   pageUrlForChat,
   whatsappNumber,
 } from '@/lib/chat-links';
+import { trackChat } from '@/lib/chat-tracking';
 import { getFixedT } from '@/lib/i18n-helpers';
 
 const TEASER_KEY = 'safsafah-chat-teaser';
@@ -33,17 +34,6 @@ function writeSession(key: string): void {
   } catch {
     /* private mode: the teaser may just show again */
   }
-}
-
-type Channel = 'whatsapp' | 'messenger';
-
-function trackChat(event: 'chat_open' | 'chat_start', channel?: Channel): void {
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({
-    event,
-    ...(channel ? { chat_channel: channel } : {}),
-    page_path: window.location.pathname,
-  });
 }
 
 interface ChatWidgetProps {
