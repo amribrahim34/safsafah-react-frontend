@@ -180,6 +180,7 @@ const staticRoutes: {
   { path: '/landing/anua-azelaic-acid-serum', lastModified: '2026-12-20T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/landing/cosrx-salicylic-acid-cleanser', lastModified: '2026-12-20T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/landing/medicube-deep-vita-c-pad', lastModified: '2026-12-22T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/landing/cerave-moisturizing-cream', lastModified: '2026-12-22T00:00:00.000Z', changeFrequency: 'weekly', priority: 0.9 },
 ];
 
 // ─── Fetchers with production fallback ────────────────────────────────────────
