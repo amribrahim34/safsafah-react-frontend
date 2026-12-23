@@ -58,6 +58,7 @@ What exists today:
 - Reminders: **check-in** 5 days after an order is COMPLETED. **Refill** when a product is likely
   to run out, using a new optional "lasts about N days" product field. No value, no reminder.
 - A customer who asks not to be contacted is marked and gets no reminders or offers.
+  If they write to us again, quick add still sets a reminder, and order reminders stay.
 - Deleting an account also deletes its CRM contact, notes and reminders
   (`app/Services/AccountDeletionService.php`).
 
