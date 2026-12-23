@@ -162,7 +162,9 @@ export function usePlaceOrder({
         localStorageManager.clearCart();
         dispatch(clearLocalCart());
 
-        dispatch(setAuthData({ user: toAuthUser(result.user), token: result.token }));
+        if (result.user && result.token) {
+          dispatch(setAuthData({ user: toAuthUser(result.user), token: result.token }));
+        }
       } else {
         const rawLat = formData.coords?.lat ?? selectedSavedAddress?.latitude;
         const rawLng = formData.coords?.lng ?? selectedSavedAddress?.longitude;

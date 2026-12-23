@@ -206,10 +206,13 @@ export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderF
         ? { subtotal: Number(placed.subtotal), discount: Number(placed.discount), shipping: Number(placed.shipping), total: Number(placed.total) }
         : { subtotal, discount, shipping, total: totalPrice };
 
-      // The guest order creates a session: sign the shopper in and load their cart and profile.
-      dispatch(setAuthData({ user: toAuthUser(result.user), token: result.token }));
-      dispatch(fetchCart());
-      dispatch(fetchUserProfile());
+      // A new customer is signed in by the order: load their cart and profile. A mobile that
+      // already has an account gets no session, so there is nothing to load.
+      if (result.user && result.token) {
+        dispatch(setAuthData({ user: toAuthUser(result.user), token: result.token }));
+        dispatch(fetchCart());
+        dispatch(fetchUserProfile());
+      }
 
       posthog.capture('order_placed', {
         product_id: product.id,

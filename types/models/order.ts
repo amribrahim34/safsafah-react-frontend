@@ -159,9 +159,10 @@ export interface GuestQuote {
 }
 
 export interface GuestOrderResponse {
-  user: ApiUserProfile;
+  /** Null when the mobile already had an account: a guest order never signs anyone into it. */
+  user: ApiUserProfile | null;
   order: Order;
-  token: string;
+  token: string | null;
 }
 
 export interface UpdateOrderRequest {

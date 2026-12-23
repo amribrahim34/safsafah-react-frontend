@@ -133,7 +133,9 @@ export default function GuestOrderModal({
         items: [{ product_id: productId, quantity: 1 }],
       });
 
-      dispatch(setAuthData({ user: toAuthUser(result.user), token: result.token }));
+      if (result.user && result.token) {
+        dispatch(setAuthData({ user: toAuthUser(result.user), token: result.token }));
+      }
 
       const { total: resolvedTotal } = trackPurchase({
         order: result.order as TrackableOrder | undefined,
