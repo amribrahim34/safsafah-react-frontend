@@ -17,6 +17,7 @@ import AddressesPayments from './_components/AddressesPayments';
 import SupportLinks from './_components/SupportLinks';
 import CollaboratorLink from './_components/CollaboratorLink';
 import RewardsWallet from './_components/RewardsWallet';
+import DeleteAccount from './_components/DeleteAccount';
 
 import type {
   OverviewHeaderTranslations,
@@ -92,6 +93,7 @@ function ProfileContent() {
             <AddressesPayments brand={BRAND} lang={lang} t={addressesT} />
             {/* <SettingsPanel brand={BRAND} lang={lang} user={user} t={settingsT} /> */}
             <SupportLinks brand={BRAND} lang={lang} t={supportT} />
+            <DeleteAccount lang={lang} />
           </aside>
         </div>
       </main>

@@ -42,7 +42,7 @@ export default async function PrivacyPolicy({ params }: { params: Promise<{ loca
 
   const siteSettings = await getSettingsServer();
 
-  const updated = new Date('2026-12-12').toLocaleDateString(
+  const updated = new Date('2026-12-23').toLocaleDateString(
     lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB',
     { day: '2-digit', month: 'short', year: 'numeric' }
   );
@@ -116,7 +116,7 @@ export default async function PrivacyPolicy({ params }: { params: Promise<{ loca
           id: "retention",
           h: "6. Keeping and Protecting Your Data",
           p: [
-            "We keep your data while your account is active and as long as needed for orders, accounting and legal obligations. We use encrypted connections (HTTPS), encrypted passwords and restricted access to protect it.",
+            "We keep your data while your account is active and as long as needed for orders, accounting and legal obligations. Section 7 explains what stays after you delete your account. We use encrypted connections (HTTPS), encrypted passwords and restricted access to protect it.",
           ],
         },
         {
@@ -124,23 +124,36 @@ export default async function PrivacyPolicy({ params }: { params: Promise<{ loca
           h: "7. Your Choices and Rights",
           bullets: [
             "View and update your account details from My Account.",
-            "Ask us for a copy of your data, or to correct or delete it, by contacting us.",
+            "Delete your account yourself from My Account (see section 8), or ask us to.",
+            "Ask us for a copy of your data, or to correct it, by contacting us.",
             "Stop marketing messages at any time. Order emails continue while you have active orders.",
           ],
         },
         {
+          id: "delete-account",
+          h: "8. Deleting Your Account",
+          p: [
+            "Sign in, open My Account and choose \"Delete my account\", or contact us and we will do it for you. It cannot be undone. Collaborator accounts are closed by our team.",
+          ],
+          bullets: [
+            "Deleted: your email address, mobile number, password, Google sign-in link, saved addresses not used by an order, cart, favourites, beauty profile, points, rewards and app notification registration.",
+            "Kept: your name, your orders with the delivery address and phone number on them, accounting records and any product reviews under your name. We need them to handle questions, returns and legal obligations.",
+            "Messages you sent through the contact form and data already held by the analytics and advertising tools in section 4 are not removed automatically. Contact us to ask about them.",
+          ],
+        },
+        {
           id: "children",
-          h: "8. Children",
+          h: "9. Children",
           p: ["Safsafah is not intended for children under 16, and we do not knowingly collect their data."],
         },
         {
           id: "changes",
-          h: "9. Changes to This Policy",
+          h: "10. Changes to This Policy",
           p: ["We may update this policy from time to time. The date at the top shows when it was last changed."],
         },
         {
           id: "contact",
-          h: "10. Contact Us",
+          h: "11. Contact Us",
           p: [
             "For any privacy question or request, contact us:",
             `Email: ${CONTACT.email}`,
@@ -211,7 +224,7 @@ export default async function PrivacyPolicy({ params }: { params: Promise<{ loca
           id: "retention",
           h: "6. الاحتفاظ بالبيانات وحمايتها",
           p: [
-            "نحتفظ ببياناتكِ طالما حسابكِ نشط، وللمدة اللازمة للطلبات والحسابات والالتزامات القانونية. نحميها باتصال مشفّر (HTTPS) وكلمات مرور مشفّرة وصلاحيات وصول محدودة.",
+            "نحتفظ ببياناتكِ طالما حسابكِ نشط، وللمدة اللازمة للطلبات والحسابات والالتزامات القانونية. يوضّح البند 8 ما يبقى بعد حذف الحساب. نحميها باتصال مشفّر (HTTPS) وكلمات مرور مشفّرة وصلاحيات وصول محدودة.",
           ],
         },
         {
@@ -219,23 +232,36 @@ export default async function PrivacyPolicy({ params }: { params: Promise<{ loca
           h: "7. خياراتكِ وحقوقكِ",
           bullets: [
             "عرض بيانات حسابكِ وتعديلها من صفحة حسابي.",
-            "طلب نسخة من بياناتكِ أو تصحيحها أو حذفها بالتواصل معنا.",
+            "حذف حسابكِ بنفسكِ من صفحة حسابي (انظري البند 8)، أو طلب ذلك منا.",
+            "طلب نسخة من بياناتكِ أو تصحيحها بالتواصل معنا.",
             "إيقاف الرسائل التسويقية في أي وقت. رسائل الطلبات تستمر طالما لديكِ طلبات قائمة.",
           ],
         },
         {
+          id: "delete-account",
+          h: "8. حذف حسابكِ",
+          p: [
+            "سجّلي الدخول وافتحي صفحة حسابي واختاري \"احذف حسابي\"، أو تواصلي معنا لنحذفه لكِ. لا يمكن التراجع عن الحذف. حسابات المتعاونين يغلقها فريقنا.",
+          ],
+          bullets: [
+            "يُحذف: البريد الإلكتروني ورقم الموبايل وكلمة المرور وربط حساب جوجل والعناوين المحفوظة غير المستخدمة في طلب، والسلة والمفضلة وملف البشرة والنقاط والمكافآت وتسجيل إشعارات التطبيق.",
+            "يبقى: اسمكِ وطلباتكِ مع عنوان التوصيل ورقم الموبايل المسجّلين عليها، وسجلات الحسابات، وأي تقييمات للمنتجات باسمكِ. نحتاجها للاستفسارات والمرتجعات والالتزامات القانونية.",
+            "الرسائل المرسلة من نموذج التواصل والبيانات الموجودة لدى أدوات التحليل والإعلان المذكورة في البند 4 لا تُحذف تلقائيًا. تواصلي معنا بخصوصها.",
+          ],
+        },
+        {
           id: "children",
-          h: "8. الأطفال",
+          h: "9. الأطفال",
           p: ["موقع صفصافة غير موجّه للأطفال دون 16 عامًا، ولا نجمع بياناتهم عن قصد."],
         },
         {
           id: "changes",
-          h: "9. التعديلات على هذه السياسة",
+          h: "10. التعديلات على هذه السياسة",
           p: ["قد نحدّث هذه السياسة من وقت لآخر، ويوضّح التاريخ أعلى الصفحة آخر تعديل."],
         },
         {
           id: "contact",
-          h: "10. تواصلي معنا",
+          h: "11. تواصلي معنا",
           p: [
             "لأي سؤال أو طلب يخص الخصوصية، تواصلي معنا:",
             `البريد الإلكتروني: ${CONTACT.email}`,
