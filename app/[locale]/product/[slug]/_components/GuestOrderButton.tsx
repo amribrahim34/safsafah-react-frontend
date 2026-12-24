@@ -43,7 +43,7 @@ export default function GuestOrderButton({ product, brand, lang, source, classNa
           onClick={() => setOpen(true)}
           className={`min-h-12 rounded-2xl bg-brand-terracotta px-4 text-sm sm:text-base font-semibold text-white hover:opacity-90 transition-opacity ${className}`.trim()}
         >
-          {t('productCard.orderNowWithoutAnAccount')}
+          {source === "product_sticky_bar" ? t('productCard.orderNow') : t('productCard.orderNowWithoutAnAccount')}
         </button>
       )}
 

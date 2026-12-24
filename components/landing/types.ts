@@ -1,3 +1,8 @@
+import {
+  EGYPT_FREE_SHIPPING_THRESHOLD,
+  EGYPT_STANDARD_SHIPPING_FEE,
+  egyptShippingFee,
+} from '@/lib/offer-shipping';
 import type { LandingOffer } from '@/lib/landing-offer';
 
 /**
@@ -11,12 +16,9 @@ import type { LandingOffer } from '@/lib/landing-offer';
  * - Default shipping cost: 50 EGP
  * - Free shipping threshold: 2000 EGP
  */
-export const STANDARD_SHIPPING_COST = 50;
-export const FREE_SHIPPING_THRESHOLD = 2000;
-
-export const calculateShipping = (subtotal: number): number => {
-  return subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_COST;
-};
+export const STANDARD_SHIPPING_COST = EGYPT_STANDARD_SHIPPING_FEE;
+export const FREE_SHIPPING_THRESHOLD = EGYPT_FREE_SHIPPING_THRESHOLD;
+export const calculateShipping = egyptShippingFee;
 
 export interface LandingBundle {
   units: number;

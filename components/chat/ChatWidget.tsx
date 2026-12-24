@@ -61,6 +61,9 @@ export default function ChatWidget({ whatsapp, facebook }: ChatWidgetProps) {
   const [message, setMessage] = useState('');
   const [teaser, setTeaser] = useState(false);
   const [unread, setUnread] = useState(false);
+  // Not stored: the button comes back on reload, or from the edge tab.
+  const [dismissed, setDismissed] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const launcherRef = useRef<HTMLButtonElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -70,6 +73,14 @@ export default function ChatWidget({ whatsapp, facebook }: ChatWidgetProps) {
   const hasWhatsapp = whatsappNumber(whatsapp).length >= 8;
   const messengerUrl = buildMessengerUrl(facebook);
   const available = placement !== 'hidden' && (hasWhatsapp || messengerUrl !== null);
+
+  useEffect(() => {
+    if (placement !== 'lift-always') return;
+    const onScroll = () => setScrolled(window.scrollY > 500);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [placement]);
 
   // Nudge once per visit: a red dot straight away, a speech bubble a few seconds later.
   useEffect(() => {
@@ -117,6 +128,12 @@ export default function ChatWidget({ whatsapp, facebook }: ChatWidgetProps) {
 
   if (!available) return null;
 
+  const dismiss = () => {
+    setTeaser(false);
+    setDismissed(true);
+    trackChat('chat_dismiss');
+  };
+
   // Read at render time so the link always carries the page the visitor is on right now.
   const pageUrl = open ? pageUrlForChat(window.location.href) : '';
   const whatsappUrl = open
@@ -134,15 +151,32 @@ export default function ChatWidget({ whatsapp, facebook }: ChatWidgetProps) {
 
   const offsetClass =
     placement === 'lift-always'
-      ? 'bottom-[calc(5.75rem+env(safe-area-inset-bottom))] md:bottom-[5.75rem]'
+      ? 'bottom-[calc(6.75rem+env(safe-area-inset-bottom))] md:bottom-[5.75rem]'
       : placement === 'lift-mobile'
         ? 'bottom-[calc(5.75rem+env(safe-area-inset-bottom))] md:bottom-6'
         : 'bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:bottom-6';
 
+  // The first screen of a product page on a phone is price and buy buttons: keep it uncovered.
+  const firstScreenClass = placement === 'lift-always' && !scrolled && !open ? 'max-md:hidden' : '';
+
+  if (dismissed) {
+    return (
+      <button
+        type="button"
+        onClick={() => setDismissed(false)}
+        aria-label={t('chatWidget.restore')}
+        title={t('chatWidget.restore')}
+        className={`fixed right-0 z-[45] grid h-11 w-7 place-items-center rounded-l-full bg-[#25D366] text-white opacity-80 shadow-md focus:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366]/60 ${offsetClass} ${firstScreenClass}`}
+      >
+        <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
+      </button>
+    );
+  }
+
   return (
     // Always pinned to the physical right. dir="ltr" keeps the button on that side in Arabic too
     // (items-end follows the writing direction); the window and bubble restore the page direction.
-    <div dir="ltr" className={`fixed right-4 md:right-6 z-[45] flex flex-col items-end gap-3 ${offsetClass}`}>
+    <div dir="ltr" className={`fixed right-4 md:right-6 z-[45] flex flex-col items-end gap-3 ${offsetClass} ${firstScreenClass}`}>
       {open && (
         <div
           id={dialogId}
@@ -274,33 +308,46 @@ export default function ChatWidget({ whatsapp, facebook }: ChatWidgetProps) {
         </div>
       )}
 
-      <button
-        ref={launcherRef}
-        type="button"
-        onClick={() => (open ? closeChat() : openChat())}
-        aria-label={open ? t('chatWidget.close') : t('chatWidget.launcher')}
-        aria-expanded={open}
-        aria-controls={open ? dialogId : undefined}
-        title={t('chatWidget.launcher')}
-        className={`relative grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg ring-4 ring-white/80 transition hover:bg-[#1ebe5a] focus:outline-none focus-visible:ring-[#25D366]/60 ${
-          open ? '' : 'chat-wiggle'
-        }`}
-      >
+      <div className="relative">
+        <button
+          ref={launcherRef}
+          type="button"
+          onClick={() => (open ? closeChat() : openChat())}
+          aria-label={open ? t('chatWidget.close') : t('chatWidget.launcher')}
+          aria-expanded={open}
+          aria-controls={open ? dialogId : undefined}
+          title={t('chatWidget.launcher')}
+          className={`relative grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg ring-4 ring-white/80 transition hover:bg-[#1ebe5a] focus:outline-none focus-visible:ring-[#25D366]/60 ${
+            open ? '' : 'chat-wiggle'
+          }`}
+        >
+          {!open && (
+            <span className="absolute inset-0 rounded-full bg-[#25D366]/50 motion-safe:animate-ping" aria-hidden="true" />
+          )}
+          {open ? (
+            <X className="relative h-6 w-6" aria-hidden="true" />
+          ) : (
+            <FaWhatsapp className="relative h-8 w-8" aria-hidden="true" />
+          )}
+          {!open && unread && (
+            <span
+              className="absolute -end-0.5 -top-0.5 h-4 w-4 rounded-full bg-red-500 ring-2 ring-white"
+              aria-hidden="true"
+            />
+          )}
+        </button>
         {!open && (
-          <span className="absolute inset-0 rounded-full bg-[#25D366]/50 motion-safe:animate-ping" aria-hidden="true" />
+          <button
+            type="button"
+            onClick={dismiss}
+            aria-label={t('chatWidget.hide')}
+            title={t('chatWidget.hide')}
+            className="absolute -left-2 -top-2 grid h-6 w-6 place-items-center rounded-full bg-white text-neutral-500 shadow ring-1 ring-black/10 before:absolute before:-inset-1.5 before:content-[''] hover:text-neutral-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
         )}
-        {open ? (
-          <X className="relative h-6 w-6" aria-hidden="true" />
-        ) : (
-          <FaWhatsapp className="relative h-8 w-8" aria-hidden="true" />
-        )}
-        {!open && unread && (
-          <span
-            className="absolute -end-0.5 -top-0.5 h-4 w-4 rounded-full bg-red-500 ring-2 ring-white"
-            aria-hidden="true"
-          />
-        )}
-      </button>
+      </div>
     </div>
   );
 }

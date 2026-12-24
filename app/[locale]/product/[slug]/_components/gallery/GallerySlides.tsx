@@ -43,7 +43,7 @@ export function GallerySlides({
       onTouchStart={onInteractionStart}
       onWheel={onInteractionStart}
       onMouseDown={onMouseDown}
-      className={`w-full aspect-square max-h-[56vh] md:max-h-[64vh] overflow-x-auto overflow-y-hidden flex no-scrollbar ${
+      className={`w-full h-[25vh] md:h-auto md:aspect-square md:max-h-[64vh] overflow-x-auto overflow-y-hidden flex no-scrollbar ${
         isDragging ? "snap-none cursor-grabbing select-none" : "snap-x snap-mandatory"
       }`}
     >

@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { BRAND } from "@/content/brand";
 import { ApiException } from "@/lib/api/client";
-import { getCategoriesTreeServer, resolveProductCategoryTrail } from "@/lib/api/server";
+import { getCategoriesTreeServer, getSettingsServer, resolveProductCategoryTrail } from "@/lib/api/server";
 import { getProductMedia } from "@/lib/product-media";
 import { getProductFaqs } from "@/lib/product-faqs";
 import { buildMetaDescription } from "@/lib/meta-description";
@@ -152,7 +152,7 @@ export default async function ProductPage({
   // Old, numeric-id or other-language slugs answer with a single permanent redirect.
   redirectToCanonicalSlug({ locale, section: "product", requestedSlug: slug, canonicalSlug: canonicalSlug });
 
-  const [reviews, categoriesTree] = await Promise.all([
+  const [reviews, categoriesTree, settings] = await Promise.all([
     getProductReviewsServer(product.id)
       .then((res) => {
         const raw = res as unknown as LocalReview[] | { data: LocalReview[] };
@@ -160,6 +160,7 @@ export default async function ProductPage({
       })
       .catch((): LocalReview[] => []),
     getCategoriesTreeServer(),
+    getSettingsServer(),
   ]);
 
   const productName = lang === "ar" ? product.nameAr : product.nameEn;
@@ -193,7 +194,7 @@ export default async function ProductPage({
       />
 
       {/* Server-rendered hero — h1, price, badges in initial HTML for SEO */}
-      <ProductHero product={product} brand={BRAND} lang={lang} reviews={reviews} />
+      <ProductHero product={product} brand={BRAND} lang={lang} reviews={reviews} settings={settings} />
 
       <ProductDescription
         descriptionAr={product.descriptionAr}

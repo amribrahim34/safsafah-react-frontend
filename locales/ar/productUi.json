@@ -57,6 +57,13 @@
   "showReviewsButton": {
     "readReviews": "قراءة المراجعات"
   },
+  "delivery": {
+    "cost": "الشحن {{amount}}",
+    "freeForThis": "شحن مجاني لهذا المنتج",
+    "freeFrom": "شحن مجاني من {{amount}}",
+    "cod": "الدفع عند الاستلام",
+    "window": "التوصيل خلال {{window}}"
+  },
   "stickyATCBar": {
     "decreaseQuantity": "تقليل الكمية",
     "increaseQuantity": "زيادة الكمية",
@@ -76,7 +83,7 @@
   "miniCart": {
     "yourBag": "سلة المشتريات",
     "closeCart": "إغلاق السلة",
-    "itemAddedFreeShipping": "منتج واحد مضاف. شحن مجاني فوق 500 جنيه.",
+    "itemAddedFreeShipping": "منتج واحد مضاف. شحن مجاني من {{amount}} جنيه.",
     "checkout": "إتمام الشراء",
     "oneStepCloserToGlowing": "خطوة واحدة أقرب لبشرة متوهجة ✨"
   },

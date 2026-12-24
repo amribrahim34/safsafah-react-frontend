@@ -23,7 +23,7 @@ export function GalleryThumbnails({
   goTo,
 }: GalleryThumbnailsProps) {
   return (
-    <div ref={containerRef} className="mt-3 flex gap-2 overflow-x-auto no-scrollbar p-0.5">
+    <div ref={containerRef} className="mt-3 hidden md:flex gap-2 overflow-x-auto no-scrollbar p-0.5">
       {media.map((item, i) => {
         const isSelected = i === active;
         return (

@@ -148,7 +148,7 @@ export default function AddToCartButton({
       {cartItem ? (
         /* Quantity stepper — authenticated user with a server cart item */
         <div
-          className="flex items-center border rounded-2xl overflow-hidden"
+          className="flex items-center justify-between border rounded-2xl overflow-hidden"
           style={{ borderColor: brand.primary }}
         >
           <button
@@ -182,7 +182,7 @@ export default function AddToCartButton({
       ) : !isAuthenticated && cardInCart ? (
         /* Guest already added the item locally — show in-cart state */
         <div
-          className="px-6 py-3 rounded-2xl text-white font-semibold flex items-center gap-2"
+          className="px-6 py-3 rounded-2xl text-white font-semibold flex items-center justify-center gap-2"
           style={{ background: brand.primary }}
         >
           <Check className="w-5 h-5" />
@@ -193,7 +193,7 @@ export default function AddToCartButton({
         <button
           onClick={handleAdd}
           disabled={addLoading || isOutOfStock}
-          className="px-6 py-3 rounded-2xl text-white font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+          className="px-3 sm:px-6 py-3 rounded-2xl text-white font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
           style={{ background: brand.primary }}
         >
           {addLoading

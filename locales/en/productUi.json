@@ -57,6 +57,13 @@
   "showReviewsButton": {
     "readReviews": "Read reviews"
   },
+  "delivery": {
+    "cost": "Shipping {{amount}}",
+    "freeForThis": "Free shipping on this item",
+    "freeFrom": "Free shipping from {{amount}}",
+    "cod": "Cash on delivery",
+    "window": "Delivery in {{window}}"
+  },
   "stickyATCBar": {
     "decreaseQuantity": "Decrease quantity",
     "increaseQuantity": "Increase quantity",
@@ -76,7 +83,7 @@
   "miniCart": {
     "yourBag": "Your bag",
     "closeCart": "Close cart",
-    "itemAddedFreeShipping": "1 item added. Free shipping over 500 EGP.",
+    "itemAddedFreeShipping": "1 item added. Free shipping from {{amount}} EGP.",
     "checkout": "Checkout",
     "oneStepCloserToGlowing": "One step closer to glowing skin ✨"
   },

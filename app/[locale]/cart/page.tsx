@@ -1,5 +1,6 @@
 'use client';
 
+import { EGYPT_FREE_SHIPPING_THRESHOLD, egyptShippingFee } from "@/lib/offer-shipping";
 import { useMemo, useState, useEffect, useRef } from "react";
 import { useParams, useRouter } from "next/navigation";
 import type { Language } from "@/types";
@@ -155,7 +156,6 @@ export default function CartPage() {
     }
   };
 
-  const freeShippingThreshold = 2000;
   const subtotal = isAuthenticated
     ? (cart?.items?.reduce((sum, item) => sum + item.productPrice * item.quantity, 0) || cart?.totalPrice || 0)
     : items.reduce((sum, it) => sum + it.price * it.qty, 0);
@@ -165,7 +165,7 @@ export default function CartPage() {
   const discount = isAuthenticated
     ? Math.max(0, subtotal - itemsTotal) + (cart?.discountAmount || 0)
     : 0;
-  const shipping = (subtotal - discount) >= freeShippingThreshold ? 0 : 50;
+  const shipping = egyptShippingFee(subtotal - discount);
   const total = Math.max(0, subtotal - discount + shipping);
 
   const applyCode = async (rawCode: string): Promise<void> => {
@@ -259,7 +259,7 @@ export default function CartPage() {
           <EmptyCart brand={BRAND} />
         ) : (
           <>
-            <FreeShippingBar brand={BRAND} subtotal={subtotal} target={freeShippingThreshold} />
+            <FreeShippingBar brand={BRAND} subtotal={subtotal} target={EGYPT_FREE_SHIPPING_THRESHOLD} />
 
             <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_380px]">
               <section className="space-y-3">

@@ -11,13 +11,17 @@ const days = ({ min, max }: DayRange) => ({
   unitCode: 'DAY',
 });
 
+/** What the cart charges to ship an order worth `subtotal` EGP. */
+export const egyptShippingFee = (subtotal: number): number =>
+  subtotal >= EGYPT_FREE_SHIPPING_THRESHOLD ? 0 : EGYPT_STANDARD_SHIPPING_FEE;
+
 /** schema.org OfferShippingDetails for one unit at `price` EGP, written out in full on the offer. */
 export function buildOfferShippingDetails(price: number, handling: DayRange, transit: DayRange) {
   return {
     '@type': 'OfferShippingDetails',
     shippingRate: {
       '@type': 'MonetaryAmount',
-      value: price >= EGYPT_FREE_SHIPPING_THRESHOLD ? 0 : EGYPT_STANDARD_SHIPPING_FEE,
+      value: egyptShippingFee(price),
       currency: 'EGP',
     },
     shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'EG' },

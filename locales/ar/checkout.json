@@ -9,7 +9,7 @@
     "addressLabel": "📍 عنوان",
     "addNewAddress": "+ إضافة عنوان جديد",
     "address": "العنوان التفصيلي *",
-    "addressPlaceholder": "اسم الشارع، المبنى/العمارة، الدور/الشقة",
+    "addressPlaceholder": "المحافظة، المدينة، اسم الشارع، المبنى/العمارة، الدور/الشقة",
     "selectedLocation": "الموقع المحدد",
     "notes": "ملاحظات للمندوب",
     "notesPlaceholder": "مثلاً: اتصل قبل الوصول"

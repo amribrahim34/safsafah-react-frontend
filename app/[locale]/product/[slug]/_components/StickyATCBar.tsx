@@ -1,8 +1,11 @@
 'use client';
 
 import React, { useEffect, useState } from "react";
-import { Trash2 } from "lucide-react";
+import Link from "next/link";
 import { useProductCart } from "@/hooks/useProductCart";
+import { useCardCart } from "@/hooks/useCardCart";
+import { useAppSelector } from "@/store/hooks";
+import { getLocalizedPath } from "@/lib/locale-navigation";
 import type { Product } from "@/types/models/product";
 import type { BrandColors } from '../types';
 import { STOCK_ALERT_ID } from './StockAlertButton';
@@ -28,13 +31,20 @@ export default function StickyATCBar({ product, brand, lang }: StickyATCBarProps
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const {
-    cartItem,
-    isLoading,
-    handleAddToCart,
-    handleIncrement,
-    handleDecrement,
-  } = useProductCart(product);
+  // Guests have a local cart and signed-in shoppers a server one, as with the main button.
+  const locale = lang === "en" ? "en" : "ar";
+  const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
+  const server = useProductCart(product);
+  const guest = useCardCart(product.id, locale, product);
+  const inCart = guest.isInCart;
+  const isLoading = isAuthenticated ? server.isLoading : guest.isLoading;
+  const handleAdd = () => {
+    if (isAuthenticated) {
+      server.handleAddToCart(() => document.dispatchEvent(new CustomEvent('open-mini-cart')));
+    } else {
+      guest.handleAddToCart();
+    }
+  };
 
   if (!visible) return null;
 
@@ -43,18 +53,29 @@ export default function StickyATCBar({ product, brand, lang }: StickyATCBarProps
   const title = lang === "ar" ? product.nameAr : product.nameEn;
   const price = typeof product.finalPrice === "number" ? product.finalPrice : (typeof product.price === "number" ? product.price : 0);
 
-  const formattedPrice = new Intl.NumberFormat(
+  const money = new Intl.NumberFormat(
     intlLocaleFor(lang === "ar"),
     { style: "currency", currency: "EGP", maximumFractionDigits: 0 }
-  ).format(price);
+  );
+  const originalPrice = product.originalPrice ?? product.price;
+  const discountPercentage = product.discountPercentage ?? 0;
+  const hasDiscount = discountPercentage > 0;
 
   return (
     <div className="fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-t border-neutral-200">
-      <div className="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-        <div className="min-w-0 sm:flex-1 truncate">
-          <span className="font-semibold">{title}</span>
-          {" · "}
-          <span className="text-neutral-700">{formattedPrice}</span>
+      <div className="max-w-7xl mx-auto px-4 py-2 flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+        {/* One line, so the bar stays short: the name gives way to the price. */}
+        <div className="flex min-w-0 items-center gap-2 sm:flex-1">
+          <span className="min-w-0 flex-1 truncate text-sm font-semibold sm:text-base">{title}</span>
+          <span className="shrink-0 font-black">{money.format(price)}</span>
+          {hasDiscount && (
+            <>
+              <span className="shrink-0 text-xs text-neutral-400 line-through">{money.format(originalPrice)}</span>
+              <span dir="ltr" className="shrink-0 rounded-full bg-red-600 px-1.5 py-0.5 text-[11px] font-bold text-white">
+                -{discountPercentage}%
+              </span>
+            </>
+          )}
         </div>
 
         {/* On phones the two buttons get their own row under the name and price. */}
@@ -67,40 +88,7 @@ export default function StickyATCBar({ product, brand, lang }: StickyATCBarProps
             className="flex-1 sm:flex-none"
           />
 
-          {cartItem ? (
-            <div
-              className="flex items-center border rounded-2xl overflow-hidden"
-              style={{ borderColor: brand.primary }}
-            >
-              <button
-                className="px-3 py-2 hover:bg-neutral-100 transition-colors disabled:opacity-50"
-                onClick={handleDecrement}
-                disabled={isLoading}
-                style={{ color: cartItem.quantity <= 1 ? "#ef4444" : brand.primary }}
-                aria-label={t('stickyATCBar.decreaseQuantity')}
-              >
-                {cartItem.quantity <= 1 ? <Trash2 className="w-4 h-4" /> : "–"}
-              </button>
-
-              <div
-                className="px-4 py-2 min-w-[40px] text-center font-semibold"
-                style={{ color: brand.primary }}
-                aria-live="polite"
-              >
-                {cartItem.quantity}
-              </div>
-
-              <button
-                className="px-3 py-2 hover:bg-neutral-100 transition-colors disabled:opacity-50"
-                onClick={handleIncrement}
-                disabled={isLoading}
-                style={{ color: brand.primary }}
-                aria-label={t('stickyATCBar.increaseQuantity')}
-              >
-                +
-              </button>
-            </div>
-          ) : product.inStock === false ? (
+          {product.inStock === false ? (
             <button
               type="button"
               onClick={() => document.getElementById(STOCK_ALERT_ID)?.scrollIntoView({ behavior: "smooth", block: "center" })}
@@ -109,9 +97,17 @@ export default function StickyATCBar({ product, brand, lang }: StickyATCBarProps
             >
               {t('stockAlert.notify')}
             </button>
+          ) : inCart ? (
+            <Link
+              href={getLocalizedPath("/checkout", locale)}
+              className="flex flex-1 sm:flex-none items-center justify-center px-5 py-3 rounded-2xl text-white font-semibold"
+              style={{ background: brand.primary }}
+            >
+              {t('miniCart.checkout')}
+            </Link>
           ) : (
             <button
-              onClick={() => handleAddToCart(() => document.dispatchEvent(new CustomEvent('open-mini-cart')))}
+              onClick={handleAdd}
               disabled={isLoading || isOutOfStock}
               className="flex-1 sm:flex-none px-5 py-3 rounded-2xl text-white font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
               style={{ background: brand.primary }}

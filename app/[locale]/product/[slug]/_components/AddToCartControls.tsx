@@ -22,8 +22,9 @@ interface AddToCartControlsProps {
  */
 export default function AddToCartControls({ product, brand, lang, onSuccess }: AddToCartControlsProps) {
   return (
-    <div className="mt-5">
-      <div className="flex items-center gap-3">
+    <div className="mt-3 md:mt-5">
+      {/* Phones: two equal halves. The notify-me email form needs the whole row. */}
+      <div className="grid grid-cols-2 items-stretch gap-3 sm:flex sm:items-center [&>form]:col-span-2">
         {product.inStock === false ? (
           <StockAlertButton productId={product.id} brand={brand} lang={lang} />
         ) : (

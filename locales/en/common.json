@@ -129,6 +129,8 @@
     "wheelLabel": "Gift wheel with {{count}} prizes"
   },
   "chatWidget": {
+    "hide": "Hide the chat button",
+    "restore": "Show the chat button",
     "launcher": "Chat with us",
     "teaser": "Need help? Chat with us 👋",
     "teaserClose": "Dismiss",

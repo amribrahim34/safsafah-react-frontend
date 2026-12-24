@@ -1,5 +1,6 @@
 'use client';
 
+import { EGYPT_FREE_SHIPPING_THRESHOLD } from "@/lib/offer-shipping";
 import { useEffect, useState } from "react";
 import type { BrandColors } from "@/types/models/brand";
 import { getFixedT } from '@/lib/i18n-helpers';
@@ -46,7 +47,7 @@ export default function MiniCart({ open: controlledOpen, onClose, brand, lang }:
           </button>
         </div>
         <div className="mt-3 text-sm text-neutral-700">
-          {t('miniCart.itemAddedFreeShipping')}
+          {t('miniCart.itemAddedFreeShipping', { amount: EGYPT_FREE_SHIPPING_THRESHOLD })}
         </div>
         <div className="mt-4">
           <button

@@ -33,7 +33,7 @@ export default function ImageGallery({ media, lang = "ar", productId }: ImageGal
       <div
         role="img"
         aria-label={t('imageGallery.noProductImage')}
-        className="w-full aspect-square max-h-[56vh] md:max-h-[64vh] rounded-3xl bg-neutral-50 border border-neutral-100 flex items-center justify-center text-neutral-300"
+        className="w-full h-[25vh] md:h-auto md:aspect-square md:max-h-[64vh] rounded-3xl bg-neutral-50 border border-neutral-100 flex items-center justify-center text-neutral-300"
       >
         <ImageOff className="w-12 h-12" aria-hidden="true" />
       </div>

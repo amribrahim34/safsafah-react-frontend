@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Stars from "@/components/ui/Stars";
 import ShareButtons from "@/components/share/ShareButtons";
-import ProductBadges from "./ProductBadges";
 import ShowReviewsButton from "./ShowReviewsButton";
 import type { Product } from '@/types/models/product';
 import type { BrandColors, LocalReview } from '../types';
@@ -39,8 +38,6 @@ export default function ProductMeta({ product, brand, lang, reviews = [] }: Prod
     reviewCount > 0 &&
     Number.isFinite(rating) &&
     rating > 0;
-  const sku = product.sku?.trim();
-  const gtin = product.gtin?.trim();
 
   const priceFmt = new Intl.NumberFormat(
     intlLocaleFor(lang === "ar"),
@@ -67,9 +64,9 @@ export default function ProductMeta({ product, brand, lang, reviews = [] }: Prod
 
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-2xl md:text-3xl font-extrabold leading-snug md:leading-snug">{title}</h1>
+          <h1 className="text-lg md:text-3xl font-extrabold leading-snug md:leading-snug">{title}</h1>
           {lang === "ar" && product.seoNameEn && (
-            <p className="mt-1 text-sm text-neutral-500">
+            <p className="mt-0.5 md:mt-1 line-clamp-1 md:line-clamp-none text-xs md:text-sm text-neutral-500">
               <bdi lang="en">{product.seoNameEn}</bdi>
             </p>
           )}
@@ -78,7 +75,7 @@ export default function ProductMeta({ product, brand, lang, reviews = [] }: Prod
       </div>
 
       {hasReviews && (
-        <div className="mt-3 flex items-center gap-2 flex-wrap">
+        <div className="mt-1 md:mt-3 flex items-center gap-2 flex-wrap">
           <Stars rating={rating} />
 
           <span className="text-sm text-neutral-600">
@@ -89,7 +86,7 @@ export default function ProductMeta({ product, brand, lang, reviews = [] }: Prod
         </div>
       )}
 
-      <div className="mt-4 flex items-center gap-3 flex-wrap">
+      <div className="mt-2 md:mt-4 flex items-center gap-3 flex-wrap">
         <div className="text-2xl font-black">{priceFmt(finalPrice)}</div>
         {hasDiscount && (
           <>
@@ -100,42 +97,6 @@ export default function ProductMeta({ product, brand, lang, reviews = [] }: Prod
           </>
         )}
       </div>
-
-      {product.inStock !== undefined && (
-        <div
-          className={`mt-2 inline-flex items-center gap-1.5 text-sm font-semibold ${
-            product.inStock ? "text-[#288880]" : "text-neutral-500"
-          }`}
-        >
-          <span
-            aria-hidden="true"
-            className={`h-2 w-2 rounded-full ${product.inStock ? "bg-[#8DA78A]" : "bg-neutral-400"}`}
-          />
-          {product.inStock ? t('productMeta.inStock') : t('productMeta.outOfStock')}
-        </div>
-      )}
-
-      {product.stock != null && (
-        <div className="mt-1 text-sm">
-          {lang === "ar"
-            ? `المتاح بالمخزون: ${product.stock}`
-            : `Only ${product.stock} left in stock!`}
-        </div>
-      )}
-
-      {sku && (
-        <div className="mt-2 text-xs text-neutral-500">
-          {t('productMeta.sku')}{sku}
-        </div>
-      )}
-
-      {gtin && (
-        <div className={`${sku ? "mt-1" : "mt-2"} text-xs text-neutral-500`}>
-          {t('productMeta.gtin')}{gtin}
-        </div>
-      )}
-
-      <ProductBadges product={product} lang={lang} />
     </div>
   );
 }

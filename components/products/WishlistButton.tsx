@@ -40,7 +40,6 @@ export default function WishlistButton({
   product,
   analyticsProduct,
   isInWishlist: isInWishlistProp = false,
-  brand,
   lang,
   variant,
   onSuccess,
@@ -112,15 +111,12 @@ export default function WishlistButton({
       onClick={handleToggle}
       disabled={isLoading}
       aria-label={ariaLabel}
-      className="px-4 py-3 rounded-2xl border font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
-      style={{
-        borderColor: brand.primary,
-        color: inWishlist ? "#fff" : brand.primary,
-        backgroundColor: inWishlist ? brand.primary : "transparent",
-      }}
+      className={`px-3 sm:px-4 py-3 rounded-2xl border font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 whitespace-nowrap ${
+        inWishlist ? "border-rose-500 bg-rose-500 text-white" : "border-rose-200 bg-rose-50 text-rose-600"
+      }`}
     >
-      <Heart className="w-5 h-5" fill={inWishlist ? "#fff" : "none"} />
-      <span className="hidden sm:inline">
+      <Heart className="w-5 h-5 shrink-0" fill={inWishlist ? "#fff" : "none"} />
+      <span>
         {isLoading
           ? langKey === "ar" ? "جاري المعالجة..." : "Processing..."
           : inWishlist

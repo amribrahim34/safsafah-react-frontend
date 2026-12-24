@@ -1,9 +1,8 @@
 import { useMemo } from 'react';
 import type { CartResponse, Product } from '@/types';
 import type { LocalCartItem } from '@/lib/localStorageManager';
+import { egyptShippingFee } from '@/lib/offer-shipping';
 
-export const FREE_SHIPPING_THRESHOLD = 2000;
-export const SHIPPING_FEE = 50;
 
 interface UseCheckoutPricingParams {
   lang: 'ar' | 'en';
@@ -39,7 +38,7 @@ export function useCheckoutPricing({ lang, isGuest, localItems, guestProducts, c
     ? subtotal
     : cart?.items?.reduce((sum, item) => sum + item.subtotal, 0) || cart?.totalPrice || 0;
   const discount = isGuest ? 0 : Math.max(0, subtotal - itemsTotal) + (cart?.discountAmount || 0);
-  const shipping = subtotal - discount >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+  const shipping = egyptShippingFee(subtotal - discount);
   const total = Math.max(0, subtotal - discount + shipping);
   const itemCount = isGuest ? guestLines.length : (cart?.items?.length ?? 0);
 

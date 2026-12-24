@@ -9,7 +9,7 @@
     "addressLabel": "📍 Address",
     "addNewAddress": "+ Add new address",
     "address": "Address *",
-    "addressPlaceholder": "Street, building, floor/apt",
+    "addressPlaceholder": "Governorate, city, street, building, floor/apt",
     "selectedLocation": "Selected location",
     "notes": "Notes for courier",
     "notesPlaceholder": "e.g., please call on arrival"
