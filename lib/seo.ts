@@ -31,7 +31,6 @@ export const NOINDEX_PATHS = new Set([
   '/tetra-glow',
   '/catalog',
   '/contact',
-  '/about',
   '/collaborator',
 ]);
 

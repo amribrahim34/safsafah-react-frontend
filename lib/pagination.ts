@@ -53,3 +53,9 @@ export function titleWithPage(title: string, page: number, lang: 'ar' | 'en'): s
   if (page <= 1) return title;
   return lang === 'ar' ? `${title} - صفحة ${page}` : `${title} - Page ${page}`;
 }
+
+/** Prefixes the page number so page 2+ of a collection does not repeat page 1's meta description. */
+export function descriptionWithPage(description: string, page: number, lang: 'ar' | 'en'): string {
+  if (page <= 1 || !description) return description;
+  return lang === 'ar' ? `صفحة ${page}: ${description}` : `Page ${page}: ${description}`;
+}

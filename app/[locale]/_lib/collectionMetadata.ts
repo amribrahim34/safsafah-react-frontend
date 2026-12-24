@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { buildAlternates, NOINDEX_ROBOTS } from '@/lib/seo';
-import { pagePath, titleWithPage } from '@/lib/pagination';
+import { descriptionWithPage, pagePath, titleWithPage } from '@/lib/pagination';
 import type { SiteSettings } from '@/lib/api/services/settings.service';
 import type { BrandSeoItem, CategorySeoItem } from '@/types/api/collection.types';
 import type { Product } from '@/types/models/product';
@@ -140,6 +140,9 @@ function fitTitleUnder60(candidates: string[]): string {
   return truncateAtWord(candidates[candidates.length - 1] ?? '', MAX_TITLE_LEN);
 }
 
+/** The brand name with a final ه (escaped so the spelling test only flags visible text). */
+const OLD_BRAND_SPELLING = /\u0635\u0641\u0635\u0627\u0641\u0647/g;
+
 /**
  * Resolves a language-matching SEO text field from a category or brand payload,
  * supporting both camelCase and snake_case keys and treating empty/HTML-only values as missing.
@@ -162,7 +165,8 @@ function getLocalizedSeoText(
         : isAr
           ? (item.descriptionAr ?? item.description_ar)
           : (item.descriptionEn ?? item.description_en);
-  return stripHtmlTags(raw);
+  // Admin-entered SEO text sometimes ends the brand name with ه instead of ة; show ة everywhere.
+  return stripHtmlTags(raw).replace(OLD_BRAND_SPELLING, 'صفصافة');
 }
 
 function buildCategoryTitle(
@@ -487,13 +491,17 @@ export function buildCollectionMetadata({
 
   const title: Metadata['title'] =
     isCustomTitle || hasBrandSuffix ? { absolute: rawTitle } : rawTitle;
-  const description = buildCollectionDescription({
-    mode,
-    item,
-    products,
-    locale: lang,
-    settings,
-  });
+  const description = descriptionWithPage(
+    buildCollectionDescription({
+      mode,
+      item,
+      products,
+      locale: lang,
+      settings,
+    }),
+    page,
+    lang,
+  );
 
   const isIndexable = (item.isIndexable ?? item.is_indexable) !== false;
   const imageUrl =
