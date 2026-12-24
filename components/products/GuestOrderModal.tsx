@@ -24,6 +24,8 @@ interface GuestOrderModalProps {
   lang: "ar" | "en";
   brand: { primary: string; dark: string; light: string };
   onClose: () => void;
+  /** Reported with the order events. */
+  source?: string;
 }
 
 const LABELS = {
@@ -75,6 +77,7 @@ export default function GuestOrderModal({
   unitPrice,
   lang,
   onClose,
+  source = "product_card_modal",
 }: GuestOrderModalProps) {
   const dispatch = useDispatch<AppDispatch>();
   const isRtl = lang === "ar";
@@ -118,7 +121,7 @@ export default function GuestOrderModal({
     if (!isValidEgyptianMobile(customerMobile)) {
       setMobileError(t.mobileInvalid);
       document.getElementById("guest-order-mobile")?.focus();
-      posthog.capture("order_form_validation_failed", { fields: ["mobile"], source: "product_card_modal" });
+      posthog.capture("order_form_validation_failed", { fields: ["mobile"], source });
       return;
     }
 
@@ -153,7 +156,7 @@ export default function GuestOrderModal({
         product_id: productId,
         total: resolvedTotal,
         item_count: 1,
-        source: "product_card_modal",
+        source,
       });
 
       showProductToast(t.success, isRtl);
@@ -163,7 +166,7 @@ export default function GuestOrderModal({
         product_id: productId,
         status_code: err instanceof ApiException ? err.statusCode : undefined,
         error_message: err instanceof Error ? err.message : String(err),
-        source: "product_card_modal",
+        source,
       });
       setError(getOrderErrorMessage(err, { offline: t.network, fallback: t.required }));
     } finally {

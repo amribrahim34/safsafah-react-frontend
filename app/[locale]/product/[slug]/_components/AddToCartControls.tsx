@@ -4,6 +4,7 @@ import React from "react";
 import AddToCartButton from "@/components/products/AddToCartButton";
 import WishlistButton from "@/components/products/WishlistButton";
 import StockAlertButton from "./StockAlertButton";
+import GuestOrderButton from "./GuestOrderButton";
 import type { Product } from '@/types/models/product';
 import type { BrandColors } from '../types';
 
@@ -44,6 +45,14 @@ export default function AddToCartControls({ product, brand, lang, onSuccess }: A
           lang={lang}
         />
       </div>
+
+      <GuestOrderButton
+        product={product}
+        brand={brand}
+        lang={lang}
+        source="product_page"
+        className="mt-3 w-full"
+      />
     </div>
   );
 }
