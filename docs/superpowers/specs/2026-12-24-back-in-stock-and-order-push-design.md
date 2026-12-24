@@ -1,6 +1,6 @@
 # Back-in-stock alerts and order push notifications
 
-Date: 2026-12-24. Status: waiting for approval.
+Date: 2026-12-24. Status: approved.
 
 ## Why
 
@@ -34,7 +34,8 @@ Chosen: email and push. An optional mobile number is stored so staff can message
 
 ## The request
 
-- **Signed in:** one tap. The account email is used, and push goes to the account's devices.
+- **Signed in:** one tap. The account email is used if it is a real one, and push goes to the account's devices.
+  An account without a real email is not asked for one and gets no email.
 - **Guest:** enters an email. In the app, the device token is saved too, so push also works.
 - **Mobile number:** optional, Egyptian format, for manual WhatsApp only.
 - One waiting request per product per person. Asking again succeeds without adding a row.
@@ -47,7 +48,7 @@ Chosen: email and push. An optional mobile number is stored so staff can message
 - A scheduled command runs every 5 minutes and handles waiting requests whose product is available.
   It covers every way availability can change (admin, MCP, import) without hooks in each.
   A product switched off again before the run sends nothing.
-- Each request is claimed before sending, so it is never sent twice.
+- Each request is claimed before sending and tried once. A failed send is not retried.
 - Email is in the shopper's language, with the product picture and a link to the page.
   Push opens the product in the app.
 - A request with only a mobile number stays marked for manual contact.

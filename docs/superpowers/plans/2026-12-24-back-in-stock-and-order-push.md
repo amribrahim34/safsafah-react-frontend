@@ -24,8 +24,8 @@
 
 ## Review Focus
 
-1. Mail server or FCM down while sending: the request stays waiting and is retried, not lost.
-2. A signed-in account with a placeholder email (mobile-only signup): the shopper is asked for an email, not silently accepted.
+1. Mail server or FCM down while sending: the run carries on with the other requests (each is tried once, by the owner's decision).
+2. A signed-in account with a placeholder email (mobile-only signup): the request is accepted, no email is sent, and the admin shows the account mobile.
 3. A product switched off again before the scheduled run: nothing is sent.
 4. Double tap, repeated request, or overlapping runs: one row and one message.
 5. Mobile in Arabic digits or `+20` form, email with capitals or spaces: normalised; a bad value gets a 422.
@@ -96,8 +96,7 @@ it('never breaks the order when FCM fails, and deletes an unregistered token');
 ```php
 it('lets a guest ask with an email on an unavailable product');          // 201, row, email lowercased and trimmed
 it('uses the account email for a signed-in user');                        // empty body → 201
-it('asks a signed-in user with a placeholder email and no device for an email'); // 422 errors.email
-it('accepts that user when the account has a registered device');          // 201
+it('accepts a signed-in user with a placeholder email and asks for nothing'); // 201, email null
 it('normalises the mobile');                        // '+20 ١٠١٢٣٤٥٦٧٨' style input → '01012345678'
 it('rejects a bad email or mobile, a guest with no email, and an available product'); // 422 each
 it('keeps one waiting request per person per product');  // twice → 201, 201, count 1; new mobile updates the row
@@ -107,7 +106,7 @@ it('deletes the requests with the account');             // by user_id and by th
 ```
 
 - [ ] **Step 2:** Run `php artisan test tests/Feature/Product/StockAlertTest.php`. Expected: FAIL.
-- [ ] **Step 3: Implement.** Limiter `stock-alerts`: 10/minute and 30/hour per IP. Treat an authenticated `Admin` as a guest. A submitted email is used only when the account's is not deliverable (`EmailAddress::isDeliverable`). `mobile` goes through `EgyptianMobile::normalize`.
+- [ ] **Step 3: Implement.** Limiter `stock-alerts`: 10/minute and 30/hour per IP. Treat an authenticated `Admin` as a guest. A signed-in request stores the account email only when it is deliverable (`EmailAddress::isDeliverable`), and ignores a submitted one. `mobile` goes through `EgyptianMobile::normalize`.
 - [ ] **Step 4:** Run the file again. Expected: PASS.
 - [ ] **Step 5:** Commit `Let shoppers ask to be told when a product is back` and push.
 
@@ -132,12 +131,12 @@ it('sends nothing while the product is still unavailable');         // including
 it('writes the email in the shopper language with a link to the product'); // {frontend_url}/{locale}/product/{slug}
 it('pushes to the saved device token and to the account devices, each token once'); // data.link '/products/{slug}'
 it('leaves mobile-only and contacted requests alone');
-it('keeps the request waiting when both email and push fail');      // Mail throws, fcm 500 → notified_at null
+it('tries once: a failed send is not repeated and does not stop the run'); // Mail throws → others still sent; second run sends nothing
 it('is not starved by unreachable requests');                        // 3 mobile-only + 1 email, limit 1 → email sent
 ```
 
 - [ ] **Step 2:** Run `php artisan test tests/Feature/Product/SendStockAlertsTest.php`. Expected: FAIL.
-- [ ] **Step 3: Implement.** Query only reachable, uncontacted, unnotified requests. Claim each with a conditional update of `notified_at` before sending; reset it to null if nothing was delivered. Send mail directly with `Mail::to()->send()` in try/catch (`StoreMailer` hides failures). Frontend URL: `config('mail.store.frontend_url')`. Subject `{name} رجع متوفر — صفصافة` / `{name} is back in stock — Safsafah`. Push title `رجع متوفر` / `Back in stock`, body the product name, image `$product->image_url`.
+- [ ] **Step 3: Implement.** Query only reachable, uncontacted, unnotified requests. Claim each with a conditional update of `notified_at` before sending, and never reset it. Send mail directly with `Mail::to()->send()` in try/catch (`StoreMailer` hides failures). Frontend URL: `config('mail.store.frontend_url')`. Subject `{name} رجع متوفر — صفصافة` / `{name} is back in stock — Safsafah`. Push title `رجع متوفر` / `Back in stock`, body the product name, image `$product->image_url`.
 - [ ] **Step 4:** Run `php artisan test`. Expected: PASS.
 - [ ] **Step 5:** Commit `Tell people when the product they asked for is back` and push.
 
@@ -177,7 +176,7 @@ it('is not starved by unreachable requests');                        // 3 mobile
 
 - [ ] **Step 1:** Test `stockAlertBody`: `{email:' A@B.com ', mobile:''}` → `{email:'a@b.com'}`; `{}` → `{}`.
 - [ ] **Step 2:** Run `node --test tests/stock-alert.test.mjs`. Expected: FAIL.
-- [ ] **Step 3: Implement.** When `inStock === false`, `StockAlertButton` replaces add-to-cart. Guest: email (required) and optional mobile, then submit. Signed in: one tap; if the API answers 422 `errors.email`, show the email field. Show the API's field errors under the fields; disable while sending; then show the confirmation. The sticky bar's button scrolls to this form. Privacy page: one sentence in both languages that we keep the email and optional mobile to tell the shopper a product is back.
+- [ ] **Step 3: Implement.** When `inStock === false`, `StockAlertButton` replaces add-to-cart. Guest: email (required) and optional mobile, then submit. Signed in: one tap, no email field. Show the API's field errors under the fields; disable while sending; then show the confirmation. The sticky bar's button scrolls to this form. Privacy page: one sentence in both languages that we keep the email and optional mobile to tell the shopper a product is back.
 - [ ] **Step 4:** Run `npm test && npm run build`. Expected: PASS. Then open an unavailable product in `/ar` and `/en` at phone width against a local API and submit once.
 - [ ] **Step 5:** Commit `Add "notify me when available" to unavailable products` and push.
 
@@ -209,7 +208,7 @@ it('is not starved by unreachable requests');                        // 3 mobile
 - Consumes: Task 2 endpoint.
 - Produces: `StockAlertApi.request(@Path("id") id: Int, @Body body: StockAlertDto): Response<Unit>` at `products/{id}/stock-alert`; `StockAlertDto(email: String?, mobile: String?, deviceToken: String?)`; `PushRegistrar.currentToken: String?`.
 
-- [ ] **Step 1:** Test that the DTO serialises to `{"email":...,"deviceToken":...}` without null fields, and that a 422 with `errors.email` maps to "ask for email".
+- [ ] **Step 1:** Test that the DTO serialises to `{"email":...,"deviceToken":...}` without null fields, and that a 422 keeps the server's field message.
 - [ ] **Step 2:** Run `./gradlew testDebugUnitTest`. Expected: FAIL.
 - [ ] **Step 3: Implement.** For an unavailable product the bottom button becomes `أبلغني عند التوفر`, same behaviour as the website: signed in is one tap, guests get the sheet. Send `currentToken`. Rename the notification channel to `الطلبات والعروض` / `Orders and offers` (same id `safsafah_offers`).
 - [ ] **Step 4:** Run `./gradlew testDebugUnitTest assemblePreview`. Expected: BUILD SUCCESSFUL.
@@ -227,9 +226,9 @@ Read its `CLAUDE.md` and `docs/ARCHITECTURE.md` first.
 - Test: `Core/Tests/SafsafahCoreTests/StockAlertTests.swift`
 
 **Interfaces:**
-- Produces: `APIClient.requestStockAlert(productId: Int, email: String?, mobile: String?) async throws`; a `StockAlertFlow` with a `state` of `idle | needsEmail | sending | done | failed(String)`, against a protocol in `Repositories/Services.swift`.
+- Produces: `APIClient.requestStockAlert(productId: Int, email: String?, mobile: String?) async throws`; a `StockAlertFlow` with a `state` of `idle | sending | done | failed(String)`, against a protocol in `Repositories/Services.swift`.
 
-- [ ] **Step 1:** Tests: signed-in success → `done`; 422 email → `needsEmail`; guest with empty email sends nothing.
+- [ ] **Step 1:** Tests: signed-in success → `done`; guest with empty email sends nothing.
 - [ ] **Step 2:** Run `scripts/check.sh`. Expected: FAIL.
 - [ ] **Step 3:** Implement the flow and the sheet; add the fake server answer. No device token: iOS push waits for the Apple developer account.
 - [ ] **Step 4:** Run `scripts/ci.sh "Add \"notify me when available\""` (checks, commits, pushes, waits for CI). Expected: CI green.
