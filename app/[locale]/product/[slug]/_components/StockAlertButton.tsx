@@ -1,10 +1,11 @@
 'use client';
 
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Bell, Check } from "lucide-react";
 import { ApiException } from "@/lib/api/client";
 import { requestStockAlert } from "@/lib/api/services/stock-alerts.service";
-import { stockAlertBody } from "@/lib/stock-alert";
+import { stockAlertBody, stockAlertRefusal } from "@/lib/stock-alert";
 import { getFixedT } from "@/lib/i18n-helpers";
 import { useAppSelector } from "@/store/hooks";
 import type { BrandColors } from "../types";
@@ -25,7 +26,8 @@ export default function StockAlertButton({ productId, brand, lang }: StockAlertB
   const [email, setEmail] = useState("");
   const [mobile, setMobile] = useState("");
   const [sending, setSending] = useState(false);
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState<"subscribed" | "available" | null>(null);
+  const router = useRouter();
   const [errors, setErrors] = useState<{ email?: string; mobile?: string; form?: string }>({});
 
   const send = async () => {
@@ -33,15 +35,21 @@ export default function StockAlertButton({ productId, brand, lang }: StockAlertB
     setErrors({});
     try {
       await requestStockAlert(productId, stockAlertBody({ email, mobile }));
-      setDone(true);
+      setDone("subscribed");
     } catch (error) {
       const fields = error instanceof ApiException ? error.errors : undefined;
+      // The page can be a cached copy from before the restock: reload it to get "add to cart".
+      if (stockAlertRefusal(fields) === "available") {
+        setDone("available");
+        router.refresh();
+        return;
+      }
       // An expired session is treated as a guest by the API, which then wants an email.
       if (fields?.email) setOpen(true);
       setErrors({
         email: fields?.email ? t("stockAlert.invalidEmail") : undefined,
         mobile: fields?.mobile ? t("stockAlert.invalidMobile") : undefined,
-        form: fields?.email || fields?.mobile ? undefined : t("stockAlert.failed"),
+        form: stockAlertRefusal(fields) === "fields" ? undefined : t("stockAlert.failed"),
       });
     } finally {
       setSending(false);
@@ -50,9 +58,9 @@ export default function StockAlertButton({ productId, brand, lang }: StockAlertB
 
   if (done) {
     return (
-      <p role="status" className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-neutral-100 px-5 py-3 font-semibold">
+      <p id={STOCK_ALERT_ID} role="status" className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-neutral-100 px-5 py-3 font-semibold">
         <Check className="h-4 w-4" aria-hidden="true" />
-        {t("stockAlert.done")}
+        {t(done === "available" ? "stockAlert.available" : "stockAlert.done")}
       </p>
     );
   }
