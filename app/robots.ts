@@ -21,7 +21,7 @@ export default function robots(): MetadataRoute.Robots {
         '/ingest/',
       ],
       other: {
-        'Content-Signal': 'search=yes, ai-input=yes, ai-train=no',
+        'Content-Signal': 'search=yes, ai-input=yes, ai-train=yes',
       },
     },
     sitemap: `${BASE_URL}/sitemap.xml`,
