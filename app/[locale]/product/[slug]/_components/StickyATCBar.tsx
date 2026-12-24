@@ -5,6 +5,7 @@ import { Trash2 } from "lucide-react";
 import { useProductCart } from "@/hooks/useProductCart";
 import type { Product } from "@/types/models/product";
 import type { BrandColors } from '../types';
+import { STOCK_ALERT_ID } from './StockAlertButton';
 import { intlLocaleFor } from '@/lib/locale-codes';
 import { getFixedT } from '@/lib/i18n-helpers';
 
@@ -88,6 +89,15 @@ export default function StickyATCBar({ product, brand, lang }: StickyATCBarProps
               +
             </button>
           </div>
+        ) : product.inStock === false ? (
+          <button
+            type="button"
+            onClick={() => document.getElementById(STOCK_ALERT_ID)?.scrollIntoView({ behavior: "smooth", block: "center" })}
+            className="px-5 py-3 rounded-2xl text-white font-semibold"
+            style={{ background: brand.primary }}
+          >
+            {t('stockAlert.notify')}
+          </button>
         ) : (
           <button
             onClick={() => handleAddToCart(() => document.dispatchEvent(new CustomEvent('open-mini-cart')))}

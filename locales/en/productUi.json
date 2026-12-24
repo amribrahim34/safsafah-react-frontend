@@ -96,5 +96,15 @@
     "viewMedia": "View {{noun}} {{n}} of {{total}}",
     "image": "image",
     "video": "video"
+  },
+  "stockAlert": {
+    "notify": "Notify me when available",
+    "done": "We'll let you know",
+    "email": "Email",
+    "mobileOptional": "Mobile number (optional)",
+    "sending": "Sending...",
+    "invalidEmail": "Enter a valid email",
+    "invalidMobile": "Enter a valid Egyptian mobile number",
+    "failed": "Something went wrong, please try again"
   }
 }

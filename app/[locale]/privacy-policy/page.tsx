@@ -42,7 +42,7 @@ export default async function PrivacyPolicy({ params }: { params: Promise<{ loca
 
   const siteSettings = await getSettingsServer();
 
-  const updated = new Date('2026-12-23').toLocaleDateString(
+  const updated = new Date('2026-12-24').toLocaleDateString(
     lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB',
     { day: '2-digit', month: 'short', year: 'numeric' }
   );
@@ -80,6 +80,7 @@ export default async function PrivacyPolicy({ params }: { params: Promise<{ loca
           bullets: [
             "To create and secure your account and let you sign in, including with Google.",
             "To process, confirm, ship and support your orders.",
+            "To tell you a product is back, when you ask: we keep your email, your mobile number if you give it, and in the app your device's notification token.",
             "To send you order confirmations, order status updates and account emails. We only email real addresses you give us.",
             "To recommend products, run offers such as the gift wheel, and prevent abuse and fraud.",
             "To measure and improve our website and advertising.",
@@ -188,6 +189,7 @@ export default async function PrivacyPolicy({ params }: { params: Promise<{ loca
           bullets: [
             "لإنشاء حسابكِ وحمايته وتمكينكِ من تسجيل الدخول، بما في ذلك بحساب جوجل.",
             "لتنفيذ طلباتكِ وتأكيدها وشحنها وخدمتكِ بخصوصها.",
+            "لإبلاغكِ بتوفر منتج طلبتِ ذلك له: نحتفظ ببريدكِ الإلكتروني، ورقم موبايلكِ إن كتبتِه، ورمز إشعارات جهازكِ في التطبيق.",
             "لإرسال تأكيد الطلب وتحديثات حالته ورسائل الحساب على بريدكِ الإلكتروني الحقيقي فقط.",
             "لترشيح المنتجات وتشغيل العروض مثل عجلة الهدايا ومنع إساءة الاستخدام والاحتيال.",
             "لقياس أداء الموقع والإعلانات وتحسينهما.",
