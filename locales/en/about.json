@@ -1,6 +1,6 @@
 {
   "whoWeAre": "Who We Are",
-  "intro": "We are an independent e-commerce store for skincare and cosmetics products within Egypt. We don't manufacture products. We buy each brand from its official distributor in Egypt, the one the brand lists on its own website, and we pay careful attention to packaging condition and expiry dates before shipping. Our goal is to make buying skincare a simple, transparent, and hype-free experience.",
+  "intro": "We are an independent e-commerce store for skincare and cosmetics products within Egypt. We don't manufacture products. We buy them from trusted merchants we have dealt with many times, and we pay careful attention to packaging condition and expiry dates before shipping. Our goal is to make buying skincare a simple, transparent, and hype-free experience.",
   "philosophy": "Our philosophy rests on three pillars: transparency in information, reliability in execution, and respect for the customer's time and budget. Your trust is not earned by a slogan — it's built through a consistent experience with every single order.",
   "imgAlt": "Order preparation",
   "bottomTabs": {
@@ -41,7 +41,7 @@
     "items": [
       {
         "q": "Are the products authentic?",
-        "a": "We buy each brand from its official distributor in Egypt, the one listed on the brand's own website, and we retain purchase proofs. We inspect packaging and expiry dates before shipping. You can read exactly how we check on the “How we choose our suppliers” page."
+        "a": "We buy from trusted merchants we have tried many times, and we retain purchase proofs. We inspect packaging and expiry dates before shipping. You can read how we choose them on the “How we choose our suppliers” page."
       },
       {
         "q": "How can I pay?",

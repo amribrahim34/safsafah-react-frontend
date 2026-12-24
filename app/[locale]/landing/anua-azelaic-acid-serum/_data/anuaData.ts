@@ -171,8 +171,8 @@ export const ANUA_PRODUCT: LandingProductContent & { sku: string; brand: string 
       category: 'safety',
       questionAr: 'هل المنتج أصلي؟',
       questionEn: 'Is it original?',
-      answerAr: 'أيوه. بنشتري كل براند من الوكيل الرسمي ليه في مصر. وتقدري تقارني قائمة المكونات المكتوبة على ضهر العلبة في الصور فوق باللي هتستلميه.',
-      answerEn: 'Yes. We buy every brand from its official distributor in Egypt, and you can compare the ingredient list on the back of the box in the photos above with what you receive.',
+      answerAr: 'أيوه. بنشتري من تجار موثوقين جربناهم كتير. وتقدري تقارني قائمة المكونات المكتوبة على ضهر العلبة في الصور فوق باللي هتستلميه.',
+      answerEn: 'Yes. We buy from trusted merchants we have tried many times, and you can compare the ingredient list on the back of the box in the photos above with what you receive.',
     },
     {
       id: 'delivery',

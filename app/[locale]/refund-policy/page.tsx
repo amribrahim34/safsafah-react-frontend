@@ -120,7 +120,7 @@ export default async function RefundPolicy({ params }: { params: Promise<{ local
           id: "commitment",
           h: "7. Our Commitment",
           p: [
-            "We value honesty, safety, and customer trust. Every product we sell is sourced directly from authorized suppliers and checked for authenticity and expiration before shipping. Your satisfaction and confidence in what you receive are our top priorities.",
+            "We value honesty, safety, and customer trust. Every product we sell is bought from trusted merchants and checked for authenticity and expiration before shipping. Your satisfaction and confidence in what you receive are our top priorities.",
           ],
         },
         {
@@ -202,7 +202,7 @@ export default async function RefundPolicy({ params }: { params: Promise<{ local
           id: "commitment",
           h: "7. التزامنا",
           p: [
-            "نُقدّر الصدق والسلامة وثقة العملاء. جميع منتجاتنا من موردين معتمدين، وتُفحص للتأكد من الأصالة وتاريخ الصلاحية قبل الشحن. رضاكِ وثقتكِ في ما تستلمينه هما أولوينا.",
+            "نُقدّر الصدق والسلامة وثقة العملاء. جميع منتجاتنا من تجار موثوقين، وتُفحص للتأكد من الأصالة وتاريخ الصلاحية قبل الشحن. رضاكِ وثقتكِ في ما تستلمينه هما أولوينا.",
           ],
         },
         {

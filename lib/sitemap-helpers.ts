@@ -171,7 +171,7 @@ const staticRoutes: {
   { path: '/privacy-policy', lastModified: '2026-12-24T00:00:00.000Z', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/collaborate', lastModified: '2026-12-11T00:00:00.000Z', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/about', lastModified: '2026-12-24T00:00:00.000Z', changeFrequency: 'monthly', priority: 0.6 },
-  { path: '/how-we-choose-suppliers', lastModified: '2026-12-11T00:00:00.000Z', changeFrequency: 'monthly', priority: 0.5 },
+  { path: '/how-we-choose-suppliers', lastModified: '2026-12-24T00:00:00.000Z', changeFrequency: 'monthly', priority: 0.5 },
 ];
 
 // ─── Fetchers with production fallback ────────────────────────────────────────

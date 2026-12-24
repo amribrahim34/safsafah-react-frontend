@@ -145,8 +145,8 @@ export const CERAVE_PRODUCT: LandingProductContent & { sku: string; brand: strin
       category: 'safety',
       questionAr: 'هل المنتج أصلي؟',
       questionEn: 'Is it original?',
-      answerAr: 'أيوه. بنشتري كل براند من الوكيل الرسمي ليه في مصر. وقت الاستلام بصي على العلبة وتاريخ الصلاحية، ولو فيه أي حاجة مش مظبوطة كلمينا.',
-      answerEn: 'Yes. We buy every brand from its official distributor in Egypt. Check the jar and expiry date on delivery, and contact us if anything looks wrong.',
+      answerAr: 'أيوه. بنشتري من تجار موثوقين جربناهم كتير. وقت الاستلام بصي على العلبة وتاريخ الصلاحية، ولو فيه أي حاجة مش مظبوطة كلمينا.',
+      answerEn: 'Yes. We buy from trusted merchants we have tried many times. Check the jar and expiry date on delivery, and contact us if anything looks wrong.',
     },
     {
       id: 'delivery',

@@ -72,7 +72,7 @@ export default async function Home({ params }: PageProps) {
         <h1 className="sr-only">
           {t('homePage.safsafahPremiumSkincareCosmetics')}
         </h1>
-        {/* Reassurance for first-time buyers: official distributors, cash on delivery, returns, delivery time */}
+        {/* Reassurance for first-time buyers: trusted sources, cash on delivery, returns, delivery time */}
         <TrustSignals variant="strip" lang={lang} className="mt-4 mb-2" />
         {/* 1. مرطبات الشتاء */}
         {renderSection('winterMoisturizers')}

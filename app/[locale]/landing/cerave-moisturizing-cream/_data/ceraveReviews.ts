@@ -30,8 +30,8 @@ export const CERAVE_TESTIMONIALS: LandingTestimonialsContent = {
     { stars: 1, percent: 9 },
   ],
   note: {
-    ar: 'دي تقييمات من نون، مش من عملاء صفصافة، ونون بيجمع فيها كل أحجام العلبة. اخترنا من الآراء المكتوبة الإيجابية، لكن المتوسط والنسب فوق بتحسب كل التقييمات بما فيها المنخفضة. من ضمن المنخفضة شكاوى متكررة إن العلبة وصلت مفتوحة أو من غير ختم أو تاريخ صلاحية، أو مش أصلية. عشان كده بنشتري من الوكيل الرسمي، وافحصي العلبة وقت الاستلام.',
-    en: 'These are Noon ratings, not from Safsafah customers, and Noon groups all jar sizes together. We picked from the positive written reviews, but the average and the bars count every rating, low ones included. A repeated complaint in the low ones is a jar that arrived opened, without a seal or expiry date, or not genuine. That is why we buy from the official distributor; check your jar when it arrives.',
+    ar: 'دي تقييمات من نون، مش من عملاء صفصافة، ونون بيجمع فيها كل أحجام العلبة. اخترنا من الآراء المكتوبة الإيجابية، لكن المتوسط والنسب فوق بتحسب كل التقييمات بما فيها المنخفضة. من ضمن المنخفضة شكاوى متكررة إن العلبة وصلت مفتوحة أو من غير ختم أو تاريخ صلاحية، أو مش أصلية. عشان كده بنشتري من تجار موثوقين، وافحصي العلبة وقت الاستلام.',
+    en: 'These are Noon ratings, not from Safsafah customers, and Noon groups all jar sizes together. We picked from the positive written reviews, but the average and the bars count every rating, low ones included. A repeated complaint in the low ones is a jar that arrived opened, without a seal or expiry date, or not genuine. That is why we buy from trusted merchants; check your jar when it arrives.',
   },
 };
 

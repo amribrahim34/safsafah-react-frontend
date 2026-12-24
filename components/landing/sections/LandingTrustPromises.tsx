@@ -30,8 +30,8 @@ export function LandingTrustPromises({ lang }: { lang: LandingLang }) {
       Icon: BadgeCheck,
       title: { ar: 'منتج أصلي 100%', en: '100% original products' },
       body: {
-        ar: 'بنشتري كل براند من الوكيل الرسمي ليه في مصر، الشركة اللي البراند نفسه بيعلن عنها على موقعه.',
-        en: 'We buy every brand from its official distributor in Egypt, the company the brand itself lists on its website.',
+        ar: 'بنشتري من تجار موثوقين جربناهم كتير وعارفين إن منتجاتهم أصلية.',
+        en: 'We buy from trusted merchants we have tried many times and know sell original products.',
       },
       link: {
         href: getLocalizedPath(SOURCING_PATH, lang),

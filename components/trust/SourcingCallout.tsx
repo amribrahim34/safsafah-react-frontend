@@ -4,7 +4,7 @@ import { getLocalizedPath } from '@/lib/localized-path';
 import { SOURCING_PATH, getTrustCopy } from '@/lib/trust';
 import { BRAND } from '@/content/brand';
 
-/** One-line "every brand comes from its official distributor" banner that links to the full page. */
+/** One-line "our products come from trusted merchants" banner that links to the full page. */
 export default function SourcingCallout({ lang, className = '' }: { lang?: string | null; className?: string }) {
   const locale = lang === 'en' ? 'en' : 'ar';
   const t = getTrustCopy(locale);

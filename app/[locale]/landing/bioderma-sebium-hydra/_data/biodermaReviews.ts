@@ -28,7 +28,7 @@ export const BIODERMA_TESTIMONIALS: LandingTestimonialsContent = {
     { stars: 2, percent: 4 },
     { stars: 1, percent: 15 },
   ],
-  note: { ar: 'دي تقييمات من نون، مش من عملاء صفصافة. اخترنا من الآراء المكتوبة الإيجابية، لكن المتوسط والنسب فوق بتحسب كل التقييمات بما فيها المنخفضة. أكتر الشكاوى: عبوة مش أصلية أو منتج مختلف وصلهم، وصغر الحجم مقارنة بالسعر، وناس حسّوه دهني أو طلّع لهم حبوب. وإحنا بنشتري من الوكيل الرسمي بس.', en: 'These are Noon ratings, not from Safsafah customers. We picked from the positive written reviews, but the average and the bars count every rating, low ones included. The most common complaints: a tube that was not genuine or a different product arriving, a small size for the price, and some finding it greasy or breaking out. We only buy from the official distributor.' },
+  note: { ar: 'دي تقييمات من نون، مش من عملاء صفصافة. اخترنا من الآراء المكتوبة الإيجابية، لكن المتوسط والنسب فوق بتحسب كل التقييمات بما فيها المنخفضة. أكتر الشكاوى: عبوة مش أصلية أو منتج مختلف وصلهم، وصغر الحجم مقارنة بالسعر، وناس حسّوه دهني أو طلّع لهم حبوب. وإحنا بنشتري من تجار موثوقين بس.', en: 'These are Noon ratings, not from Safsafah customers. We picked from the positive written reviews, but the average and the bars count every rating, low ones included. The most common complaints: a tube that was not genuine or a different product arriving, a small size for the price, and some finding it greasy or breaking out. We only buy from trusted merchants.' },
 };
 
 const AR = 'نون';

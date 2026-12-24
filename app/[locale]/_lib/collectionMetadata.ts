@@ -441,7 +441,7 @@ export function buildCollectionIntro({
     const firstSentence = namesText
       ? `Explore ${formattedCount} authentic ${name} products at Safsafah Egypt, featuring trusted picks from ${namesText}.`
       : `Explore ${formattedCount} authentic ${name} products curated at Safsafah Egypt for your daily routine.`;
-    const secondSentence = `Every formula is sourced from authorized suppliers with clear ingredient and usage details.`;
+    const secondSentence = `Every formula is bought from trusted merchants with clear ingredient and usage details.`;
     const thirdSentence = `Enjoy cash on delivery, ${deliveryWindow} delivery across Egypt, and ${returnDays}-day returns.`;
     return `${firstSentence} ${secondSentence} ${thirdSentence}`;
   }

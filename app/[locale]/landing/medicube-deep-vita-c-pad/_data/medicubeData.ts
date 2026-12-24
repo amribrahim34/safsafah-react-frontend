@@ -134,8 +134,8 @@ export const MEDICUBE_PRODUCT: LandingProductContent & { sku: string; brand: str
       category: 'safety',
       questionAr: 'هل المنتج أصلي؟',
       questionEn: 'Is it original?',
-      answerAr: 'أيوه. بنشتري كل براند من الوكيل الرسمي ليه في مصر.',
-      answerEn: 'Yes. We buy every brand from its official distributor in Egypt.',
+      answerAr: 'أيوه. بنشتري من تجار موثوقين جربناهم كتير.',
+      answerEn: 'Yes. We buy from trusted merchants we have tried many times.',
     },
     {
       id: 'delivery',

@@ -2,7 +2,7 @@
 
 > Safsafah (صفصافة) is an Egyptian e-commerce platform specializing in authentic skincare and cosmetics products, with Arabic (RTL) and English (LTR) storefronts and delivery across Egypt's governorates.
 
-Safsafah operates as an authorized beauty and skincare distributor in Egypt (currency: EGP). Arabic (`/ar`) is the default locale and English (`/en`) is available as a full alternate storefront.
+Safsafah is an online beauty and skincare store in Egypt that buys from trusted merchants (currency: EGP). Arabic (`/ar`) is the default locale and English (`/en`) is available as a full alternate storefront.
 
 ## Storefront & Shopping
 

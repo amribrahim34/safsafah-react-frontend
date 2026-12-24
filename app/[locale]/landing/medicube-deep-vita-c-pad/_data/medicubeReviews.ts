@@ -29,8 +29,8 @@ export const MEDICUBE_TESTIMONIALS: LandingTestimonialsContent = {
     { stars: 1, percent: 5 },
   ],
   note: {
-    ar: 'دي تقييمات من نون، مش من عملاء صفصافة. اخترنا من الآراء المكتوبة الإيجابية، لكن المتوسط والنسب فوق بتحسب كل التقييمات بما فيها المنخفضة. من ضمن المنخفضة ناس قالوا إن العبوة اللي وصلتهم مش أصلية، وعشان كده بنشتري من الوكيل الرسمي بس.',
-    en: 'These are Noon ratings, not from Safsafah customers. We picked from the positive written reviews, but the average and the bars count every rating, low ones included. Some of the low ones say the jar they received was not genuine, which is why we only buy from the official distributor.',
+    ar: 'دي تقييمات من نون، مش من عملاء صفصافة. اخترنا من الآراء المكتوبة الإيجابية، لكن المتوسط والنسب فوق بتحسب كل التقييمات بما فيها المنخفضة. من ضمن المنخفضة ناس قالوا إن العبوة اللي وصلتهم مش أصلية، وعشان كده بنشتري من تجار موثوقين بس.',
+    en: 'These are Noon ratings, not from Safsafah customers. We picked from the positive written reviews, but the average and the bars count every rating, low ones included. Some of the low ones say the jar they received was not genuine, which is why we only buy from trusted merchants.',
   },
 };
 

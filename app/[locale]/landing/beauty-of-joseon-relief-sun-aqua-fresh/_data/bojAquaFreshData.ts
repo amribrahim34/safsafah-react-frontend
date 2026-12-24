@@ -268,9 +268,9 @@ export const BOJ_AQUA_FRESH_DATA: BojAquaFreshProductData = {
       questionAr: 'هل المنتج أصلي 100٪ في صفصافة؟ وكيف يتم الشحن والدفع؟',
       questionEn: 'Is the product 100% authentic at Safsafah? How do shipping & COD work?',
       answerAr:
-        'نعم، جميع منتجات بيوتي أوف جوسون في صفصافة أصلية 100٪ ومستوردة من مصادرها المعتمدة . التوصيل متاح لجميع محافظات مصر خلال 3 إلى 7 أيام مع إمكانية الدفع كاش عند الاستلام.',
+        'نعم، جميع منتجات بيوتي أوف جوسون في صفصافة أصلية 100٪ ومن تجار موثوقين . التوصيل متاح لجميع محافظات مصر خلال 3 إلى 7 أيام مع إمكانية الدفع كاش عند الاستلام.',
       answerEn:
-        'Yes, Safsafah guarantees 100% authentic Korean products from approved sources. We deliver across all Egyptian governorates within 3 to 7 days with Cash on Delivery.',
+        'Yes, Safsafah guarantees 100% authentic Korean products from trusted merchants. We deliver across all Egyptian governorates within 3 to 7 days with Cash on Delivery.',
       category: 'shipping',
     },
   ],

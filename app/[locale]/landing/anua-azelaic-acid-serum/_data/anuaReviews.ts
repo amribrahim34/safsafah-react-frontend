@@ -35,8 +35,8 @@ export const ANUA_TESTIMONIALS: LandingTestimonialsContent = {
   ],
   alsoRated: [{ source: { ar: 'أمازون مصر', en: 'Amazon.eg' }, rating: 4.5, count: 8654 }],
   note: {
-    ar: 'اخترنا من التقييمات المكتوبة الإيجابية، لكن المتوسط والنسب فوق بتحسب كل التقييمات بما فيها المنخفضة. بعض التقييمات المنخفضة على نون من ناس قالوا إنهم استلموا نسخة مقلدة من بائعين تانيين، وعشان كده بنشتري من الوكيل الرسمي بس. الآراء مترجمة من الإنجليزي أو الإسباني.',
-    en: 'We picked from the positive written reviews, but the average and the bars count every rating, low ones included. Some of the low ratings on Noon are from people who say they received a counterfeit bottle from other sellers, which is why we only buy from the official distributor.',
+    ar: 'اخترنا من التقييمات المكتوبة الإيجابية، لكن المتوسط والنسب فوق بتحسب كل التقييمات بما فيها المنخفضة. بعض التقييمات المنخفضة على نون من ناس قالوا إنهم استلموا نسخة مقلدة من بائعين تانيين، وعشان كده بنشتري من تجار موثوقين بس. الآراء مترجمة من الإنجليزي أو الإسباني.',
+    en: 'We picked from the positive written reviews, but the average and the bars count every rating, low ones included. Some of the low ratings on Noon are from people who say they received a counterfeit bottle from other sellers, which is why we only buy from trusted merchants.',
   },
 };
 

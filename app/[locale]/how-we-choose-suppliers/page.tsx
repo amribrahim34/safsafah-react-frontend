@@ -46,7 +46,7 @@ export default async function HowWeChooseSuppliers({ params }: { params: Promise
   const email = siteSettings?.email || null;
   const phone = siteSettings?.mobile || null;
 
-  const updated = new Date('2026-12-11').toLocaleDateString(
+  const updated = new Date('2026-12-24').toLocaleDateString(
     lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB',
     { day: '2-digit', month: 'short', year: 'numeric' }
   );

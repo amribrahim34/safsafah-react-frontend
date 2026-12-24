@@ -170,8 +170,8 @@ export const COSRX_PRODUCT: LandingProductContent & { sku: string; brand: string
       category: 'safety',
       questionAr: 'هل المنتج أصلي؟',
       questionEn: 'Is it original?',
-      answerAr: 'أيوه. بنشتري كل براند من الوكيل الرسمي ليه في مصر، وبنشرح إزاي بنتأكد في صفحة "إزاي بنختار الموردين".',
-      answerEn: 'Yes. We buy every brand from its official distributor in Egypt, and we explain how we check on the "How we choose our suppliers" page.',
+      answerAr: 'أيوه. بنشتري من تجار موثوقين جربناهم كتير، وبنشرح إزاي بنختارهم في صفحة "إزاي بنختار الموردين".',
+      answerEn: 'Yes. We buy from trusted merchants we have tried many times, and we explain how we choose them on the "How we choose our suppliers" page.',
     },
     {
       id: 'delivery',
