@@ -12,7 +12,7 @@ function* sourceFiles(dir) {
     if (['node_modules', '.next', '.git', 'tests'].includes(name)) continue;
     const path = join(dir, name);
     if (statSync(path).isDirectory()) yield* sourceFiles(path);
-    else if (/\.(ts|tsx|js|json)$/.test(name)) yield path;
+    else if (/\.(ts|tsx|js|json|webmanifest|txt|md|html)$/.test(name)) yield path;
   }
 }
 
