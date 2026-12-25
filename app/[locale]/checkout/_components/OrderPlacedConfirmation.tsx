@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { TFunction } from 'i18next';
 import { BRAND } from '@/content/brand';
+import OrderBoxes from '@/components/boxes/OrderBoxes';
 import type { PlacedOrder } from '../_hooks/usePlaceOrder';
 
 interface OrderPlacedConfirmationProps {
@@ -28,6 +29,9 @@ export default function OrderPlacedConfirmation({ lang, order, t, fmt }: OrderPl
           <p className="mt-4 text-sm text-neutral-700">
             {t('confirmation.callNotice', { mobile: order.mobile })}
           </p>
+        </div>
+        <div className="mt-4 empty:hidden">
+          <OrderBoxes lang={lang} boxes={order.boxes} items={order.items} />
         </div>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link

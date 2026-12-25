@@ -37,6 +37,9 @@ import FreeShippingBar from "@/components/cart/FreeShippingBar";
 import EmptyCart from "@/components/cart/EmptyCart";
 import PromoCode from "@/components/cart/PromoCode";
 import AppliedPromo from "@/components/cart/AppliedPromo";
+import CartBoxes from "@/components/boxes/CartBoxes";
+import { useCartBoxes } from "@/hooks/useCartBoxes";
+import { boxTotals } from "@/lib/boxes";
 import { intlLocaleFor } from '@/lib/locale-codes';
 import { useAuthModal } from "@/hooks/useAuthModal";
 
@@ -156,17 +159,26 @@ export default function CartPage() {
     }
   };
 
-  const subtotal = isAuthenticated
-    ? (cart?.items?.reduce((sum, item) => sum + item.productPrice * item.quantity, 0) || cart?.totalPrice || 0)
+  const boxState = useCartBoxes();
+  const boxes = boxTotals(boxState.lines.map((l) => l.box), isAuthenticated && !!cart?.promoCode);
+  const hasBoxes = boxState.lines.length > 0 || boxState.unsynced.length > 0;
+
+  // The totalPrice fallback includes wrapping, so it is only for a cart without boxes.
+  const fallback = hasBoxes ? 0 : cart?.totalPrice || 0;
+  const looseSubtotal = isAuthenticated
+    ? (cart?.items?.reduce((sum, item) => sum + item.productPrice * item.quantity, 0) || fallback)
     : items.reduce((sum, it) => sum + it.price * it.qty, 0);
   const itemsTotal = isAuthenticated
-    ? (cart?.items?.reduce((sum, item) => sum + item.subtotal, 0) || cart?.totalPrice || 0)
-    : items.reduce((sum, it) => sum + it.price * it.qty, 0);
+    ? (cart?.items?.reduce((sum, item) => sum + item.subtotal, 0) || fallback)
+    : looseSubtotal;
+  // Guests see sale prices as they are; signed in, sales show as a discount.
+  const subtotal = looseSubtotal + boxes.products - (isAuthenticated ? 0 : boxes.saving);
   const discount = isAuthenticated
-    ? Math.max(0, subtotal - itemsTotal) + (cart?.discountAmount || 0)
+    ? Math.max(0, looseSubtotal - itemsTotal) + (cart?.discountAmount || 0) + boxes.saving
     : 0;
+  // Wrapping does not count towards free shipping.
   const shipping = egyptShippingFee(subtotal - discount);
-  const total = Math.max(0, subtotal - discount + shipping);
+  const total = Math.max(0, subtotal - discount + shipping + boxes.packaging);
 
   const applyCode = async (rawCode: string): Promise<void> => {
     const code = normalizePromoCode(rawCode);
@@ -235,12 +247,12 @@ export default function CartPage() {
   const handleCheckout = () => {
     posthog.capture('checkout_started', {
       cart_total: total,
-      item_count: items.length,
+      item_count: items.length + boxState.lines.length,
     });
     router.push(`/${locale}/checkout`);
   };
 
-  const showLoading = isLoading || guestLoading;
+  const showLoading = isLoading || guestLoading || boxState.loading;
 
   return (
     <div className="min-h-screen bg-white text-neutral-900">
@@ -255,7 +267,7 @@ export default function CartPage() {
           <div className="flex justify-center items-center py-12">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-neutral-900"></div>
           </div>
-        ) : items.length === 0 ? (
+        ) : items.length === 0 && !hasBoxes ? (
           <EmptyCart brand={BRAND} />
         ) : (
           <>
@@ -263,6 +275,8 @@ export default function CartPage() {
 
             <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_380px]">
               <section className="space-y-3">
+                <CartBoxes lang={lang} state={boxState} />
+
                 {items.map((it) => (
                   <CartItem
                     key={it.id}
@@ -319,6 +333,7 @@ export default function CartPage() {
                   brand={BRAND}
                   fmt={fmt}
                   subtotal={subtotal}
+                  packaging={boxes.packaging}
                   discount={discount}
                   shipping={shipping}
                   total={total}
@@ -334,7 +349,7 @@ export default function CartPage() {
 
       <FloatingCart brand={BRAND} />
 
-      {items.length > 0 && (
+      {(items.length > 0 || hasBoxes) && (
         <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-neutral-200 md:hidden">
           <div className="max-w-7xl mx-auto px-4 py-3 flex items-center gap-3">
             <div className="flex-1">

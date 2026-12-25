@@ -1,5 +1,8 @@
 'use client';
 
+import { guestBoxes, readGuestBoxes } from '@/lib/guest-boxes';
+import { useSyncExternalStore } from 'react';
+
 import { useAppSelector } from "@/store/hooks";
 import { Home, Grid2X2, ShoppingCart, User2, type LucideIcon } from "lucide-react";
 import Link from "next/link";
@@ -16,6 +19,7 @@ export default function BottomTabs() {
   const { isAuthenticated } = useAppSelector((state) => state.auth);
   const cart = useAppSelector((state) => state.cart.cart);
   const localItems = useAppSelector((state) => state.cart.localItems);
+  const guestBoxCount = useSyncExternalStore(guestBoxes.subscribe, readGuestBoxes, guestBoxes.server).length;
   const mounted = useIsClient();
   const authState = mounted ? isAuthenticated : false;
 
@@ -30,7 +34,7 @@ export default function BottomTabs() {
     ? 0
     : isAuthenticated
       ? (cart?.totalItems ?? 0)
-      : localItems.reduce((sum, li) => sum + li.quantity, 0);
+      : localItems.reduce((sum, li) => sum + li.quantity, 0) + guestBoxCount;
 
   const t = getFixedT(typeof locale === 'string' ? locale : null, 'common');
   const labels = {

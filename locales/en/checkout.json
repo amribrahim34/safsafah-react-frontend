@@ -30,6 +30,7 @@
     "total": "Total"
   },
   "messages": {
+    "boxUnavailable": "Remove the out-of-stock box from your cart first.",
     "orderSuccess": "Order placed successfully 🎉",
     "orderFailed": "Failed to create order. Please try again",
     "serverUnreachable": "Could not reach the server. Check your connection and try again."

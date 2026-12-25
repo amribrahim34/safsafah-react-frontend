@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchUserProfile } from '@/store/slices/authSlice';
 import { addToCart, fetchCart, clearLocalCart } from '@/store/slices/cartsSlice';
+import { syncGuestBoxes } from '@/lib/guest-boxes-sync';
 import { addToWishlist, clearWishlist, fetchWishlist } from '@/store/slices/wishlistSlice';
 import { localStorageManager } from '@/lib/localStorageManager';
 
@@ -33,14 +34,16 @@ export default function AuthSyncInitializer() {
           cartToSync.map((item) =>
             dispatch(addToCart({ productId: item.productId, quantity: item.quantity })).unwrap()
           )
-        ).finally(() => {
-          localStorageManager.clearCart();
-          dispatch(clearLocalCart());
-          dispatch(fetchCart()); // refresh Redux state from server after sync
-        });
+        )
+          .then(() => syncGuestBoxes())
+          .finally(() => {
+            localStorageManager.clearCart();
+            dispatch(clearLocalCart());
+            dispatch(fetchCart()); // refresh Redux state from server after sync
+          });
       } else {
         dispatch(clearLocalCart());
-        dispatch(fetchCart()); // always fetch server cart on login
+        syncGuestBoxes().finally(() => dispatch(fetchCart())); // always fetch server cart on login
       }
 
       if (wishlistToSync.length > 0) {

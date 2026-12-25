@@ -13,6 +13,10 @@ import { useAppDispatch } from '@/store/hooks';
 import { fetchCart, clearLocalCart } from '@/store/slices/cartsSlice';
 import { createOrder } from '@/store/slices/ordersSlice';
 import { setAuthData, fetchUserProfile } from '@/store/slices/authSlice';
+import { guestBoxes } from '@/lib/guest-boxes';
+import type { BoxLine } from '@/hooks/useCartBoxes';
+import type { OrderBoxLine } from '@/types/api/box.types';
+import type { OrderLineWithBox } from '@/components/boxes/OrderBoxes';
 import { trackAddPaymentInfo, trackAddShippingInfo, type AnalyticsItem } from '@/lib/analytics';
 import type { CartResponse, Order } from '@/types';
 import type { CreateOrderApiRequest } from '@/types/models/order';
@@ -24,6 +28,8 @@ export interface PlacedOrder {
   id?: string | number;
   total: number;
   mobile: string;
+  boxes?: OrderBoxLine[];
+  items?: OrderLineWithBox[];
 }
 
 interface GuestLine {
@@ -55,6 +61,8 @@ interface UsePlaceOrderParams {
   onError: (message: string) => void;
   /** Spend the customer's points on this order (signed-in orders only). */
   usePoints?: boolean;
+  /** Gift boxes in the cart. Signed-in orders take them from the server cart. */
+  boxes: BoxLine[];
 }
 
 /** Places the order (guest, signed-in or wallet hand-off), tracks it and reports failures. */
@@ -76,6 +84,7 @@ export function usePlaceOrder({
   validateAll,
   onError,
   usePoints = false,
+  boxes,
 }: UsePlaceOrderParams) {
   const router = useRouter();
   const dispatch = useAppDispatch();
@@ -93,6 +102,12 @@ export function usePlaceOrder({
     if (submittingRef.current) return;
 
     if (!validateAll()) return;
+
+    if (boxes.some((l) => !l.box?.available)) {
+      onError(t('messages.boxUnavailable'));
+      return;
+    }
+    const toRecipient = boxes.some((l) => l.card.shipsToRecipient);
 
     // The same lines are reported with the order if the API response has no items.
     const checkoutItems: PurchaseItem[] = analyticsItems ?? (isGuest
@@ -116,7 +131,7 @@ export function usePlaceOrder({
     }
     trackAddPaymentInfo(payment, checkoutItems);
 
-    if (payment === "wallet") {
+    if (payment === "wallet" && !toRecipient) {
       const walletParams = new URLSearchParams({
         lang,
         total: total.toString(),
@@ -127,7 +142,7 @@ export function usePlaceOrder({
       return;
     }
 
-    if (isGuest && guestLines.length === 0) {
+    if (isGuest && guestLines.length === 0 && boxes.length === 0) {
       onError(t('messages.orderFailed'));
       return;
     }
@@ -152,7 +167,9 @@ export function usePlaceOrder({
           customerMobile: mobile,
           customerAddress: formData.address.trim(),
           deliveryNotes: formData.notes.trim() || undefined,
-          paymentType: "CASH_ON_DELIVERY",
+          paymentType: toRecipient ? "ONLINE" : "CASH_ON_DELIVERY",
+          // Only what to make and what to write: the server prices everything.
+          ...(boxes.length ? { boxes: boxes.map((l) => ({ boxId: l.box!.id, ...l.card })) } : {}),
           items: guestLines.map((l) => ({ product_id: l.productId, quantity: l.quantity })),
         });
         orderResult = result.order;
@@ -161,6 +178,7 @@ export function usePlaceOrder({
         // the account's server cart on sign-in, which would put the items just ordered back in.
         localStorageManager.clearCart();
         dispatch(clearLocalCart());
+        guestBoxes.clear();
 
         if (result.user && result.token) {
           dispatch(setAuthData({ user: toAuthUser(result.user), token: result.token }));
@@ -181,7 +199,7 @@ export function usePlaceOrder({
           customerName: formData.fullName,
           customerMobile: mobile,
           deliveryNotes: formData.notes || undefined,
-          paymentType: paymentTypeMap[payment],
+          paymentType: toRecipient ? "ONLINE" : paymentTypeMap[payment],
         };
         if (usePoints) orderData.usePoints = true;
 
@@ -231,7 +249,8 @@ export function usePlaceOrder({
         if (usePoints) dispatch(fetchUserProfile());
       }
 
-      setPlacedOrder({ id: orderResult?.id, total: resolvedTotal, mobile });
+      const placed = orderResult as unknown as Pick<PlacedOrder, 'boxes' | 'items'> | undefined;
+      setPlacedOrder({ id: orderResult?.id, total: resolvedTotal, mobile, boxes: placed?.boxes, items: placed?.items });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (error) {
       posthog.captureException(error);
@@ -245,10 +264,15 @@ export function usePlaceOrder({
       });
       logger.error("Order creation failed:", error);
       const noAnswer = error instanceof ApiException && !error.statusCode;
+      // What the server says about a box (date too early, sold out) is worth showing as it is.
+      const boxProblem =
+        error instanceof ApiException
+          ? Object.entries(error.errors ?? {}).find(([key]) => key.startsWith('boxes') || key === 'paymentType')?.[1]?.[0]
+          : undefined;
       onError(
         noAnswer
           ? t('messages.serverUnreachable')
-          : t('messages.orderFailed'),
+          : boxProblem ?? t('messages.orderFailed'),
       );
     } finally {
       submittingRef.current = false;

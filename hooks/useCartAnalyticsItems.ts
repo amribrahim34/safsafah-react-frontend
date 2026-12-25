@@ -2,6 +2,9 @@
 
 import { useMemo } from 'react';
 import { useAnalyticsItems } from '@/hooks/useAnalyticsItems';
+import { useCartBoxes } from '@/hooks/useCartBoxes';
+import { toAnalyticsItem } from '@/lib/analytics';
+import { boxAnalyticsProducts } from '@/lib/boxes';
 import type { LocalCartItem } from '@/lib/localStorageManager';
 import type { CartResponse, Product } from '@/types';
 
@@ -35,7 +38,20 @@ export function useCartAnalyticsItems({
 
   const guest = useAnalyticsItems(localItems, { products: guestProducts, loading: guestLoading || !isGuest });
   const server = useAnalyticsItems(isGuest ? NO_LINES : serverLines);
-  return isGuest ? guest : server;
+  const base = isGuest ? guest : server;
+
+  // Box products are reported like any others; wrapping is not an item.
+  const { lines, loading } = useCartBoxes();
+  return useMemo(() => {
+    if (loading) return null;
+    const boxItems = lines.flatMap((line) =>
+      line.box ? boxAnalyticsProducts(line.box).map((i) => toAnalyticsItem(i.product, i.quantity)) : [],
+    );
+    if (!boxItems.length) return base;
+    const looseCount = isGuest ? localItems.length : (cart?.items?.length ?? 0);
+    if (!base && looseCount) return null;
+    return [...(base ?? []), ...boxItems];
+  }, [base, lines, loading, isGuest, localItems.length, cart?.items?.length]);
 }
 
 const NO_LINES: LocalCartItem[] = [];

@@ -1,5 +1,7 @@
 'use client';
 
+import OrderBoxes from '@/components/boxes/OrderBoxes';
+import type { OrderBoxLine } from '@/types/api/box.types';
 import { useEffect } from 'react';
 import ProductThumb from '@/components/ui/ProductThumb';
 import Link from 'next/link';
@@ -118,13 +120,15 @@ export default function OrderDetailsModal({
 
           {order.hasTracking && <ShipmentTracking orderId={order.id} brand={brand} lang={lang} />}
 
-          {/* Items */}
-          <div>
+          <OrderBoxes lang={lang === 'en' ? 'en' : 'ar'} boxes={(order as { boxes?: OrderBoxLine[] }).boxes} items={order.items} />
+
+          {/* Items: the products on their own; those in a gift box are listed with their box. */}
+          <div className={order.items?.length && order.items.every((i) => (i as { orderBoxId?: number | null }).orderBoxId) ? 'hidden' : ''}>
             <h3 className="text-sm font-bold text-neutral-900 mb-2">
-              {isRTL ? 'المنتجات' : 'Items'} ({order.items?.length ?? 0})
+              {isRTL ? 'المنتجات' : 'Items'} ({order.items?.filter((i) => !(i as { orderBoxId?: number | null }).orderBoxId).length ?? 0})
             </h3>
             <div className="divide-y divide-neutral-100 border border-neutral-200 rounded-2xl overflow-hidden">
-              {order.items?.map((item) => {
+              {order.items?.filter((i) => !(i as { orderBoxId?: number | null }).orderBoxId).map((item) => {
                 const name = isRTL ? item.product?.nameAr : item.product?.nameEn;
                 const lineTotal = item.total ?? item.unitPrice * item.quantity;
                 return (
@@ -159,6 +163,12 @@ export default function OrderDetailsModal({
               <span>{isRTL ? 'الشحن' : 'Shipping'}</span>
               <span>{fmt(order.shipping)}</span>
             </div>
+            {((order as { packaging?: number }).packaging ?? 0) > 0 && (
+              <div className="flex justify-between text-neutral-600">
+                <span>{isRTL ? 'تغليف الهدية' : 'Gift wrapping'}</span>
+                <span>{fmt((order as { packaging?: number }).packaging ?? 0)}</span>
+              </div>
+            )}
             {order.tax > 0 && (
               <div className="flex justify-between text-neutral-600">
                 <span>{isRTL ? 'الضريبة' : 'Tax'}</span>
