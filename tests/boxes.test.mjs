@@ -39,3 +39,22 @@ test('the card is checked the way the server checks it', () => {
   assert.equal(check('recipientPhone'), 'phone');
   assert.equal(check('recipientPhone', { shipsToRecipient: false }), null);
 });
+
+const { giftSearchRest, matchBoxes } = await loadTs('../lib/gift-search.ts', import.meta.url);
+
+test('box, kit and gift words are one search; booster is not one of them', () => {
+  for (const word of ['بوكس', 'البوكسات', 'أطقم', 'هدية لماما', 'gift set']) assert.deepEqual(giftSearchRest(word), [], word);
+  assert.equal(giftSearchRest('بوستر'), null);
+  assert.equal(giftSearchRest('sunset cream'), null);
+});
+
+test('matching boxes are those that name the other words', () => {
+  const boxes = [
+    { nameAr: 'بوكس سيرافي', nameEn: 'CeraVe box', brand: { nameAr: 'سيرافي', nameEn: 'CeraVe' }, skinType: null },
+    { nameAr: 'بوكس كوزركس', nameEn: 'COSRX box', brand: { nameAr: 'كوزركس', nameEn: 'Cosrx' }, skinType: null },
+  ];
+  assert.equal(matchBoxes(boxes, 'بوكس').length, 2);
+  assert.deepEqual(matchBoxes(boxes, 'طقم سيرافي'), [boxes[0]]);
+  assert.deepEqual(matchBoxes(boxes, 'cosrx kit'), [boxes[1]]);
+  assert.deepEqual(matchBoxes(boxes, 'بوستر'), []);
+});

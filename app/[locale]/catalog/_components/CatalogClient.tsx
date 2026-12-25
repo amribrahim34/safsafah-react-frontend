@@ -6,6 +6,7 @@ import { useDir } from '@/hooks/useDir';
 import { BRAND } from '@/content/brand';
 import { getFixedT } from '@/lib/i18n-helpers';
 import ProductGrid from '@/components/products/ProductGrid';
+import SearchBoxes from '@/components/boxes/SearchBoxes';
 import FloatingCart from '@/components/appchrome/FloatingCart';
 import ResultsMeta from '@/components/catalog/resultmeta/ResultsMeta';
 import FilterPillBar from '@/components/catalog/filters/FilterPillBar';
@@ -167,6 +168,7 @@ function CatalogPageContent() {
                   brand={BRAND}
                   lang={locale}
                 />
+                <SearchBoxes query={filterState.q ?? ''} lang={locale} />
                 <ProductGrid products={products} brand={BRAND} />
 
                 {/* Sentinel — IntersectionObserver triggers loadMore when this enters the viewport */}

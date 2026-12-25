@@ -4,6 +4,11 @@ import type { CartResponse } from '@/types';
 import type { BoxCard, BoxMeta, GiftBox } from '@/types/api/box.types';
 
 export const boxesService = {
+  async list(): Promise<GiftBox[]> {
+    const response = await get<GiftBox[]>('/boxes');
+    return Array.isArray(response.data) ? response.data : [];
+  },
+
   async getBox(slug: string): Promise<GiftBox> {
     const response = await get<GiftBox>(`/boxes/${encodeURIComponent(slug)}`);
     return response.data;
