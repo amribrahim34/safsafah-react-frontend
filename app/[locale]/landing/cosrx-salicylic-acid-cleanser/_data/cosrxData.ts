@@ -7,6 +7,7 @@ import {
 import type { LandingFitCheckContent } from '@/components/landing/sections/LandingFitCheck';
 import type { LandingIngredientsContent } from '@/components/landing/sections/LandingIngredientsPanel';
 import type { LandingSalesHeroCopy } from '@/components/landing/sections/LandingSalesHero';
+import type { LandingTimelineContent } from '@/components/landing/sections/LandingTimeline';
 import type { LandingUsageContent } from '@/components/landing/sections/LandingUsageSteps';
 import type { LandingVideoItem } from '@/components/landing/sections/LandingVideos';
 import { offerPriceText } from '@/lib/landing-offer';
@@ -154,8 +155,8 @@ export const COSRX_PRODUCT: LandingProductContent & { sku: string; brand: string
       category: 'results',
       questionAr: 'هشوف نتيجة بعد قد إيه؟',
       questionEn: 'How soon will I see results?',
-      answerAr: 'الغسول بيشتغل على تنضيف المسام والدهون من أول استخدام، لكن تقليل الحبوب بياخد وقت واستمرار. اديله كام أسبوع قبل ما تحكمي. وحمض الساليسيليك في غسول بيتشطف بسرعة، فتأثيره أخف من سيروم أو علاج.',
-      answerEn: 'It cleans pores and oil from the first wash, but fewer breakouts take weeks of regular use. Salicylic acid in a cleanser is rinsed off quickly, so its effect is milder than a leave-on serum or a treatment.',
+      answerAr: 'الغسول بيشتغل على تنضيف المسام والدهون من أول استخدام، لكن تقليل الحبوب بياخد وقت واستمرار. اديله من 4 لـ 6 أسابيع على الأقل قبل ما تحكمي. وحمض الساليسيليك في غسول بيتشطف بسرعة، فتأثيره أخف من سيروم أو علاج.',
+      answerEn: 'It cleans pores and oil from the first wash, but fewer breakouts take at least 4 to 6 weeks of regular use. Salicylic acid in a cleanser is rinsed off quickly, so its effect is milder than a leave-on serum or a treatment.',
     },
     {
       id: 'pregnancy',
@@ -273,6 +274,50 @@ export const USAGE_CONTENT: LandingUsageContent = {
     { ar: 'لو حسيتي بشد أو احمرار، قلّلي المرات.', en: 'If you feel tightness or redness, use it less often.' },
     { ar: 'الغسول بيتشطف بسرعة، فتأثيره أخف من السيروم. استمري كام أسبوع قبل ما تحكمي.', en: 'A cleanser is rinsed off quickly, so it is milder than a serum. Give it a few weeks before you judge.' },
   ],
+};
+
+/**
+ * Timing read on 2026-12-25 from general salicylic acid and acne treatment guidance, not from tests
+ * of this cleanser: medlineplus.gov/druginfo/meds/a607072.html (may worsen in the first days, full
+ * benefit takes weeks), dermnetnz.org/topics/acne-treatment (dryness in the first 2 to 4 weeks) and
+ * aad.org/when-acne-wont-clear (some improvement in 4 to 6 weeks, clearing in 2 to 3 months or more).
+ */
+export const TIMELINE_CONTENT: LandingTimelineContent = {
+  title: { ar: 'تتوقعي إيه أسبوع بأسبوع؟', en: 'What to expect, week by week' },
+  intro: {
+    ar: 'تقليل الحبوب بياخد وقت. ده الجدول التقريبي مع حمض الساليسيليك، وكل بشرة بتختلف.',
+    en: 'Fewer breakouts take time. This is the usual timing with salicylic acid, and every skin differs.',
+  },
+  stages: [
+    {
+      period: { ar: 'أول كام يوم', en: 'The first few days' },
+      title: { ar: 'بشرتك بتتعوّد', en: 'Your skin gets used to it' },
+      body: { ar: 'ممكن تحسي بجفاف أو تهيج خفيف، وأحياناً الحبوب تزيد شوية في الأول. ابدئي بمرة في اليوم.', en: 'You may feel some dryness or irritation, and breakouts can look a little worse at first. Start with once a day.' },
+    },
+    {
+      period: { ar: 'الأسبوع 1 لـ 4', en: 'Weeks 1 to 4' },
+      title: { ar: 'خلي بالك من الجفاف', en: 'Watch for dryness' },
+      body: { ar: 'الجفاف مع منتجات الحبوب بيكون أكتر في أول أسبوعين لأربعة، وغالباً البشرة بتتعوّد. حطي مرطب خفيف، وقلّلي المرات لو محتاجة.', en: 'Acne products tend to dry the skin most in the first 2 to 4 weeks, and skin usually adjusts. Use a light moisturiser and cut back if you need to.' },
+    },
+    {
+      period: { ar: 'الأسبوع 4 لـ 6', en: 'Weeks 4 to 6' },
+      title: { ar: 'أول فرق', en: 'First changes' },
+      body: { ar: 'لو العلاج مناسب لبشرتك، المفروض تلاحظي بعض التحسن في الحبوب في الفترة دي.', en: 'If it suits your skin, you should notice some improvement in breakouts around now.' },
+    },
+    {
+      period: { ar: 'من شهرين لـ 3 وأكتر', en: '2 to 3 months and beyond' },
+      title: { ar: 'بشرة أصفى مع الاستمرار', en: 'Clearer with consistency' },
+      body: { ar: 'صفاء البشرة ممكن ياخد من شهرين لتلاتة أو أكتر. لو مفيش تحسن، أو الحبوب كبيرة ومؤلمة، روحي لدكتور جلدية.', en: 'Clearing can take two to three months or longer. If nothing improves, or spots are deep and painful, see a dermatologist.' },
+    },
+  ],
+  warning: {
+    ar: 'لو ظهر تورم أو حساسية، بطّلي فوراً واطلبي مساعدة طبية. ولو التهيج شديد أو مستمر، وقّفيه واستشيري دكتور.',
+    en: 'For swelling or an allergic reaction, stop at once and get medical help. If irritation is strong or does not settle, stop and ask a doctor.',
+  },
+  source: {
+    ar: 'المواعيد من MedlinePlus وDermNet والأكاديمية الأمريكية للأمراض الجلدية عن علاجات الحبوب عموماً، مش دراسة على الغسول ده. ولأنه بيتشطف، ممكن تأثيره يكون أبطأ وأخف.',
+    en: 'Timing from MedlinePlus, DermNet and the American Academy of Dermatology on acne treatment in general, not a study of this cleanser. Because it is rinsed off, it may act more slowly and mildly.',
+  },
 };
 
 /**

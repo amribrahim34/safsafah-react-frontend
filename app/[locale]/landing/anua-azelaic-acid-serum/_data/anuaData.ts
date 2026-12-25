@@ -7,6 +7,7 @@ import {
 import type { LandingFitCheckContent } from '@/components/landing/sections/LandingFitCheck';
 import type { LandingIngredientsContent } from '@/components/landing/sections/LandingIngredientsPanel';
 import type { LandingSalesHeroCopy } from '@/components/landing/sections/LandingSalesHero';
+import type { LandingTimelineContent } from '@/components/landing/sections/LandingTimeline';
 import type { LandingUsageContent } from '@/components/landing/sections/LandingUsageSteps';
 import type { LandingVideoItem } from '@/components/landing/sections/LandingVideos';
 import { offerPriceText } from '@/lib/landing-offer';
@@ -117,6 +118,14 @@ export const ANUA_PRODUCT: LandingProductContent & { sku: string; brand: string 
         'فيه أطباء جلدية بيناقشوا إزاي حمض الأزيليك بيشتغل في سيروم خفيف زي ده، مقارنةً بالعلاجات الطبية بتركيز 15 و20%. ده سيروم عناية لطيف، مش علاج بوصفة. بيناسب الاحمرار والبشرة الحساسة والحبوب الخفيفة، لكن الروزاشيا أو حب الشباب الشديد محتاجين دكتور جلدية. الأفضل تحكمي عليه بعد كام أسبوع استخدام منتظم مش بعد أيام، وشوفي فيديوهات المراجعات تحت.',
       answerEn:
         'Some dermatologists debate how well azelaic acid performs in a light serum like this compared with the 15 and 20% prescription treatments. This is a gentle skincare serum, not a prescription. It suits redness, sensitive skin and mild breakouts, but rosacea or severe acne needs a dermatologist. Judge it after a few weeks of regular use, not days, and watch the reviews above.',
+    },
+    {
+      id: 'results',
+      category: 'results',
+      questionAr: 'هشوف نتيجة بعد قد إيه؟',
+      questionEn: 'How soon will I see results?',
+      answerAr: 'غالباً أول تحسن بيبان بعد حوالي شهر من الاستخدام المنتظم، وتقليل الحبوب بياخد من 6 لـ 8 أسابيع، والاحمرار ممكن لحد 12 أسبوع. والنتيجة بتختلف من بشرة لبشرة.',
+      answerEn: 'A first improvement usually shows after about a month of regular use, fewer breakouts take 6 to 8 weeks, and redness can take up to 12 weeks. Results differ from skin to skin.',
     },
     {
       id: 'when',
@@ -292,6 +301,51 @@ export const USAGE_CONTENT: LandingUsageContent = {
     { ar: 'جرّبيه على مساحة صغيرة قبل أول استخدام، خصوصاً لو بشرتك حساسة.', en: 'Patch test on a small area before the first use, especially on sensitive skin.' },
     { ar: 'التأثير بيبان مع الاستمرار. اديله كام أسبوع قبل ما تحكمي عليه.', en: 'Results come with consistency. Give it a few weeks before you judge it.' },
   ],
+};
+
+/**
+ * Timing read on 2026-12-25. It comes from azelaic acid medicines, mostly stronger than this serum:
+ * dermnetnz.org/topics/azelaic-acid (some improvement after a month; rosacea up to 12 weeks),
+ * the FDA label of Finacea 15% on dailymed.nlm.nih.gov (burning or stinging usually in the first
+ * weeks; reassess after 12 weeks) and aad.org (acne: at least 6 to 8 weeks to fewer breakouts).
+ * Do not tighten these or present them as this serum's own results.
+ */
+export const TIMELINE_CONTENT: LandingTimelineContent = {
+  title: { ar: 'تتوقعي إيه أسبوع بأسبوع؟', en: 'What to expect, week by week' },
+  intro: {
+    ar: 'النتيجة مش بتيجي في يومين. ده الجدول التقريبي لحمض الأزيليك، وكل بشرة بتختلف.',
+    en: 'Results do not come in two days. This is the usual timing for azelaic acid, and every skin differs.',
+  },
+  stages: [
+    {
+      period: { ar: 'الأسبوع الأول', en: 'Week 1' },
+      title: { ar: 'بشرتك بتتعوّد', en: 'Your skin gets used to it' },
+      body: { ar: 'ممكن تحسي بوخز أو حرقان خفيف. ابدئي مرة أو مرتين في الأسبوع، ومتستنيش فرق لسه.', en: 'You may feel light tingling or stinging. Start once or twice a week, and do not expect a change yet.' },
+    },
+    {
+      period: { ar: 'الأسبوع 2 لـ 4', en: 'Weeks 2 to 4' },
+      title: { ar: 'زوّدي بالراحة', en: 'Build up slowly' },
+      body: { ar: 'لو بشرتك مرتاحة، زوّدي عدد المرات تدريجياً. الوخز غالباً بيكون في الأسابيع الأولى. ممكن تبدأي تلاحظي تحسن بسيط على آخر الشهر.', en: 'If your skin is comfortable, use it more often, step by step. Stinging mostly belongs to the first weeks. A little improvement may show by the end of the month.' },
+    },
+    {
+      period: { ar: 'الأسبوع 4 لـ 8', en: 'Weeks 4 to 8' },
+      title: { ar: 'الحبوب تبدأ تقل', en: 'Breakouts start to ease' },
+      body: { ar: 'في علاجات الحبوب، الفرق في عددها بياخد عادةً من 6 لـ 8 أسابيع على الأقل. الانتظام أهم من الكمية.', en: 'With acne treatments, fewer breakouts usually take at least 6 to 8 weeks. Regular use matters more than using more.' },
+    },
+    {
+      period: { ar: 'الأسبوع 12 وبعده', en: 'Week 12 and after' },
+      title: { ar: 'وقت الحكم', en: 'Time to judge' },
+      body: { ar: 'الاحمرار ممكن ياخد لحد 12 أسبوع. ولو مفيش أي فرق بعدها، استشيري دكتور جلدية.', en: 'Redness can take up to 12 weeks. If nothing has changed by then, see a dermatologist.' },
+    },
+  ],
+  warning: {
+    ar: 'لو الحرقان أو الاحمرار شديد أو مستمر، بطّلي استخدامه واستشيري دكتور.',
+    en: 'If burning or redness is strong or does not settle, stop using it and ask a doctor.',
+  },
+  source: {
+    ar: 'المواعيد من DermNet والأكاديمية الأمريكية للأمراض الجلدية ونشرة دواء أزيليك أسيد 15% المعتمدة من FDA. دي مصادر عن حمض الأزيليك وعلاجات الحبوب، مش دراسة على السيروم ده، وتركيزه 10% فممكن تأثيره يكون أبطأ وأخف.',
+    en: 'Timing from DermNet, the American Academy of Dermatology and the FDA label of a 15% azelaic acid medicine. These cover azelaic acid and acne treatment, not a study of this serum; at 10% it may act more slowly and mildly.',
+  },
 };
 
 /**

@@ -7,6 +7,7 @@ import { LandingIngredientsPanel } from '@/components/landing/sections/LandingIn
 import { LandingOrderSection } from '@/components/landing/sections/LandingOrderSection';
 import { LandingSalesHero } from '@/components/landing/sections/LandingSalesHero';
 import { LandingStickyBar } from '@/components/landing/sections/LandingStickyBar';
+import { LandingTimeline } from '@/components/landing/sections/LandingTimeline';
 import { LandingTestimonials } from '@/components/landing/sections/LandingTestimonials';
 import { LandingTrustPromises } from '@/components/landing/sections/LandingTrustPromises';
 import { LandingUsageSteps } from '@/components/landing/sections/LandingUsageSteps';
@@ -29,6 +30,7 @@ import {
   GREEN_THEME,
   HERO_COPY,
   INGREDIENTS_CONTENT,
+  TIMELINE_CONTENT,
   USAGE_CONTENT,
   VIDEOS_COPY,
   packImage,
@@ -62,6 +64,7 @@ export default async function AnuaAzelaicSerumLandingPage({ params }: LandingPag
         <LandingFitCheck lang={lang} content={FIT_CONTENT} />
         <LandingIngredientsPanel lang={lang} content={INGREDIENTS_CONTENT} />
         <LandingUsageSteps lang={lang} content={USAGE_CONTENT} />
+        <LandingTimeline lang={lang} content={TIMELINE_CONTENT} />
         <LandingVideos
           lang={lang}
           title={CREATOR_VIDEOS_COPY.title}
