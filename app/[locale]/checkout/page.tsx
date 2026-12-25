@@ -153,7 +153,7 @@ export default function CheckoutQuickPage() {
   const pendingPromo = isGuest ? savedPromo : null;
 
   if (placedOrder) {
-    return <OrderPlacedConfirmation lang={lang} order={placedOrder} t={t} fmt={fmt} />;
+    return <OrderPlacedConfirmation lang={lang} order={placedOrder} prepayDetails={boxState.meta?.prepayDetails} t={t} fmt={fmt} />;
   }
 
   if (isGuest && (!guestReady || guestLoading || boxState.loading)) {

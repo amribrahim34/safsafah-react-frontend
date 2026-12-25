@@ -7,12 +7,13 @@ import type { PlacedOrder } from '../_hooks/usePlaceOrder';
 interface OrderPlacedConfirmationProps {
   lang: 'ar' | 'en';
   order: PlacedOrder;
+  prepayDetails?: string | null;
   t: TFunction;
   fmt: (amount: number) => string;
 }
 
 /** Shown in place of the checkout form once the order has been placed. */
-export default function OrderPlacedConfirmation({ lang, order, t, fmt }: OrderPlacedConfirmationProps) {
+export default function OrderPlacedConfirmation({ lang, order, prepayDetails, t, fmt }: OrderPlacedConfirmationProps) {
   return (
     <main className="min-h-screen bg-white text-neutral-900">
       <div className="max-w-xl mx-auto px-4 py-10 text-center">
@@ -24,11 +25,14 @@ export default function OrderPlacedConfirmation({ lang, order, t, fmt }: OrderPl
             </p>
           )}
           <p className="mt-1 text-sm text-emerald-900">
-            {t('confirmation.total')}: <span className="font-bold">{fmt(order.total)}</span>
+            {t(order.toRecipient ? 'confirmation.totalTransfer' : 'confirmation.total')}: <span className="font-bold">{fmt(order.total)}</span>
           </p>
           <p className="mt-4 text-sm text-neutral-700">
-            {t('confirmation.callNotice', { mobile: order.mobile })}
+            {t(order.toRecipient ? 'confirmation.transferNotice' : 'confirmation.callNotice', { mobile: order.mobile })}
           </p>
+          {order.toRecipient && prepayDetails && (
+            <p dir="auto" className="mt-2 whitespace-pre-line font-bold text-neutral-900">{prepayDetails}</p>
+          )}
         </div>
         <div className="mt-4 empty:hidden">
           <OrderBoxes lang={lang} boxes={order.boxes} items={order.items} />

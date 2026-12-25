@@ -338,7 +338,7 @@ export default function CartPage() {
                   shipping={shipping}
                   total={total}
                   checkoutButton={null}
-                  trustItems={['distributor', 'cod', 'returns']}
+                  trustItems={boxState.lines.some((l) => l.card.shipsToRecipient) ? ['distributor', 'returns'] : ['distributor', 'cod', 'returns']}
                   onCheckout={handleCheckout}
                 />
               </aside>

@@ -41,7 +41,9 @@
     "total": "Total on delivery",
     "callNotice": "Safsafah will call you on {{mobile}} to confirm the order and delivery time.",
     "continue": "Continue shopping",
-    "myOrders": "My orders"
+    "myOrders": "My orders",
+    "totalTransfer": "Amount to transfer",
+    "transferNotice": "Transfer the amount to the details below. We will call you on {{mobile}} and ship the gift once the transfer has arrived."
   },
   "errorSummary": "Please check the fields marked in red, then tap Checkout again.",
   "guestNotice": "No account needed. Complete your order and pay on delivery.",

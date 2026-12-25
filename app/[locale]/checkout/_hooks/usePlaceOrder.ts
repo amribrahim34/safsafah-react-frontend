@@ -30,6 +30,8 @@ export interface PlacedOrder {
   mobile: string;
   boxes?: OrderBoxLine[];
   items?: OrderLineWithBox[];
+  /** A box going to her address is paid by transfer, not on delivery. */
+  toRecipient?: boolean;
 }
 
 interface GuestLine {
@@ -250,7 +252,7 @@ export function usePlaceOrder({
       }
 
       const placed = orderResult as unknown as Pick<PlacedOrder, 'boxes' | 'items'> | undefined;
-      setPlacedOrder({ id: orderResult?.id, total: resolvedTotal, mobile, boxes: placed?.boxes, items: placed?.items });
+      setPlacedOrder({ id: orderResult?.id, total: resolvedTotal, mobile, boxes: placed?.boxes, items: placed?.items, toRecipient });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (error) {
       posthog.captureException(error);
