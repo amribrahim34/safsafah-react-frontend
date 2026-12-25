@@ -333,7 +333,7 @@ export const VIDEOS_COPY = {
 };
 
 export const FINAL_COPY = {
-  title: { ar: 'وش أنضف كل يوم', en: 'A cleaner face, every day' },
+  title: { ar: 'خطوة يومية للمسام والحبوب', en: 'A daily step for pores and breakouts' },
   body: { ar: '150 مل، ساليسيليك 0.5%.', en: '150 ml. 0.5% salicylic acid.' },
 };
 
