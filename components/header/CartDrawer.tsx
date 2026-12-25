@@ -1,6 +1,11 @@
 'use client';
 
+import Link from 'next/link';
 import { X, ShoppingBag } from 'lucide-react';
+import { useCartBoxes } from '@/hooks/useCartBoxes';
+import { boxTotals } from '@/lib/boxes';
+import { formatEgp } from '@/lib/format-price';
+import { getLocalizedPath } from '@/lib/localized-path';
 import { getFixedT } from '@/lib/i18n-helpers';
 import type { Locale } from '@/lib/locale-navigation';
 import CartDrawerFooter from './cart-drawer/CartDrawerFooter';
@@ -20,6 +25,10 @@ interface CartDrawerProps {
 export default function CartDrawer({ isOpen, onClose, brandPrimary, lang, mounted }: CartDrawerProps) {
   const t = getFixedT(lang, 'home');
   const { lines, subtotal, discount, isAuthenticated, isBusy, isLoading } = useCartDrawerLines(lang);
+  const boxLines = useCartBoxes().lines;
+  const boxes = boxTotals(boxLines.map((l) => l.box));
+  const boxText = getFixedT(lang, 'boxes');
+  const isEmpty = lines.length === 0 && boxLines.length === 0;
 
   if (!mounted) return null;
 
@@ -63,8 +72,17 @@ export default function CartDrawer({ isOpen, onClose, brandPrimary, lang, mounte
             <div className="flex items-center justify-center h-full p-8">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-neutral-900" />
             </div>
-          ) : lines.length > 0 ? (
+          ) : !isEmpty ? (
             <div className="p-4 space-y-3">
+              {boxLines.map((line) => (
+                <Link key={line.key} href={getLocalizedPath('/cart', lang)} onClick={onClose} className="flex justify-between gap-3 rounded-2xl border border-brand/30 p-3 text-brand-ink">
+                  <span>
+                    <span className="block font-bold">{line.box ? (lang === 'ar' ? line.box.nameAr : line.box.nameEn) : boxText('box.section')}</span>
+                    <span className="ph-no-capture block text-sm text-neutral-600">{boxText('cart.toLine', { name: line.card.cardTo })}</span>
+                  </span>
+                  {line.box?.available && <span className="shrink-0 font-bold">{formatEgp(line.box.price, lang)}</span>}
+                </Link>
+              ))}
               {lines.map((line) => (
                 <CartDrawerItem
                   key={line.key}
@@ -85,10 +103,11 @@ export default function CartDrawer({ isOpen, onClose, brandPrimary, lang, mounte
           )}
         </div>
 
-        {lines.length > 0 && (
+        {!isEmpty && (
           <CartDrawerFooter
-            subtotal={subtotal}
-            discount={discount}
+            // Each box row shows its full price, wrapping included, so the subtotal does too.
+            subtotal={subtotal + boxes.products + boxes.packaging}
+            discount={discount + boxes.saving}
             lang={lang}
             brandPrimary={brandPrimary}
             isAuthenticated={isAuthenticated}
