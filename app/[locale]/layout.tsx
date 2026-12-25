@@ -68,7 +68,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       <Footer brand={BRAND} settings={settings} />
       <BottomTabs />
       <GiftWheel enabled={settings.giftWheelEnabled !== false} />
-      <ChatWidget whatsapp={settings.whatsapp} facebook={settings.facebook} />
+      <ChatWidget whatsapp={settings.whatsapp} />
       <AuthModal />
     </>
   );

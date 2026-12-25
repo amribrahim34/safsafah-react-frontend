@@ -2,8 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadTs } from './helpers/load-ts.mjs';
 
-const { chatPlacementFor, whatsappNumber, pageUrlForChat, buildWhatsAppUrl, messengerHandle, buildMessengerUrl } =
-  await loadTs('../lib/chat-links.ts', import.meta.url);
+const { chatPlacementFor, chatMessageKeyFor, whatsappNumber, buildWhatsAppUrl } = await loadTs('../lib/chat-links.ts', import.meta.url);
 
 test('the widget lifts above pages that pin their own bar to the bottom', () => {
   assert.equal(chatPlacementFor('/ar/product/some-product'), 'lift-always');
@@ -27,9 +26,13 @@ test('whatsapp numbers become wa.me digits', () => {
   assert.equal(whatsappNumber(null), '');
 });
 
-test('the page link drops the #fragment', () => {
-  assert.equal(pageUrlForChat('https://safsafah.com/ar/catalog?page=2#top'), 'https://safsafah.com/ar/catalog?page=2');
-  assert.equal(pageUrlForChat(undefined), '');
+test('product and landing pages open WhatsApp with a price question', () => {
+  for (const path of ['/ar/product/some-product', '/en/product/x', '/ar/landing/tetra-glow']) {
+    assert.equal(chatMessageKeyFor(path), 'priceMessage', path);
+  }
+  for (const path of ['/', '/ar', '/en/catalog', '/ar/checkout', '/ar/blog/product', null]) {
+    assert.equal(chatMessageKeyFor(path), 'defaultMessage', String(path));
+  }
 });
 
 test('the whatsapp link carries the message and the page link', () => {
@@ -39,23 +42,4 @@ test('the whatsapp link carries the message and the page link', () => {
   assert.equal(text, 'مرحبا\n\nالصفحة: https://safsafah.com/ar/catalog?a=1&b=2');
   assert.equal(buildWhatsAppUrl('', 'hi', '', 'Page:'), null);
   assert.equal(decodeURIComponent(buildWhatsAppUrl('201012345678', 'hi', '', 'Page:').split('?text=')[1]), 'hi');
-});
-
-test('the messenger handle is read from the saved facebook address', () => {
-  assert.equal(messengerHandle('https://www.facebook.com/safsafah'), 'safsafah');
-  assert.equal(messengerHandle('https://facebook.com/safsafah/'), 'safsafah');
-  assert.equal(messengerHandle('facebook.com/safsafah.eg?ref=x'), 'safsafah.eg');
-  assert.equal(messengerHandle('https://m.facebook.com/safsafah'), 'safsafah');
-  assert.equal(messengerHandle('https://www.facebook.com/profile.php?id=100012345678901'), '100012345678901');
-  assert.equal(messengerHandle('https://www.facebook.com/people/Safsafah/61555123456789/'), '61555123456789');
-  assert.equal(messengerHandle('https://www.facebook.com/p/Safsafah-61555123456789/'), '61555123456789');
-  assert.equal(messengerHandle('https://www.facebook.com/pages/Safsafah/123456789012'), '123456789012');
-});
-
-test('addresses that are not a facebook page give no messenger link', () => {
-  for (const value of [null, undefined, '', '   ', 'https://instagram.com/safsafah', 'not a url', 'https://facebook.com/', 'https://facebook.com/share/abc']) {
-    assert.equal(messengerHandle(value), null, String(value));
-    assert.equal(buildMessengerUrl(value), null, String(value));
-  }
-  assert.equal(buildMessengerUrl('https://facebook.com/safsafah'), 'https://m.me/safsafah');
 });
