@@ -31,7 +31,7 @@ export function PurpleHero({ product, lang }: PurpleHeroProps) {
 
   return (
     <section className="w-full pt-2 pb-8 sm:pb-12">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-12 items-start">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-12 items-start">
         <div className="lg:sticky lg:top-24">
           <LandingGallery
             images={product.images}
@@ -42,7 +42,7 @@ export function PurpleHero({ product, lang }: PurpleHeroProps) {
 
         <div className="flex flex-col gap-4">
           <div>
-            <h1 className="text-[1.65rem] sm:text-4xl font-black leading-snug text-balance text-teal-900">
+            <h1 className="text-[1.65rem] sm:text-2xl lg:text-4xl font-black leading-snug text-balance text-teal-900">
               {pick(lang, HERO_COPY.headline)}
             </h1>
             <p className="mt-1.5 text-sm text-neutral-500">{lang === 'ar' ? nameAr : nameEn}</p>

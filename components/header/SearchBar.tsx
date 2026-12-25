@@ -33,7 +33,7 @@ export default function SearchBar({
 
   if (isMobile) {
     return (
-      <div className="md:hidden px-4 pb-3">
+      <div className="xl:hidden px-4 pb-3">
         <div
           className={`flex overflow-hidden rounded-2xl border border-neutral-200 bg-white focus-within:ring-2 ${isRTL ? 'flex-row-reverse' : ''}`}
           style={{ '--tw-ring-color': brandPrimary } as React.CSSProperties}
@@ -59,7 +59,7 @@ export default function SearchBar({
   }
 
   return (
-    <div className="flex-1 max-w-[760px] min-w-[260px] hidden md:block order-3">
+    <div className="flex-1 max-w-[760px] min-w-[260px] hidden xl:block order-3">
       <div
         className="flex overflow-hidden rounded-2xl border border-neutral-200 bg-white/80 focus-within:ring-2"
         style={{ '--tw-ring-color': brandPrimary } as React.CSSProperties}

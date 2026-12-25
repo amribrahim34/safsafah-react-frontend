@@ -46,7 +46,7 @@ export default function MobileMenuDrawer({
       {/* Backdrop */}
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black/50 z-[100] md:hidden transition-opacity duration-300"
+          className="fixed inset-0 bg-black/50 z-[100] xl:hidden transition-opacity duration-300"
           onClick={onClose}
           aria-hidden="true"
         />
@@ -58,7 +58,7 @@ export default function MobileMenuDrawer({
         role="dialog"
         aria-modal={isOpen || undefined}
         aria-label={t('header.menu')}
-        className={`mobile-menu-container fixed top-0 ${isRTL ? 'left-0' : 'right-0'} h-full w-80 max-w-[85vw] bg-white shadow-2xl z-[101] md:hidden transform transition-transform duration-300 ease-in-out ${
+        className={`mobile-menu-container fixed top-0 ${isRTL ? 'left-0' : 'right-0'} h-full w-80 max-w-[85vw] bg-white shadow-2xl z-[101] xl:hidden transform transition-transform duration-300 ease-in-out ${
           isOpen ? 'translate-x-0' : isRTL ? '-translate-x-full' : 'translate-x-full'
         }`}
       >

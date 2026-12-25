@@ -40,7 +40,7 @@ export function LandingPageShell({ config, lang, children }: LandingPageShellPro
       {config.product.listed && <LandingViewTracker product={landingAnalyticsProduct(config.product)} />}
 
       <main className="min-h-screen bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2 short:hidden">
           <Breadcrumbs items={breadcrumbItems} locale={lang} />
         </div>
         {children}

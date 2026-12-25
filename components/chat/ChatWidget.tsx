@@ -127,10 +127,10 @@ export default function ChatWidget({ whatsapp }: ChatWidgetProps) {
 
   const offsetClass =
     placement === 'lift-always'
-      ? 'bottom-[calc(6.75rem+env(safe-area-inset-bottom))] md:bottom-[5.75rem]'
+      ? 'bottom-[calc(6.75rem+env(safe-area-inset-bottom))] md:tall:bottom-[5.75rem]'
       : placement === 'lift-mobile'
-        ? 'bottom-[calc(5.75rem+env(safe-area-inset-bottom))] md:bottom-6'
-        : 'bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:bottom-6';
+        ? 'bottom-[calc(5.75rem+env(safe-area-inset-bottom))] md:tall:bottom-6'
+        : 'bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:tall:bottom-6';
 
   // The first screen of a product page on a phone is price and buy buttons: keep it uncovered.
   const firstScreenClass = placement === 'lift-always' && !scrolled ? 'max-md:hidden' : '';
@@ -186,9 +186,8 @@ export default function ChatWidget({ whatsapp }: ChatWidgetProps) {
           onClick={startChat}
           aria-label={t('chatWidget.launcher')}
           title={t('chatWidget.launcher')}
-          className="chat-wiggle relative grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg ring-4 ring-white/80 transition hover:bg-[#1ebe5a] focus:outline-none focus-visible:ring-[#25D366]/60"
+          className="relative grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white opacity-60 shadow-md transition hover:opacity-100 focus-visible:opacity-100 active:opacity-100 focus:outline-none focus-visible:ring-[#25D366]/60"
         >
-          <span className="pointer-events-none absolute inset-0 rounded-full bg-[#25D366]/50 motion-safe:animate-ping" aria-hidden="true" />
           <FaWhatsapp className="relative h-8 w-8" aria-hidden="true" />
           {unread && (
             <span
@@ -203,7 +202,7 @@ export default function ChatWidget({ whatsapp }: ChatWidgetProps) {
           onClick={dismiss}
           aria-label={t('chatWidget.hide')}
           title={t('chatWidget.hide')}
-          className="absolute -left-5 -top-5 grid h-8 w-8 place-items-center rounded-full bg-white text-neutral-700 shadow-md ring-1 ring-black/15 before:absolute before:-inset-2 before:content-[''] hover:text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+          className="absolute -left-5 -top-5 grid h-8 w-8 place-items-center rounded-full bg-white/70 text-neutral-700 shadow-sm ring-1 ring-black/15 before:absolute before:-inset-2 before:content-[''] hover:text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>

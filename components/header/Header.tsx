@@ -5,7 +5,7 @@ import { Menu, ShoppingBag } from 'lucide-react';
 import { useIsClient } from '@/hooks/useIsClient';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useParams, useRouter, useSearchParams } from 'next/navigation';
+import { useParams, usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { logout } from '@/store/slices/authSlice';
 import { getLocalizedPath } from '@/lib/locale-navigation';
@@ -48,6 +48,8 @@ export default function Header({ brand }: HeaderProps) {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const params = useParams();
+  // Landing pages slim the header on a sideways phone so the order button stays in view.
+  const isLanding = usePathname()?.includes('/landing/') ?? false;
   const locale = params?.locale as string | undefined;
   const lang = (locale === 'en' || locale === 'ar') ? locale : 'ar';
 
@@ -154,7 +156,7 @@ export default function Header({ brand }: HeaderProps) {
 
       <header className="sticky top-0 z-40 bg-white/85 backdrop-blur supports-[backdrop-filter]:bg-white/70">
         {/* Mobile header row */}
-        <div className="md:hidden relative h-[60px] flex items-center px-4">
+        <div className={`xl:hidden relative h-[60px] flex items-center px-4 ${isLanding ? 'short:h-11' : ''}`}>
           {/* Hamburger — always physically left */}
           <button
             type="button"
@@ -171,7 +173,7 @@ export default function Header({ brand }: HeaderProps) {
             href={getLocalizedPath('/', lang)}
             className="absolute left-1/2 -translate-x-1/2 flex items-center"
           >
-            <Image src={logo} alt="SAFSAFAH" width={80} height={29} className="h-auto rounded-2xl object-contain" />
+            <Image src={logo} alt="SAFSAFAH" width={80} height={29} className={`h-auto rounded-2xl object-contain ${isLanding ? 'short:w-16' : ''}`} />
           </Link>
 
           {/* Right group: Login/Profile + Cart — always physically right */}
@@ -190,7 +192,7 @@ export default function Header({ brand }: HeaderProps) {
         </div>
 
         {/* Desktop header row */}
-        <div className="hidden md:flex max-w-7xl mx-auto px-4 py-3 items-center gap-3">
+        <div className="hidden xl:flex max-w-7xl mx-auto px-4 py-3 items-center gap-3">
           {/* Logo */}
           <Link href={getLocalizedPath('/', lang)} className="flex items-center gap-3 shrink-0">
             <Image src={logo} alt="SAFSAFAH" width={100} height={36} className="h-auto rounded-2xl object-contain" />
@@ -263,7 +265,7 @@ export default function Header({ brand }: HeaderProps) {
 
       {/* Mobile search sits below the sticky header, not inside it: pinned, it permanently
           took a second row of the small screen. It is still the first thing under the logo. */}
-      <div className="bg-white md:hidden">
+      <div className={`bg-white xl:hidden ${isLanding ? 'short:hidden' : ''}`}>
         <SearchBar
           value={searchQuery}
           onChange={setSearchQuery}

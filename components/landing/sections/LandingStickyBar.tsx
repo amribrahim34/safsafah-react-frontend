@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useScrolledPast } from '@/hooks/useScrolledPast';
 import { AnimatedCtaRing } from '../AnimatedCtaRing';
 import { LandingStickyCta } from '../LandingStickyCta';
-import { useOrderSectionInView } from '../useOrderSectionInView';
+import { scrollToOrderSection, useOrderSectionInView } from '../useOrderSectionInView';
 import { pick } from '../pick';
 import type { Bilingual, LandingLang, LandingProductBase } from '../types';
 import { intlLocaleFor } from '@/lib/locale-codes';
@@ -36,7 +36,10 @@ interface LandingStickyBarProps {
   hideOnForm?: boolean;
 }
 
-/** Mobile bottom bar with the price and an order button, shown once the shopper scrolls down. */
+/**
+ * Bottom bar with the price and an order button. On phones it appears once the shopper scrolls down;
+ * on a sideways phone it is there from the start, because the page's own button is out of view.
+ */
 export function LandingStickyBar({
   product,
   lang,
@@ -52,7 +55,8 @@ export function LandingStickyBar({
   const scrolledPastThreshold = useScrolledPast(SHOW_AFTER_SCROLL_PX);
   const isAr = lang === 'ar';
 
-  if (!isOrderable(product) || (!alwaysVisible && !scrolledPastThreshold) || (hideOnForm && formInView)) return null;
+  if (!isOrderable(product) || (hideOnForm && formInView)) return null;
+  const waitingForScroll = !alwaysVisible && !scrolledPastThreshold;
 
   const priceFmt = (value: number) =>
     new Intl.NumberFormat(intlLocaleFor(isAr), {
@@ -66,12 +70,12 @@ export function LandingStickyBar({
   );
 
   return (
-    <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-neutral-200/80 shadow-2xl py-2.5 px-3 sm:px-4 md:hidden pb-[calc(0.625rem+env(safe-area-inset-bottom))]">
+    <div className={`${waitingForScroll ? 'tall:hidden' : ''} fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-neutral-200/80 shadow-2xl py-2.5 px-3 sm:px-4 md:tall:hidden pb-[calc(0.625rem+env(safe-area-inset-bottom))]`}>
       <div className="flex items-center justify-between gap-2 sm:gap-3 max-w-md mx-auto">
         <button
           type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="flex items-center gap-2 min-w-0 flex-1 text-start cursor-pointer"
+          onClick={scrollToOrderSection}
+          className="flex self-stretch items-center gap-2 min-w-0 flex-1 -my-2.5 py-2.5 text-start cursor-pointer"
         >
           <span className="block relative w-10 h-10 sm:w-11 sm:h-11 rounded-lg overflow-hidden border border-neutral-200 flex-shrink-0 bg-stone-50">
             <Image
@@ -97,7 +101,7 @@ export function LandingStickyBar({
               )}
             </span>
           </span>
-          <span className="sr-only">{getFixedT(lang, 'landingShared')('landingStickyCta.backToTop')}</span>
+          <span className="sr-only">{getFixedT(lang, 'landingShared')('landingStickyCta.orderNowCod')}</span>
         </button>
 
         {highlightCta ? (

@@ -4,7 +4,7 @@ import React from 'react';
 import type { LandingLang } from './types';
 import {
   LANDING_ORDER_FORM_ID,
-  LANDING_ORDER_SECTION_ID,
+  scrollToOrderSection,
   useOrderSectionInView,
 } from './useOrderSectionInView';
 import { getFixedT } from '@/lib/i18n-helpers';
@@ -37,11 +37,7 @@ export const LandingStickyCta: React.FC<LandingStickyCtaProps> = ({ lang, classN
   return (
     <button
       type="button"
-      onClick={() =>
-        document
-          .getElementById(LANDING_ORDER_SECTION_ID)
-          ?.scrollIntoView({ behavior: 'smooth' })
-      }
+      onClick={scrollToOrderSection}
       className={className}
     >
       {t('landingStickyCta.orderNowCod')}

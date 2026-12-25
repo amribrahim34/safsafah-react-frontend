@@ -65,7 +65,7 @@ export const LandingGuestOrderForm: React.FC<LandingGuestOrderFormProps> = ({
             <p className="mt-2 text-xs sm:text-sm text-neutral-600">{isAr ? subtitleAr : subtitleEn}</p>
           </div>
 
-          <form id={form.formId} onSubmit={form.handleSubmit} onFocus={form.handleFormFocus} className="space-y-6" noValidate>
+          <form id={form.formId} onSubmit={form.handleSubmit} onInput={form.handleFormInput} className="space-y-6" noValidate>
             {bundles && (
               <div>
                 <label className="block text-xs sm:text-sm font-bold text-neutral-800 mb-3">

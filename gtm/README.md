@@ -14,7 +14,7 @@ file `safsafah-gtm-container.json` next to this README.
 | `add_to_cart` | any add to cart | add_to_cart | AddToCart | AddToCart |
 | `add_to_wishlist` | wishlist add | add_to_wishlist | AddToWishlist | AddToWishlist |
 | `view_cart` | cart page | view_cart | – | – |
-| `begin_checkout` | checkout page opens, first touch of the landing form, quick order opens | begin_checkout | InitiateCheckout | InitiateCheckout |
+| `begin_checkout` | checkout page opens, first typing in the landing form, quick order opens | begin_checkout | InitiateCheckout | InitiateCheckout |
 | `add_shipping_info` | valid delivery details submitted | add_shipping_info | – | – |
 | `add_payment_info` | checkout submitted (cod / card / wallet) | add_payment_info | AddPaymentInfo | AddPaymentInfo |
 | `purchase` | order placed (once per order id) | purchase | Purchase | Purchase |

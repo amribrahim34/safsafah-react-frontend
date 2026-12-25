@@ -1,3 +1,6 @@
+'use client';
+
+import type { MouseEvent } from 'react';
 import Image from 'next/image';
 import { FaFacebook, FaInstagram, FaTiktok, FaWhatsapp } from 'react-icons/fa6';
 import type { IconType } from 'react-icons';
@@ -9,6 +12,19 @@ interface FooterBrandProps {
   about: string;
   color: string;
   settings?: SiteSettings;
+}
+
+/** The browsers built into Facebook, Messenger and Instagram. */
+const IN_APP_BROWSER = /FBAN|FBAV|FB_IAB|Instagram/;
+
+/**
+ * Those browsers can ignore a new-tab link, so shoppers tap it again and again. There the page
+ * opens in the same tab; "back" returns to the store.
+ */
+function openInSameTabInApp(event: MouseEvent<HTMLAnchorElement>) {
+  if (!IN_APP_BROWSER.test(navigator.userAgent)) return;
+  event.preventDefault();
+  window.location.assign(event.currentTarget.href);
 }
 
 interface SocialLink {
@@ -63,7 +79,13 @@ export default function FooterBrand({ about, color, settings }: FooterBrandProps
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  onClick={label === 'WhatsApp' ? () => trackChat('chat_start', 'whatsapp') : undefined}
+                  onClick={
+                    label === 'WhatsApp'
+                      ? () => trackChat('chat_start', 'whatsapp')
+                      : label === 'Facebook' || label === 'Instagram'
+                        ? openInSameTabInApp
+                        : undefined
+                  }
                   className="hover:bg-neutral-200 rounded-full p-2.5 transition-colors"
                 >
                   <Icon className="w-8 h-8" style={{ color }} />

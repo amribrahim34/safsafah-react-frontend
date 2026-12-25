@@ -32,9 +32,9 @@ export const TetraGlowHero: React.FC<TetraGlowHeroProps> = ({
   return (
     <section className="w-full py-4 sm:py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 lg:gap-12 items-start">
           {/* Left Column: Gallery View */}
-          <div className="lg:col-span-6 w-full lg:sticky lg:top-24">
+          <div className="sm:col-span-6 w-full lg:sticky lg:top-24">
             <LandingGallery
               images={product.images}
               lang={lang}
@@ -43,7 +43,7 @@ export const TetraGlowHero: React.FC<TetraGlowHeroProps> = ({
           </div>
 
           {/* Right Column: Product Info & Action Buttons */}
-          <div className="lg:col-span-6 w-full flex flex-col space-y-4 sm:space-y-5">
+          <div className="sm:col-span-6 w-full flex flex-col space-y-4 sm:space-y-5">
             {/* Top Pill & Wishlist */}
             <div className="flex items-center justify-between">
               <div className="inline-flex items-center gap-2">

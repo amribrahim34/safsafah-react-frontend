@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type FocusEvent, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useAppDispatch } from '@/store/hooks';
 import { setAuthData, fetchUserProfile } from '@/store/slices/authSlice';
 import { fetchCart } from '@/store/slices/cartsSlice';
@@ -110,14 +110,14 @@ export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderF
   const trackFormStart = () =>
     once('begin_checkout', () => trackBeginCheckout([toAnalyticsItem(analyticsProduct(), units)]));
 
-  /** The first focus on a text input starts checkout; choosing a bundle alone does not. */
-  const handleFormFocus = (e: FocusEvent<HTMLFormElement>) => {
-    if (e.target instanceof HTMLInputElement) trackFormStart();
+  /** Typing (or autofill) starts checkout. Focusing a field or choosing a bundle does not. */
+  const handleFormInput = (e: FormEvent<HTMLFormElement>) => {
+    const field: EventTarget = e.target;
+    const isChoice = field instanceof HTMLInputElement && (field.type === 'radio' || field.type === 'checkbox');
+    if (!isChoice) trackFormStart();
   };
 
   const setField = (field: TextField, value: string) => {
-    // Autofill can fill a field that never had focus.
-    trackFormStart();
     setValues((prev) => ({ ...prev, [field]: value }));
     if (field === 'notes') return;
     // A field already marked wrong is rechecked as the shopper types, so it clears once it is right.
@@ -290,7 +290,7 @@ export function useLandingOrderForm({ product, bundles, lang }: UseLandingOrderF
     alertRef,
     isSubmitting,
     handleSubmit,
-    handleFormFocus,
+    handleFormInput,
     selectedBundle,
     setSelectedBundle,
     pricing: { units, subtotal, originalPrice, shipping, discount, totalPrice },

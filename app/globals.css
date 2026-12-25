@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @config "../tailwind.config.ts";
 
+/* A phone turned sideways: about 300px of page is visible. */
+@custom-variant short (@media (orientation: landscape) and (max-height: 500px));
+@custom-variant tall (@media not all and (orientation: landscape) and (max-height: 500px));
+
 @utility no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -54,18 +58,8 @@
       transform: none;
     }
   }
-  @keyframes chat-wiggle {
-    0%, 82%, 100% { transform: rotate(0) scale(1); }
-    86% { transform: rotate(-14deg) scale(1.08); }
-    90% { transform: rotate(12deg) scale(1.08); }
-    94% { transform: rotate(-8deg) scale(1.04); }
-    98% { transform: rotate(4deg) scale(1); }
-  }
   .chat-pop-in {
     transform-origin: bottom right;
     animation: chat-pop-in 0.22s ease-out both;
-  }
-  .chat-wiggle {
-    animation: chat-wiggle 6s ease-in-out 3s infinite;
   }
 }

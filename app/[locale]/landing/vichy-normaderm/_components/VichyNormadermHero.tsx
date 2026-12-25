@@ -32,9 +32,9 @@ export const VichyNormadermHero: React.FC<VichyNormadermHeroProps> = ({
   return (
     <section className="w-full py-4 sm:py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 lg:gap-12 items-start">
           {/* Left Column: Image Gallery */}
-          <div className="lg:col-span-6 w-full lg:sticky lg:top-24">
+          <div className="sm:col-span-6 w-full lg:sticky lg:top-24">
             <LandingGallery
               images={product.images}
               lang={lang}
@@ -43,7 +43,7 @@ export const VichyNormadermHero: React.FC<VichyNormadermHeroProps> = ({
           </div>
 
           {/* Right Column: Product Info & Buy Panel */}
-          <div className="lg:col-span-6 flex flex-col gap-4">
+          <div className="sm:col-span-6 flex flex-col gap-4">
             {/* Top Bar: Brand & Stock Badge */}
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <span className="px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200/80 tracking-wide uppercase">
