@@ -63,7 +63,7 @@ export const BojHero: React.FC<BojHeroProps> = ({
             </div>
 
             {/* Safety Badges Strip */}
-            <div className="flex flex-wrap gap-1.5 pt-1">
+            <div className="flex flex-wrap gap-1.5 pt-1 sm:max-lg:order-last">
               {(isAr ? product.safetyBadgesAr : product.safetyBadgesEn).map((badge, idx) => (
                 <span
                   key={idx}
@@ -87,7 +87,7 @@ export const BojHero: React.FC<BojHeroProps> = ({
             </div>
 
             {/* Quick Benefits Bullet Points */}
-            <div className="space-y-2 py-1">
+            <div className="space-y-2 py-1 sm:max-lg:order-last">
               {(isAr ? product.highlightsAr.slice(0, 4) : product.highlightsEn.slice(0, 4)).map(
                 (item, idx) => (
                   <div key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-neutral-700">
