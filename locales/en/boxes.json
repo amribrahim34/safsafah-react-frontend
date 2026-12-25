@@ -108,10 +108,7 @@
   },
   "banner": {
     "title": "Not sure what to get her?",
-    "button": "See the boxes",
-    "text": "A wrapped skincare box with your message on a card, delivered before the occasion.",
-    "christmasTitle": "Christmas gifts, with your words on them",
-    "christmasText": "A wrapped skincare box with your message on a card. Order at least {{days}} days before the occasion."
+    "christmasTitle": "Christmas gifts, with your words on them"
   },
   "messages": {
     "mom": [

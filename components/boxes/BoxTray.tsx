@@ -2,10 +2,19 @@ import Image from 'next/image';
 import type { GiftBox } from '@/types/api/box.types';
 import { getFixedT } from '@/lib/i18n-helpers';
 
+/** Logos cropped to their lettering; the uploaded files carry wide margins that leave them unreadable here. */
+const CROPPED_LOGOS = new Set(['axis-y', 'beauty-of-joseon', 'cerave', 'cosrx', 'skin1004']);
+
+function boxLogo(brand: GiftBox['brand']): string | null {
+  if (!brand) return null;
+  const slug = brand.nameEn.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  return CROPPED_LOGOS.has(slug) ? `/brands/box/${slug}.png` : brand.logo ?? null;
+}
+
 const COLUMNS = ['grid-cols-1', 'grid-cols-1', 'grid-cols-2', 'grid-cols-3', 'grid-cols-2', 'grid-cols-3', 'grid-cols-3'];
 
 /**
- * The open box seen from above: a ribbon with the brand name across the top edge and one mint
+ * The open box seen from above: a ribbon with the brand's logo across the top edge and one mint
  * compartment per product. Product photos have white backgrounds, so they are multiplied into the
  * mint. A box with its own photo shows that instead.
  */
@@ -23,11 +32,21 @@ export default function BoxTray({ box, lang, priority = false }: { box: GiftBox;
   }
 
   const count = box.items.length;
+  const logo = boxLogo(box.brand);
 
   return (
     <div role="img" aria-label={label} className="w-full overflow-hidden rounded-2xl border-[6px] border-brand-dark bg-brand-dark">
-      <div className="bg-brand px-4 py-2 text-center text-sm font-bold text-white" dir="auto">
-        {box.brand?.nameEn ?? name(box)}
+      <div className="flex h-14 items-center justify-center bg-brand px-4 text-sm font-bold text-white" dir="auto">
+        {logo ? (
+          // Logos come in any colour, so they sit on a white label stuck to the ribbon.
+          <span className="relative block h-10 w-36 max-w-full overflow-hidden rounded-md bg-white">
+            <span className="absolute inset-x-3 inset-y-1.5">
+              <Image src={logo} alt="" fill sizes="144px" className="object-contain" />
+            </span>
+          </span>
+        ) : (
+          (box.brand?.nameEn ?? name(box))
+        )}
       </div>
       {/* The gaps over the darker ground are the tray's dividers. */}
       <div className={`grid gap-[6px] bg-brand-dark pt-[6px] ${COLUMNS[count] ?? 'grid-cols-4'}`}>

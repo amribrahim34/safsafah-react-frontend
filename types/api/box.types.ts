@@ -22,7 +22,7 @@ export interface GiftBox {
   nameEn: string;
   descriptionAr: string | null;
   descriptionEn: string | null;
-  brand: Named | null;
+  brand: (Named & { logo?: string | null }) | null;
   skinType: Named | null;
   image: string | null;
   productsTotal: number;

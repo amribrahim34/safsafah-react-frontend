@@ -14,7 +14,7 @@ import BrandsSection from "./_components/BrandsSection";
 import HomeProductSection from "./_components/HomeProductSection";
 import ShopByType from "./_components/ShopByType";
 import TrustSignals from "@/components/trust/TrustSignals";
-import HomeBanner from "@/components/boxes/HomeBanner";
+import { earliestDate, isChristmasSeason } from "@/lib/boxes";
 import { getBoxesServer } from "@/lib/api/server/boxes";
 import SourcingCallout from "@/components/trust/SourcingCallout";
 import { getFixedT } from '@/lib/i18n-helpers';
@@ -54,6 +54,21 @@ export default async function Home({ params }: PageProps) {
   ]);
   const sections = resolveHomeProductSections(brands, categoryTree);
 
+  // Hidden while no box is on sale. It leads the page while an order can still make Christmas,
+  // and follows the hero for the rest of the year.
+  const christmas = isChristmasSeason(earliestDate(meta.minLeadDays));
+  const bannerArt = `/banners/gift-${christmas ? 'christmas' : 'everyday'}`;
+  const giftBanner = boxes.length > 0 && (
+    <ResponsiveBanner
+      id="gift_banner"
+      href={`/${lang}/boxes`}
+      mobileSrc={`${bannerArt}-mobile-${lang}.jpg`}
+      desktopSrc={`${bannerArt}-desktop-${lang}.jpg`}
+      alt={getFixedT(lang, 'boxes')(christmas ? 'banner.christmasTitle' : 'banner.title')}
+      eager={christmas}
+    />
+  );
+
   const renderSection = (key: keyof typeof sections) => {
     const section = sections[key];
     return (
@@ -73,13 +88,13 @@ export default async function Home({ params }: PageProps) {
     <ClientWrapper
       lang={lang}
       className=""
-      // The gift banner is hidden while no box is on sale.
-      top={boxes.length > 0 && <HomeBanner box={boxes.find((b) => b.available) ?? boxes[0]} minLeadDays={meta.minLeadDays} lang={lang} />}
+      top={christmas ? giftBanner : null}
     >
       <section className="mx-1 sm:mx-2 lg:mx-5">
         <h1 className="sr-only">
           {t('homePage.safsafahPremiumSkincareCosmetics')}
         </h1>
+        {!christmas && giftBanner}
         {/* Reassurance for first-time buyers: trusted sources, cash on delivery, returns, delivery time */}
         <TrustSignals variant="strip" lang={lang} className="mt-4 mb-2" />
         {/* 1. مرطبات الشتاء */}

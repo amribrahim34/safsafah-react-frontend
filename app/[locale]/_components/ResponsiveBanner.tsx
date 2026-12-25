@@ -7,6 +7,8 @@ interface ResponsiveBannerProps {
   mobileSrc: string;
   desktopSrc: string;
   alt: string;
+  /** Set for a banner that is on screen as the page opens. */
+  eager?: boolean;
 }
 
 /** Full-width responsive banner rendering vertical art on mobile and horizontal art on desktop. */
@@ -16,6 +18,7 @@ export default function ResponsiveBanner({
   mobileSrc,
   desktopSrc,
   alt,
+  eager = false,
 }: ResponsiveBannerProps) {
   return (
     <section id={id} className="w-full py-4">
@@ -26,6 +29,7 @@ export default function ResponsiveBanner({
           width={571}
           height={1024}
           sizes="100vw"
+          loading={eager ? 'eager' : 'lazy'}
           className="block md:hidden w-full h-auto"
         />
         <Image
@@ -34,6 +38,7 @@ export default function ResponsiveBanner({
           width={1024}
           height={571}
           sizes="100vw"
+          loading={eager ? 'eager' : 'lazy'}
           className="hidden md:block w-full h-auto"
         />
       </Link>
