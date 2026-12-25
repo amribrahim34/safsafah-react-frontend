@@ -81,3 +81,9 @@ export function boxAnalyticsProducts(box: GiftBox) {
     },
   }));
 }
+
+/** True while the soonest delivery date (YYYY-MM-DD) still makes Christmas, up to 7 January. */
+export function isChristmasSeason(soonest: string): boolean {
+  const monthDay = soonest.slice(5);
+  return monthDay >= '11-01' || monthDay <= '01-07';
+}

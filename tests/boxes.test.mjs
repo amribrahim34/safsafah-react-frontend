@@ -40,6 +40,7 @@ test('the card is checked the way the server checks it', () => {
   assert.equal(check('recipientPhone', { shipsToRecipient: false }), null);
 });
 
+const { isChristmasSeason } = await loadTs('../lib/boxes.ts', import.meta.url);
 const { giftSearchRest, matchBoxes } = await loadTs('../lib/gift-search.ts', import.meta.url);
 
 test('box, kit and gift words are one search; booster is not one of them', () => {
@@ -57,4 +58,9 @@ test('matching boxes are those that name the other words', () => {
   assert.deepEqual(matchBoxes(boxes, 'طقم سيرافي'), [boxes[0]]);
   assert.deepEqual(matchBoxes(boxes, 'cosrx kit'), [boxes[1]]);
   assert.deepEqual(matchBoxes(boxes, 'بوستر'), []);
+});
+
+test('the Christmas banner stops once Christmas can no longer be made', () => {
+  for (const day of ['2026-11-01', '2026-12-31', '2027-01-07']) assert.equal(isChristmasSeason(day), true, day);
+  for (const day of ['2027-01-08', '2027-02-14', '2026-10-31']) assert.equal(isChristmasSeason(day), false, day);
 });
