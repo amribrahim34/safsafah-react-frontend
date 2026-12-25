@@ -111,11 +111,11 @@ export default function WishlistButton({
       onClick={handleToggle}
       disabled={isLoading}
       aria-label={ariaLabel}
-      className={`px-3 sm:px-4 py-3 rounded-2xl border font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 whitespace-nowrap ${
+      className={`min-w-0 px-2 sm:px-4 py-3 rounded-2xl border font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 sm:gap-2 text-sm sm:text-base text-center leading-tight ${
         inWishlist ? "border-rose-500 bg-rose-500 text-white" : "border-rose-200 bg-rose-50 text-rose-600"
       }`}
     >
-      <Heart className="w-5 h-5 shrink-0" fill={inWishlist ? "#fff" : "none"} />
+      <Heart className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" fill={inWishlist ? "#fff" : "none"} />
       <span>
         {isLoading
           ? langKey === "ar" ? "جاري المعالجة..." : "Processing..."

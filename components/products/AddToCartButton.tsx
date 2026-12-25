@@ -193,7 +193,7 @@ export default function AddToCartButton({
         <button
           onClick={handleAdd}
           disabled={addLoading || isOutOfStock}
-          className="px-3 sm:px-6 py-3 rounded-2xl text-white font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex-1 px-3 sm:px-6 py-3 rounded-2xl text-white font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
           style={{ background: brand.primary }}
         >
           {addLoading
