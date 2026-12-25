@@ -1,0 +1,78 @@
+import type { Metadata } from 'next';
+import BoxList from '@/components/boxes/BoxList';
+import WhatsAppLink from '@/components/boxes/WhatsAppLink';
+import RetryButton from '@/components/boxes/RetryButton';
+import { getBoxesServer } from '@/lib/api/server/boxes';
+import { getSettingsServer } from '@/lib/api/server';
+import { buildAlternates, INDEX_ROBOTS, NOINDEX_ROBOTS } from '@/lib/seo';
+import { getFixedT } from '@/lib/i18n-helpers';
+
+type PageProps = { params: Promise<{ locale: string }> };
+
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const t = getFixedT(locale, 'boxes');
+  const { boxes } = await getBoxesServer();
+  return {
+    title: t('hub.metaTitle'),
+    description: t('hub.metaDescription'),
+    alternates: buildAlternates(locale, '/boxes'),
+    // An empty page is not worth indexing.
+    robots: boxes.length ? INDEX_ROBOTS : NOINDEX_ROBOTS,
+  };
+}
+
+export default async function BoxesPage({ params }: PageProps) {
+  const { locale } = await params;
+  const lang: 'ar' | 'en' = locale === 'en' ? 'en' : 'ar';
+  const t = getFixedT(lang, 'boxes');
+  const [{ status, boxes, meta }, settings] = await Promise.all([getBoxesServer(), getSettingsServer()]);
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: boxes.map((box, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: lang === 'ar' ? box.nameAr : box.nameEn,
+      url: `${BASE_URL}/${lang}/boxes/${box.slug}`,
+    })),
+  };
+
+  const whatsappButton = (
+    <WhatsAppLink number={settings.whatsapp} message={t('hub.customMessage')} className="inline-flex h-12 items-center rounded-xl bg-brand px-6 font-semibold text-white hover:bg-brand-dark">
+      {t('hub.customButton')}
+    </WhatsAppLink>
+  );
+  const notice = (title: string, text: string, action: React.ReactNode) => (
+    <div className="mt-8 rounded-2xl bg-brand-mint p-6 text-center text-brand-ink">
+      <h2 className="text-lg font-extrabold">{title}</h2>
+      <p className="mb-4 mt-1">{text}</p>
+      {action}
+    </div>
+  );
+
+  return (
+    <main className="mx-auto max-w-6xl px-4 py-6">
+      {boxes.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />}
+      <h1 className="text-2xl font-extrabold text-brand-ink md:text-3xl">{t('hub.title')}</h1>
+      <p className="mt-2 max-w-xl text-neutral-700">{t('hub.lead', { days: meta.minLeadDays })}</p>
+
+      {status === 'error' ? (
+        notice(t('hub.errorTitle'), t('hub.errorText'), <RetryButton label={t('hub.retry')} />)
+      ) : boxes.length === 0 ? (
+        notice(t('hub.emptyTitle'), t('hub.emptyText'), whatsappButton)
+      ) : (
+        <>
+          <BoxList boxes={boxes} lang={lang} whatsapp={settings.whatsapp} />
+          <div className="mt-10 flex flex-col items-start gap-3 border-t border-neutral-200 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="font-semibold text-brand-ink">{t('hub.customText')}</p>
+            {whatsappButton}
+          </div>
+        </>
+      )}
+    </main>
+  );
+}

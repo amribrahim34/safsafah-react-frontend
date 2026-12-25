@@ -99,6 +99,12 @@ export function trackAddToCart(product: AnalyticsProduct | null | undefined, qua
   pushEcommerce('add_to_cart', itemsEcommerce([toAnalyticsItem(product, quantity)]));
 }
 
+/** Several products viewed or added at once, as with a gift box. */
+export function trackItems(event: 'view_item' | 'add_to_cart', items: ReadonlyArray<AnalyticsItem>): void {
+  if (items.length === 0) return;
+  pushEcommerce(event, itemsEcommerce(items));
+}
+
 export function trackAddToWishlist(product: AnalyticsProduct | null | undefined): void {
   if (!hasId(product)) return;
   pushEcommerce('add_to_wishlist', itemsEcommerce([toAnalyticsItem(product, 1)]));

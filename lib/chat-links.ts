@@ -21,6 +21,7 @@ export function chatPlacementFor(pathname: string | null | undefined): ChatPlace
   if (section === 'quize') return 'hidden';
   if (section === 'product') return 'lift-always';
   if (section === 'cart' || section === 'checkout' || section === 'landing') return 'lift-mobile';
+  if (section === 'boxes' && pathname.split('/')[LOCALES.has(first) ? 3 : 2]) return 'lift-mobile';
   return 'default';
 }
 

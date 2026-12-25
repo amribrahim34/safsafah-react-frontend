@@ -14,6 +14,8 @@ export function shouldHideBottomTabs(pathname: string | null | undefined): boole
   if (!pathname) return false;
   const [, first, second] = pathname.split('/');
   const section = LOCALES.has(first) ? second : first;
+  // A single box pins its own add-to-cart bar; the list of boxes keeps the tabs.
+  if (section === 'boxes') return Boolean(pathname.split('/')[LOCALES.has(first) ? 3 : 2]);
   return HIDDEN_SECTIONS.has(section);
 }
 
