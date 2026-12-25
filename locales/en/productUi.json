@@ -65,6 +65,7 @@
     "window": "Delivery in {{window}}"
   },
   "stickyATCBar": {
+    "backToTop": "Back to the top of the page",
     "decreaseQuantity": "Decrease quantity",
     "increaseQuantity": "Increase quantity",
     "adding": "Adding...",

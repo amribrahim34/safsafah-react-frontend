@@ -65,6 +65,7 @@
     "window": "التوصيل خلال {{window}}"
   },
   "stickyATCBar": {
+    "backToTop": "الرجوع لأعلى الصفحة",
     "decreaseQuantity": "تقليل الكمية",
     "increaseQuantity": "زيادة الكمية",
     "adding": "جاري الإضافة...",

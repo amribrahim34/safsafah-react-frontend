@@ -65,7 +65,11 @@ export default function StickyATCBar({ product, brand, lang }: StickyATCBarProps
     <div className="fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-t border-neutral-200">
       <div className="max-w-7xl mx-auto px-4 py-2 flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
         {/* One line, so the bar stays short: the name gives way to the price. */}
-        <div className="flex min-w-0 items-center gap-2 sm:flex-1">
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="flex min-w-0 cursor-pointer items-center gap-2 text-start sm:flex-1"
+        >
           <span className="min-w-0 flex-1 truncate text-sm font-semibold sm:text-base">{title}</span>
           <span className="shrink-0 font-black">{money.format(price)}</span>
           {hasDiscount && (
@@ -76,7 +80,8 @@ export default function StickyATCBar({ product, brand, lang }: StickyATCBarProps
               </span>
             </>
           )}
-        </div>
+          <span className="sr-only">{t('stickyATCBar.backToTop')}</span>
+        </button>
 
         {/* On phones the two buttons get their own row under the name and price. */}
         <div className="flex items-stretch gap-2 empty:hidden">

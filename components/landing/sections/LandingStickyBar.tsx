@@ -9,6 +9,7 @@ import { useOrderSectionInView } from '../useOrderSectionInView';
 import { pick } from '../pick';
 import type { Bilingual, LandingLang, LandingProductBase } from '../types';
 import { intlLocaleFor } from '@/lib/locale-codes';
+import { getFixedT } from '@/lib/i18n-helpers';
 import { isOrderable } from '@/lib/landing-offer';
 
 const SHOW_AFTER_SCROLL_PX = 400;
@@ -67,8 +68,12 @@ export function LandingStickyBar({
   return (
     <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-neutral-200/80 shadow-2xl py-2.5 px-3 sm:px-4 md:hidden pb-[calc(0.625rem+env(safe-area-inset-bottom))]">
       <div className="flex items-center justify-between gap-2 sm:gap-3 max-w-md mx-auto">
-        <div className="flex items-center gap-2 min-w-0 flex-1">
-          <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-lg overflow-hidden border border-neutral-200 flex-shrink-0 bg-stone-50">
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="flex items-center gap-2 min-w-0 flex-1 text-start cursor-pointer"
+        >
+          <span className="block relative w-10 h-10 sm:w-11 sm:h-11 rounded-lg overflow-hidden border border-neutral-200 flex-shrink-0 bg-stone-50">
             <Image
               src={product.images[0]?.src || fallbackImage}
               alt={isAr ? product.nameAr : product.nameEn}
@@ -76,12 +81,12 @@ export function LandingStickyBar({
               className={imageFit === 'cover' ? 'object-cover' : 'object-contain p-1'}
               sizes="44px"
             />
-          </div>
-          <div className="min-w-0 overflow-hidden">
-            <div className="text-[11px] sm:text-xs font-bold text-neutral-900 truncate">
+          </span>
+          <span className="block min-w-0 overflow-hidden">
+            <span className="block text-[11px] sm:text-xs font-bold text-neutral-900 truncate">
               {pick(lang, shortName)}
-            </div>
-            <div className="flex items-baseline gap-1.5 flex-wrap">
+            </span>
+            <span className="flex items-baseline gap-1.5 flex-wrap">
               <span className="text-[13px] sm:text-sm font-black text-teal-800 whitespace-nowrap">
                 {priceFmt(product.price)}
               </span>
@@ -90,9 +95,10 @@ export function LandingStickyBar({
                   {priceFmt(product.originalPrice)}
                 </span>
               )}
-            </div>
-          </div>
-        </div>
+            </span>
+          </span>
+          <span className="sr-only">{getFixedT(lang, 'landingShared')('landingStickyCta.backToTop')}</span>
+        </button>
 
         {highlightCta ? (
           <AnimatedCtaRing variant="sticky" className="flex-shrink-0">
