@@ -1,0 +1,145 @@
+{
+  "hub": {
+    "title": "A ready gift box, with your words on it",
+    "lead": "Pick a box and write your message. We wrap it and deliver it. Order at least {{days}} days before the occasion.",
+    "metaTitle": "Skincare Gift Boxes",
+    "metaDescription": "Ready skincare gift boxes with your message on a card, wrapped and delivered before the occasion. Choose by skin type.",
+    "filterLabel": "Skin type",
+    "all": "All",
+    "noneForType": "No box for this skin type right now.",
+    "customText": "Want to choose the products yourself? Message us and we will put a box together.",
+    "customButton": "Message us on WhatsApp",
+    "customMessage": "Hello, I would like a custom gift box.",
+    "emptyTitle": "Gift boxes are not available right now",
+    "emptyText": "Message us on WhatsApp and we will put one together for you.",
+    "errorTitle": "We could not load the boxes",
+    "errorText": "Check your connection and try again.",
+    "retry": "Try again",
+    "unavailable": "Out of stock right now"
+  },
+  "guide": {
+    "toggle": "Not sure of her skin type?",
+    "oily": "Is her whole face shiny? Probably oily",
+    "dry": "Does it feel tight or flake? Probably dry",
+    "combination": "Shiny only on the forehead and nose? Probably combination",
+    "help": "Still not sure? Message us and we will choose together",
+    "message": "Hello, I need help choosing a gift box for her skin type."
+  },
+  "box": {
+    "home": "Home",
+    "section": "Gift Boxes",
+    "priceIncludes": "The price includes the gift box, the card and the wrapping",
+    "products": "Inside the box",
+    "quantity": "Quantity: {{count}}",
+    "forYourself": "Want it for yourself, without the wrapping?",
+    "forYourselfDone": "The products are in your cart, without wrapping.",
+    "add": "Add box to cart",
+    "adding": "Adding...",
+    "added": "The box is in your cart.",
+    "goToCart": "Go to cart",
+    "unavailable": "This box is out of stock right now",
+    "addFailed": "We could not add the box. What you typed is still here, so try again.",
+    "trayLabel": "The box from above: {{products}}"
+  },
+  "card": {
+    "recipientQuestion": "Who is the gift for?",
+    "choose": "Pick a message, or write your own",
+    "people": {
+      "mom": "Your mum",
+      "wife": "Your wife",
+      "fiancee": "Your fiancée",
+      "girlfriend": "Your girlfriend",
+      "friend": "Your friend"
+    },
+    "placeholder": "Choose who the gift is for and a message appears here.",
+    "previous": "Previous message",
+    "next": "Next message",
+    "position": "{{current}} of {{total}}",
+    "write": "Write your own",
+    "edit": "Edit message",
+    "message": "Card message",
+    "replaceQuestion": "Replace what you wrote with a ready message?",
+    "replaceYes": "Yes, replace it",
+    "replaceNo": "Keep mine",
+    "to": "To (name on the card)",
+    "from": "From (your name)",
+    "date": "Date of the occasion",
+    "dateHelp": "We deliver before the occasion. Need it sooner? Message us on WhatsApp.",
+    "dateMessage": "Hello, I need the gift box delivered quickly.",
+    "delivery": "Delivery",
+    "toMe": "Send it to me",
+    "toMeNote": "You can pay cash on delivery.",
+    "toHer": "Send it to her address",
+    "toHerNote": "Paid in advance by transfer, so the courier never asks her for money.",
+    "recipientPhone": "Her mobile number",
+    "phoneNote": "For the courier only. We send her no messages and she never sees the price.",
+    "transferTo": "Transfer the amount to",
+    "openWhatsapp": "Open WhatsApp"
+  },
+  "errors": {
+    "required": "This field is required",
+    "tooLong": "This is longer than allowed",
+    "dateTooEarly": "The earliest date we can deliver before is {{date}}",
+    "phone": "Enter a valid Egyptian mobile number, 11 digits",
+    "message": "Pick a message or write your own"
+  },
+  "cart": {
+    "gift": "Gift",
+    "packaging": "Gift wrapping",
+    "cardTitle": "Card",
+    "toLine": "To: {{name}}",
+    "fromLine": "From: {{name}}",
+    "neededBy": "Before {{date}}",
+    "toHer": "Going to her address",
+    "toMe": "Coming to you",
+    "edit": "Edit card",
+    "save": "Save",
+    "cancel": "Cancel",
+    "remove": "Remove box",
+    "unavailable": "A product in this box has sold out. Remove the box to place your order.",
+    "saveFailed": "We could not save the change. Try again.",
+    "removeFailed": "We could not remove the box. Try again.",
+    "syncFailed": "This box is not in your account yet: {{reason}}",
+    "retry": "Try adding it again",
+    "prepayTitle": "Payment by transfer, in advance",
+    "prepayText": "The box is going to her address, so there is no cash on delivery. Transfer the total to these details and we confirm the order when it arrives.",
+    "herAddress": "Where to deliver the gift",
+    "online": "Transfer in advance (InstaPay / wallet)"
+  },
+  "banner": {
+    "title": "Not sure what to get her?",
+    "button": "See the boxes"
+  },
+  "messages": {
+    "mom": [
+      "To the best mum in the world. May we have you with us always.",
+      "You have done so much for us. Today it is your turn to be spoiled. I love you, Mum.",
+      "Many happy returns to the queen of the house. You light up our home.",
+      "Nothing I buy could repay you. This is a little something from my heart."
+    ],
+    "wife": [
+      "Thank you for everything you do, even the things I notice late. I love you.",
+      "Another year with you, and our home is brighter for it.",
+      "Today is yours. Rest, treat yourself and leave the rest to me.",
+      "If I could go back in time, I would choose you again."
+    ],
+    "fiancee": [
+      "Every day that passes brings me closer to our home together. I love you.",
+      "I am waiting for the day we start our life together. Until then, a little something for you.",
+      "Happy birthday. By the next one, we will be in our own home.",
+      "The best decision I ever made is you."
+    ],
+    "girlfriend": [
+      "Happy birthday, and thank you for lighting up my life.",
+      "A little something so you know you are always on my mind.",
+      "Days with you taste different. I love you.",
+      "You are lovely without any of this. It is only so you can treat yourself."
+    ],
+    "friend": [
+      "Happy birthday to the best friend in the world.",
+      "You have stood by me so often and you are always there. You deserve every good thing.",
+      "Take a break from it all and treat yourself. You have earned it.",
+      "Congratulations, lovely! Here is to every good thing you are wishing for."
+    ]
+  }
+}

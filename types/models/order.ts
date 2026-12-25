@@ -129,7 +129,7 @@ export interface CreateOrderApiRequest {
   latitude?: string;
   longitude?: string;
   deliveryNotes?: string;
-  paymentType: 'CASH_ON_DELIVERY' | 'CREDIT_CARD' | 'DEBIT_CARD' | 'WALLET' | 'BANK_TRANSFER';
+  paymentType: 'CASH_ON_DELIVERY' | 'CREDIT_CARD' | 'DEBIT_CARD' | 'WALLET' | 'BANK_TRANSFER' | 'ONLINE';
   addressId?: number; // Send this when using a saved address
   /** Spend as many loyalty points as the order allows. */
   usePoints?: boolean;

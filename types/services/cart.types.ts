@@ -25,6 +25,9 @@ export interface CartResponse {
   discountAmount?: number;
   /** The code applied to this cart, if any. */
   promoCode?: string | null;
+  /** Gift boxes waiting in the cart. Absent until the backend supports them. */
+  boxes?: import('../api/box.types').CartBoxLine[];
+  packaging?: number;
 }
 
 export interface AddToCartRequest {
