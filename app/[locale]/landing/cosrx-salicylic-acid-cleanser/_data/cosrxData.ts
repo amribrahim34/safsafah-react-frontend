@@ -334,20 +334,32 @@ export const TIMELINE_CONTENT: LandingTimelineContent = {
 };
 
 /**
- * The creator TikTok comes from Safsafah's Google Drive and is copied into /public, because
- * Drive's player is slow and breaks on phones. It is vertical, and its content has not been reviewed by us, so the
- * caption says only what it is. YouTube reviews were checked for embedding on 2026-12-20. None of
- * these creators is a Safsafah customer, so no caption may call them one.
+ * Creator TikToks come from Safsafah's Google Drive folder "COSRX videos" and are copied into
+ * /public, because Drive's player is slow and breaks on phones. They are vertical. We have not shown
+ * their content to a reviewer: captions say only what they are. One video in the folder
+ * (snowycollection) is left out because its on-screen text is in Burmese. YouTube reviews were
+ * checked for embedding on 2026-12-20. None of these creators is a Safsafah customer, so no
+ * caption may call them one.
  */
+// No profile link for a handle TikTok did not resolve (checked 2026-12-26).
+const tiktok = (handle: string, { linked = true } = {}): LandingVideoItem => ({
+  kind: 'file',
+  src: `/videos/cosrx-salicylic-acid-cleanser/${handle}.mp4`,
+  poster: `/videos/posters/${handle}.jpg`,
+  vertical: true,
+  creator: `@${handle} · TikTok`,
+  creatorUrl: linked ? `https://www.tiktok.com/@${handle}` : undefined,
+  caption: { ar: 'تجربتها مع الغسول على تيك توك.', en: 'Their experience with the cleanser, from TikTok.' },
+});
+
 export const COSRX_CREATOR_VIDEOS: LandingVideoItem[] = [
-  {
-    kind: 'file',
-    src: '/videos/cosrx-salicylic-acid-cleanser/ofelia_skincare.mp4',
-    poster: '/videos/posters/ofelia_skincare.jpg',
-    vertical: true,
-    creator: '@ofelia_skincare · TikTok',
-    caption: { ar: 'تجربتها مع الغسول على تيك توك.', en: 'Their experience with the cleanser, from TikTok.' },
-  },
+  tiktok('emanemansour', { linked: false }),
+  tiktok('adan_skincare'),
+  tiktok('blushmangoo', { linked: false }),
+  tiktok('iisisrasmy'),
+  tiktok('ofelia_skincare'),
+  tiktok('orangebeauty0'),
+  tiktok('strongberrie'),
 ];
 
 export const COSRX_VIDEOS: LandingVideoItem[] = [
@@ -375,10 +387,10 @@ export const COSRX_VIDEOS: LandingVideoItem[] = [
 ];
 
 export const CREATOR_VIDEOS_COPY = {
-  title: { ar: 'صانعة محتوى جرّبت الغسول', en: 'A creator tries the cleanser' },
+  title: { ar: 'صنّاع محتوى جرّبوا الغسول', en: 'Creators try the cleanser' },
   note: {
-    ar: 'فيديو من تيك توك. الرأي رأيها، والنتيجة بتختلف من بشرة لبشرة.',
-    en: 'A video from TikTok. The opinion is theirs, and results vary from skin to skin.',
+    ar: 'فيديوهات من تيك توك. الآراء بتاعتهم، والنتيجة بتختلف من بشرة لبشرة.',
+    en: 'Videos from TikTok. The opinions are theirs, and results vary from skin to skin.',
   },
 };
 
