@@ -4,6 +4,7 @@ import { LandingFaq } from '@/components/landing/sections/LandingFaq';
 import { LandingFinalCta } from '@/components/landing/sections/LandingFinalCta';
 import { LandingFitCheck } from '@/components/landing/sections/LandingFitCheck';
 import { LandingHighlights } from '@/components/landing/sections/LandingHighlights';
+import { LandingPosters } from '@/components/landing/sections/LandingPosters';
 import { LandingIngredientsPanel } from '@/components/landing/sections/LandingIngredientsPanel';
 import { LandingOrderSection } from '@/components/landing/sections/LandingOrderSection';
 import { LandingSalesHero } from '@/components/landing/sections/LandingSalesHero';
@@ -64,6 +65,14 @@ export default async function CosrxSalicylicCleanserLandingPage({ params }: Land
           rating={{ value: NOON_RATING, count: NOON_RATING_COUNT, source: NOON_SOURCE }}
         />
         <LandingHighlights lang={lang} content={HIGHLIGHTS_CONTENT} />
+        {lang === 'ar' && (
+          <LandingPosters
+            posters={[
+              { src: '/products/cosrx-salicylic-cleanser/poster-1.jpg', alt: 'غسول كوزركس بالساليسيليك: مسام أنضف ودهون أقل، للبشرة الدهنية والمختلطة، للحبوب والرؤوس السوداء' },
+              { src: '/products/cosrx-salicylic-cleanser/poster-2.jpg', alt: 'رغوة غسول كوزركس: غسول يومي بـ 0.5% ساليسيليك أسيد' },
+            ]}
+          />
+        )}
         <LandingFitCheck lang={lang} content={FIT_CONTENT} />
         <LandingIngredientsPanel lang={lang} content={INGREDIENTS_CONTENT} />
         <LandingUsageSteps lang={lang} content={USAGE_CONTENT} />

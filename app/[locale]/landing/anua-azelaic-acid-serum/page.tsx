@@ -5,6 +5,7 @@ import { LandingFaq } from '@/components/landing/sections/LandingFaq';
 import { LandingFinalCta } from '@/components/landing/sections/LandingFinalCta';
 import { LandingFitCheck } from '@/components/landing/sections/LandingFitCheck';
 import { LandingHighlights } from '@/components/landing/sections/LandingHighlights';
+import { LandingPosters } from '@/components/landing/sections/LandingPosters';
 import { LandingIngredientsPanel } from '@/components/landing/sections/LandingIngredientsPanel';
 import { LandingOrderSection } from '@/components/landing/sections/LandingOrderSection';
 import { LandingSalesHero } from '@/components/landing/sections/LandingSalesHero';
@@ -67,6 +68,14 @@ export default async function AnuaAzelaicSerumLandingPage({ params }: LandingPag
         />
         <LandingHighlights lang={lang} content={HIGHLIGHTS_CONTENT} />
         <LandingBeforeAfter lang={lang} content={BEFORE_AFTER_CONTENT} />
+        {lang === 'ar' && (
+          <LandingPosters
+            posters={[
+              { src: '/products/anua-azelaic-serum/poster-1.jpg', alt: 'سيروم أنوا أزيليك أسيد: بيهدّي الاحمرار، للحبوب وآثارها، ترطيب بالهيالورونيك، بدون عطر صناعي' },
+              { src: '/products/anua-azelaic-serum/poster-2.jpg', alt: 'روتين سيروم أنوا في 3 خطوات: غسول وتونر، نقطة أو اتنين من السيروم، ثم مرطّب وواقي شمس الصبح' },
+            ]}
+          />
+        )}
         <LandingFitCheck lang={lang} content={FIT_CONTENT} />
         <LandingIngredientsPanel lang={lang} content={INGREDIENTS_CONTENT} />
         <LandingUsageSteps lang={lang} content={USAGE_CONTENT} />

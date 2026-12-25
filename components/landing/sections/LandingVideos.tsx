@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { preconnect } from 'react-dom';
 import { Play } from 'lucide-react';
 import { pick } from '../pick';
 import type { Bilingual, LandingLang } from '../types';
@@ -27,8 +28,32 @@ interface LandingVideosProps {
   videos: LandingVideoItem[];
 }
 
+/** Opens the connections YouTube needs ahead of the tap, so the player appears sooner. */
+function warmUpYouTube() {
+  preconnect('https://www.youtube-nocookie.com');
+  preconnect('https://www.google.com');
+  preconnect('https://googlevideo.com');
+}
+
 function VideoCard({ video, lang }: { video: LandingVideoItem; lang: LandingLang }) {
   const [playing, setPlaying] = useState(false);
+  const card = useRef<HTMLDivElement>(null);
+
+  // Warm up as the video nears the screen: shoppers who never scroll there download nothing extra.
+  useEffect(() => {
+    const el = card.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        warmUpYouTube();
+        observer.disconnect();
+      },
+      { rootMargin: '600px' },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   if (video.kind === 'file') {
     return (
       <video
@@ -47,7 +72,7 @@ function VideoCard({ video, lang }: { video: LandingVideoItem; lang: LandingLang
   const poster = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
 
   return (
-    <div className="aspect-video relative w-full overflow-hidden rounded-2xl bg-neutral-900">
+    <div ref={card} onPointerDown={warmUpYouTube} className="aspect-video relative w-full overflow-hidden rounded-2xl bg-neutral-900">
       {playing ? (
         <iframe
           src={src}
