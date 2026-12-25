@@ -18,5 +18,15 @@ export default function LandingGalleryLightbox({
   slides,
   onClose,
 }: LandingGalleryLightboxProps) {
-  return <Lightbox open={open} close={onClose} index={index} slides={slides} plugins={[Zoom]} />;
+  return (
+    <Lightbox
+      open={open}
+      close={onClose}
+      index={index}
+      slides={slides}
+      plugins={[Zoom]}
+      // A tap on the dark area around the photo goes back to the page.
+      controller={{ closeOnBackdropClick: true }}
+    />
+  );
 }

@@ -42,6 +42,8 @@ export default function GalleryLightbox({
       close={onClose}
       slides={slides}
       plugins={[Zoom, Video]}
+      // A tap on the dark area around the photo goes back to the page.
+      controller={{ closeOnBackdropClick: true }}
       carousel={{ finite: !hasMultiple }}
       zoom={{ scrollToZoom: true, maxZoomPixelRatio: 3, doubleClickMaxStops: 2, pinchZoomV4: true }}
       video={{ controls: true, playsInline: true, autoPlay: false, preload: "metadata" }}
