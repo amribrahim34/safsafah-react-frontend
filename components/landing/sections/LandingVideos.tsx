@@ -15,10 +15,9 @@ export type LandingVideoItem = {
 } & (
   // `start` is the second the product comes up, in a video that covers more than one.
   | { kind: 'youtube'; id: string; title: string; start?: number }
-  // A file in /public, e.g. an influencer clip.
+  // A file in /public, e.g. an influencer clip. Always host clips ourselves: Google Drive's
+  // embedded player is slow and breaks on phones.
   | { kind: 'file'; src: string; poster: string; vertical?: boolean }
-  // A file shared on Google Drive ("Anyone with the link"): its ID is the part after /d/.
-  | { kind: 'drive'; id: string; poster?: string; vertical?: boolean }
 );
 
 interface LandingVideosProps {
@@ -30,8 +29,6 @@ interface LandingVideosProps {
 
 function VideoCard({ video, lang }: { video: LandingVideoItem; lang: LandingLang }) {
   const [playing, setPlaying] = useState(false);
-  const vertical = video.kind !== 'youtube' && video.vertical;
-
   if (video.kind === 'file') {
     return (
       <video
@@ -40,23 +37,17 @@ function VideoCard({ video, lang }: { video: LandingVideoItem; lang: LandingLang
         controls
         playsInline
         preload="none"
-        className={`${vertical ? 'aspect-[9/16]' : 'aspect-video'} w-full rounded-2xl bg-neutral-900 object-cover`}
+        className={`${video.vertical ? 'aspect-[9/16]' : 'aspect-video'} w-full rounded-2xl bg-neutral-900 object-cover`}
       />
     );
   }
 
-  const label = video.kind === 'youtube' ? video.title : pick(lang, video.caption);
-  const src =
-    video.kind === 'youtube'
-      ? `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&playsinline=1${video.start ? `&start=${video.start}` : ''}`
-      : `https://drive.google.com/file/d/${video.id}/preview`;
-  const poster =
-    video.kind === 'youtube'
-      ? `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`
-      : (video.poster ?? `https://drive.google.com/thumbnail?id=${video.id}&sz=w400`);
+  const label = video.title;
+  const src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&playsinline=1${video.start ? `&start=${video.start}` : ''}`;
+  const poster = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
 
   return (
-    <div className={`${vertical ? 'aspect-[9/16]' : 'aspect-video'} relative w-full overflow-hidden rounded-2xl bg-neutral-900`}>
+    <div className="aspect-video relative w-full overflow-hidden rounded-2xl bg-neutral-900">
       {playing ? (
         <iframe
           src={src}
@@ -72,11 +63,9 @@ function VideoCard({ video, lang }: { video: LandingVideoItem; lang: LandingLang
           aria-label={`${lang === 'ar' ? 'شغّل الفيديو' : 'Play video'}: ${label}`}
           className="group absolute inset-0 flex h-full w-full cursor-pointer items-center justify-center"
         >
-          {poster && (
-            // A plain <img>: a third-party thumbnail that only needs to load lazily, not be optimised.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={poster} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-90" />
-          )}
+          {/* A plain <img>: a third-party thumbnail that only needs to load lazily, not be optimised. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={poster} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-90" />
           <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-teal-700 text-white shadow-lg transition group-hover:scale-105 group-active:scale-95">
             <Play className="h-6 w-6 translate-x-0.5 rtl:-translate-x-0.5 fill-current" aria-hidden="true" />
           </span>
@@ -99,7 +88,7 @@ export function LandingVideos({ lang, title, note, videos }: LandingVideosProps)
           {videos.map((video) => (
             <figure
               key={video.kind === 'file' ? video.src : video.id}
-              className={`${video.kind !== 'youtube' && video.vertical ? 'w-56 sm:w-60' : 'w-[85%] sm:w-96'} shrink-0 snap-start`}
+              className={`${video.kind === 'file' && video.vertical ? 'w-56 sm:w-60' : 'w-[85%] sm:w-96'} shrink-0 snap-start`}
             >
               <VideoCard video={video} lang={lang} />
               <figcaption className="mt-2 text-sm leading-relaxed text-neutral-700">

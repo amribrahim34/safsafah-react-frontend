@@ -296,15 +296,14 @@ export const USAGE_CONTENT: LandingUsageContent = {
 
 /**
  * Videos in two strips. Creator TikToks come from Safsafah's Google Drive folder "Anua videos"
- * (every file shared as "Anyone with the link"; the ID is the part after /d/). They are
+ * and are copied into /public, because Drive's player is slow and breaks on phones. They are
  * vertical. We have not shown their content to a reviewer: captions say only what they are.
  * YouTube reviews were checked for embedding on 2026-12-20. None of these creators is a Safsafah
  * customer, so no caption may call them one.
  */
-const tiktok = (id: string, handle: string): LandingVideoItem => ({
-  kind: 'drive',
-  id,
-  // A saved still, so the strip never waits on Google's thumbnail service.
+const tiktok = (handle: string): LandingVideoItem => ({
+  kind: 'file',
+  src: `/videos/anua-azelaic-acid-serum/${handle}.mp4`,
   poster: `/videos/posters/${handle}.jpg`,
   vertical: true,
   creator: `@${handle} · TikTok`,
@@ -312,13 +311,13 @@ const tiktok = (id: string, handle: string): LandingVideoItem => ({
 });
 
 export const ANUA_CREATOR_VIDEOS: LandingVideoItem[] = [
-  tiktok('1DXZsBxsgRMNfR8lQUSE9Pa4rxRNEVAbc', 'enjyelmasryy'),
-  tiktok('1dI6T51KGe4JWWTnpG8Dqbtm14AGg-00R', 'kamimeii'),
-  tiktok('1qyIvKSNKPFbg_5g86PuYAGnV_wxxG_vq', 'mariamelgameel'),
-  tiktok('1zfpB5MuYm8nXZ3r-ojBcZmCZF1vqJY1c', 'rawhankhaled'),
-  tiktok('1qaTgG1Hcz5wBqR0QoqGNuRDzWRbkmIkf', 'shahedhakie0'),
-  tiktok('1PN1HxrxkYCtreznk6c72S6vsvJQ43IDA', 'sophi_papaya'),
-  tiktok('1MPEwS53_4fi7WOOCsrRBVDxVq4yld5xF', 'yourfavdouaa'),
+  tiktok('enjyelmasryy'),
+  tiktok('kamimeii'),
+  tiktok('mariamelgameel'),
+  tiktok('rawhankhaled'),
+  tiktok('shahedhakie0'),
+  tiktok('sophi_papaya'),
+  tiktok('yourfavdouaa'),
 ];
 
 export const ANUA_VIDEOS: LandingVideoItem[] = [

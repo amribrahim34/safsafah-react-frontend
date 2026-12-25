@@ -276,15 +276,15 @@ export const USAGE_CONTENT: LandingUsageContent = {
 };
 
 /**
- * The creator TikTok comes from Safsafah's Google Drive (shared as "Anyone with the link"; the ID
- * is the part after /d/). It is vertical, and its content has not been reviewed by us, so the
+ * The creator TikTok comes from Safsafah's Google Drive and is copied into /public, because
+ * Drive's player is slow and breaks on phones. It is vertical, and its content has not been reviewed by us, so the
  * caption says only what it is. YouTube reviews were checked for embedding on 2026-12-20. None of
  * these creators is a Safsafah customer, so no caption may call them one.
  */
 export const COSRX_CREATOR_VIDEOS: LandingVideoItem[] = [
   {
-    kind: 'drive',
-    id: '1ffnQt8dUCI6nj9lGrgZsOjlAbB0qDR9k',
+    kind: 'file',
+    src: '/videos/cosrx-salicylic-acid-cleanser/ofelia_skincare.mp4',
     poster: '/videos/posters/ofelia_skincare.jpg',
     vertical: true,
     creator: '@ofelia_skincare · TikTok',
