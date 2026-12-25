@@ -14,6 +14,8 @@ import BrandsSection from "./_components/BrandsSection";
 import HomeProductSection from "./_components/HomeProductSection";
 import ShopByType from "./_components/ShopByType";
 import TrustSignals from "@/components/trust/TrustSignals";
+import Link from "next/link";
+import { getBoxesServer } from "@/lib/api/server/boxes";
 import SourcingCallout from "@/components/trust/SourcingCallout";
 import { getFixedT } from '@/lib/i18n-helpers';
 
@@ -45,9 +47,10 @@ export default async function Home({ params }: PageProps) {
 
   // "View all" links go to the indexable /brand and /category pages, so the homepage passes
   // link equity to them. They fall back to the noindex /catalog filter only if no slug is known.
-  const [brands, categoryTree] = await Promise.all([
+  const [brands, categoryTree, { boxes }] = await Promise.all([
     getAllBrandsServer(),
     getCategoriesTreeServer(),
+    getBoxesServer(),
   ]);
   const sections = resolveHomeProductSections(brands, categoryTree);
 
@@ -74,6 +77,14 @@ export default async function Home({ params }: PageProps) {
         </h1>
         {/* Reassurance for first-time buyers: trusted sources, cash on delivery, returns, delivery time */}
         <TrustSignals variant="strip" lang={lang} className="mt-4 mb-2" />
+        {boxes.length > 0 && (
+          <div className="my-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-brand-mint px-5 py-4">
+            <p className="text-lg font-extrabold text-brand-ink">{getFixedT(lang, 'boxes')('banner.title')}</p>
+            <Link href={`/${lang}/boxes`} className="inline-flex h-12 items-center rounded-xl bg-brand px-6 font-semibold text-white hover:bg-brand-dark">
+              {getFixedT(lang, 'boxes')('banner.button')}
+            </Link>
+          </div>
+        )}
         {/* 1. مرطبات الشتاء */}
         {renderSection('winterMoisturizers')}
         <NewArrivals brand={BRAND} lang={lang} />

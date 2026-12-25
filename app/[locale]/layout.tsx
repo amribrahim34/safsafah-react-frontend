@@ -8,6 +8,7 @@ import PromoParamCapture from '@/components/promo/PromoParamCapture';
 import Header from '@/components/header/Header';
 import AuthModal from '@/components/auth/AuthModal';
 import { getSettingsServer } from '@/lib/api/server';
+import { getBoxesServer } from '@/lib/api/server/boxes';
 import { buildOrganizationJsonLd, buildWebSiteJsonLd } from '@/lib/seo';
 import { getFixedT } from '@/lib/i18n-helpers';
 
@@ -51,7 +52,7 @@ type LayoutProps = {
 
 export default async function LocaleLayout({ children, params }: LayoutProps) {
   const { locale } = await params;
-  const settings = await getSettingsServer();
+  const [settings, { boxes }] = await Promise.all([getSettingsServer(), getBoxesServer()]);
   // One object with @graph, not a top-level array: some scripts in visitors' browsers read
   // `@context` straight off each JSON-LD block and crash on an array.
   const siteJsonLd = {
@@ -70,7 +71,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
         }}
       />
       <PromoParamCapture />
-      <Header brand={BRAND} />
+      <Header brand={BRAND} showBoxes={boxes.length > 0} />
       {children}
       <Footer brand={BRAND} settings={settings} />
       <BottomTabs />

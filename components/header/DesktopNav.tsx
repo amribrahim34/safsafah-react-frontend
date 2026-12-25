@@ -19,7 +19,7 @@ export default function DesktopNav({ navItems, lang, brandPrimary }: DesktopNavP
   const pathname = usePathname();
 
   return (
-    <nav className="hidden xl:flex items-center gap-4 mx-4 shrink-0 order-2">
+    <nav className="hidden xl:flex items-center gap-2.5 mx-1 2xl:gap-4 2xl:mx-4 shrink-0 order-2">
       {navItems.map((item) => (
         <NavLink
           key={item.path}

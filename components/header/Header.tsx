@@ -1,5 +1,6 @@
 'use client';
 
+import { guestBoxes, readGuestBoxes } from '@/lib/guest-boxes';
 import { logger } from '@/lib/logger';
 import { Menu, ShoppingBag } from 'lucide-react';
 import { useIsClient } from '@/hooks/useIsClient';
@@ -11,7 +12,7 @@ import { logout } from '@/store/slices/authSlice';
 import { getLocalizedPath } from '@/lib/locale-navigation';
 import { getFixedT } from '@/lib/i18n-helpers';
 import logo from '../../assets/safsafah-logo1.png';
-import { useState, useEffect, useCallback, Suspense } from 'react';
+import { useState, useEffect, useCallback, Suspense, useSyncExternalStore } from 'react';
 import LanguageSwitcher from './LanguageSwitcher';
 import DesktopNav from './DesktopNav';
 import SearchBar from './SearchBar';
@@ -21,6 +22,8 @@ import MobileMenuDrawer from './MobileMenuDrawer';
 import { useAuthModal } from '@/hooks/useAuthModal';
 
 interface HeaderProps {
+  /** There are gift boxes to sell, so the menu links to them. */
+  showBoxes?: boolean;
   brand: {
     primary: string;
     dark: string;
@@ -43,7 +46,7 @@ function SearchParamsSync({ onSync }: { onSync: (query: string) => void }) {
   return null;
 }
 
-export default function Header({ brand }: HeaderProps) {
+export default function Header({ brand, showBoxes = false }: HeaderProps) {
   const openAuth = useAuthModal();
   const router = useRouter();
   const dispatch = useAppDispatch();
@@ -56,6 +59,7 @@ export default function Header({ brand }: HeaderProps) {
   const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
   const cart = useAppSelector((state) => state.cart.cart);
   const localItems = useAppSelector((state) => state.cart.localItems);
+  const guestBoxCount = useSyncExternalStore(guestBoxes.subscribe, readGuestBoxes, guestBoxes.server).length;
 
   const mounted = useIsClient();
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -73,7 +77,7 @@ export default function Header({ brand }: HeaderProps) {
 
   const totalItems = isAuthenticated
     ? (cart?.totalItems ?? 0)
-    : localItems.reduce((sum, li) => sum + li.quantity, 0);
+    : localItems.reduce((sum, li) => sum + li.quantity, 0) + guestBoxCount;
 
   // Close profile dropdown when clicking outside
   useEffect(() => {
@@ -97,6 +101,7 @@ export default function Header({ brand }: HeaderProps) {
   const navItems = [
     { label: isRTL ? 'الرئيسية' : 'Home', path: '/' },
     { label: isRTL ? 'المتجر' : 'Shop', path: '/catalog' },
+    ...(showBoxes ? [{ label: isRTL ? 'بوكسات الهدايا' : 'Gift Boxes', path: '/boxes' }] : []),
     { label: isRTL ? 'المدونة' : 'Blog', path: '/blog' },
     { label: isRTL ? 'اختبار البشرة' : 'Skin Quiz', path: '/quize' },
     { label: isRTL ? 'من نحن' : 'About', path: '/about' },
