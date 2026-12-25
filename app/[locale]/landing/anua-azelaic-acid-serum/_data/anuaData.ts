@@ -5,6 +5,7 @@ import {
   type LandingProductContent,
 } from '@/components/landing/types';
 import type { LandingFitCheckContent } from '@/components/landing/sections/LandingFitCheck';
+import type { LandingHighlightsContent } from '@/components/landing/sections/LandingHighlights';
 import type { LandingIngredientsContent } from '@/components/landing/sections/LandingIngredientsPanel';
 import type { LandingSalesHeroCopy } from '@/components/landing/sections/LandingSalesHero';
 import type { LandingTimelineContent } from '@/components/landing/sections/LandingTimeline';
@@ -212,30 +213,42 @@ export const HERO_COPY: LandingSalesHeroCopy = {
     en: 'A light, watery Korean serum with 10% azelaic acid, hyaluronic acid and niacinamide. Use it morning or night after toner; it does not feel greasy.',
   },
   points: [
-    { ar: 'يهدّي الاحمرار والبشرة المتهيجة', en: 'Calms redness and irritated skin' },
-    { ar: 'يساعد على تقليل الحبوب وآثارها وتوحيد اللون', en: 'Helps reduce breakouts and marks and evens tone' },
-    { ar: 'ترطيب بالهيالورونيك وبدون عطر صناعي', en: 'Hydrates with hyaluronic acid, no artificial fragrance' },
+    { icon: 'calm', ar: 'يهدّي الاحمرار والبشرة المتهيجة', en: 'Calms redness and irritated skin' },
+    { icon: 'breakout', ar: 'يساعد على تقليل الحبوب وآثارها وتوحيد اللون', en: 'Helps reduce breakouts and marks and evens tone' },
+    { icon: 'drop', ar: 'ترطيب بالهيالورونيك وبدون عطر صناعي', en: 'Hydrates with hyaluronic acid, no artificial fragrance' },
   ],
   badgePrimary: { ar: 'لتهدئة الاحمرار', en: 'Redness relief' },
   badgeSecondary: { ar: '30 مل، أزيليك أسيد 10%', en: '30 ml, 10% azelaic acid' },
   packaging: { ar: 'تغليف آمن', en: 'Packed securely' },
 };
 
+export const HIGHLIGHTS_CONTENT: LandingHighlightsContent = {
+  title: { ar: 'باختصار', en: 'At a glance' },
+  items: [
+    { icon: 'calm', label: { ar: 'تهدئة', en: 'Calming' }, note: { ar: 'للاحمرار', en: 'For redness' } },
+    { icon: 'breakout', label: { ar: 'حبوب أقل', en: 'Fewer breakouts' }, note: { ar: 'وآثارها', en: 'And their marks' } },
+    { icon: 'drop', label: { ar: 'ترطيب', en: 'Hydration' }, note: { ar: 'بالهيالورونيك', en: 'Hyaluronic acid' } },
+    { icon: 'feather', label: { ar: 'قوام خفيف', en: 'Light texture' }, note: { ar: 'مائي', en: 'Watery' } },
+    { icon: 'fragranceFree', label: { ar: 'بدون عطر', en: 'No fragrance' }, note: { ar: 'صناعي', en: 'Artificial' } },
+    { icon: 'lab', label: { ar: '10%', en: '10%' }, note: { ar: 'أزيليك أسيد', en: 'Azelaic acid' } },
+  ],
+};
+
 export const FIT_CONTENT: LandingFitCheckContent = {
   title: { ar: 'هل السيروم ده مناسب لبشرتك؟', en: 'Is this serum right for your skin?' },
   goodTitle: { ar: 'مناسب ليكي لو', en: 'A good fit if' },
   good: [
-    { ar: 'بشرتك حساسة أو بتحمرّ بسهولة', en: 'Your skin is sensitive or flushes easily' },
-    { ar: 'بتطلعلك حبوب من وقت للتاني وبتسيب آثار', en: 'You get occasional breakouts that leave marks' },
-    { ar: 'عايزة سيروم مائي خفيف تحت المرطب', en: 'You want a light, watery serum under moisturiser' },
-    { ar: 'أول مرة تجرّبي أزيليك أسيد', en: 'This is your first azelaic acid' },
+    { icon: 'flare', ar: 'بشرتك حساسة أو بتحمرّ بسهولة', en: 'Your skin is sensitive or flushes easily' },
+    { icon: 'breakout', ar: 'بتطلعلك حبوب من وقت للتاني وبتسيب آثار', en: 'You get occasional breakouts that leave marks' },
+    { icon: 'feather', ar: 'عايزة سيروم مائي خفيف تحت المرطب', en: 'You want a light, watery serum under moisturiser' },
+    { icon: 'sprout', ar: 'أول مرة تجرّبي أزيليك أسيد', en: 'This is your first azelaic acid' },
   ],
   badTitle: { ar: 'شوفي بدائل لو', en: 'Look elsewhere if' },
   bad: [
-    { ar: 'محتاجة علاج للروزاشيا أو حب الشباب الشديد: ده محتاج دكتور جلدية', en: 'You need treatment for rosacea or severe acne: that needs a dermatologist' },
-    { ar: 'عندك ندبات غائرة أو متحفّرة', en: 'You have indented or textured scars' },
-    { ar: 'جلدك مجروح أو محروق من الشمس أو متهيج دلوقتي', en: 'Your skin is broken, sunburnt or irritated right now' },
-    { ar: 'حامل أو بترضّعي ولسه مسألتيش دكتورك', en: 'You are pregnant or breastfeeding and have not asked your doctor' },
+    { icon: 'doctor', ar: 'محتاجة علاج للروزاشيا أو حب الشباب الشديد: ده محتاج دكتور جلدية', en: 'You need treatment for rosacea or severe acne: that needs a dermatologist' },
+    { icon: 'layers', ar: 'عندك ندبات غائرة أو متحفّرة', en: 'You have indented or textured scars' },
+    { icon: 'damaged', ar: 'جلدك مجروح أو محروق من الشمس أو متهيج دلوقتي', en: 'Your skin is broken, sunburnt or irritated right now' },
+    { icon: 'pregnancy', ar: 'حامل أو بترضّعي ولسه مسألتيش دكتورك', en: 'You are pregnant or breastfeeding and have not asked your doctor' },
   ],
 };
 
@@ -247,32 +260,32 @@ export const INGREDIENTS_CONTENT: LandingIngredientsContent = {
   },
   items: [
     {
-      name: { ar: 'Azelaic Acid', en: 'Azelaic Acid' },
+      icon: 'calm', name: { ar: 'Azelaic Acid', en: 'Azelaic Acid' },
       role: { ar: 'يهدّي ويوحّد', en: 'Calms and evens' },
       body: { ar: 'مكتوب على العلبة 10. معروف بتهدئة الاحمرار وتقليل الحبوب وآثارها.', en: 'Marked 10 on the box. Known for calming redness and easing breakouts and marks.' },
     },
     {
-      name: { ar: 'Sodium Hyaluronate', en: 'Sodium Hyaluronate' },
+      icon: 'drop', name: { ar: 'Sodium Hyaluronate', en: 'Sodium Hyaluronate' },
       role: { ar: 'ترطيب', en: 'Hydration' },
       body: { ar: 'شكل من الهيالورونيك بيسحب الميّة للبشرة ويسيبها مرطبة.', en: 'A form of hyaluronic acid that draws water into the skin.' },
     },
     {
-      name: { ar: 'Niacinamide', en: 'Niacinamide' },
+      icon: 'balance', name: { ar: 'Niacinamide', en: 'Niacinamide' },
       role: { ar: 'يوازن ويوحّد اللون', en: 'Balances and evens tone' },
       body: { ar: 'فيتامين B3 بيساعد على توازن البشرة وتوحيد لونها.', en: 'Vitamin B3 that helps balance the skin and even out tone.' },
     },
     {
-      name: { ar: 'Centella Asiatica + Madecassoside', en: 'Centella Asiatica + Madecassoside' },
+      icon: 'leaf', name: { ar: 'Centella Asiatica + Madecassoside', en: 'Centella Asiatica + Madecassoside' },
       role: { ar: 'تهدئة', en: 'Soothing' },
       body: { ar: 'خلاصات السيكا بتهدّي البشرة المتهيجة.', en: 'Cica extracts that soothe irritated skin.' },
     },
     {
-      name: { ar: 'Panthenol + Allantoin', en: 'Panthenol + Allantoin' },
+      icon: 'comfort', name: { ar: 'Panthenol + Allantoin', en: 'Panthenol + Allantoin' },
       role: { ar: 'راحة للبشرة', en: 'Comfort' },
       body: { ar: 'مكونات لطيفة بتقلّل الشد والجفاف.', en: 'Gentle ingredients that ease tightness and dryness.' },
     },
     {
-      name: { ar: 'Ceramide NP + Squalane', en: 'Ceramide NP + Squalane' },
+      icon: 'barrier', name: { ar: 'Ceramide NP + Squalane', en: 'Ceramide NP + Squalane' },
       role: { ar: 'يدعم حاجز البشرة', en: 'Supports the barrier' },
       body: { ar: 'سيراميد وسكوالين بيساعدوا على حماية حاجز البشرة.', en: 'Ceramide and squalane that help protect the skin barrier.' },
     },
@@ -290,10 +303,10 @@ export const INGREDIENTS_CONTENT: LandingIngredientsContent = {
 export const USAGE_CONTENT: LandingUsageContent = {
   title: { ar: 'طريقة الاستخدام', en: 'How to use it' },
   steps: [
-    { title: { ar: 'نضّفي وحطي التونر', en: 'Cleanse and tone' }, body: { ar: 'اغسلي وشك وحطي التونر زي ما بتعملي.', en: 'Wash your face and apply toner as usual.' } },
-    { title: { ar: 'نقطة أو اتنين', en: '1 to 2 drops' }, body: { ar: 'وزّعيهم على الوش كله بخبطات خفيفة.', en: 'Pat them over your whole face.' } },
-    { title: { ar: 'المرطب', en: 'Moisturiser' }, body: { ar: 'استني دقيقة وبعدين حطي مرطبك.', en: 'Wait a minute, then apply your moisturiser.' } },
-    { title: { ar: 'واقي الشمس صباحاً', en: 'Sunscreen by day' }, body: { ar: 'لو استخدمتيه الصبح، واقي الشمس خطوة أخيرة ضرورية.', en: 'If you use it in the morning, sunscreen is the essential last step.' } },
+    { icon: 'rinse', title: { ar: 'نضّفي وحطي التونر', en: 'Cleanse and tone' }, body: { ar: 'اغسلي وشك وحطي التونر زي ما بتعملي.', en: 'Wash your face and apply toner as usual.' } },
+    { icon: 'drops', title: { ar: 'نقطة أو اتنين', en: '1 to 2 drops' }, body: { ar: 'وزّعيهم على الوش كله بخبطات خفيفة.', en: 'Pat them over your whole face.' } },
+    { icon: 'drop', title: { ar: 'المرطب', en: 'Moisturiser' }, body: { ar: 'استني دقيقة وبعدين حطي مرطبك.', en: 'Wait a minute, then apply your moisturiser.' } },
+    { icon: 'sun', title: { ar: 'واقي الشمس صباحاً', en: 'Sunscreen by day' }, body: { ar: 'لو استخدمتيه الصبح، واقي الشمس خطوة أخيرة ضرورية.', en: 'If you use it in the morning, sunscreen is the essential last step.' } },
   ],
   tipsTitle: { ar: 'خدي بالك', en: 'Good to know' },
   tips: [
@@ -318,22 +331,22 @@ export const TIMELINE_CONTENT: LandingTimelineContent = {
   },
   stages: [
     {
-      period: { ar: 'الأسبوع الأول', en: 'Week 1' },
+      icon: 'sprout', period: { ar: 'الأسبوع الأول', en: 'Week 1' },
       title: { ar: 'بشرتك بتتعوّد', en: 'Your skin gets used to it' },
       body: { ar: 'ممكن تحسي بوخز أو حرقان خفيف. ابدئي مرة أو مرتين في الأسبوع، ومتستنيش فرق لسه.', en: 'You may feel light tingling or stinging. Start once or twice a week, and do not expect a change yet.' },
     },
     {
-      period: { ar: 'الأسبوع 2 لـ 4', en: 'Weeks 2 to 4' },
+      icon: 'calendarDays', period: { ar: 'الأسبوع 2 لـ 4', en: 'Weeks 2 to 4' },
       title: { ar: 'زوّدي بالراحة', en: 'Build up slowly' },
       body: { ar: 'لو بشرتك مرتاحة، زوّدي عدد المرات تدريجياً. الوخز غالباً بيكون في الأسابيع الأولى. ممكن تبدأي تلاحظي تحسن بسيط على آخر الشهر.', en: 'If your skin is comfortable, use it more often, step by step. Stinging mostly belongs to the first weeks. A little improvement may show by the end of the month.' },
     },
     {
-      period: { ar: 'الأسبوع 4 لـ 8', en: 'Weeks 4 to 8' },
+      icon: 'breakout', period: { ar: 'الأسبوع 4 لـ 8', en: 'Weeks 4 to 8' },
       title: { ar: 'الحبوب تبدأ تقل', en: 'Breakouts start to ease' },
       body: { ar: 'في علاجات الحبوب، الفرق في عددها بياخد عادةً من 6 لـ 8 أسابيع على الأقل. الانتظام أهم من الكمية.', en: 'With acne treatments, fewer breakouts usually take at least 6 to 8 weeks. Regular use matters more than using more.' },
     },
     {
-      period: { ar: 'الأسبوع 12 وبعده', en: 'Week 12 and after' },
+      icon: 'calendarCheck', period: { ar: 'الأسبوع 12 وبعده', en: 'Week 12 and after' },
       title: { ar: 'وقت الحكم', en: 'Time to judge' },
       body: { ar: 'الاحمرار ممكن ياخد لحد 12 أسبوع. ولو مفيش أي فرق بعدها، استشيري دكتور جلدية.', en: 'Redness can take up to 12 weeks. If nothing has changed by then, see a dermatologist.' },
     },

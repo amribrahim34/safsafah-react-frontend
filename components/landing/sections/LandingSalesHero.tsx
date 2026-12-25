@@ -9,6 +9,7 @@ import { LandingPriceNote } from '../LandingPriceNote';
 import { LandingReassuranceRow } from '../LandingReassuranceRow';
 import { LandingStockBadge } from '../LandingStockBadge';
 import Stars from '@/components/ui/Stars';
+import { LandingIcon, type LandingIconName } from '../LandingIcon';
 import { useLandingCartActions } from '../useLandingCartActions';
 import { pick } from '../pick';
 import type { Bilingual, LandingLang, LandingProductBase } from '../types';
@@ -19,7 +20,7 @@ export interface LandingSalesHeroCopy {
   headline: Bilingual;
   lede: Bilingual;
   /** Three short reasons to buy, shown as a checklist under the price. */
-  points: Bilingual[];
+  points: (Bilingual & { icon?: LandingIconName })[];
   badgePrimary: Bilingual;
   badgeSecondary: Bilingual;
   packaging: Bilingual;
@@ -106,7 +107,11 @@ export function LandingSalesHero({ product, lang, copy, rating }: LandingSalesHe
           <ul className="space-y-2">
             {copy.points.map((point) => (
               <li key={point.en} className="flex items-start gap-2.5 text-sm sm:text-base font-bold text-neutral-800">
-                <Check className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" aria-hidden="true" />
+                {point.icon ? (
+                  <LandingIcon name={point.icon} className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" />
+                ) : (
+                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" aria-hidden="true" />
+                )}
                 {pick(lang, point)}
               </li>
             ))}

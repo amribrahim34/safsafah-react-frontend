@@ -5,6 +5,7 @@ import {
   type LandingProductContent,
 } from '@/components/landing/types';
 import type { LandingFitCheckContent } from '@/components/landing/sections/LandingFitCheck';
+import type { LandingHighlightsContent } from '@/components/landing/sections/LandingHighlights';
 import type { LandingIngredientsContent } from '@/components/landing/sections/LandingIngredientsPanel';
 import type { LandingSalesHeroCopy } from '@/components/landing/sections/LandingSalesHero';
 import type { LandingTimelineContent } from '@/components/landing/sections/LandingTimeline';
@@ -203,30 +204,42 @@ export const HERO_COPY: LandingSalesHeroCopy = {
     en: 'A Korean foaming cleanser with 0.5% salicylic acid and botanical ingredients. It lifts away excess oil and impurities in a minute and is made for daily use.',
   },
   points: [
-    { ar: 'ينضّف المسام ويشيل الدهون الزيادة', en: 'Cleans pores and removes excess oil' },
-    { ar: 'يقلّل الحبوب والرؤوس السوداء', en: 'Helps with breakouts and blackheads' },
-    { ar: 'تركيبة لطيفة للاستخدام اليومي', en: 'A gentle formula for daily use' },
+    { icon: 'foam', ar: 'ينضّف المسام ويشيل الدهون الزيادة', en: 'Cleans pores and removes excess oil' },
+    { icon: 'breakout', ar: 'يقلّل الحبوب والرؤوس السوداء', en: 'Helps with breakouts and blackheads' },
+    { icon: 'calendarCheck', ar: 'تركيبة لطيفة للاستخدام اليومي', en: 'A gentle formula for daily use' },
   ],
   badgePrimary: { ar: 'للبشرة الدهنية والمعرّضة للحبوب', en: 'For oily, acne-prone skin' },
   badgeSecondary: { ar: '150 مل، ساليسيليك 0.5%', en: '150 ml, 0.5% salicylic acid' },
   packaging: { ar: 'تغليف آمن', en: 'Packed securely' },
 };
 
+export const HIGHLIGHTS_CONTENT: LandingHighlightsContent = {
+  title: { ar: 'باختصار', en: 'At a glance' },
+  items: [
+    { icon: 'foam', label: { ar: 'تنضيف المسام', en: 'Clean pores' }, note: { ar: 'رغوة', en: 'Foaming' } },
+    { icon: 'drops', label: { ar: 'دهون أقل', en: 'Less oil' }, note: { ar: 'للدهنية والمختلطة', en: 'Oily, combination' } },
+    { icon: 'breakout', label: { ar: 'حبوب أقل', en: 'Fewer breakouts' }, note: { ar: 'ورؤوس سوداء', en: 'And blackheads' } },
+    { icon: 'lab', label: { ar: '0.5%', en: '0.5%' }, note: { ar: 'ساليسيليك', en: 'Salicylic acid' } },
+    { icon: 'leaf', label: { ar: 'مكونات نباتية', en: 'Botanicals' }, note: { ar: 'صفصاف وشجرة الشاي', en: 'Willow, tea tree' } },
+    { icon: 'calendarCheck', label: { ar: 'يومي', en: 'Daily' }, note: { ar: 'مرة أو مرتين', en: 'Once or twice' } },
+  ],
+};
+
 export const FIT_CONTENT: LandingFitCheckContent = {
   title: { ar: 'هل الغسول ده مناسب لبشرتك؟', en: 'Is this cleanser right for your skin?' },
   goodTitle: { ar: 'مناسب ليكي لو', en: 'A good fit if' },
   good: [
-    { ar: 'بشرتك دهنية أو مختلطة', en: 'Your skin is oily or combination' },
-    { ar: 'بتعاني من الحبوب أو الرؤوس السوداء أو المسام المسدودة', en: 'You deal with breakouts, blackheads or clogged pores' },
-    { ar: 'عايزة غسول واحد تستخدميه كل يوم', en: 'You want one cleanser for every day' },
-    { ar: 'بتحبي الغسول الرغوي', en: 'You like a foaming cleanser' },
+    { icon: 'drops', ar: 'بشرتك دهنية أو مختلطة', en: 'Your skin is oily or combination' },
+    { icon: 'breakout', ar: 'بتعاني من الحبوب أو الرؤوس السوداء أو المسام المسدودة', en: 'You deal with breakouts, blackheads or clogged pores' },
+    { icon: 'calendarCheck', ar: 'عايزة غسول واحد تستخدميه كل يوم', en: 'You want one cleanser for every day' },
+    { icon: 'foam', ar: 'بتحبي الغسول الرغوي', en: 'You like a foaming cleanser' },
   ],
   badTitle: { ar: 'خدي بالك لو', en: 'Go slowly if' },
   bad: [
-    { ar: 'بشرتك جافة أو حساسة جداً: ابدئي بمرة كل يومين وراقبي', en: 'Your skin is dry or very sensitive: start every other day and watch' },
-    { ar: 'جلدك مجروح أو متهيج أو محروق من الشمس', en: 'Your skin is broken, irritated or sunburnt' },
-    { ar: 'عندك حساسية من حمض الساليسيليك أو الأسبرين', en: 'You are allergic to salicylic acid or aspirin' },
-    { ar: 'حامل أو بترضّعي ولسه مسألتيش دكتورك', en: 'You are pregnant or breastfeeding and have not asked your doctor' },
+    { icon: 'air', ar: 'بشرتك جافة أو حساسة جداً: ابدئي بمرة كل يومين وراقبي', en: 'Your skin is dry or very sensitive: start every other day and watch' },
+    { icon: 'damaged', ar: 'جلدك مجروح أو متهيج أو محروق من الشمس', en: 'Your skin is broken, irritated or sunburnt' },
+    { icon: 'allergy', ar: 'عندك حساسية من حمض الساليسيليك أو الأسبرين', en: 'You are allergic to salicylic acid or aspirin' },
+    { icon: 'pregnancy', ar: 'حامل أو بترضّعي ولسه مسألتيش دكتورك', en: 'You are pregnant or breastfeeding and have not asked your doctor' },
   ],
 };
 
@@ -238,22 +251,22 @@ export const INGREDIENTS_CONTENT: LandingIngredientsContent = {
   },
   items: [
     {
-      name: { ar: 'Salicylic Acid 0.5%', en: 'Salicylic Acid 0.5%' },
+      icon: 'lab', name: { ar: 'Salicylic Acid 0.5%', en: 'Salicylic Acid 0.5%' },
       role: { ar: 'ينضّف المسام', en: 'Clears pores' },
       body: { ar: 'حمض BHA بيدخل في المسام ويذيب الدهون والخلايا الميتة اللي بتسدّها.', en: 'A BHA that gets into pores and helps dissolve the oil and dead cells that block them.' },
     },
     {
-      name: { ar: 'Willow Bark Water', en: 'Willow Bark Water' },
+      icon: 'leaf', name: { ar: 'Willow Bark Water', en: 'Willow Bark Water' },
       role: { ar: 'مكوّن نباتي', en: 'Botanical' },
       body: { ar: 'ماء مستخلص من لحاء شجر الصفصاف، الشجرة اللي حمض الساليسيليك واخد اسمه منها.', en: 'Water from willow bark, the plant source salicylic acid is named after.' },
     },
     {
-      name: { ar: 'Tea Tree Leaf Oil', en: 'Tea Tree Leaf Oil' },
+      icon: 'sprout', name: { ar: 'Tea Tree Leaf Oil', en: 'Tea Tree Leaf Oil' },
       role: { ar: 'للبشرة المعرّضة للحبوب', en: 'For acne-prone skin' },
       body: { ar: 'زيت شجرة الشاي، معروف باستخدامه في منتجات الحبوب.', en: 'Tea tree oil, a familiar ingredient in products for breakouts.' },
     },
     {
-      name: { ar: 'Glycerin', en: 'Glycerin' },
+      icon: 'drop', name: { ar: 'Glycerin', en: 'Glycerin' },
       role: { ar: 'يخفّف الجفاف', en: 'Eases dryness' },
       body: { ar: 'مرطّب بيساعد البشرة تفضل مرتاحة بعد الغسيل.', en: 'A humectant that helps skin feel comfortable after washing.' },
     },
@@ -263,10 +276,10 @@ export const INGREDIENTS_CONTENT: LandingIngredientsContent = {
 export const USAGE_CONTENT: LandingUsageContent = {
   title: { ar: 'طريقة الاستخدام', en: 'How to use it' },
   steps: [
-    { title: { ar: 'بلّلي وشك', en: 'Wet your face' }, body: { ar: 'بمية فاترة، مش سخنة.', en: 'With lukewarm water, not hot.' } },
-    { title: { ar: 'كمية صغيرة', en: 'A small amount' }, body: { ar: 'دلّكي بلطف لحد ما يعمل رغوة.', en: 'Massage gently into a foam.' } },
-    { title: { ar: '20 لـ 30 ثانية', en: '20 to 30 seconds' }, body: { ar: 'ركّزي على منطقة T والمناطق اللي بتطلع فيها حبوب. بعيد عن العينين.', en: 'Focus on the T-zone and breakout areas. Keep away from the eyes.' } },
-    { title: { ar: 'اشطفي كويس', en: 'Rinse well' }, body: { ar: 'وحطي مرطب، وواقي شمس الصبح.', en: 'Then moisturiser, and sunscreen in the morning.' } },
+    { icon: 'drop', title: { ar: 'بلّلي وشك', en: 'Wet your face' }, body: { ar: 'بمية فاترة، مش سخنة.', en: 'With lukewarm water, not hot.' } },
+    { icon: 'foam', title: { ar: 'كمية صغيرة', en: 'A small amount' }, body: { ar: 'دلّكي بلطف لحد ما يعمل رغوة.', en: 'Massage gently into a foam.' } },
+    { icon: 'timer', title: { ar: '20 لـ 30 ثانية', en: '20 to 30 seconds' }, body: { ar: 'ركّزي على منطقة T والمناطق اللي بتطلع فيها حبوب. بعيد عن العينين.', en: 'Focus on the T-zone and breakout areas. Keep away from the eyes.' } },
+    { icon: 'rinse', title: { ar: 'اشطفي كويس', en: 'Rinse well' }, body: { ar: 'وحطي مرطب، وواقي شمس الصبح.', en: 'Then moisturiser, and sunscreen in the morning.' } },
   ],
   tipsTitle: { ar: 'خدي بالك', en: 'Good to know' },
   tips: [
@@ -290,22 +303,22 @@ export const TIMELINE_CONTENT: LandingTimelineContent = {
   },
   stages: [
     {
-      period: { ar: 'أول كام يوم', en: 'The first few days' },
+      icon: 'sprout', period: { ar: 'أول كام يوم', en: 'The first few days' },
       title: { ar: 'بشرتك بتتعوّد', en: 'Your skin gets used to it' },
       body: { ar: 'ممكن تحسي بجفاف أو تهيج خفيف، وأحياناً الحبوب تزيد شوية في الأول. ابدئي بمرة في اليوم.', en: 'You may feel some dryness or irritation, and breakouts can look a little worse at first. Start with once a day.' },
     },
     {
-      period: { ar: 'الأسبوع 1 لـ 4', en: 'Weeks 1 to 4' },
+      icon: 'air', period: { ar: 'الأسبوع 1 لـ 4', en: 'Weeks 1 to 4' },
       title: { ar: 'خلي بالك من الجفاف', en: 'Watch for dryness' },
       body: { ar: 'الجفاف مع منتجات الحبوب بيكون أكتر في أول أسبوعين لأربعة، وغالباً البشرة بتتعوّد. حطي مرطب خفيف، وقلّلي المرات لو محتاجة.', en: 'Acne products tend to dry the skin most in the first 2 to 4 weeks, and skin usually adjusts. Use a light moisturiser and cut back if you need to.' },
     },
     {
-      period: { ar: 'الأسبوع 4 لـ 6', en: 'Weeks 4 to 6' },
+      icon: 'breakout', period: { ar: 'الأسبوع 4 لـ 6', en: 'Weeks 4 to 6' },
       title: { ar: 'أول فرق', en: 'First changes' },
       body: { ar: 'لو العلاج مناسب لبشرتك، المفروض تلاحظي بعض التحسن في الحبوب في الفترة دي.', en: 'If it suits your skin, you should notice some improvement in breakouts around now.' },
     },
     {
-      period: { ar: 'من شهرين لـ 3 وأكتر', en: '2 to 3 months and beyond' },
+      icon: 'calendarCheck', period: { ar: 'من شهرين لـ 3 وأكتر', en: '2 to 3 months and beyond' },
       title: { ar: 'بشرة أصفى مع الاستمرار', en: 'Clearer with consistency' },
       body: { ar: 'صفاء البشرة ممكن ياخد من شهرين لتلاتة أو أكتر. لو مفيش تحسن، أو الحبوب كبيرة ومؤلمة، روحي لدكتور جلدية.', en: 'Clearing can take two to three months or longer. If nothing improves, or spots are deep and painful, see a dermatologist.' },
     },

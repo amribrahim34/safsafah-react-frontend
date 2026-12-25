@@ -1,11 +1,12 @@
 import React from 'react';
 import { Info } from 'lucide-react';
+import { LandingIcon, type LandingIconName } from '../LandingIcon';
 import { pick } from '../pick';
 import type { Bilingual, LandingLang } from '../types';
 
 export interface LandingUsageContent {
   title: Bilingual;
-  steps: { title: Bilingual; body: Bilingual }[];
+  steps: { icon?: LandingIconName; title: Bilingual; body: Bilingual }[];
   tipsTitle: Bilingual;
   tips: Bilingual[];
 }
@@ -20,8 +21,11 @@ export function LandingUsageSteps({ lang, content }: { lang: LandingLang; conten
         <ol className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {content.steps.map((step, i) => (
             <li key={step.title.en} className="rounded-2xl bg-white border border-neutral-200 p-3.5 sm:p-4">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-teal-700 text-sm font-black text-white">
-                {i + 1}
+              <span className="flex items-center justify-between gap-2">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-teal-700 text-sm font-black text-white">
+                  {i + 1}
+                </span>
+                {step.icon && <LandingIcon name={step.icon} className="h-10 w-10 text-teal-700" />}
               </span>
               <span className="mt-3 block text-base font-extrabold text-neutral-900">{pick(lang, step.title)}</span>
               <span className="mt-1 block text-sm leading-relaxed text-neutral-600">{pick(lang, step.body)}</span>

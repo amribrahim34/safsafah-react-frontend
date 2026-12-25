@@ -1,11 +1,12 @@
 import React from 'react';
+import { LandingIcon, type LandingIconName } from '../LandingIcon';
 import { pick } from '../pick';
 import type { Bilingual, LandingLang } from '../types';
 
 export interface LandingTimelineContent {
   title: Bilingual;
   intro: Bilingual;
-  stages: { period: Bilingual; title: Bilingual; body: Bilingual }[];
+  stages: { icon: LandingIconName; period: Bilingual; title: Bilingual; body: Bilingual }[];
   /** When to stop, or to see a doctor instead of waiting. */
   warning: Bilingual;
   /** Where the timing comes from, named so shoppers can check it. */
@@ -20,10 +21,12 @@ export function LandingTimeline({ lang, content }: { lang: LandingLang; content:
         <h2 className="text-2xl sm:text-3xl font-black text-teal-900 text-balance">{pick(lang, content.title)}</h2>
         <p className="mt-2 text-sm sm:text-base leading-relaxed text-neutral-600">{pick(lang, content.intro)}</p>
 
-        <ol className="mt-6 ms-3 border-s-2 border-teal-200">
+        <ol className="mt-6 ms-5 border-s-2 border-teal-200">
           {content.stages.map((stage) => (
-            <li key={stage.period.en} className="relative ps-6 pb-6 last:pb-0">
-              <span className="absolute -start-[9px] top-1 h-4 w-4 rounded-full border-4 border-stone-50 bg-teal-700" aria-hidden="true" />
+            <li key={stage.period.en} className="relative ps-9 pb-7 last:pb-0">
+              <span className="absolute -start-[21px] top-0 flex h-10 w-10 items-center justify-center rounded-full bg-teal-700 text-white ring-4 ring-stone-50">
+                <LandingIcon name={stage.icon} className="h-5 w-5" />
+              </span>
               <span className="block text-sm font-black text-teal-700">{pick(lang, stage.period)}</span>
               <h3 className="mt-0.5 text-base sm:text-lg font-extrabold text-neutral-900">{pick(lang, stage.title)}</h3>
               <p className="mt-1 text-sm sm:text-base leading-relaxed text-neutral-700">{pick(lang, stage.body)}</p>

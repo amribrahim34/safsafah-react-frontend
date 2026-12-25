@@ -3,6 +3,7 @@ import { LandingPageShell } from '@/components/landing/LandingPageShell';
 import { LandingFaq } from '@/components/landing/sections/LandingFaq';
 import { LandingFinalCta } from '@/components/landing/sections/LandingFinalCta';
 import { LandingFitCheck } from '@/components/landing/sections/LandingFitCheck';
+import { LandingHighlights } from '@/components/landing/sections/LandingHighlights';
 import { LandingIngredientsPanel } from '@/components/landing/sections/LandingIngredientsPanel';
 import { LandingOrderSection } from '@/components/landing/sections/LandingOrderSection';
 import { LandingSalesHero } from '@/components/landing/sections/LandingSalesHero';
@@ -28,6 +29,7 @@ import {
   FINAL_COPY,
   FIT_CONTENT,
   HERO_COPY,
+  HIGHLIGHTS_CONTENT,
   INGREDIENTS_CONTENT,
   RED_THEME,
   TIMELINE_CONTENT,
@@ -61,6 +63,7 @@ export default async function CosrxSalicylicCleanserLandingPage({ params }: Land
           copy={HERO_COPY}
           rating={{ value: NOON_RATING, count: NOON_RATING_COUNT, source: NOON_SOURCE }}
         />
+        <LandingHighlights lang={lang} content={HIGHLIGHTS_CONTENT} />
         <LandingFitCheck lang={lang} content={FIT_CONTENT} />
         <LandingIngredientsPanel lang={lang} content={INGREDIENTS_CONTENT} />
         <LandingUsageSteps lang={lang} content={USAGE_CONTENT} />
