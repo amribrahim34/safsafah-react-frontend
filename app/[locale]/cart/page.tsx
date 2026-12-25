@@ -289,7 +289,6 @@ export default function CartPage() {
                   value={promo}
                   onChange={setPromoDraft}
                   onApply={handleApplyPromo}
-                  hint={t('promo_hint')}
                   status={shownPromoStatus}
                 >
                   {!isAuthenticated && pendingCode && (

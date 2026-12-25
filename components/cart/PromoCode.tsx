@@ -8,7 +8,6 @@ interface PromoCodeProps {
   brand: { primary: string };
   value: string;
   onChange: (value: string) => void;
-  hint?: string;
   onApply?: () => void;
   /** Result of the last attempt, shown under the field so a failure is never silent. */
   status?: { tone: 'error' | 'success' | 'info'; text: string } | null;
@@ -16,7 +15,7 @@ interface PromoCodeProps {
   children?: React.ReactNode;
 }
 
-export default function PromoCode({ brand, value, onChange, hint, onApply, status, children }: PromoCodeProps) {
+export default function PromoCode({ brand, value, onChange, onApply, status, children }: PromoCodeProps) {
   const lang = useLocale();
   const t = getFixedT(lang, 'cart');
 
@@ -27,8 +26,7 @@ export default function PromoCode({ brand, value, onChange, hint, onApply, statu
         <input
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="flex-1 min-w-0 rounded-2xl border border-neutral-300 px-3 py-2 min-h-11 uppercase placeholder:normal-case"
-          placeholder={hint}
+          className="flex-1 min-w-0 rounded-2xl border border-neutral-300 px-3 py-2 min-h-11 uppercase"
           autoCapitalize="characters"
           autoComplete="off"
           spellCheck={false}
