@@ -52,7 +52,14 @@ type LayoutProps = {
 export default async function LocaleLayout({ children, params }: LayoutProps) {
   const { locale } = await params;
   const settings = await getSettingsServer();
-  const siteJsonLd = [buildOrganizationJsonLd(settings), buildWebSiteJsonLd(locale)];
+  // One object with @graph, not a top-level array: some scripts in visitors' browsers read
+  // `@context` straight off each JSON-LD block and crash on an array.
+  const siteJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [buildOrganizationJsonLd(settings), buildWebSiteJsonLd(locale)].map(
+      (node) => ({ ...node, '@context': undefined }),
+    ),
+  };
 
   return (
     <>

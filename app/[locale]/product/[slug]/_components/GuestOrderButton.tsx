@@ -8,6 +8,7 @@ import type { RootState } from "@/store";
 import type { Product } from "@/types/models/product";
 import type { BrandColors } from "../types";
 import { getFixedT } from "@/lib/i18n-helpers";
+import { useIsClient } from "@/hooks/useIsClient";
 
 const GuestOrderModal = dynamic(() => import("@/components/products/GuestOrderModal"), {
   ssr: false,
@@ -31,13 +32,17 @@ export default function GuestOrderButton({ product, brand, lang, source, classNa
   const locale = lang === "en" ? "en" : "ar";
   const isAuthenticated = useSelector((s: RootState) => s.auth.isAuthenticated);
   const [open, setOpen] = useState(false);
+  // The server cannot know who is signed in, so the first render in the browser has to match it
+  // and show the button. It is removed for signed-in shoppers right after.
+  const isClient = useIsClient();
+  const isSignedIn = isClient && isAuthenticated;
 
   const isOutOfStock =
     product.inStock === false || (typeof product.stock === "number" && product.stock < 1);
 
   return (
     <>
-      {!isAuthenticated && !isOutOfStock && (
+      {!isSignedIn && !isOutOfStock && (
         <button
           type="button"
           onClick={() => setOpen(true)}

@@ -152,7 +152,11 @@ export default function CheckoutQuickPage() {
     );
   }
 
-  if (isGuest && pricing.guestLines.length === 0) {
+  // A signed-in shopper's cart is on the server, so it only counts as empty once it has loaded.
+  // Not while an order is being sent: placing it empties the cart just before the confirmation.
+  const isServerCartEmpty = !isGuest && !isSubmitting && cart !== null && !cart.items?.length;
+
+  if (isServerCartEmpty || (isGuest && pricing.guestLines.length === 0)) {
     return (
       <main className="min-h-screen bg-white text-neutral-900">
         <div className="max-w-xl mx-auto px-4 py-10">
