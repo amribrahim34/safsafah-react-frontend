@@ -129,9 +129,7 @@ export function useSignupForm(locale: Locale) {
     );
 
     if (register.fulfilled.match(result)) {
-      const user = (result.payload as { id?: string } | undefined);
-      const distinctId = user?.id ?? email.trim();
-      posthog.identify(distinctId, {
+      posthog.identify(String(result.payload.user.id), {
         email: email.trim(),
         phone: mobile.trim(),
         name: name.trim(),

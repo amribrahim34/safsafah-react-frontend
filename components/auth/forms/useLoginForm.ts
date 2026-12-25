@@ -96,12 +96,11 @@ export function useLoginForm(locale: Locale) {
     const result = await dispatch(login(credentials));
 
     if (login.fulfilled.match(result)) {
-      const user = (result.payload as { id?: string; email?: string; phone?: string; name?: string } | undefined);
-      const distinctId = user?.id ?? identifier.trim();
-      posthog.identify(distinctId, {
-        email: mode === 'email' ? identifier.trim() : user?.email,
-        phone: mode === 'mobile' ? identifier.trim() : user?.phone,
-        name: user?.name,
+      const { user } = result.payload;
+      posthog.identify(String(user.id), {
+        email: mode === 'email' ? identifier.trim() : user.email,
+        phone: mode === 'mobile' ? identifier.trim() : user.mobile,
+        name: user.name,
       });
       posthog.capture('user_logged_in', {
         login_method: mode,
