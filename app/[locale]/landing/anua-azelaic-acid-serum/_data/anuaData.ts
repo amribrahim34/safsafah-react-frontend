@@ -4,6 +4,7 @@ import {
   STANDARD_SHIPPING_COST,
   type LandingProductContent,
 } from '@/components/landing/types';
+import type { LandingBeforeAfterContent } from '@/components/landing/sections/LandingBeforeAfter';
 import type { LandingFitCheckContent } from '@/components/landing/sections/LandingFitCheck';
 import type { LandingHighlightsContent } from '@/components/landing/sections/LandingHighlights';
 import type { LandingIngredientsContent } from '@/components/landing/sections/LandingIngredientsPanel';
@@ -41,8 +42,8 @@ export const GREEN_THEME = {
  * Written content only. Price and stock come from the backend (product 280).
  *
  * Claims follow the catalog description, the box and Anua's own product page. Anua's advert
- * graphics (clinical percentages, "agreed" surveys, the celebrity ad) are not used: they are
- * the brand's tests, not ours, and the serum's real-world performance is openly debated by
+ * graphics ("agreed" surveys, the celebrity ad) are not used. The one exception is its before
+ * and after pair below, shown as Anua's test. They are the brand's tests, not ours, and the serum's real-world performance is openly debated by
  * dermatologists. The page says so in its FAQ instead of hiding it. No reviews of our own yet.
  */
 export const ANUA_PRODUCT: LandingProductContent & { sku: string; brand: string } = {
@@ -232,6 +233,29 @@ export const HIGHLIGHTS_CONTENT: LandingHighlightsContent = {
     { icon: 'fragranceFree', label: { ar: 'بدون عطر', en: 'No fragrance' }, note: { ar: 'صناعي', en: 'Artificial' } },
     { icon: 'lab', label: { ar: '10%', en: '10%' }, note: { ar: 'أزيليك أسيد', en: 'Azelaic acid' } },
   ],
+};
+
+/**
+ * Cropped from Anua's official US product page for this serum (anua.com), read on 2026-12-25:
+ * "Clinical Test Completed / P&K Skin Research Center / 2024.09.19-2024.10.21". The redness pair
+ * on the same page is left out: its footnote describes a different product, a sunscreen.
+ */
+export const BEFORE_AFTER_CONTENT: LandingBeforeAfterContent = {
+  title: { ar: 'قبل وبعد', en: 'Before and after' },
+  image: {
+    src: `${IMAGES}/before-after-anua-test.jpg`,
+    width: 952,
+    height: 600,
+    alt: {
+      ar: 'صورتين لنفس الحتة من البشرة: حبّاية حمرا قبل الاستخدام، وأثرها أخف بعد 4 أسابيع',
+      en: 'The same patch of skin: a red spot before use, fainter after 4 weeks',
+    },
+  },
+  summary: { ar: 'بعد 4 أسابيع: مساحة الحبّاية قلّت 22.8%', en: 'After 4 weeks: the spot area was 22.8% smaller' },
+  source: {
+    ar: 'صورة واختبار من شركة أنوا نفسها، أجراه مركز P&K لأبحاث البشرة من 19 سبتمبر لـ 21 أكتوبر 2024. مش تجربة عملاء صفصافة، والنتيجة بتختلف من بشرة لبشرة.',
+    en: "Anua's own photo and test, run by P&K Skin Research Center from 19 September to 21 October 2024. Not Safsafah customers, and results vary from skin to skin.",
+  },
 };
 
 export const FIT_CONTENT: LandingFitCheckContent = {

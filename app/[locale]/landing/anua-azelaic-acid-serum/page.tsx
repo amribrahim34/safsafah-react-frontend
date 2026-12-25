@@ -1,5 +1,6 @@
 import React from 'react';
 import { LandingPageShell } from '@/components/landing/LandingPageShell';
+import { LandingBeforeAfter } from '@/components/landing/sections/LandingBeforeAfter';
 import { LandingFaq } from '@/components/landing/sections/LandingFaq';
 import { LandingFinalCta } from '@/components/landing/sections/LandingFinalCta';
 import { LandingFitCheck } from '@/components/landing/sections/LandingFitCheck';
@@ -24,6 +25,7 @@ import { isOrderable } from '@/lib/landing-offer';
 import {
   ANUA_CREATOR_VIDEOS,
   ANUA_LANDING,
+  BEFORE_AFTER_CONTENT,
   ANUA_VIDEOS,
   CREATOR_VIDEOS_COPY,
   FINAL_COPY,
@@ -64,6 +66,7 @@ export default async function AnuaAzelaicSerumLandingPage({ params }: LandingPag
           rating={{ value: NOON_RATING, count: NOON_RATING_COUNT, source: NOON_SOURCE }}
         />
         <LandingHighlights lang={lang} content={HIGHLIGHTS_CONTENT} />
+        <LandingBeforeAfter lang={lang} content={BEFORE_AFTER_CONTENT} />
         <LandingFitCheck lang={lang} content={FIT_CONTENT} />
         <LandingIngredientsPanel lang={lang} content={INGREDIENTS_CONTENT} />
         <LandingUsageSteps lang={lang} content={USAGE_CONTENT} />
