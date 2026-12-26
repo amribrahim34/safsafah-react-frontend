@@ -53,6 +53,13 @@ export function middleware(request: NextRequest) {
     (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
   );
 
+  // The gift pages are written in Arabic only.
+  if (pathname === '/en/gifts' || pathname.startsWith('/en/gifts/')) {
+    const target = new URL(request.url);
+    target.pathname = '/en/boxes';
+    return NextResponse.redirect(target, 307);
+  }
+
   if (pathnameHasLocale) {
     // Normalize trailing slashes on localized page URLs (e.g. /en/ -> /en, /ar/catalog/ -> /ar/catalog)
     // using a 301 permanent redirect so slash and non-slash URLs never coexist in Google's index.

@@ -18,7 +18,8 @@ export function chatPlacementFor(pathname: string | null | undefined): ChatPlace
   if (!pathname) return 'default';
   const [, first, second] = pathname.split('/');
   const section = (LOCALES.has(first) ? second : first) ?? '';
-  if (section === 'quize') return 'hidden';
+  // Gift pages have their own WhatsApp button, and a floating one would cover prices and buttons.
+  if (section === 'quize' || section === 'gifts') return 'hidden';
   if (section === 'product') return 'lift-always';
   if (section === 'cart' || section === 'checkout' || section === 'landing') return 'lift-mobile';
   if (section === 'boxes' && pathname.split('/')[LOCALES.has(first) ? 3 : 2]) return 'lift-mobile';

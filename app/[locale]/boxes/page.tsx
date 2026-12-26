@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import BoxList from '@/components/boxes/BoxList';
 import Snowfall from '@/components/boxes/Snowfall';
@@ -5,6 +6,7 @@ import { cairoToday, isChristmasSeason } from '@/lib/boxes';
 import WhatsAppLink from '@/components/boxes/WhatsAppLink';
 import RetryButton from '@/components/boxes/RetryButton';
 import { getBoxesServer } from '@/lib/api/server/boxes';
+import { getGiftPagesServer } from '@/lib/api/server/gift-pages';
 import { getSettingsServer } from '@/lib/api/server';
 import { buildAlternates, INDEX_ROBOTS, NOINDEX_ROBOTS } from '@/lib/seo';
 import { getFixedT } from '@/lib/i18n-helpers';
@@ -30,7 +32,9 @@ export default async function BoxesPage({ params }: PageProps) {
   const { locale } = await params;
   const lang: 'ar' | 'en' = locale === 'en' ? 'en' : 'ar';
   const t = getFixedT(lang, 'boxes');
-  const [{ status, boxes }, settings] = await Promise.all([getBoxesServer(), getSettingsServer()]);
+  const [{ status, boxes }, settings, giftPages] = await Promise.all([getBoxesServer(), getSettingsServer(), getGiftPagesServer()]);
+  // The gift pages are Arabic only.
+  const giftLinks = lang === 'ar' ? giftPages.pages : [];
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -62,6 +66,21 @@ export default async function BoxesPage({ params }: PageProps) {
       {isChristmasSeason(cairoToday()) && <Snowfall />}
       <h1 className="text-2xl font-extrabold text-brand-ink md:pt-4 md:text-center md:text-4xl">{t('hub.title')}</h1>
       <p className="mt-2 max-w-xl text-neutral-700 md:mx-auto md:mt-3 md:text-center md:text-lg">{t('hub.lead')}</p>
+
+      {giftLinks.length > 0 && (
+        <nav aria-labelledby="gift-pages" className="mt-4 flex flex-wrap items-center gap-x-4 md:justify-center">
+          <p id="gift-pages" className="font-bold text-brand-ink">{t('gifts.navQuestion')}</p>
+          <ul className="flex flex-wrap gap-x-4">
+            {giftLinks.map((page) => (
+              <li key={page.slug}>
+                <Link href={`/ar/gifts/${page.slug}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand underline underline-offset-4">
+                  {page.navLabel}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       {status === 'error' ? (
         notice(t('hub.errorTitle'), t('hub.errorText'), <RetryButton label={t('hub.retry')} />)

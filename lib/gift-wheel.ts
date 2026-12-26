@@ -3,14 +3,14 @@
  */
 
 /** Sections where the wheel never opens by itself: buying, signing in, and ad landing pages. */
-const NO_AUTO_OPEN_SECTIONS = new Set(['cart', 'checkout', 'login', 'signup', 'landing', 'wallet-payment', 'quize']);
+const NO_AUTO_OPEN_SECTIONS = new Set(['cart', 'checkout', 'login', 'signup', 'landing', 'wallet-payment', 'quize', 'gifts']);
 
 /**
  * Sections where the floating gift button is not drawn, because the page has its own bar
  * pinned to the bottom of the screen (or is a step where it would only distract).
  */
 const NO_BUTTON_SECTIONS = new Set([
-  'cart', 'checkout', 'login', 'signup', 'landing', 'wallet-payment', 'quize', 'product',
+  'cart', 'checkout', 'login', 'signup', 'landing', 'wallet-payment', 'quize', 'product', 'gifts',
 ]);
 
 const LOCALES = new Set(['ar', 'en']);
