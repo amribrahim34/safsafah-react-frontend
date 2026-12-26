@@ -7,13 +7,14 @@ interface Props {
   lang: 'ar' | 'en';
   name: string;
   products: { key: string | number; name: string; quantity: number; image?: string | null }[];
-  packaging: number;
+  /** The whole box, wrapping included: the shopper is never shown the fee on its own. null: unknown. */
+  price: number | null;
   card: BoxCard;
   children?: React.ReactNode;
 }
 
-/** A box as one group: its products, the wrapping line and the card. Cart, confirmation and history use it. */
-export default function BoxContents({ lang, name, products, packaging, card, children }: Props) {
+/** A box as one group: its products, its price and the card. Cart, confirmation and history use it. */
+export default function BoxContents({ lang, name, products, price, card, children }: Props) {
   const t = getFixedT(lang, 'boxes');
   // A calendar day, so it is formatted in UTC to stay that day everywhere.
   const date = card.neededBy
@@ -39,10 +40,12 @@ export default function BoxContents({ lang, name, products, packaging, card, chi
         ))}
       </ul>
 
-      <p className="mt-2 flex justify-between gap-3 border-t border-neutral-200 pt-2 text-sm">
-        <span>{t('cart.packaging')}</span>
-        <span className="font-semibold">{formatEgp(packaging, lang)}</span>
-      </p>
+      {price !== null && (
+        <p className="mt-2 flex justify-between gap-3 border-t border-neutral-200 pt-2 text-sm font-bold">
+          <span>{t('cart.boxPrice')}</span>
+          <span>{formatEgp(price, lang)}</span>
+        </p>
+      )}
 
       <div className="ph-no-capture mt-3 rounded-lg border border-brand-ink/10 bg-brand-cream p-3 text-sm">
         <p dir="auto">{t('cart.toLine', { name: card.cardTo })}</p>

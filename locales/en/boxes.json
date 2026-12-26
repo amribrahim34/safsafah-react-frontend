@@ -85,7 +85,7 @@
   },
   "cart": {
     "gift": "Gift",
-    "packaging": "Gift wrapping",
+    "boxPrice": "Box price",
     "cardTitle": "Card",
     "toLine": "To: {{name}}",
     "fromLine": "From: {{name}}",

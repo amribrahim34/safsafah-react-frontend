@@ -85,7 +85,7 @@ export default function CartBoxes({ lang, state }: { lang: 'ar' | 'en'; state: C
           lang={lang}
           name={line.box ? name(line.box) : t('box.section')}
           products={(line.box?.items ?? []).map((i) => ({ key: i.product.id, name: name(i.product), quantity: i.quantity, image: i.product.image }))}
-          packaging={line.box?.available ? line.box.packagingPrice : 0}
+          price={line.box?.available ? line.box.price : null}
           card={line.card}
         >
           {!line.box?.available && <p role="alert" className="mt-2 text-sm font-semibold text-brand-terracotta">{t('cart.unavailable')}</p>}

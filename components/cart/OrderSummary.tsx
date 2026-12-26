@@ -42,15 +42,13 @@ export default function OrderSummary({ brand, fmt, subtotal, packaging = 0, disc
       <div className="font-bold text-lg mb-3">{t('order_summary')}</div>
 
       <div className="space-y-2 text-sm">
-        <Row label={t('subtotal')} value={fmt(subtotal)} />
+        {/* Gift wrapping is part of a box's price, never a line of its own. */}
+        <Row label={t('subtotal')} value={fmt(subtotal + packaging)} />
         {discount > 0 && (
           <Row label={t('discount')} value={`– ${fmt(discount)}`} />
         )}
         {pointsDiscount > 0 && (
           <Row label={pointsDiscountLabel ?? t('discount')} value={`– ${fmt(pointsDiscount)}`} />
-        )}
-        {packaging > 0 && (
-          <Row label={getFixedT(lang, 'boxes')('cart.packaging')} value={fmt(packaging)} />
         )}
         <Row label={t('shipping')} value={shipping === 0 ? t('free') : fmt(shipping)} />
         <div className="h-px bg-neutral-200 my-2" />

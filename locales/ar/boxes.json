@@ -85,7 +85,7 @@
   },
   "cart": {
     "gift": "هدية",
-    "packaging": "تغليف الهدية",
+    "boxPrice": "سعر البوكس",
     "cardTitle": "الكارت",
     "toLine": "إلى: {{name}}",
     "fromLine": "من: {{name}}",

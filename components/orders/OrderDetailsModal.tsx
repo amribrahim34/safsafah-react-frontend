@@ -157,18 +157,12 @@ export default function OrderDetailsModal({
           <div className="border-t border-neutral-200 pt-3 space-y-1.5 text-sm">
             <div className="flex justify-between text-neutral-600">
               <span>{isRTL ? 'المجموع الفرعي' : 'Subtotal'}</span>
-              <span>{fmt(order.subtotal)}</span>
+              <span>{fmt(Number(order.subtotal) + Number((order as { packaging?: number }).packaging ?? 0))}</span>
             </div>
             <div className="flex justify-between text-neutral-600">
               <span>{isRTL ? 'الشحن' : 'Shipping'}</span>
               <span>{fmt(order.shipping)}</span>
             </div>
-            {((order as { packaging?: number }).packaging ?? 0) > 0 && (
-              <div className="flex justify-between text-neutral-600">
-                <span>{isRTL ? 'تغليف الهدية' : 'Gift wrapping'}</span>
-                <span>{fmt((order as { packaging?: number }).packaging ?? 0)}</span>
-              </div>
-            )}
             {order.tax > 0 && (
               <div className="flex justify-between text-neutral-600">
                 <span>{isRTL ? 'الضريبة' : 'Tax'}</span>
