@@ -63,3 +63,15 @@
     animation: chat-pop-in 0.22s ease-out both;
   }
 }
+
+/* Christmas snow on the gift boxes page (components/boxes/Snowfall). */
+.snowflake {
+  background: #b9d6e4;
+  animation: snow-fall linear infinite;
+}
+
+@keyframes snow-fall {
+  from { transform: translate3d(0, -12px, 0); }
+  50% { transform: translate3d(18px, 50vh, 0); }
+  to { transform: translate3d(-6px, 102vh, 0); }
+}

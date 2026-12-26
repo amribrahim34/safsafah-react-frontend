@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import BoxList from '@/components/boxes/BoxList';
+import Snowfall from '@/components/boxes/Snowfall';
+import { earliestDate, isChristmasSeason } from '@/lib/boxes';
 import WhatsAppLink from '@/components/boxes/WhatsAppLink';
 import RetryButton from '@/components/boxes/RetryButton';
 import { getBoxesServer } from '@/lib/api/server/boxes';
@@ -57,8 +59,10 @@ export default async function BoxesPage({ params }: PageProps) {
   return (
     <main className="mx-auto max-w-6xl px-4 py-6">
       {boxes.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />}
-      <h1 className="text-2xl font-extrabold text-brand-ink md:text-3xl">{t('hub.title')}</h1>
-      <p className="mt-2 max-w-xl text-neutral-700">{t('hub.lead', { days: meta.minLeadDays })}</p>
+      {/* By today's date, not the delivery date: it is the season's look, not a promise. */}
+      {isChristmasSeason(earliestDate(0)) && <Snowfall />}
+      <h1 className="text-2xl font-extrabold text-brand-ink md:pt-4 md:text-center md:text-4xl">{t('hub.title')}</h1>
+      <p className="mt-2 max-w-xl text-neutral-700 md:mx-auto md:mt-3 md:text-center md:text-lg">{t('hub.lead', { days: meta.minLeadDays })}</p>
 
       {status === 'error' ? (
         notice(t('hub.errorTitle'), t('hub.errorText'), <RetryButton label={t('hub.retry')} />)

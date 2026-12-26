@@ -28,7 +28,7 @@ export default function BoxList({ boxes, lang, whatsapp }: { boxes: GiftBox[]; l
   return (
     <>
       {types.length > 0 && (
-        <div role="group" aria-label={t('hub.filterLabel')} className="mt-4 flex flex-wrap gap-1.5">
+        <div role="group" aria-label={t('hub.filterLabel')} className="mt-4 flex flex-wrap gap-1.5 md:mt-6 md:justify-center">
           {[{ id: null, label: t('hub.all') }, ...types.map((type) => ({ id: type.id as number | null, label: short(lang === 'ar' ? type.nameAr : type.nameEn) }))].map((type) => (
             <button
               key={type.id ?? 'all'}
@@ -43,13 +43,13 @@ export default function BoxList({ boxes, lang, whatsapp }: { boxes: GiftBox[]; l
         </div>
       )}
 
-      <div className="mt-2">
+      <div className="mt-2 md:flex md:flex-col md:items-center">
         <SkinGuide lang={lang} whatsapp={whatsapp} />
       </div>
 
       {shown.length === 0 && <p className="py-10 text-center text-neutral-600">{t('hub.noneForType')}</p>}
 
-      <ul className="mt-4 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-4 grid gap-x-6 gap-y-10 md:mt-8 md:grid-cols-2 lg:grid-cols-3">
         {shown.map((box, i) => (
           <li key={box.id}>
             <Link href={getLocalizedPath(`/boxes/${box.slug}`, lang)} className="group block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">

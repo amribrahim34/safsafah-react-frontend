@@ -89,9 +89,9 @@ export default async function BoxPage({ params }: PageProps) {
       </Link>
 
       <CardPreviewProvider>
-      <div className="grid gap-6 lg:grid-cols-2 lg:gap-10">
+      <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
         <div className="self-start lg:sticky lg:top-24">
-          <BoxTray box={box} lang={lang} priority />
+          <BoxTray box={box} lang={lang} priority large />
           <TrayCard />
         </div>
 
