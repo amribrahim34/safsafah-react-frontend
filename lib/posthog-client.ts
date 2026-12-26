@@ -1,4 +1,5 @@
 import type { PostHog } from "posthog-js";
+import { dropInAppBrowserNoise } from "@/lib/posthog-filters";
 
 type BufferedMethod = "capture" | "identify" | "captureException" | "reset";
 
@@ -55,6 +56,7 @@ export function ensurePostHogInitialized(): Promise<PostHog | null> {
           ui_host: "https://us.posthog.com",
           defaults: "2026-01-30",
           capture_exceptions: true,
+          before_send: dropInAppBrowserNoise,
           disable_surveys: true,
           disable_product_tours: true,
           disable_conversations: true,

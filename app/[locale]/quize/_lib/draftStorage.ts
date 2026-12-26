@@ -1,32 +1,41 @@
 import { DRAFT_STORAGE_KEY } from './quizState';
 
 /**
- * The quiz draft lives in localStorage, so a guest keeps their answers across refreshes, new
- * tabs and later visits without having an account. Storage can be missing or full (private
- * mode, blocked cookies): every call then quietly does nothing and the quiz still works.
+ * The quiz draft is written to both stores: sessionStorage keeps the answers through a reload or
+ * a failed load in this tab, localStorage keeps them for new tabs and later visits. Either can be
+ * missing or full (private mode, in-app browsers, blocked cookies), so each is tried on its own
+ * and the quiz still works without both.
  */
+const STORES = ['sessionStorage', 'localStorage'] as const;
+
 export function readDraftRaw(): string | null {
-  try {
-    return window.localStorage.getItem(DRAFT_STORAGE_KEY);
-  } catch {
-    return null;
+  for (const store of STORES) {
+    try {
+      const value = window[store].getItem(DRAFT_STORAGE_KEY);
+      if (value !== null) return value;
+    } catch {
+      // Try the other one.
+    }
   }
+  return null;
 }
 
 export function writeDraftRaw(value: string): void {
-  try {
-    window.localStorage.setItem(DRAFT_STORAGE_KEY, value);
-  } catch {
-    // Not being able to remember the answers must never break the quiz.
+  for (const store of STORES) {
+    try {
+      window[store].setItem(DRAFT_STORAGE_KEY, value);
+    } catch {
+      // Not being able to remember the answers must never break the quiz.
+    }
   }
 }
 
 export function clearDraft(): void {
-  try {
-    window.localStorage.removeItem(DRAFT_STORAGE_KEY);
-    // Drafts used to be kept per tab; clear that copy too so it cannot come back.
-    window.sessionStorage.removeItem(DRAFT_STORAGE_KEY);
-  } catch {
-    // Same: nothing to clear if storage is unavailable.
+  for (const store of STORES) {
+    try {
+      window[store].removeItem(DRAFT_STORAGE_KEY);
+    } catch {
+      // Nothing to clear if storage is unavailable.
+    }
   }
 }

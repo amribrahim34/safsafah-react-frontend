@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadTs } from './helpers/load-ts.mjs';
 
-const { safeNextPath, buildAuthUrl, shouldRedirectToLoginOn401 } = await loadTs(
+const { safeNextPath, buildAuthUrl, shouldRedirectToLoginOn401, shouldPromptSignInOn401 } = await loadTs(
   '../lib/auth-redirect.ts',
   import.meta.url,
 );
@@ -114,4 +114,19 @@ test('a 401 from the password reset endpoints is not an expired session', () => 
   for (const url of ['/auth/forgot-password', '/auth/reset-password']) {
     assert.equal(shouldRedirectToLoginOn401({ hadToken: false, url }), false, url);
   }
+});
+
+test('a stale token found by the cart or a background read does not pop the sign-in window', () => {
+  for (const url of ['/cart', '/cart/items', '/cart/items/5', '/cart/boxes']) {
+    assert.equal(shouldPromptSignInOn401({ url, method: 'post' }), false);
+  }
+  for (const url of ['/wishlist', '/profile', '/points']) {
+    assert.equal(shouldPromptSignInOn401({ url, method: 'get' }), false);
+  }
+});
+
+test('actions that need an account still ask her to sign in', () => {
+  assert.equal(shouldPromptSignInOn401({ url: '/orders', method: 'post' }), true);
+  assert.equal(shouldPromptSignInOn401({ url: '/wishlist', method: 'post' }), true);
+  assert.equal(shouldPromptSignInOn401({ url: '/cart/promo-code', method: 'post' }), true);
 });

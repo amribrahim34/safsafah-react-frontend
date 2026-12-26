@@ -75,3 +75,25 @@
   50% { transform: translate3d(18px, 50vh, 0); }
   to { transform: translate3d(-6px, 102vh, 0); }
 }
+
+/* The navigation bar: visible at once, then creeps towards the end without reaching it. */
+.nav-progress-fill {
+  transform-origin: left;
+  animation: nav-progress 12s cubic-bezier(0.1, 0.7, 0.2, 1) forwards;
+}
+
+[dir='rtl'] .nav-progress-fill {
+  transform-origin: right;
+}
+
+@keyframes nav-progress {
+  from { transform: scaleX(0.12); }
+  to { transform: scaleX(0.92); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-progress-fill {
+    animation: none;
+    transform: scaleX(0.6);
+  }
+}

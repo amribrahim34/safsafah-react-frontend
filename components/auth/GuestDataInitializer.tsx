@@ -15,8 +15,8 @@ export default function GuestDataInitializer() {
       dispatch(setLocalCartItems(localStorageManager.getCartItems()));
       dispatch(setWishlistItems(localStorageManager.getWishlistItems()));
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    // Runs again when a session ends, so an expired token leaves her with the guest cart.
+  }, [isAuthenticated, dispatch]);
 
   return null;
 }

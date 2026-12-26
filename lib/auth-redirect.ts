@@ -61,6 +61,16 @@ export function shouldRedirectToLoginOn401(args: {
   return !/^\/?cart(\/|$)/.test(path);
 }
 
+/**
+ * Whether an expired session should also open the sign-in window. Adding to the cart carries on
+ * as a guest, and the reads the site makes by itself must not interrupt her.
+ */
+export function shouldPromptSignInOn401({ url, method }: { url?: string; method?: string }): boolean {
+  const path = (url ?? '').split('?')[0];
+  if (/^\/?cart(\/(items|boxes)(\/|$)|$)/.test(path)) return false;
+  return !((method ?? 'get').toLowerCase() === 'get' && /^\/?(wishlist|profile|points)$/.test(path));
+}
+
 /** Where to go after signing in: the `next` query parameter of the current page, else home. */
 export function readNextFromLocation(): string {
   if (typeof window === 'undefined') return '/';

@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { productsService } from '@/lib/api';
 import { logger } from '@/lib/logger';
+import { ApiException } from '@/lib/api';
+import { isTransientFailure } from '@/lib/api/retry';
 import type { Product } from '@/types';
 import { buildMatchFilters, type QuizFormData } from '../_lib/quizState';
 
@@ -8,7 +10,8 @@ const PREVIEW_COUNT = 4;
 
 export type QuizMatches =
   | { status: 'loading' }
-  | { status: 'error' }
+  /** `offline`: the network failed, as opposed to the server answering with an error. */
+  | { status: 'error'; offline: boolean }
   | { status: 'ready'; products: Product[]; total: number; recommended: boolean };
 
 /**
@@ -51,7 +54,9 @@ export function useQuizMatches(form: QuizFormData, useRecommended: boolean, with
         }
       } catch (err) {
         logger.error('Failed to load quiz matches:', err);
-        if (!cancelled) setState({ status: 'error' });
+        if (!cancelled) {
+          setState({ status: 'error', offline: err instanceof ApiException && isTransientFailure(err.statusCode) });
+        }
       }
     })();
 

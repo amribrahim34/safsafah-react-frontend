@@ -1,9 +1,9 @@
 
 import { createSlice, createAsyncThunk, type PayloadAction } from '@reduxjs/toolkit';
-import { cartService } from '@/lib/api';
+import { cartService, ApiException } from '@/lib/api';
 import type { CartResponse, AddToCartRequest } from '@/types';
-import { logout } from './authSlice';
-import type { LocalCartItem } from '@/lib/localStorageManager';
+import { logout, clearAuthState } from './authSlice';
+import { localStorageManager, type LocalCartItem } from '@/lib/localStorageManager';
 import type { RootState } from '@/store';
 
 interface CartState {
@@ -33,11 +33,18 @@ export const fetchCart = createAsyncThunk('cart/fetch', async (_, { rejectWithVa
 
 export const addToCart = createAsyncThunk(
   'cart/addItem',
-  async (item: AddToCartRequest, { rejectWithValue }) => {
+  async (item: AddToCartRequest, { dispatch, rejectWithValue }) => {
     try {
       const response = await cartService.addToCart(item);
       return response;
     } catch (error) {
+      // A token left over from an old session: she is a guest, so keep the item in the guest cart.
+      if (error instanceof ApiException && error.statusCode === 401) {
+        const items = localStorageManager.addCartItem(Number(item.productId), item.quantity);
+        dispatch(setLocalCartItems(items));
+        dispatch(clearAuthState());
+        return null;
+      }
       return rejectWithValue(error instanceof Error ? error.message : 'Failed to add item to cart');
     }
   }
@@ -241,6 +248,10 @@ const cartsSlice = createSlice({
       .addCase(syncGuestCart.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.payload as string || 'Failed to sync cart';
+      })
+      // An expired session: the server cart is no longer hers to show.
+      .addCase(clearAuthState, (state) => {
+        state.cart = null;
       })
       .addCase(logout.fulfilled, (state) => {
         state.cart = null;

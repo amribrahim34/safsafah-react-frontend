@@ -15,6 +15,8 @@ import { getLocalizedPath } from '@/lib/locale-navigation';
 import { intlLocaleFor } from '@/lib/locale-codes';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { addToCart, setCart, setLocalCartItems } from '@/store/slices/cartsSlice';
+import { clearAuthState } from '@/store/slices/authSlice';
+import { ApiException } from '@/lib/api';
 import type { BoxMeta, GiftBox } from '@/types/api/box.types';
 
 interface Props {
@@ -55,7 +57,13 @@ export default function BoxBuy({ box, meta, lang, whatsapp }: Props) {
       trackItems('add_to_cart', items());
       setResult('added');
     } catch (error) {
-      if (!form.showServerErrors(error)) setResult('failed');
+      if (error instanceof ApiException && error.statusCode === 401) {
+        // An expired session: keep the box as a guest.
+        guestBoxes.add({ ...card, boxId: box.id, slug: box.slug });
+        dispatch(clearAuthState());
+        trackItems('add_to_cart', items());
+        setResult('added');
+      } else if (!form.showServerErrors(error)) setResult('failed');
     } finally {
       setBusy(false);
     }

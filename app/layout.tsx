@@ -4,6 +4,7 @@ import Script from "next/script";
 import { Suspense } from "react";
 import AnalyticsScripts from "@/components/AnalyticsScripts";
 import PageViewTracker from "@/components/PageViewTracker";
+import NavigationProgress from "@/components/NavigationProgress";
 import { GTM_ID } from "@/lib/gtm";
 
 
@@ -64,6 +65,7 @@ export default async function RootLayout({
         <LocaleSync />
         <Suspense fallback={null}>
           <PageViewTracker />
+          <NavigationProgress />
         </Suspense>
         <Providers>{children}</Providers>
         <Script

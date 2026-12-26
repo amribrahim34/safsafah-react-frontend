@@ -66,6 +66,8 @@ export function middleware(request: NextRequest) {
     const locale = pathname.split('/')[1] || defaultLocale;
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set('x-locale', locale);
+    // Layouts get no searchParams; lib/request-search.ts reads them from here.
+    requestHeaders.set('x-search', request.nextUrl.search);
 
     const response = NextResponse.next({
       request: {

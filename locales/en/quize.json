@@ -104,6 +104,7 @@
     "emptyDescription": "Browse the catalog filtered by your skin type, or retake the quiz with fewer concerns.",
     "emptyDescriptionHair": "Browse the catalog filtered by your hair type, or retake the quiz with fewer concerns.",
     "emptyCta": "Browse the catalog",
+    "offline": "You lost your connection. Your answers are saved.",
     "loadError": "We couldn't load your matches.",
     "retry": "Try again",
     "retake": "Retake the quiz"

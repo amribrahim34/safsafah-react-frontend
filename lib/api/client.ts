@@ -9,7 +9,8 @@ import { logger } from '@/lib/logger';
 import axios, { AxiosHeaders, AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { env } from '@/config';
 import type { ApiResponse, ApiError } from '@/types';
-import { shouldRedirectToLoginOn401 } from '@/lib/auth-redirect';
+import { shouldPromptSignInOn401, shouldRedirectToLoginOn401 } from '@/lib/auth-redirect';
+import { retryDelayMs } from './retry';
 
 
 /**
@@ -170,6 +171,23 @@ function createApiClient(): AxiosInstance {
       return response;
     },
     async (error: AxiosError<ApiError>) => {
+      // Reads that failed on the network or a gateway are sent again before anyone hears of it.
+      const config = error.config as (InternalAxiosRequestConfig & { retryCount?: number }) | undefined;
+      if (config) {
+        const attempt = config.retryCount ?? 0;
+        const delay = retryDelayMs({
+          method: config.method,
+          status: error.response?.status,
+          code: error.code,
+          attempt,
+        });
+        if (delay !== null) {
+          await new Promise((resolve) => setTimeout(resolve, delay));
+          config.retryCount = attempt + 1;
+          return client(config);
+        }
+      }
+
       // Log error in development mode
       if (env.NEXT_PUBLIC_APP_ENV === 'development') {
         logger.error('[API Error]', {
@@ -201,7 +219,8 @@ function createApiClient(): AxiosInstance {
 
           // Ask them to sign in again on the same page (the sign-in window), instead of
           // sending the browser to a login page and losing their place.
-          if (typeof window !== 'undefined' && store) {
+          const prompt = shouldPromptSignInOn401({ url: error.config?.url, method: error.config?.method });
+          if (prompt && typeof window !== 'undefined' && store) {
             import('@/store/slices/authModalSlice').then((module) => {
               store.dispatch(module.openAuthModal({ view: 'login' }));
             });

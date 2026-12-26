@@ -426,6 +426,8 @@ export const createStorefrontWebMcpTools = (
 
         if (isAuthenticated) {
           const updatedCart = await store.dispatch(addToCart({ productId, quantity })).unwrap();
+          // Null means the session had expired and the item went to the guest cart.
+          if (!updatedCart) return formatToolResult({ status: 'added', mode: 'guest', productId, quantity });
           return formatToolResult({
             status: 'added',
             mode: 'authenticated',

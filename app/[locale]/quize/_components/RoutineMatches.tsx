@@ -1,54 +1,16 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { routinesService } from '@/lib/api';
 import { getFixedT } from '@/lib/i18n-helpers';
-import { logger } from '@/lib/logger';
 import type { RoutineSummary } from '@/types/api/routine.types';
 import RoutineCard from '@/app/[locale]/_components/routine/RoutineCard';
-import { activeBranch, selectedConcernIds, selectedTypeId, type QuizFormData } from '../_lib/quizState';
+import type { QuizBranch } from '../_lib/quizState';
 import { useQuizText } from '../_hooks/useQuizText';
 
-const MATCH_COUNT = 3;
-
-/**
- * Routines that fit the quiz answers, under the product matches. Nothing is shown while they
- * load, when there are none, or when the request fails: routines are a bonus here, and the
- * product list above stays where it is either way.
- */
-export default function RoutineMatches({ form }: { form: QuizFormData }) {
+/** Routines that fit the quiz answers, under the product matches. Nothing shows when there are none. */
+export default function RoutineMatches({ routines, target }: { routines: RoutineSummary[]; target: QuizBranch }) {
   const { lang } = useQuizText();
   const t = getFixedT(lang, 'routines');
-  const [routines, setRoutines] = useState<RoutineSummary[]>([]);
-
-  const typeId = selectedTypeId(form);
-  const target = activeBranch(form);
-  const concernKey = selectedConcernIds(form).join(',');
-
-  useEffect(() => {
-    if (typeId === null) return;
-    let cancelled = false;
-
-    routinesService
-      .getRoutines({
-        skinTypeIds: [typeId],
-        skinConcernIds: concernKey ? concernKey.split(',').map(Number) : [],
-        target,
-        limit: MATCH_COUNT,
-      })
-      .then((list) => {
-        if (!cancelled) setRoutines(list.filter((routine) => routine.stepsCount > 0));
-      })
-      .catch((err) => {
-        logger.error('Failed to load quiz routines:', err);
-        if (!cancelled) setRoutines([]);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [typeId, concernKey, target]);
 
   if (routines.length === 0) return null;
 

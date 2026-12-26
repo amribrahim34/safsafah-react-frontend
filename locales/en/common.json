@@ -147,5 +147,10 @@
     "telegram": "Telegram",
     "facebook": "Facebook",
     "x": "X (Twitter)"
+  },
+  "navigationProgress": {
+    "loading": "Page loading",
+    "slow": "Your connection is slow. We're still loading the page.",
+    "retry": "Try again"
   }
 }

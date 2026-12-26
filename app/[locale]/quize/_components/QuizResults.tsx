@@ -15,6 +15,8 @@ import {
   type QuizFormData,
 } from '../_lib/quizState';
 import { useQuizMatches } from '../_hooks/useQuizMatches';
+import { useQuizRoutines } from '../_hooks/useQuizRoutines';
+import LoadFailed from './LoadFailed';
 import { useQuizText } from '../_hooks/useQuizText';
 import RoutineMatches from './RoutineMatches';
 import StickyBar from './StickyBar';
@@ -38,7 +40,14 @@ export default function QuizResults({ form, options, saved, onRetake }: QuizResu
   // productType goes out only once the backend offers hair answers, i.e. knows product types.
   const withProductType = hasHairBranch(options);
   const { matches, retry } = useQuizMatches(form, saved, withProductType);
+  const { routines, retry: retryRoutines } = useQuizRoutines(form);
   const isHair = activeBranch(form) === 'hair';
+
+  // One card for whatever is missing; its button asks again only for what failed.
+  const retryFailed = () => {
+    if (matches.status === 'error') retry();
+    if (routines.status === 'error') retryRoutines();
+  };
 
   const name = (item: { nameAr: string; nameEn: string }) => localizedName(item, lang);
   const typeId = selectedTypeId(form);
@@ -122,18 +131,7 @@ export default function QuizResults({ form, options, saved, onRetake }: QuizResu
           </div>
         )}
 
-        {matches.status === 'error' && (
-          <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-4 text-center">
-            <p className="text-sm font-medium text-red-800">{t('results.loadError')}</p>
-            <button
-              type="button"
-              onClick={retry}
-              className="mt-3 inline-flex h-11 items-center rounded-xl bg-red-700 px-5 text-sm font-semibold text-white hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
-            >
-              {t('results.retry')}
-            </button>
-          </div>
-        )}
+        {matches.status === 'error' && <LoadFailed offline={matches.offline} onRetry={retryFailed} />}
 
         {matches.status === 'ready' && matches.products.length > 0 && (
           <ProductGrid
@@ -156,7 +154,18 @@ export default function QuizResults({ form, options, saved, onRetake }: QuizResu
         )}
       </section>
 
-      <RoutineMatches form={form} />
+      {routines.status === 'ready' && (
+        <RoutineMatches routines={routines.routines} target={activeBranch(form)} />
+      )}
+      {routines.status === 'loading' && routines.retrying && (
+        <div aria-hidden="true" className="mt-8 h-32 animate-pulse rounded-2xl bg-neutral-100 motion-reduce:animate-none" />
+      )}
+      {/* When the products failed too, their card above already covers both. */}
+      {routines.status === 'error' && matches.status !== 'error' && (
+        <div className="mt-8">
+          <LoadFailed offline={routines.offline} onRetry={retryFailed} />
+        </div>
+      )}
 
       {!saved && (
         <section className="mt-8 flex items-start gap-3 rounded-2xl border border-neutral-200 p-4">
