@@ -1,7 +1,8 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
-import { X, ShoppingBag } from 'lucide-react';
+import { X, ShoppingBag, Trash2 } from 'lucide-react';
 import { useCartBoxes } from '@/hooks/useCartBoxes';
 import { boxTotals } from '@/lib/boxes';
 import { formatEgp } from '@/lib/format-price';
@@ -25,10 +26,20 @@ interface CartDrawerProps {
 export default function CartDrawer({ isOpen, onClose, brandPrimary, lang, mounted }: CartDrawerProps) {
   const t = getFixedT(lang, 'home');
   const { lines, subtotal, discount, isAuthenticated, isBusy, isLoading } = useCartDrawerLines(lang);
-  const boxLines = useCartBoxes().lines;
+  const { lines: boxLines, remove: removeBox } = useCartBoxes();
+  const [failedBox, setFailedBox] = useState<string | null>(null);
   const boxes = boxTotals(boxLines.map((l) => l.box));
   const boxText = getFixedT(lang, 'boxes');
   const isEmpty = lines.length === 0 && boxLines.length === 0;
+
+  const deleteBox = async (key: string) => {
+    setFailedBox(null);
+    try {
+      await removeBox(key);
+    } catch {
+      setFailedBox(key);
+    }
+  };
 
   if (!mounted) return null;
 
@@ -75,13 +86,26 @@ export default function CartDrawer({ isOpen, onClose, brandPrimary, lang, mounte
           ) : !isEmpty ? (
             <div className="p-4 space-y-3">
               {boxLines.map((line) => (
-                <Link key={line.key} href={getLocalizedPath('/cart', lang)} onClick={onClose} className="flex justify-between gap-3 rounded-2xl border border-brand/30 p-3 text-brand-ink">
-                  <span>
-                    <span className="block font-bold">{line.box ? (lang === 'ar' ? line.box.nameAr : line.box.nameEn) : boxText('box.section')}</span>
-                    <span className="ph-no-capture block text-sm text-neutral-600">{boxText('cart.toLine', { name: line.card.cardTo })}</span>
-                  </span>
-                  {line.box?.available && <span className="shrink-0 font-bold">{formatEgp(line.box.price, lang)}</span>}
-                </Link>
+                <div key={line.key} className="rounded-2xl border border-brand/30 p-3 text-brand-ink">
+                  <div className="flex items-start gap-2">
+                    <Link href={getLocalizedPath('/cart', lang)} onClick={onClose} className="flex flex-1 justify-between gap-3">
+                      <span>
+                        <span className="block font-bold">{line.box ? (lang === 'ar' ? line.box.nameAr : line.box.nameEn) : boxText('box.section')}</span>
+                        <span className="ph-no-capture block text-sm text-neutral-600">{boxText('cart.toLine', { name: line.card.cardTo })}</span>
+                      </span>
+                      {line.box?.available && <span className="shrink-0 font-bold">{formatEgp(line.box.price, lang)}</span>}
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => deleteBox(line.key)}
+                      aria-label={boxText('cart.remove')}
+                      className="-my-2 -me-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-red-600 hover:bg-red-50"
+                    >
+                      <Trash2 className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                  {failedBox === line.key && <p role="alert" className="mt-2 text-sm text-brand-terracotta">{boxText('cart.removeFailed')}</p>}
+                </div>
               ))}
               {lines.map((line) => (
                 <CartDrawerItem
