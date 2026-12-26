@@ -21,6 +21,7 @@ const cardOf = (line: BoxCard): BoxCard => ({
   neededBy: line.neededBy,
   shipsToRecipient: line.shipsToRecipient,
   recipientPhone: line.recipientPhone,
+  giftPageSlug: line.giftPageSlug,
 });
 
 /**

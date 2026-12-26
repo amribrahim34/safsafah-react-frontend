@@ -8,13 +8,20 @@ import { CardPreviewProvider, TrayCard } from '@/components/boxes/CardPreview';
 import SkinGuide from '@/components/boxes/SkinGuide';
 import { getBoxServer } from '@/lib/api/server/boxes';
 import { getSettingsServer } from '@/lib/api/server';
+import { getGiftPagesServer } from '@/lib/api/server/gift-pages';
+import { RECIPIENTS } from '@/lib/boxes';
+import { knownValue } from '@/lib/gift-pages';
 import { buildAlternates, buildOfferShippingDetails, INDEX_ROBOTS } from '@/lib/seo';
 import { buildReturnPolicy } from '@/lib/return-policy';
 import { getFixedT } from '@/lib/i18n-helpers';
 import { getLocalizedPath } from '@/lib/localized-path';
 import { intlLocaleFor } from '@/lib/locale-codes';
 
-type PageProps = { params: Promise<{ locale: string; slug: string }> };
+type PageProps = {
+  params: Promise<{ locale: string; slug: string }>;
+  /** Set by the gift pages: `for` preselects the recipient, `from` is the way back. */
+  searchParams: Promise<{ for?: string | string[]; from?: string | string[] }>;
+};
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://safsafah.com';
 
@@ -36,10 +43,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function BoxPage({ params }: PageProps) {
+export default async function BoxPage({ params, searchParams }: PageProps) {
   const { locale, slug } = await params;
   const lang: 'ar' | 'en' = locale === 'en' ? 'en' : 'ar';
-  const [res, settings] = await Promise.all([getBoxServer(slug), getSettingsServer()]);
+  const [res, settings, query, giftPages] = await Promise.all([getBoxServer(slug), getSettingsServer(), searchParams, getGiftPagesServer()]);
+  // Anything a link carries that is not a known value is ignored.
+  const recipient = knownValue(query.for, RECIPIENTS);
+  const giftPage = lang === 'ar' ? knownValue(query.from, giftPages.pages.map((page) => page.slug)) : null;
   if (res.status === 'not_found') notFound();
   if (res.status !== 'ok') throw new Error('Gift box unavailable');
 
@@ -84,9 +94,16 @@ export default async function BoxPage({ params }: PageProps) {
   return (
     <main className="mx-auto max-w-6xl px-4 pb-24 pt-4 md:pb-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-      <Link href={getLocalizedPath('/boxes', lang)} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand underline underline-offset-4">
-        {t('box.section')}
-      </Link>
+      <div className="flex flex-wrap items-center justify-between gap-x-4">
+        <Link href={getLocalizedPath('/boxes', lang)} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand underline underline-offset-4">
+          {t('box.section')}
+        </Link>
+        {giftPage && (
+          <Link href={`/ar/gifts/${giftPage}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand underline underline-offset-4">
+            {t('gifts.back')}
+          </Link>
+        )}
+      </div>
 
       <CardPreviewProvider>
       <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
@@ -121,7 +138,7 @@ export default async function BoxPage({ params }: PageProps) {
             </ul>
           </section>
 
-          <BoxBuy box={box} meta={meta} lang={lang} whatsapp={settings.whatsapp} />
+          <BoxBuy box={box} meta={meta} lang={lang} whatsapp={settings.whatsapp} recipient={recipient} giftPageSlug={giftPage} />
         </div>
       </div>
       </CardPreviewProvider>

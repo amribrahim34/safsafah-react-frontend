@@ -106,6 +106,30 @@
     "herAddress": "Where to deliver the gift",
     "online": "Transfer in advance (InstaPay / wallet)"
   },
+  "gifts": {
+    "soldOut": "Sold out for now",
+    "currency": "EGP",
+    "to": "To {{name}}",
+    "wrappedAlt": "The wrapped gift box",
+    "navQuestion": "Who is it for?",
+    "back": "Back to the gifts",
+    "errorTitle": "We could not load the gifts",
+    "errorText": "Check your connection and try again.",
+    "retry": "Try again",
+    "errorMessage": "Hello Safsafah, I need help choosing a gift.",
+    "male": {
+      "choose": "Choose this",
+      "delivery": "Write a few words and we print them and put them in the box. The box, card and wrapping are in the price, shipping is {{shipping}} EGP, and delivery takes {{min}} to {{max}} days.",
+      "main": "Choose the gift",
+      "whatsapp": "Still unsure? Message us on WhatsApp"
+    },
+    "female": {
+      "choose": "Choose this",
+      "delivery": "Write a few words and we print them and put them in the box. The box, card and wrapping are in the price, shipping is {{shipping}} EGP, and delivery takes {{min}} to {{max}} days.",
+      "main": "Choose the gift",
+      "whatsapp": "Still unsure? Message us on WhatsApp"
+    }
+  },
   "banner": {
     "title": "Not sure what to get her?",
     "christmasTitle": "Christmas gifts, with your words on them"

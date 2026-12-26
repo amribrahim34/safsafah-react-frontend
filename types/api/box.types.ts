@@ -46,6 +46,8 @@ export interface BoxCard {
   neededBy: string;
   shipsToRecipient: boolean;
   recipientPhone: string | null;
+  /** The gift page that brought the shopper, if any. */
+  giftPageSlug?: string | null;
 }
 
 /** A box in the signed-in shopper's server cart. */

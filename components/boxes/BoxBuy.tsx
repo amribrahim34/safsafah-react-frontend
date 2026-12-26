@@ -6,7 +6,7 @@ import CardFields from './CardFields';
 import { useCardPreview } from './CardPreview';
 import { EMPTY_CARD, useCardForm } from './useCardForm';
 import { boxesService } from '@/lib/api/services/boxes.service';
-import { boxAnalyticsProducts } from '@/lib/boxes';
+import { boxAnalyticsProducts, type Recipient } from '@/lib/boxes';
 import { guestBoxes } from '@/lib/guest-boxes';
 import { localStorageManager } from '@/lib/localStorageManager';
 import { toAnalyticsItem, trackItems } from '@/lib/analytics';
@@ -24,13 +24,20 @@ interface Props {
   meta: BoxMeta;
   lang: 'ar' | 'en';
   whatsapp: string | null | undefined;
+  /** From a gift page: whose ready messages to open on, and the page to credit with the order. */
+  recipient?: Recipient | null;
+  giftPageSlug?: string | null;
 }
 
-export default function BoxBuy({ box, meta, lang, whatsapp }: Props) {
+export default function BoxBuy({ box, meta, lang, whatsapp, recipient, giftPageSlug }: Props) {
   const t = getFixedT(lang, 'boxes');
   const dispatch = useAppDispatch();
   const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
-  const form = useCardForm(lang, meta, EMPTY_CARD);
+  // The first ready message of that person, so the card opens filled in; the shopper can still change it.
+  const [initialCard] = useState(() =>
+    recipient ? { ...EMPTY_CARD, cardMessage: (t(`messages.${recipient}`, { returnObjects: true }) as unknown as string[])[0] } : EMPTY_CARD,
+  );
+  const form = useCardForm(lang, meta, initialCard);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<'added' | 'loose' | 'failed' | null>(null);
 
@@ -50,7 +57,11 @@ export default function BoxBuy({ box, meta, lang, whatsapp }: Props) {
     if (busy || !box.available || !form.validate()) return;
     setBusy(true);
     setResult(null);
-    const card = { ...form.payload(), shipsToRecipient: form.card.shipsToRecipient && !!meta.prepayDetails };
+    const card = {
+      ...form.payload(),
+      shipsToRecipient: form.card.shipsToRecipient && !!meta.prepayDetails,
+      ...(giftPageSlug ? { giftPageSlug } : {}),
+    };
     try {
       if (isAuthenticated) dispatch(setCart(await boxesService.addToCart(box.id, card)));
       else guestBoxes.add({ ...card, boxId: box.id, slug: box.slug });
