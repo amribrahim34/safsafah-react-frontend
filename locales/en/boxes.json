@@ -1,7 +1,7 @@
 {
   "hub": {
     "title": "A ready gift box, with your words on it",
-    "lead": "Pick a box and write your message. We wrap it and deliver it. Order at least {{days}} days before the occasion.",
+    "lead": "Pick a box and write your message. We wrap it and deliver it.",
     "metaTitle": "Skincare Gift Boxes",
     "metaDescription": "Ready skincare gift boxes with your message on a card, wrapped and delivered before the occasion. Choose by skin type.",
     "filterLabel": "Skin type",
@@ -79,7 +79,7 @@
   "errors": {
     "required": "This field is required",
     "tooLong": "This is longer than allowed",
-    "dateTooEarly": "The earliest date we can deliver before is {{date}}",
+    "datePassed": "That date has passed. Choose today or later",
     "phone": "Enter a valid Egyptian mobile number, 11 digits",
     "message": "Pick a message or write your own"
   },

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadTs } from './helpers/load-ts.mjs';
 
-const { boxTotals, cardFieldError, earliestDate } = await loadTs('../lib/boxes.ts', import.meta.url);
+const { boxTotals, cardFieldError, cairoToday } = await loadTs('../lib/boxes.ts', import.meta.url);
 
 const box = (over = {}) => ({
   available: true,
@@ -22,10 +22,9 @@ test('box totals keep products, sale saving and wrapping apart', () => {
   assert.deepEqual(boxTotals([box({ available: false }), null]), { products: 0, saving: 0, packaging: 0 });
 });
 
-test('the earliest date is counted from today in Cairo', () => {
-  // 23:30 UTC is already the next day in Cairo.
-  assert.equal(earliestDate(10, new Date('2026-12-26T23:30:00Z')), '2027-01-06');
-  assert.equal(earliestDate(10, new Date('2026-12-26T12:00:00Z')), '2027-01-05');
+test('today is the day in Cairo', () => {
+  assert.equal(cairoToday(new Date('2026-12-26T23:30:00Z')), '2026-12-27');
+  assert.equal(cairoToday(new Date('2026-12-26T12:00:00Z')), '2026-12-26');
 });
 
 test('the card is checked the way the server checks it', () => {
@@ -35,7 +34,7 @@ test('the card is checked the way the server checks it', () => {
   assert.equal(check('cardTo'), 'required');
   assert.equal(check('cardMessage'), 'tooLong');
   assert.equal(check('cardMessage', { cardMessage: 'x'.repeat(150) }), null);
-  assert.equal(check('neededBy'), 'dateTooEarly');
+  assert.equal(check('neededBy'), 'datePassed');
   assert.equal(check('recipientPhone'), 'phone');
   assert.equal(check('recipientPhone', { shipsToRecipient: false }), null);
 });

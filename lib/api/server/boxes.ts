@@ -3,7 +3,7 @@ import { env } from '@/config';
 import { encodeSlugSegment } from '@/lib/seo';
 import type { BoxMeta, GiftBox } from '@/types/api/box.types';
 
-const DEFAULT_META: BoxMeta = { minLeadDays: 10, prepayDetails: null };
+const DEFAULT_META: BoxMeta = { prepayDetails: null };
 
 async function getJson(path: string) {
   return fetch(`${env.NEXT_PUBLIC_API_BASE_URL}${path}`, {

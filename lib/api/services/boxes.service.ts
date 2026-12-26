@@ -17,7 +17,7 @@ export const boxesService = {
   /** The box count and delivery settings, for pages that only run in the browser. */
   async getMeta(): Promise<BoxMeta> {
     const response = (await get<GiftBox[]>('/boxes')) as unknown as { meta?: Partial<BoxMeta> };
-    return { minLeadDays: response.meta?.minLeadDays ?? 10, prepayDetails: response.meta?.prepayDetails ?? null };
+    return { prepayDetails: response.meta?.prepayDetails ?? null };
   },
 
   async addToCart(boxId: number, card: BoxCard): Promise<CartResponse> {

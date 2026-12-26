@@ -34,7 +34,6 @@ export interface GiftBox {
 }
 
 export interface BoxMeta {
-  minLeadDays: number;
   /** Where to send the transfer for an order shipped to the recipient; null hides that choice. */
   prepayDetails: string | null;
 }

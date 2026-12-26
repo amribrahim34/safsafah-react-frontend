@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { cardFieldError, earliestDate } from '@/lib/boxes';
+import { cairoToday, cardFieldError } from '@/lib/boxes';
 import { isValidEgyptianMobile, normalizeEgyptianMobile } from '@/lib/phone';
 import { getFixedT } from '@/lib/i18n-helpers';
 import { ApiException } from '@/lib/api/client';
@@ -16,7 +16,7 @@ export function useCardForm(lang: 'ar' | 'en', meta: BoxMeta, initial: BoxCard =
   const t = getFixedT(lang, 'boxes');
   const [card, setCard] = useState<BoxCard>(initial);
   const [errors, setErrors] = useState<Partial<Record<keyof BoxCard, string>>>({});
-  const minDate = earliestDate(meta.minLeadDays);
+  const minDate = cairoToday();
 
   const check = (field: keyof BoxCard, values: BoxCard): string => {
     const key = cardFieldError(field, values, minDate, isValidEgyptianMobile);

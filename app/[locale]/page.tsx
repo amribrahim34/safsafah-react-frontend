@@ -14,7 +14,7 @@ import BrandsSection from "./_components/BrandsSection";
 import HomeProductSection from "./_components/HomeProductSection";
 import ShopByType from "./_components/ShopByType";
 import TrustSignals from "@/components/trust/TrustSignals";
-import { earliestDate, isChristmasSeason } from "@/lib/boxes";
+import { cairoToday, isChristmasSeason } from "@/lib/boxes";
 import { getBoxesServer } from "@/lib/api/server/boxes";
 import SourcingCallout from "@/components/trust/SourcingCallout";
 import { getFixedT } from '@/lib/i18n-helpers';
@@ -47,16 +47,16 @@ export default async function Home({ params }: PageProps) {
 
   // "View all" links go to the indexable /brand and /category pages, so the homepage passes
   // link equity to them. They fall back to the noindex /catalog filter only if no slug is known.
-  const [brands, categoryTree, { boxes, meta }] = await Promise.all([
+  const [brands, categoryTree, { boxes }] = await Promise.all([
     getAllBrandsServer(),
     getCategoriesTreeServer(),
     getBoxesServer(),
   ]);
   const sections = resolveHomeProductSections(brands, categoryTree);
 
-  // Hidden while no box is on sale. While an order can still make Christmas it replaces the hero;
+  // Hidden while no box is on sale. In the Christmas season it replaces the hero;
   // for the rest of the year it sits further down, away from the hero.
-  const christmas = isChristmasSeason(earliestDate(meta.minLeadDays));
+  const christmas = isChristmasSeason(cairoToday());
   const bannerArt = `/banners/gift-${christmas ? 'christmas' : 'everyday'}`;
   const giftBanner = boxes.length > 0 && (
     <ResponsiveBanner

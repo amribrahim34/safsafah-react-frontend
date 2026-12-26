@@ -9,15 +9,12 @@ export type Recipient = (typeof RECIPIENTS)[number];
 /** Skin types in the order the filter shows them, by the ids of the store's "skin" attribute. */
 export const SKIN_TYPE_ORDER = [2, 1, 3, 4];
 
-/** The earliest date a box can be promised for, as Y-m-d in Cairo. */
-export function earliestDate(leadDays: number, now: Date = new Date()): string {
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(now);
-  const date = new Date(`${today}T00:00:00Z`);
-  date.setUTCDate(date.getUTCDate() + leadDays);
-  return date.toISOString().slice(0, 10);
+/** Today as Y-m-d in Cairo. */
+export function cairoToday(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(now);
 }
 
-export type CardErrorKey = 'required' | 'tooLong' | 'dateTooEarly' | 'phone' | null;
+export type CardErrorKey = 'required' | 'tooLong' | 'datePassed' | 'phone' | null;
 
 /** The same rules the server applies, so problems show before sending. */
 export function cardFieldError(field: keyof BoxCard, card: BoxCard, minDate: string, isMobile: (value: string) => boolean): CardErrorKey {
@@ -31,7 +28,7 @@ export function cardFieldError(field: keyof BoxCard, card: BoxCard, minDate: str
     }
     case 'neededBy':
       if (!card.neededBy) return 'required';
-      return card.neededBy < minDate ? 'dateTooEarly' : null;
+      return card.neededBy < minDate ? 'datePassed' : null;
     case 'recipientPhone':
       if (!card.shipsToRecipient) return null;
       if (!card.recipientPhone?.trim()) return 'required';
@@ -82,8 +79,8 @@ export function boxAnalyticsProducts(box: GiftBox) {
   }));
 }
 
-/** True while the soonest delivery date (YYYY-MM-DD) still makes Christmas, up to 7 January. */
-export function isChristmasSeason(soonest: string): boolean {
-  const monthDay = soonest.slice(5);
+/** True while the date (YYYY-MM-DD) is in the Christmas season,, up to 7 January. */
+export function isChristmasSeason(day: string): boolean {
+  const monthDay = day.slice(5);
   return monthDay >= '11-01' || monthDay <= '01-07';
 }
