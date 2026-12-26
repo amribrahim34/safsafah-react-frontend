@@ -8,16 +8,15 @@ import FloatingCart from './appchrome/FloatingCart';
 interface ClientWrapperProps {
   lang?: 'en' | 'ar';
   className?: string;
-  /** Shown above the hero slider. */
-  top?: React.ReactNode;
+  /** A seasonal banner that takes the hero slider's place. */
+  hero?: React.ReactNode;
   children: React.ReactNode;
 }
 
-export default function ClientWrapper({ children, className, top }: ClientWrapperProps) {
+export default function ClientWrapper({ children, className, hero }: ClientWrapperProps) {
   return (
     <main id="home" className={`min-h-screen bg-white text-neutral-900${className ? ` ${className}` : ''}`}>
-      {top}
-      <HeroSlider />
+      {hero || <HeroSlider />}
       
       {/* Server-rendered content passed as children */}
       {children}

@@ -54,8 +54,8 @@ export default async function Home({ params }: PageProps) {
   ]);
   const sections = resolveHomeProductSections(brands, categoryTree);
 
-  // Hidden while no box is on sale. It leads the page while an order can still make Christmas,
-  // and follows the hero for the rest of the year.
+  // Hidden while no box is on sale. While an order can still make Christmas it replaces the hero;
+  // for the rest of the year it sits further down, away from the hero.
   const christmas = isChristmasSeason(earliestDate(meta.minLeadDays));
   const bannerArt = `/banners/gift-${christmas ? 'christmas' : 'everyday'}`;
   const giftBanner = boxes.length > 0 && (
@@ -88,18 +88,18 @@ export default async function Home({ params }: PageProps) {
     <ClientWrapper
       lang={lang}
       className=""
-      top={christmas ? giftBanner : null}
+      hero={christmas ? giftBanner : null}
     >
       <section className="mx-1 sm:mx-2 lg:mx-5">
         <h1 className="sr-only">
           {t('homePage.safsafahPremiumSkincareCosmetics')}
         </h1>
-        {!christmas && giftBanner}
         {/* Reassurance for first-time buyers: trusted sources, cash on delivery, returns, delivery time */}
         <TrustSignals variant="strip" lang={lang} className="mt-4 mb-2" />
         {/* 1. مرطبات الشتاء */}
         {renderSection('winterMoisturizers')}
         <NewArrivals brand={BRAND} lang={lang} />
+        {!christmas && giftBanner}
       </section>
       <MoreBanners />
       <section className="mx-1 sm:mx-2 lg:mx-5">
